@@ -7,11 +7,24 @@ android {
     defaultConfig {
         applicationId 'com.nexvary.smartcleaner'
         minSdk 29
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         targetSdk 35
         versionCode 151
         versionName '12.4.0'
     }
 
+    flavorDimensions "channel"
+    productFlavors {
+        original { dimension "channel" }
+        internal {
+            dimension "channel"
+            applicationIdSuffix ".internal"
+            versionCode 152
+            versionName "13.0.0-internal"
+            manifestPlaceholders = [appLabel: "NEXVARY Tool Box 13 • Internal"]
+        }
+    }
+    packaging { resources.excludes += ["META-INF/versions/9/OSGI-INF/MANIFEST.MF"] }
     buildTypes {
         release {
             minifyEnabled false
@@ -27,4 +40,7 @@ android {
 
 dependencies {
     implementation 'com.google.zxing:core:3.5.3'
+    implementation "com.tom-roush:pdfbox-android:2.0.27.0"
+    testImplementation "junit:junit:4.13.2"
+    androidTestImplementation "androidx.test:runner:1.6.2"
 }

@@ -249,7 +249,7 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
     <string name="secure_archive_desc">Selected files are packed into a ZIP payload and encrypted locally with AES-GCM using Android Keystore. This is a NEXVARY .nva archive, not a standard password ZIP.</string>
     <string name="select_files_encrypt">SELECT FILES &amp; ENCRYPT</string>
     <string name="batch_image_compressor">Batch Image Compressor</string>
-    <string name="batch_image_desc">Select multiple images and create JPEG copies at 80%% quality in NEXVARY app storage.</string>
+    <string name="batch_image_desc" formatted="false">Select multiple images and create JPEG copies at 80% quality in NEXVARY app storage.</string>
     <string name="select_images">SELECT IMAGES</string>
     <string name="batch_done">Compressed %1$d images to:
 %2$s</string>
@@ -485,8 +485,8 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
     <string name="youtube">YouTube</string>
     <string name="x_twitter">X / Twitter</string>
     <string name="nexvary_official">NEXVARY Official</string>
-    <string name="nexvary_youtube_handle">@NexvaryInc</string>
-    <string name="nexvary_x_handle">@Nexvary</string>
+    <string name="nexvary_youtube_handle">\@NexvaryInc</string>
+    <string name="nexvary_x_handle">\@Nexvary</string>
     <string name="no_app_for_link">No compatible app is installed to open this link.</string>
     <string name="could_not_open_link">Could not open this link.</string>
     <string name="company_section">NEXVARY</string>

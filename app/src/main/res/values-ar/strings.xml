@@ -249,7 +249,7 @@
     <string name="secure_archive_desc">يتم جمع الملفات داخل ZIP ثم تشفيرها محليًا بـ AES-GCM ومفتاح Android Keystore. الناتج بصيغة NEXVARY .nva وليس ZIP تقليديًا بكلمة مرور.</string>
     <string name="select_files_encrypt">اختيار الملفات وتشفيرها</string>
     <string name="batch_image_compressor">ضاغط الصور الدفعي</string>
-    <string name="batch_image_desc">اختر عدة صور لإنشاء نسخ JPEG بجودة 80%% داخل مساحة NEXVARY.</string>
+    <string name="batch_image_desc" formatted="false">اختر عدة صور لإنشاء نسخ JPEG بجودة 80% داخل مساحة NEXVARY.</string>
     <string name="select_images">اختيار الصور</string>
     <string name="batch_done">تم ضغط %1$d صورة إلى:
 %2$s</string>
@@ -484,8 +484,8 @@
     <string name="youtube">يوتيوب</string>
     <string name="x_twitter">X / تويتر</string>
     <string name="nexvary_official">NEXVARY الرسمي</string>
-    <string name="nexvary_youtube_handle">@NexvaryInc</string>
-    <string name="nexvary_x_handle">@Nexvary</string>
+    <string name="nexvary_youtube_handle">\@NexvaryInc</string>
+    <string name="nexvary_x_handle">\@Nexvary</string>
     <string name="no_app_for_link">لا يوجد تطبيق متوافق لفتح هذا الرابط.</string>
     <string name="could_not_open_link">تعذر فتح هذا الرابط.</string>
     <string name="company_section">NEXVARY</string>
