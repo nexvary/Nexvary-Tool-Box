@@ -46,7 +46,7 @@ jobs:
         run: ./gradlew --no-daemon --stacktrace testInternalDebugUnitTest
 
       - name: Upload debug APK
-        if: success()
+        if: success() && github.event.repository.private
         uses: actions/upload-artifact@v4
         with:
           name: Nexvary-Tool-Box-debug-apk
