@@ -80,7 +80,7 @@ for jf in java_files:
 # Strict whitelist for common Android widget calls observed in this project.
 # This does not try to replace android.jar; it catches spelling/API-name mistakes before Android Studio.
 WIDGET_ALLOWED={
- 'EditText': {'getText','setHint','setHintTextColor','setInputType','setPadding','setSingleLine','setText','setTextColor','setVisibility'},
+ 'EditText': {'addTextChangedListener','getText','setHint','setHintTextColor','setInputType','setPadding','setSingleLine','setText','setTextColor','setVisibility'},
  'Button': {'setAllCaps','setTypeface','setTextColor','getResources','setTextSize','setMinHeight','setGravity','setPadding','setCompoundDrawablePadding','setCompoundDrawablesWithIntrinsicBounds','setCompoundDrawablesRelativeWithIntrinsicBounds','setEnabled','setOnClickListener','setText','setVisibility'},
  'ImageView': {'setImageBitmap','setImageResource','setContentDescription','setPadding','setBackgroundResource','setOnClickListener'},
  'SeekBar': {'getProgress','setMax','setOnSeekBarChangeListener','setProgress'},
