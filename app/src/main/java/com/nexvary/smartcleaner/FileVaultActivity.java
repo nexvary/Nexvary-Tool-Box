@@ -1,0 +1,11 @@
+package com.nexvary.smartcleaner;
+import android.app.*;import android.os.*;import android.content.*;import android.net.*;import android.widget.*;import java.io.*;import java.util.*;
+public class FileVaultActivity extends BaseActivity{
+ static final int PICK=8301;LinearLayout list;TextView status;
+ @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_file_vault);list=findViewById(R.id.vaultList);status=findViewById(R.id.vaultStatus);findViewById(R.id.vaultImport).setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);});render();}
+ File dir(){File d=new File(getFilesDir(),"vault");d.mkdirs();return d;}
+ @Override protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(r==PICK&&c==RESULT_OK&&d!=null){Uri u=d.getData();try{String n=FileTypeUtils.displayName(this,u).replaceAll("[^A-Za-z0-9._-]","_");File out=new File(dir(),System.currentTimeMillis()+"_"+n+".nvy");try(InputStream in=getContentResolver().openInputStream(u)){VaultCrypto.encrypt(in,out);}status.setText(R.string.vault_saved);render();}catch(Exception e){status.setText(getString(R.string.open_failed)+": "+e.getMessage());}}}
+ void render(){list.removeAllViews();File[]fs=dir().listFiles();if(fs==null||fs.length==0){add(getString(R.string.vault_empty),null);return;}Arrays.sort(fs,(a,b)->Long.compare(b.lastModified(),a.lastModified()));for(File f:fs)add(f.getName(),f);}
+ void add(String name,File f){TextView t=new TextView(this);t.setText(name);t.setTextColor(getColor(R.color.white));t.setPadding(14,14,14,14);t.setBackgroundResource(R.drawable.bg_chip);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,0,0,8);t.setLayoutParams(lp);if(f!=null)t.setOnClickListener(v->export(f));list.addView(t);}
+ void export(File f){try{File d=new File(getExternalFilesDir(null),"Vault Export");d.mkdirs();String n=f.getName().replaceFirst("^\\d+_","").replaceFirst("\\.nvy$","");File out=new File(d,"restored_"+n);try(OutputStream os=new FileOutputStream(out)){VaultCrypto.decrypt(f,os);}status.setText(getString(R.string.saved_to,out.getAbsolutePath()));}catch(Exception e){status.setText(getString(R.string.open_failed)+": "+e.getMessage());}}
+}

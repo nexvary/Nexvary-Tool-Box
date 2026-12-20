@@ -1,0 +1,3 @@
+package com.nexvary.smartcleaner;
+import android.app.*;import android.os.*;import android.content.*;
+public class VideoFramePickerActivity extends BaseActivity{static final int P=9402;@Override protected void onCreate(Bundle b){super.onCreate(b);Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("video/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,P);}@Override protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(r==P&&c==RESULT_OK&&d!=null){Intent i=new Intent(this,VideoFrameActivity.class);i.setData(d.getData());i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);startActivity(i);}finish();}}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NEXVARY LINK SHIELD" android:textColor="@color/electric_cyan" android:textStyle="bold" android:textSize="14sp"/>
+  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/link_scanner" android:textColor="@color/white" android:textStyle="bold" android:textSize="26sp" android:layout_marginTop="4dp"/>
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/link_scanner_desc" android:textColor="@color/muted" android:layout_marginTop="6dp"/>
+  <EditText android:id="@+id/linkInput" android:layout_width="match_parent" android:layout_height="56dp" android:hint="https://..." android:textColor="@color/white" android:textColorHint="@color/muted" android:background="@drawable/bg_chip" android:padding="14dp" android:inputType="textUri" android:layout_marginTop="16dp"/>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+   <Button android:id="@+id/pasteClipboardButton" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="@string/paste_clipboard" android:background="@drawable/bg_chip" android:textColor="@color/white"/>
+   <Space android:layout_width="8dp" android:layout_height="1dp"/>
+   <Button android:id="@+id/addTrustedButton" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="@string/add_trusted" android:background="@drawable/bg_chip" android:textColor="@color/white"/>
+  </LinearLayout>
+  <Button android:id="@+id/checkLinkButton" android:layout_width="match_parent" android:layout_height="56dp" android:text="@string/check_link" android:textStyle="bold" android:textColor="#04111B" android:background="@drawable/bg_button" android:layout_marginTop="10dp"/>
+  <TextView android:id="@+id/linkResult" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/share_hint" android:textColor="@color/silver" android:textSize="14sp" android:background="@drawable/bg_panel" android:layout_marginTop="14dp"/>
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bank_no_access_short" android:textColor="@color/success" android:textSize="13sp" android:layout_marginTop="12dp"/>
+ </LinearLayout>
+</ScrollView>

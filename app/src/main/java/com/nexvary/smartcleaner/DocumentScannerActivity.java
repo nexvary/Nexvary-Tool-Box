@@ -1,0 +1,8 @@
+package com.nexvary.smartcleaner;
+import android.app.*;import android.os.*;import android.content.*;import android.net.*;import android.provider.MediaStore;import android.widget.*;
+public class DocumentScannerActivity extends BaseActivity{
+ static final int CAPTURE=8701;Uri captureUri;TextView status;
+ @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_document_scanner);status=findViewById(R.id.scannerStatus);findViewById(R.id.captureDocument).setOnClickListener(v->capture());}
+ void capture(){try{ContentValues cv=new ContentValues();cv.put(MediaStore.Images.Media.DISPLAY_NAME,"NEXVARY_SCAN_"+System.currentTimeMillis()+".jpg");cv.put(MediaStore.Images.Media.MIME_TYPE,"image/jpeg");cv.put(MediaStore.Images.Media.RELATIVE_PATH,"Pictures/NEXVARY Scans");captureUri=getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,cv);if(captureUri==null)throw new Exception("Unable to create scan file");Intent i=new Intent(MediaStore.ACTION_IMAGE_CAPTURE);i.putExtra(MediaStore.EXTRA_OUTPUT,captureUri);i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION|Intent.FLAG_GRANT_READ_URI_PERMISSION);startActivityForResult(i,CAPTURE);}catch(Exception e){status.setText(getString(R.string.open_failed)+": "+e.getMessage());}}
+ @Override protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(r==CAPTURE){if(c==RESULT_OK&&captureUri!=null){status.setText(R.string.scan_captured);Intent i=new Intent(this,ImageToolsActivity.class);i.setData(captureUri);i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);startActivity(i);}else if(captureUri!=null){try{getContentResolver().delete(captureUri,null,null);}catch(Exception ignored){}}}}
+}

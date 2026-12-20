@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+<application
+        android:name=".NexvaryApp"
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NexvarySmartCleaner">
+        <activity android:name=".DetailsActivity" android:exported="false" />
+        <activity android:name=".VirusScanActivity" android:exported="false" />
+        <activity android:name=".AppsAnalyzerActivity" android:exported="false" />
+        <activity android:name=".SecurityCenterActivity" android:exported="false" />
+        <activity android:name=".ScamShieldActivity" android:exported="false" />
+        <activity android:name=".ScamMessageActivity" android:exported="true">
+          <intent-filter>
+            <action android:name="android.intent.action.SEND" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <data android:mimeType="text/plain" />
+          </intent-filter>
+        </activity>
+        <activity android:name=".BankingSafetyActivity" android:exported="false" />
+        <activity android:name=".SafetyHubActivity" android:exported="false" />
+        <activity android:name=".CreativeProtectionActivity" android:exported="false" />
+        <activity android:name=".EmergencyShieldActivity" android:exported="false" />
+        <activity android:name=".ScamAcademyActivity" android:exported="false" />
+        <activity android:name=".QrPayloadAnalyzerActivity" android:exported="false" />
+        <activity android:name=".SafeSessionActivity" android:exported="false" />
+        <activity android:name=".ClipboardSafetyActivity" android:exported="false" />
+        <activity android:name=".SecuritySnapshotActivity" android:exported="false" />
+        <activity android:name=".PdfReaderActivity" android:exported="false" />
+        <activity android:name=".OfficeReaderActivity" android:exported="false" />
+        <activity android:name=".TextReaderActivity" android:exported="false" />
+        <activity android:name=".ZipManagerActivity" android:exported="false" />
+        <activity android:name=".VideoPlayerActivity" android:exported="false" />
+        <activity android:name=".AudioPlayerActivity" android:exported="false" />
+        <activity android:name=".ImageToolsActivity" android:exported="false" />
+        <activity android:name=".FileIntegrityActivity" android:exported="false" />
+        <activity android:name=".SafeOpenActivity" android:exported="false" />
+        <activity android:name=".UniversalFileHubActivity" android:exported="false" />
+        <activity android:name=".SecureShareActivity" android:exported="false" />
+        <activity android:name=".UtilitySuiteActivity" android:exported="false" />
+        <activity android:name=".EpubReaderActivity" android:exported="false" />
+        <activity android:name=".SubtitleVideoActivity" android:exported="false" />
+        <activity android:name=".PdfToolsActivity" android:exported="false" />
+        <activity android:name=".FileVaultActivity" android:exported="false" />
+        <activity android:name=".LocalBackupActivity" android:exported="false" />
+        <activity android:name=".DuplicateDocumentFinderActivity" android:exported="false" />
+        <activity android:name=".FolderOrganizerActivity" android:exported="false" />
+        <activity android:name=".UniversalConverterActivity" android:exported="false" />
+        <activity android:name=".DocumentScannerActivity" android:exported="false" />
+        <activity android:name=".DocumentLabActivity" android:exported="false" />
+        <activity android:name=".PasswordGeneratorActivity" android:exported="false" />
+        <activity android:name=".ChecksumCompareActivity" android:exported="false" />
+        <activity android:name=".SmartClipboardActivity" android:exported="false" />
+        <activity android:name=".MediaInfoActivity" android:exported="false" />
+        <activity android:name=".VideoFrameActivity" android:exported="false" />
+        <activity android:name=".AppFileShredderActivity" android:exported="false" />
+        <activity android:name=".SecureArchiveActivity" android:exported="false" />
+        <activity android:name=".BatchImageCompressorActivity" android:exported="false" />
+        <activity android:name=".PdfStampActivity" android:exported="false" />
+        <activity android:name=".AdvancedToolsActivity" android:exported="false" />
+        <activity android:name=".DigitalSignatureActivity" android:exported="false" />
+        <activity android:name=".EpubSearchActivity" android:exported="false" />
+        <activity android:name=".AudioExtractActivity" android:exported="false" />
+        <activity android:name=".MetadataEditorActivity" android:exported="false" />
+        <activity android:name=".QrGeneratorActivity" android:exported="false" />
+        <activity android:name=".BarcodeImageReaderActivity" android:exported="false" />
+        <activity android:name=".MediaVaultActivity" android:exported="false" />
+        <activity android:name=".DualPaneFileManagerActivity" android:exported="false" />
+        <activity android:name=".PdfTextSearchActivity" android:exported="false" />
+        <activity android:name=".NextGenToolsActivity" android:exported="false" />
+        <activity android:name=".AudioToolboxActivity" android:exported="false" />
+        <activity android:name=".AudioPlayerPickerActivity" android:exported="false" />
+        <activity android:name=".AudioTrimActivity" android:exported="false" />
+        <activity android:name=".AudioTrimPickerActivity" android:exported="false" />
+        <activity android:name=".AudioConvertActivity" android:exported="false" />
+        <activity android:name=".AudioConvertPickerActivity" android:exported="false" />
+        <activity android:name=".ImageToolboxHubActivity" android:exported="false" />
+        <activity android:name=".ImagePickerActivity" android:exported="false" />
+        <activity android:name=".AllInOneHubActivity" android:exported="false" />
+        <activity android:name=".AboutActivity" android:exported="false" />
+        <activity android:name=".ImageProActivity" android:exported="false" />
+        <activity android:name=".ColorPaletteActivity" android:exported="false" />
+        <activity android:name=".ColorBackgroundRemoverActivity" android:exported="false" />
+        <activity android:name=".ImageAdjustActivity" android:exported="false" />
+        <activity android:name=".FreeRotateActivity" android:exported="false" />
+        <activity android:name=".PixelateActivity" android:exported="false" />
+        <activity android:name=".BorderShadowActivity" android:exported="false" />
+        <activity android:name=".MemeMakerActivity" android:exported="false" />
+        <activity android:name=".WatermarkActivity" android:exported="false" />
+        <activity android:name=".BatchResizeActivity" android:exported="false" />
+        <activity android:name=".ImageToPdfActivity" android:exported="false" />
+        <activity android:name=".PdfToImagesActivity" android:exported="false" />
+        <activity android:name=".HistogramActivity" android:exported="false" />
+        <activity android:name=".CollageActivity" android:exported="false" />
+        <activity android:name=".MediaInfoPickerActivity" android:exported="false" />
+        <activity android:name=".VideoFramePickerActivity" android:exported="false" />
+        <activity android:name=".PdfStampPickerActivity" android:exported="false" />
+        <activity android:name=".EpubPickerActivity" android:exported="false" />
+        <activity android:name=".PdfToolsPickerActivity" android:exported="false" />
+        <activity android:name=".SubtitleVideoPickerActivity" android:exported="false" />
+        <activity android:name=".LinkScannerActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".LockActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

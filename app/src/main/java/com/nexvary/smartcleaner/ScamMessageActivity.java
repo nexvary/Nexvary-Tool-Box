@@ -1,0 +1,12 @@
+package com.nexvary.smartcleaner;
+import android.app.*;import android.os.*;import android.content.*;import android.text.*;import android.widget.*;
+public class ScamMessageActivity extends BaseActivity{
+ EditText input;TextView result,history;
+ @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_scam_message);input=findViewById(R.id.messageInput);result=findViewById(R.id.messageResult);history=findViewById(R.id.messageHistory);
+ findViewById(R.id.analyzeMessageButton).setOnClickListener(v->analyze());findViewById(R.id.clearScamHistory).setOnClickListener(v->{ScamHistoryStore.clear(this);refresh();});
+ Intent i=getIntent();if(Intent.ACTION_SEND.equals(i.getAction())){String t=i.getStringExtra(Intent.EXTRA_TEXT);if(t!=null){input.setText(t);analyze();}}refresh();}
+ void analyze(){String t=input.getText().toString();if(TextUtils.isEmpty(t)){result.setText(R.string.enter_message);return;}ScamTextAnalyzer.Result r=ScamTextAnalyzer.analyze(t);
+ String level=r.score>=60?getString(R.string.high_risk):(r.score>=30?getString(R.string.review_risk):getString(R.string.low_risk));
+ result.setText(level+"\n"+getString(R.string.risk_score,r.score)+"\n\n• "+TextUtils.join("\n• ",r.reasons));ScamHistoryStore.add(this,"MESSAGE",r.score,t.length()>80?t.substring(0,80):t);refresh();}
+ void refresh(){String h=ScamHistoryStore.get(this);history.setText(h.isEmpty()?getString(R.string.no_scam_history):h);}
+}

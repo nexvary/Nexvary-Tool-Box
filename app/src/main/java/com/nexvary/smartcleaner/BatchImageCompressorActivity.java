@@ -1,0 +1,7 @@
+package com.nexvary.smartcleaner;
+import android.app.*;import android.os.*;import android.content.*;import android.net.*;import android.graphics.*;import android.provider.MediaStore;import android.widget.*;import java.io.*;import java.util.*;
+public class BatchImageCompressorActivity extends BaseActivity{
+ static final int PICK=9301;TextView status;
+ @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_batch_image);status=findViewById(R.id.batchStatus);findViewById(R.id.pickBatchImages).setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("image/*");i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true);i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);});}
+ @Override protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(r!=PICK||c!=RESULT_OK||d==null)return;ArrayList<Uri>us=new ArrayList<>();if(d.getClipData()!=null)for(int i=0;i<d.getClipData().getItemCount();i++)us.add(d.getClipData().getItemAt(i).getUri());else if(d.getData()!=null)us.add(d.getData());int ok=0;File dir=new File(getExternalFilesDir(null),"Batch Compressed");dir.mkdirs();for(Uri u:us){try{Bitmap b=MediaStore.Images.Media.getBitmap(getContentResolver(),u);File out=new File(dir,"compressed_"+System.currentTimeMillis()+"_"+ok+".jpg");try(OutputStream os=new FileOutputStream(out)){b.compress(Bitmap.CompressFormat.JPEG,80,os);}ok++;}catch(Exception ignored){}}status.setText(getString(R.string.batch_done,ok,dir.getAbsolutePath()));}
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/bg" android:padding="18dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pdf_visual_stamp" android:textColor="@color/electric_cyan" android:textSize="26sp" android:textStyle="bold"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pdf_stamp_note" android:textColor="@color/muted" android:layout_marginTop="8dp"/>
+<EditText android:id="@+id/stampText" android:layout_width="match_parent" android:layout_height="52dp" android:hint="@string/stamp_text" android:textColor="@color/white" android:textColorHint="@color/muted" android:background="@drawable/bg_chip" android:padding="12dp" android:layout_marginTop="12dp"/>
+<Button android:id="@+id/applyStamp" android:layout_width="match_parent" android:layout_height="54dp" android:text="@string/apply_stamp" android:background="@drawable/bg_button" android:layout_marginTop="8dp"/>
+<TextView android:id="@+id/stampStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:background="@drawable/bg_panel" android:padding="14dp" android:layout_marginTop="12dp"/>
+</LinearLayout>

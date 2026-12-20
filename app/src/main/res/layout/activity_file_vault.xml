@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/encrypted_vault" android:textColor="@color/electric_cyan" android:textStyle="bold" android:textSize="26sp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/vault_privacy" android:textColor="@color/success" android:layout_marginTop="8dp"/>
+<Button android:id="@+id/vaultImport" android:layout_width="match_parent" android:layout_height="54dp" android:text="@string/import_to_vault" android:background="@drawable/bg_button" android:layout_marginTop="12dp"/>
+<TextView android:id="@+id/vaultStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:layout_marginTop="10dp"/>
+<LinearLayout android:id="@+id/vaultList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp"/>
+</LinearLayout></ScrollView>

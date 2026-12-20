@@ -1,0 +1,8 @@
+package com.nexvary.smartcleaner;
+import android.security.keystore.*;import javax.crypto.*;import javax.crypto.spec.GCMParameterSpec;import java.io.*;import java.security.*;
+public final class VaultCrypto{
+ private static final String A="NEXVARY_VAULT_KEY";
+ private static SecretKey key()throws Exception{KeyStore ks=KeyStore.getInstance("AndroidKeyStore");ks.load(null);if(!ks.containsAlias(A)){KeyGenerator g=KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES,"AndroidKeyStore");g.init(new KeyGenParameterSpec.Builder(A,KeyProperties.PURPOSE_ENCRYPT|KeyProperties.PURPOSE_DECRYPT).setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build());g.generateKey();}return (SecretKey)ks.getKey(A,null);}
+ public static void encrypt(InputStream in,File out)throws Exception{Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.ENCRYPT_MODE,key());byte[]iv=c.getIV();try(OutputStream raw=new FileOutputStream(out);DataOutputStream d=new DataOutputStream(raw);CipherOutputStream co=new CipherOutputStream(d,c)){d.writeInt(iv.length);d.write(iv);byte[]b=new byte[8192];int r;while((r=in.read(b))>0)co.write(b,0,r);}}
+ public static void decrypt(File in,OutputStream out)throws Exception{try(DataInputStream d=new DataInputStream(new FileInputStream(in))){int n=d.readInt();if(n<12||n>32)throw new IOException("Invalid vault header");byte[]iv=new byte[n];d.readFully(iv);Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.DECRYPT_MODE,key(),new GCMParameterSpec(128,iv));try(CipherInputStream ci=new CipherInputStream(d,c)){byte[]b=new byte[8192];int r;while((r=ci.read(b))>0)out.write(b,0,r);}}}
+}
