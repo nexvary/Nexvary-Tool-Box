@@ -200,7 +200,7 @@
     <string name="vault_saved">تم حفظ الملف المشفر داخل الخزنة المحلية.</string>
     <string name="vault_empty">الخزنة فارغة.</string>
     <string name="local_backup">نسخة احتياطية محلية</string>
-    <string name="backup_desc">ينشئ نسخة JSON محلية لبعض إعدادات NEXVARY ولا تتضمن بيانات بنكية أو محتوى تطبيقات البنوك.</string>
+    <string name="backup_desc">نسخة إعدادات مشفّرة لهذا التثبيت فقط. إزالة التطبيق تفقدك المفتاح. لا تشمل الخزنة أو الجلسات أو الملفات الأخيرة أو بيانات الدخول.</string>
     <string name="create_backup">إنشاء نسخة محلية</string>
     <string name="duplicate_documents">باحث المستندات المكررة</string>
     <string name="select_folder">اختيار مجلد</string>
@@ -493,4 +493,24 @@
     <string name="exit_app">الخروج من التطبيق</string>
     <string name="media_section">الوسائط</string>
     <string name="all_in_one_desc">التنظيف والأمان والصور والصوت والمستندات وQR والخصوصية في تطبيق واحد.</string>
+<string name="working">جارٍ التنفيذ…</string>
+<string name="file_count">اكتمل %1$d من %2$d</string>
+<string name="export_ok">حُفظت النسخة</string>
+<string name="export_copy">حفظ نسخة</string>
+<string name="preview_image">معاينة</string>
+<string name="confirm_destroy">يبدأ الحذف النهائي بعد الموافقة. لا يمكن ضمان المحو المادي على ذاكرة الهاتف.</string>
+<string name="risk_empty">قاعدة البصمات فارغة. التحليل محلي وثابت ولا يضمن السلامة.</string>
+<string name="risk_match">تطابق مع قائمة المخاطر المحلية</string>
+<string name="risk_unknown">تعذّرت قراءة الحزمة أو تحليلها. مستوى الخطر غير معروف.</string>
+<string name="prefs_title">إعدادات الرئيسية</string>
+<string name="fav_title">مراجع الملفات المفضلة (خاصة)</string>
+<string name="restore_prefs">معاينة واستعادة</string>
+<string name="legacy_prefs">فحص JSON القديم</string>
+<string name="legacy_note">لا يمكن تحديد أنواع القيم النصية القديمة بأمان. لم تتغير الإعدادات. عدد المجموعات</string>
+<string name="replace_prefs">استبدال الإعدادات المعروضة؟ لا تُستعاد أذونات الملفات.</string>
+<string name="pdf_limit">نص UTF-8 فقط. الحد ٥٠٠ ألف محرف. يُرفض الملف الأكبر.</string>
+<string name="tool_search">ابحث عن أداة بالعربية أو الإنجليزية</string>
+<string name="show_frequent">تذكّر الأدوات الأكثر استخدامًا</string>
+<string name="no_tools">لا توجد أدوات مطابقة</string>
+<string name="frequent_tools">الأكثر استخدامًا</string>
 </resources>

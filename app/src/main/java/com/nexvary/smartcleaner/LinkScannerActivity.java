@@ -17,7 +17,8 @@ public class LinkScannerActivity extends BaseActivity {
         findViewById(R.id.checkLinkButton).setOnClickListener(v->analyze());
         findViewById(R.id.pasteClipboardButton).setOnClickListener(v->pasteClipboard());
         findViewById(R.id.addTrustedButton).setOnClickListener(v->{ if(TrustedDomainStore.add(this,input.getText().toString())) Toast.makeText(this,R.string.trusted_added,Toast.LENGTH_SHORT).show(); else Toast.makeText(this,R.string.invalid_domain,Toast.LENGTH_SHORT).show(); });
-        Intent i=getIntent();
+        }
+ @Override protected void onAuthorized(){Intent i=getIntent();setIntent(new Intent());
         if(Intent.ACTION_SEND.equals(i.getAction()) && "text/plain".equals(i.getType())){
             String shared=i.getStringExtra(Intent.EXTRA_TEXT); if(shared!=null){ input.setText(extractUrl(shared)); analyze(); }
         }

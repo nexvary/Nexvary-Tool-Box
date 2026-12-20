@@ -4,7 +4,43 @@ public class SecureArchiveActivity extends BaseActivity{
  static final int PICK=9201,RESTORE=9202;TextView status;
  @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_secure_archive);status=findViewById(R.id.archiveStatus);findViewById(R.id.createSecureArchive).setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true);i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);});
  findViewById(R.id.restoreSecureArchive).setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,RESTORE);});}
- @Override protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(c!=RESULT_OK||d==null)return;if(r==RESTORE){restore(d.getData());return;}if(r!=PICK)return;ArrayList<Uri> us=new ArrayList<>();if(d.getClipData()!=null)for(int i=0;i<d.getClipData().getItemCount();i++)us.add(d.getClipData().getItemAt(i).getUri());else if(d.getData()!=null)us.add(d.getData());if(us.isEmpty())return;try{File dir=new File(getCacheDir(),"secure_archive");dir.mkdirs();File zip=new File(dir,"payload.zip");try(ZipOutputStream z=new ZipOutputStream(new FileOutputStream(zip))){byte[]b=new byte[8192];HashSet<String>names=new HashSet<>();for(Uri u:us){String n=FileTypeUtils.displayName(this,u);String base=n;int k=1;while(names.contains(n))n=k+++"_"+base;names.add(n);z.putNextEntry(new ZipEntry(n));try(InputStream in=getContentResolver().openInputStream(u)){int q;while((q=in.read(b))>0)z.write(b,0,q);}z.closeEntry();}}File outDir=new File(getExternalFilesDir(null),"Secure Archives");outDir.mkdirs();File out=new File(outDir,"NEXVARY_"+System.currentTimeMillis()+".nva");try(InputStream in=new FileInputStream(zip)){VaultCrypto.encrypt(in,out);}zip.delete();status.setText(getString(R.string.saved_to,out.getAbsolutePath()));}catch(Exception e){status.setText(getString(R.string.open_failed)+": "+e.getMessage());}}
- void restore(Uri u){try{File tmp=new File(getCacheDir(),"restore_"+System.currentTimeMillis()+".zip");try(OutputStream os=new FileOutputStream(tmp)){File src=new File(getCacheDir(),"in_"+System.currentTimeMillis()+".nva");try(InputStream in=getContentResolver().openInputStream(u);OutputStream so=new FileOutputStream(src)){byte[]b=new byte[8192];int q;while((q=in.read(b))>0)so.write(b,0,q);}VaultCrypto.decrypt(src,os);src.delete();}File outDir=new File(getExternalFilesDir(null),"Secure Archive Restored/"+System.currentTimeMillis());outDir.mkdirs();try(InputStream in=new FileInputStream(tmp)){int n=extractZip(in,outDir);status.setText(getString(R.string.archive_restored,n,outDir.getAbsolutePath()));}tmp.delete();}catch(Exception e){status.setText(getString(R.string.open_failed)+": "+e.getMessage());}}
- int extractZip(InputStream in,File dir)throws Exception{int count=0;String root=dir.getCanonicalPath()+File.separator;try(ZipInputStream z=new ZipInputStream(in)){ZipEntry e;byte[]b=new byte[8192];while((e=z.getNextEntry())!=null){File f=new File(dir,e.getName());if(!f.getCanonicalPath().startsWith(root))continue;if(e.isDirectory()){f.mkdirs();continue;}if(f.getParentFile()!=null)f.getParentFile().mkdirs();try(OutputStream o=new FileOutputStream(f)){int q;while((q=z.read(b))>0)o.write(b,0,q);}count++;}}return count;}
+ @Override protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(c!=RESULT_OK||d==null)return;if(r==RESTORE){restore(d.getData());return;}if(r!=PICK)return;ArrayList<Uri> us=new ArrayList<>();if(d.getClipData()!=null)for(int i=0;i<d.getClipData().getItemCount();i++)us.add(d.getClipData().getItemAt(i).getUri());else if(d.getData()!=null)us.add(d.getData());
+ work(status,()->{
+    File zip=File.createTempFile("nv-",".part",getCacheDir());
+    try{
+        if(us.size()>2048||us.isEmpty())throw new IOException();
+        long left=ArchiveIO.LIMIT;
+        try(ZipOutputStream z=new ZipOutputStream(new FileOutputStream(zip))){
+            HashSet<String> names=new HashSet<>();
+            for(Uri u:us){
+                String base=VaultFormat.safe(FileTypeUtils.displayName(this,u));String n=base;int k=1;
+                while(!names.add(n))n=k+++"_"+base;
+                z.putNextEntry(new ZipEntry(n));
+                try(InputStream input=getContentResolver().openInputStream(u)){left-=ArchiveIO.copy(input,z,left);}
+                z.closeEntry();
+            }
+        }
+        File dir=new File(getExternalFilesDir(null),"Secure Archives");dir.mkdirs();
+        File out=new File(dir,UUID.randomUUID()+".nva");
+        try(InputStream input=new FileInputStream(zip)){VaultCrypto.encrypt(input,out);}
+        return getString(R.string.saved_to,out.getAbsolutePath());
+    }finally{zip.delete();}
+ });
+ }
+ void restore(Uri u){work(status,()->{
+    File src=File.createTempFile("nv-",".part",getCacheDir());
+    try{
+        try(InputStream in=getContentResolver().openInputStream(u);OutputStream out=new FileOutputStream(src)){
+            ArchiveIO.copy(in,out,ArchiveIO.LIMIT+16777216);
+        }
+        File zip=File.createTempFile("nv-",".part",getCacheDir());
+        try{
+            try(OutputStream out=new FileOutputStream(zip)){VaultCrypto.decrypt(src,out);}
+            File dest=new File(getExternalFilesDir(null),"Secure Archive Restored/"+UUID.randomUUID());
+            try(InputStream in=new FileInputStream(zip)){
+                return getString(R.string.archive_restored,ArchiveIO.unpack(in,dest),dest.getAbsolutePath());
+            }
+        }finally{zip.delete();}
+    }finally{src.delete();}
+ });}
 }

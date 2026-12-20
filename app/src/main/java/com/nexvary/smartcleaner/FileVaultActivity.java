@@ -2,10 +2,69 @@ package com.nexvary.smartcleaner;
 import android.app.*;import android.os.*;import android.content.*;import android.net.*;import android.widget.*;import java.io.*;import java.util.*;
 public class FileVaultActivity extends BaseActivity{
  static final int PICK=8301;LinearLayout list;TextView status;
- @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_file_vault);list=findViewById(R.id.vaultList);status=findViewById(R.id.vaultStatus);findViewById(R.id.vaultImport).setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);});render();}
+ @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_file_vault);list=findViewById(R.id.vaultList);status=findViewById(R.id.vaultStatus);findViewById(R.id.vaultImport).setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);});if(b!=null&&b.getString("pending")!=null)pending=new File(dir(),b.getString("pending"));render();}
  File dir(){File d=new File(getFilesDir(),"vault");d.mkdirs();return d;}
- @Override protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(r==PICK&&c==RESULT_OK&&d!=null){Uri u=d.getData();try{String n=FileTypeUtils.displayName(this,u).replaceAll("[^A-Za-z0-9._-]","_");File out=new File(dir(),System.currentTimeMillis()+"_"+n+".nvy");try(InputStream in=getContentResolver().openInputStream(u)){VaultCrypto.encrypt(in,out);}status.setText(R.string.vault_saved);render();}catch(Exception e){status.setText(getString(R.string.open_failed)+": "+e.getMessage());}}}
- void render(){list.removeAllViews();File[]fs=dir().listFiles();if(fs==null||fs.length==0){add(getString(R.string.vault_empty),null);return;}Arrays.sort(fs,(a,b)->Long.compare(b.lastModified(),a.lastModified()));for(File f:fs)add(f.getName(),f);}
- void add(String name,File f){TextView t=new TextView(this);t.setText(name);t.setTextColor(getColor(R.color.white));t.setPadding(14,14,14,14);t.setBackgroundResource(R.drawable.bg_chip);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,0,0,8);t.setLayoutParams(lp);if(f!=null)t.setOnClickListener(v->export(f));list.addView(t);}
- void export(File f){try{File d=new File(getExternalFilesDir(null),"Vault Export");d.mkdirs();String n=f.getName().replaceFirst("^\\d+_","").replaceFirst("\\.nvy$","");File out=new File(d,"restored_"+n);try(OutputStream os=new FileOutputStream(out)){VaultCrypto.decrypt(f,os);}status.setText(getString(R.string.saved_to,out.getAbsolutePath()));}catch(Exception e){status.setText(getString(R.string.open_failed)+": "+e.getMessage());}}
+
+ private File pending;
+ @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);if(pending!=null)b.putString("pending",pending.getName());}
+ @Override protected void onActivityResult(int r,int c,Intent d){
+    super.onActivityResult(r,c,d);
+    if(c!=RESULT_OK||d==null){pending=null;return;}
+    if(r==PICK+1&&pending!=null){
+        File src=pending;pending=null;
+        work(status,()->{
+            File tmp=File.createTempFile("nv-", ".part",getCacheDir());
+            try{
+                try(OutputStream out=new FileOutputStream(tmp)){VaultCrypto.decrypt(src,out);}
+                try(InputStream in=new FileInputStream(tmp);OutputStream out=getContentResolver().openOutputStream(d.getData(),"w")){
+                    ArchiveIO.copy(in,out,tmp.length());
+                }catch(Exception failure){
+                    try{android.provider.DocumentsContract.deleteDocument(getContentResolver(),d.getData());}catch(Exception ignored){}
+                    throw failure;
+                }
+                return getString(R.string.export_ok);
+            }finally{tmp.delete();}
+        });return;
+    }
+    if(r!=PICK)return;
+    ArrayList<Uri> us=new ArrayList<>();
+    if(d.getClipData()!=null)for(int i=0;i<d.getClipData().getItemCount();i++)us.add(d.getClipData().getItemAt(i).getUri());
+    else if(d.getData()!=null)us.add(d.getData());
+    work(status,()->{
+        int count=0;
+        for(Uri u:us){
+            if(Thread.currentThread().isInterrupted())break;
+            try(InputStream in=getContentResolver().openInputStream(u)){
+                VaultCrypto.store().save(in,new File(dir(),UUID.randomUUID()+".nvy"),FileTypeUtils.displayName(this,u),getContentResolver().getType(u));count++;
+            }catch(Exception ignored){}
+        }
+        runOnUiThread(this::render);
+        return getString(R.string.file_count,count,us.size());
+    });
+ }
+ void render(){
+    list.removeAllViews();
+    File[] files=dir().listFiles((d,n)->n.endsWith(".nvy"));
+    if(files==null||files.length==0){TextView t=new TextView(this);t.setText(R.string.vault_empty);list.addView(t);return;}
+    Arrays.sort(files,(a,b)->Long.compare(b.lastModified(),a.lastModified()));
+    for(File f:files){
+        Button t=new Button(this);t.setText(R.string.working);list.addView(t);
+        names.execute(()->{
+            try{
+                String[] meta=VaultCrypto.store().load(f,null);
+                runOnUiThread(()->{
+                    t.setText(meta[0]+" · "+f.getName().substring(0,Math.min(6,f.getName().length())));
+                    t.setOnClickListener(v->export(f,meta));
+                });
+            }catch(Exception e){runOnUiThread(()->t.setText(R.string.open_failed));}
+        });
+    }
+ }
+ private final java.util.concurrent.ExecutorService names=java.util.concurrent.Executors.newSingleThreadExecutor();
+ @Override protected void onDestroy(){names.shutdownNow();super.onDestroy();}
+ void export(File f,String[] meta){
+    pending=f;
+    startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+        .setType(meta[1]).putExtra(Intent.EXTRA_TITLE,meta[0]),PICK+1);
+ }
 }

@@ -200,7 +200,7 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
     <string name="vault_saved">Encrypted file saved in the local vault.</string>
     <string name="vault_empty">Vault is empty.</string>
     <string name="local_backup">Local Backup</string>
-    <string name="backup_desc">Creates a local JSON backup of selected NEXVARY preferences. It does not include bank data or banking-app content.</string>
+    <string name="backup_desc">Encrypted settings for this installation only. Uninstalling loses the key. Vault contents, sessions, recent files and credentials are excluded.</string>
     <string name="create_backup">CREATE LOCAL BACKUP</string>
     <string name="duplicate_documents">Duplicate Document Finder</string>
     <string name="select_folder">SELECT FOLDER</string>
@@ -493,4 +493,24 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
     <string name="about_button">About &amp; Contact</string>
     <string name="exit_app">Exit application</string>
     <string name="media_section">Media</string>
+<string name="working">Working…</string>
+<string name="file_count">Completed %1$d of %2$d</string>
+<string name="export_ok">Copy saved</string>
+<string name="export_copy">Save a copy</string>
+<string name="preview_image">Preview</string>
+<string name="confirm_destroy">Permanent deletion starts on confirmation. Physical erasure on flash storage cannot be guaranteed.</string>
+<string name="risk_empty">Local hash list is empty. Static analysis only. No guarantee of safety.</string>
+<string name="risk_match">Hash matches the local risk list</string>
+<string name="risk_unknown">Cannot read or parse this package. Risk unknown.</string>
+<string name="prefs_title">Home preferences</string>
+<string name="fav_title">Favourite file references (private)</string>
+<string name="restore_prefs">Review and restore</string>
+<string name="legacy_prefs">Inspect old JSON</string>
+<string name="legacy_note">Legacy text values cannot reliably restore types. No changes. Groups found</string>
+<string name="replace_prefs">Replace the listed settings? File access permissions are never restored.</string>
+<string name="pdf_limit">UTF-8 text only. Maximum 500,000 characters. Larger files are rejected.</string>
+<string name="tool_search">Find a tool in English or Arabic</string>
+<string name="show_frequent">Remember frequent tools</string>
+<string name="no_tools">No matching tools</string>
+<string name="frequent_tools">Frequent tools</string>
 </resources>

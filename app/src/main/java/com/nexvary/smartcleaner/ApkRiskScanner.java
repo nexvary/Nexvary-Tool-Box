@@ -30,15 +30,19 @@ public final class ApkRiskScanner {
         ApkRiskResult r=new ApkRiskResult(); r.name=item.name;
         File temp=null;
         try {
-            r.sha256=sha256(item.uri);
+            MessageDigest digest=MessageDigest.getInstance("SHA-256");
             temp=File.createTempFile("nexvary_scan_", ".apk", context.getCacheDir());
             try(InputStream in=context.getContentResolver().openInputStream(item.uri); FileOutputStream out=new FileOutputStream(temp)){
-                if(in==null) throw new IllegalStateException("Unreadable APK"); byte[] buf=new byte[65536]; int n; while((n=in.read(buf))!=-1)out.write(buf,0,n);
+                if(in==null) throw new IllegalStateException("Unreadable APK"); byte[] buf=new byte[65536]; int n; while((n=in.read(buf))!=-1){digest.update(buf,0,n);out.write(buf,0,n);}
             }
+            r.sha256=hex(digest.digest());
+            HashDatabase hashes=new HashDatabase(context);
+            boolean empty=hashes.size()==0;
+            if(hashes.contains(r.sha256)){r.score=100;r.reasons.add(context.getString(R.string.risk_match));}
             PackageManager pm=context.getPackageManager(); PackageInfo pi;
             if(Build.VERSION.SDK_INT>=33) pi=pm.getPackageArchiveInfo(temp.getAbsolutePath(), PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS|PackageManager.GET_SIGNING_CERTIFICATES));
             else pi=pm.getPackageArchiveInfo(temp.getAbsolutePath(), PackageManager.GET_PERMISSIONS|PackageManager.GET_SIGNATURES);
-            if(pi==null){r.score=90;r.reasons.add("APK structure could not be parsed");return finish(r);}
+            if(pi==null){throw new java.io.IOException();}
             r.packageName=pi.packageName==null?"":pi.packageName;
             int dangerous=0; if(pi.requestedPermissions!=null) for(String p:pi.requestedPermissions){if(HIGH.contains(p)){dangerous++; r.reasons.add("Sensitive permission: "+shortName(p));}}
             r.score += Math.min(55, dangerous*9);
@@ -49,12 +53,12 @@ public final class ApkRiskScanner {
             String n=item.name.toLowerCase(Locale.ROOT); if(n.contains("mod")||n.contains("crack")||n.contains("patched")){r.score+=20;r.reasons.add("Filename suggests a modified package");}
             if(item.size<20*1024){r.score+=15;r.reasons.add("Unusually small APK package");}
             if(r.reasons.isEmpty()) r.reasons.add("No obvious static risk indicators found");
-        } catch(Throwable e){r.score=Math.max(r.score,70); r.reasons.add("Scan error or unreadable package");}
+        if(empty)r.reasons.add(context.getString(R.string.risk_empty));
+        } catch(Exception e){r.reasons.add(context.getString(R.string.risk_unknown));if(r.score==100)return finish(r);r.verdict="UNKNOWN";return r;}
         finally{if(temp!=null)temp.delete();}
         return finish(r);
     }
-    private ApkRiskResult finish(ApkRiskResult r){if(r.score>=60)r.verdict="HIGH RISK";else if(r.score>=25)r.verdict="REVIEW";else r.verdict="LOW RISK";return r;}
-    private String sha256(Uri u)throws Exception{MessageDigest d=MessageDigest.getInstance("SHA-256");try(InputStream in=context.getContentResolver().openInputStream(u)){if(in==null)return"";byte[]b=new byte[65536];int n;while((n=in.read(b))!=-1)d.update(b,0,n);}return hex(d.digest());}
+    private ApkRiskResult finish(ApkRiskResult r){if(r.score>=60)r.verdict="HIGH RISK";else if(r.score>=25)r.verdict="REVIEW";else r.verdict="LIMITED SIGNALS";return r;}
     private static String hex(byte[]b){StringBuilder s=new StringBuilder();for(byte x:b)s.append(String.format(Locale.US,"%02x",x));return s.toString();}
     private static String shortName(String p){int i=p.lastIndexOf('.');return i<0?p:p.substring(i+1);}
 }

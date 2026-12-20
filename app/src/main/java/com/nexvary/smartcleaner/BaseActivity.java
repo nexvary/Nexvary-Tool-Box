@@ -4,12 +4,12 @@ public class BaseActivity extends Activity{
  private boolean lockGateShown=false;
  @Override protected void onCreate(Bundle b){super.onCreate(b);}
  @Override protected void onResume(){super.onResume();
-  if(PasscodeStore.configured(this)&&!SessionGuard.unlocked&&!lockGateShown){
-   lockGateShown=true;
+  if(!SessionGuard.unlocked&&!lockGateShown){
+   getWindow().getDecorView().setVisibility(android.view.View.INVISIBLE); lockGateShown=true;
    Intent i=new Intent(this,LockActivity.class);
    i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
    startActivity(i);
-  }else if(SessionGuard.unlocked){lockGateShown=false;}
+  }else if(SessionGuard.unlocked){lockGateShown=false;getWindow().getDecorView().setVisibility(android.view.View.VISIBLE);onAuthorized();}
  }
  @Override protected void onPause(){super.onPause();if(SessionGuard.unlocked)lockGateShown=false;}
  @Override public void setContentView(int layoutResID){super.setContentView(layoutResID);UiPolish.decorate(this);}
@@ -21,4 +21,18 @@ public class BaseActivity extends Activity{
   }
   super.onBackPressed();
  }
+ protected void onAuthorized(){}
+ private final java.util.concurrent.ExecutorService jobs=java.util.concurrent.Executors.newSingleThreadExecutor();
+ private boolean busy;
+ protected void work(TextView status, java.util.concurrent.Callable<String> job){
+    if(busy)return;
+    busy=true; status.setText(R.string.working);
+    jobs.execute(()->{
+        String result;
+        try{result=job.call();}catch(Exception ex){result=getString(R.string.open_failed);}
+        String message=result;
+        runOnUiThread(()->{busy=false;if(!isDestroyed()&&message!=null)status.setText(message);});
+    });
+ }
+ @Override protected void onDestroy(){jobs.shutdownNow();super.onDestroy();}
 }

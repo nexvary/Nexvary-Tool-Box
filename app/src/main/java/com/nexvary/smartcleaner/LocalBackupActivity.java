@@ -1,7 +1,72 @@
 package com.nexvary.smartcleaner;
-import android.app.*;import android.os.*;import android.content.*;import android.widget.*;import org.json.*;import java.io.*;import java.util.*;
-public class LocalBackupActivity extends BaseActivity{
- TextView status;
- @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_local_backup);status=findViewById(R.id.backupStatus);findViewById(R.id.createBackup).setOnClickListener(v->backup());}
- void backup(){try{JSONObject root=new JSONObject();String[] prefs={"file_hub","trusted_domains","scam_history","safe_session","trusted_contact"};for(String p:prefs){Map<String,?> all=getSharedPreferences(p,0).getAll();JSONObject o=new JSONObject();for(Map.Entry<String,?>e:all.entrySet())o.put(e.getKey(),String.valueOf(e.getValue()));root.put(p,o);}File d=new File(getExternalFilesDir(null),"Backups");d.mkdirs();File out=new File(d,"nexvary_backup_"+System.currentTimeMillis()+".json");try(FileWriter w=new FileWriter(out)){w.write(root.toString(2));}status.setText(getString(R.string.saved_to,out.getAbsolutePath()));}catch(Exception e){status.setText(getString(R.string.open_failed)+": "+e.getMessage());}}
+import android.app.*;
+import android.os.*;
+import android.content.*;
+import android.widget.*;
+import java.io.*;
+import java.util.*;
+
+public class LocalBackupActivity extends BaseActivity {
+ TextView status; SharedPreferences prefs;
+ @Override protected void onCreate(Bundle b){
+    super.onCreate(b);setContentView(R.layout.activity_local_backup);
+    prefs=getSharedPreferences("file_hub",0);status=findViewById(R.id.backupStatus);
+    findViewById(R.id.createBackup).setOnClickListener(v->{
+        boolean[] choice={true,false};
+        new AlertDialog.Builder(this).setTitle(R.string.create_backup)
+            .setMultiChoiceItems(new String[]{getString(R.string.prefs_title),getString(R.string.fav_title)},choice,(d,i,x)->choice[i]=x)
+            .setNegativeButton(android.R.string.cancel,null).setPositiveButton(android.R.string.ok,(d,i)->{
+                int code=(choice[0]?1:0)+(choice[1]?2:0);
+                if(code!=0)startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE,"Nexvary.nvb"),code);
+            }).show();
+    });
+    findViewById(R.id.restorePrefs).setOnClickListener(v->open(4));
+    findViewById(R.id.legacyPrefs).setOnClickListener(v->open(5));
+ }
+ void open(int code){startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),code);}
+ @Override protected void onActivityResult(int code,int result,Intent data){
+    super.onActivityResult(code,result,data);
+    if(result!=RESULT_OK||data==null)return;
+    work(status,()->{
+        if(code<4){
+            Map<String,Object> values=new HashMap<>();
+            if((code&1)!=0)values.put("frequency",prefs.getBoolean("frequency",false));
+            if((code&2)!=0)values.put("fav",FileHubStore.fav(this));
+            byte[] bytes=BackupCodec.encode(values,VaultCrypto.key("NEXVARY_SETTINGS_1"));
+            try(OutputStream out=getContentResolver().openOutputStream(data.getData())){out.write(bytes);}
+            return getString(R.string.export_ok);
+        }
+        ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+        try(InputStream in=getContentResolver().openInputStream(data.getData())){ArchiveIO.copy(in,bytes,BackupCodec.MAX);}
+        if(code==5)return getString(R.string.legacy_note)+" · "+new org.json.JSONObject(bytes.toString("UTF-8")).length();
+        Map<String,Object> map=BackupCodec.decode(bytes.toByteArray(),VaultCrypto.key("NEXVARY_SETTINGS_1"));
+        StringBuilder summary=new StringBuilder(getString(R.string.replace_prefs));
+        for(String k:map.keySet()){
+            Object v=map.get(k);
+            if(k.equals("frequency")&&v instanceof Boolean)summary.append("\n").append(getString(R.string.show_frequent)).append(" · ").append(v);
+            else if(k.equals("fav")&&v instanceof Set)summary.append("\n").append(getString(R.string.fav_title)).append(" · ").append(((Set<?>)v).size());
+            else throw new IOException();
+        }
+        runOnUiThread(()->{if(!isDestroyed()&&SessionGuard.unlocked)new AlertDialog.Builder(this)
+            .setMessage(summary).setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.restore_prefs,(d,i)->apply(map)).show();});
+        return summary.toString();
+    });
+ }
+ @SuppressWarnings("unchecked")
+ void apply(Map<String,Object> map){
+    work(status,()->{
+        SharedPreferences.Editor edit=prefs.edit(),rollback=prefs.edit();
+        Map<String,?> old=prefs.getAll();
+        for(String k:map.keySet()){
+            if(!old.containsKey(k))rollback.remove(k);
+            else if(k.equals("fav"))rollback.putStringSet(k,(Set<String>)old.get(k));
+            else rollback.putBoolean(k,(Boolean)old.get(k));
+            if(k.equals("fav"))edit.putStringSet(k,(Set<String>)map.get(k));
+            else edit.putBoolean(k,(Boolean)map.get(k));
+        }
+        if(!edit.commit()){rollback.commit();throw new IOException();}
+        return getString(android.R.string.ok);
+    });
+ }
 }
