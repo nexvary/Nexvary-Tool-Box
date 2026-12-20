@@ -86,7 +86,7 @@ public class SecurityCenterActivity extends BaseActivity {
         title.setText(r.appName + "  •  " + getString(levelRes(r.level())) + "  " + r.score + "/100");
         title.setTextColor(getColor(levelColor(r.level())));
         title.setTextSize(15);
-        title.setTypeface(null, 1);
+        title.setTypeface(null,android.graphics.Typeface.BOLD);
         card.addView(title);
 
         TextView meta = new TextView(this);

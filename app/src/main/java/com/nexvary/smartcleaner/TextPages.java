@@ -22,7 +22,7 @@ final class TextPages {
     File tmp=File.createTempFile("text-", ".part",output.getParentFile());
     int pages=0;
     try{
-        try(PdfDocument pdf=new PdfDocument()){
+        PdfDocument pdf=new PdfDocument();try{
             int line=0;
             while(line<layout.getLineCount()){
                 if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
@@ -37,6 +37,7 @@ final class TextPages {
             }
             try(OutputStream out=new FileOutputStream(tmp)){pdf.writeTo(out);}
         }
+        finally{pdf.close();}
         java.nio.file.Files.move(tmp.toPath(),output.toPath());return pages;
     }finally{tmp.delete();}
  }

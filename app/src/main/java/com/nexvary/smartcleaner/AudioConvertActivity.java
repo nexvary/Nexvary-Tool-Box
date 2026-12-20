@@ -3,5 +3,8 @@ import android.app.*;import android.os.*;import android.net.*;import android.med
 public class AudioConvertActivity extends BaseActivity{
  Uri uri;TextView status;
  @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_audio_convert);uri=getIntent().getData();status=findViewById(R.id.audioConvertStatus);findViewById(R.id.remuxM4a).setOnClickListener(v->remux());}
- void remux(){try{MediaExtractor ex=new MediaExtractor();ex.setDataSource(this,uri,null);int track=-1;MediaFormat fmt=null;for(int i=0;i<ex.getTrackCount();i++){MediaFormat f=ex.getTrackFormat(i);String m=f.getString(MediaFormat.KEY_MIME);if(m!=null&&m.startsWith("audio/")){track=i;fmt=f;break;}}if(track<0)throw new Exception("No audio track");File dir=new File(getExternalFilesDir(null),"Audio Toolbox");dir.mkdirs();File out=new File(dir,"audio_"+System.currentTimeMillis()+".m4a");MediaMuxer mux=new MediaMuxer(out.getAbsolutePath(),MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);int ot=mux.addTrack(fmt);mux.start();ex.selectTrack(track);ByteBuffer b=ByteBuffer.allocate(1024*1024);MediaCodec.BufferInfo info=new MediaCodec.BufferInfo();while(true){int n=ex.readSampleData(b,0);if(n<0)break;info.offset=0;info.size=n;info.presentationTimeUs=ex.getSampleTime();info.flags=ex.getSampleFlags();mux.writeSampleData(ot,b,info);ex.advance();}mux.stop();mux.release();ex.release();status.setText(getString(R.string.saved_to,out.getAbsolutePath())+"\n"+getString(R.string.audio_convert_note));}catch(Exception e){status.setText(getString(R.string.open_failed)+": "+e.getMessage());}}
+ void remux(){String a="0",b="9223372036854";work(status,()->{
+    File file=AudioMux.save(this,uri,(long)(Double.parseDouble(a)*1e6),(long)(Double.parseDouble(b)*1e6));
+    return getString(R.string.saved_to,file.getAbsolutePath())+"\n"+getString(R.string.audio_convert_note);
+ });}
 }

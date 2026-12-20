@@ -20,7 +20,7 @@ public class VirusScanActivity extends BaseActivity {
         int fh=high,fr=review;runOnUiThread(()->{progress.setIndeterminate(false);progress.setProgress(100);scan.setEnabled(true);status.setText(getString(R.string.virus_summary,total,fh,fr));});
     });}
     private void addResult(ApkRiskResult r){LinearLayout card=new LinearLayout(this);card.setOrientation(LinearLayout.VERTICAL);card.setPadding(dp(14),dp(12),dp(14),dp(12));card.setBackgroundResource(R.drawable.bg_panel);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.topMargin=dp(8);card.setLayoutParams(lp);
-        TextView t=new TextView(this);t.setText(r.name+"  •  "+r.verdict+("UNKNOWN".equals(r.verdict)?"":" ("+r.score+")"));t.setTextColor(getColor(r.score>=60?R.color.danger:r.score>=25?R.color.warning:R.color.silver));t.setTextSize(15);t.setTypeface(null,1);card.addView(t);
+        TextView t=new TextView(this);t.setText(r.name+"  •  "+r.verdict+("UNKNOWN".equals(r.verdict)?"":" ("+r.score+")"));t.setTextColor(getColor(r.score>=60?R.color.danger:r.score>=25?R.color.warning:R.color.silver));t.setTextSize(15);t.setTypeface(null,android.graphics.Typeface.BOLD);card.addView(t);
         TextView d=new TextView(this);StringBuilder sb=new StringBuilder();for(String x:r.reasons)sb.append("• ").append(x).append("\n");if(!r.sha256.isEmpty())sb.append("SHA-256: ").append(r.sha256.substring(0,Math.min(20,r.sha256.length()))).append("…");d.setText(sb.toString());d.setTextColor(getColor(R.color.muted));d.setTextSize(12);d.setPadding(0,dp(6),0,0);card.addView(d);results.addView(card);}
     private int dp(int x){return(int)(x*getResources().getDisplayMetrics().density+.5f);} @Override protected void onDestroy(){worker.shutdownNow();super.onDestroy();}
 }

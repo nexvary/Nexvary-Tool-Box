@@ -21,6 +21,12 @@ public class BaseActivity extends Activity{
   }
   super.onBackPressed();
  }
+ protected void persist(android.net.Uri uri,int flags){
+    if((flags&Intent.FLAG_GRANT_READ_URI_PERMISSION)==0)return;
+    if((flags&Intent.FLAG_GRANT_WRITE_URI_PERMISSION)!=0)
+        getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+    else getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);
+ }
  protected void onAuthorized(){}
  private final java.util.concurrent.ExecutorService jobs=java.util.concurrent.Executors.newSingleThreadExecutor();
  private boolean busy;

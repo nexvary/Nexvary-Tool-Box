@@ -168,7 +168,7 @@ public class MainActivity extends BaseActivity {
             int flags = data.getFlags() & (
                     Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
             try {
-                getContentResolver().takePersistableUriPermission(tree, flags);
+                persist(tree, flags);
             } catch (Exception ignored) {}
             startTreeScan(tree);
         }
@@ -289,7 +289,7 @@ public class MainActivity extends BaseActivity {
         title.setText(titleRes);
         title.setTextColor(getColor(R.color.silver));
         title.setTextSize(16);
-        title.setTypeface(null, 1);
+        title.setTypeface(null,android.graphics.Typeface.BOLD);
 
         TextView count = new TextView(this);
         count.setText(items.size() + " • " + FormatUtils.bytes(totalSize(items)));
