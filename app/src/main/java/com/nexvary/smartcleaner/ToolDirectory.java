@@ -149,11 +149,11 @@ final class ToolDirectory {
             TextView t=new TextView(a);t.setText(q.isEmpty()?R.string.frequent_tools:R.string.no_tools);results.addView(t);
         }
         Configuration cfg=a.getResources().getConfiguration();
-        boolean pair=cfg.screenWidthDp>=500&&cfg.fontScale<=1.3;
+        boolean twoColumns=cfg.screenWidthDp>=500&&cfg.fontScale<=1.3;
         LinearLayout row=null;int count=0;
         for(Entry e:entries){
             if(q.isEmpty()&&count>=4)break;
-            if(!pair||count%2==0){row=new LinearLayout(a);results.addView(row,new LinearLayout.LayoutParams(-1,-2));}
+            if(!twoColumns||count%2==0){row=new LinearLayout(a);results.addView(row,new LinearLayout.LayoutParams(-1,-2));}
             Button b=new Button(a);b.setText(e.label);b.setOnClickListener(v->launch(a,e.target));
             LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
             lp.setMargins(0,0,UiPolish.dp(b,6),UiPolish.dp(b,10));row.addView(b,lp);
