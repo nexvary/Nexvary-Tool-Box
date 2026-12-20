@@ -19,7 +19,7 @@ def values(kind):
         except: pass
     return out
 strings=values('string'); colors=values('color')
-drawables={p.stem for p in (root/'app/src/main/res/drawable').glob('*')}
+drawables={p.stem for p in (root/'app/src/main/res').glob('drawable*/*')}
 layouts={p.stem for p in (root/'app/src/main/res/layout').glob('*.xml')}
 for p in list((root/'app/src/main').rglob('*.xml'))+list((root/'app/src/main/java').rglob('*.java')):
     text=p.read_text(errors='ignore')

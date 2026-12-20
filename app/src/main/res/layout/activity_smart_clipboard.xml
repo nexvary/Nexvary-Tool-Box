@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/smart_clipboard" android:textColor="@color/electric_cyan" android:textSize="26sp" android:textStyle="bold"/>
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/clipboard_history_privacy" android:textColor="@color/success" android:layout_marginTop="8dp"/>
-<Button android:id="@+id/captureClipboard" android:layout_width="match_parent" android:layout_height="52dp" android:text="@string/capture_clipboard" android:background="@drawable/bg_button" android:layout_marginTop="12dp"/>
-<Button android:id="@+id/clearClipboardHistory" android:layout_width="match_parent" android:layout_height="50dp" android:text="@string/clear_history" android:background="@drawable/bg_chip" android:textColor="@color/white" android:layout_marginTop="8dp"/>
+<Button android:id="@+id/captureClipboard" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/capture_clipboard" android:background="@drawable/bg_button" android:layout_marginTop="12dp"/>
+<Button android:id="@+id/clearClipboardHistory" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/clear_history" android:background="@drawable/bg_chip" android:textColor="@color/white" android:layout_marginTop="8dp"/>
 <LinearLayout android:id="@+id/clipHistory" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp"/>
 </LinearLayout></ScrollView>

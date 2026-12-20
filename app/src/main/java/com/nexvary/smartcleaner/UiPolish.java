@@ -1,124 +1,59 @@
 package com.nexvary.smartcleaner;
-
-import android.app.Activity;
+import android.app.*;
+import android.content.res.Configuration;
 import android.graphics.Typeface;
-import android.view.Gravity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowInsets;
-import android.widget.Button;
-import android.widget.FrameLayout;
-import android.widget.ImageButton;
-import android.widget.TextView;
-import java.util.Locale;
+import android.view.*;
+import android.widget.*;
 
 public final class UiPolish {
-    private UiPolish() {}
-
-    public static void decorate(final Activity activity) {
-        activity.getWindow().setStatusBarColor(activity.getColor(R.color.bg));
-        activity.getWindow().setNavigationBarColor(activity.getColor(R.color.bg));
-
-        final View rootView = activity.findViewById(android.R.id.content);
-        if (!(rootView instanceof ViewGroup)) return;
-        final ViewGroup content = (ViewGroup) rootView;
-
-        final boolean arabic = "ar".equals(Locale.getDefault().getLanguage());
-        content.setLayoutDirection(arabic ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
-        styleTree(content, arabic);
-
-        if (!(activity instanceof LockActivity)) {
-            installSafeBackButton(activity, content, arabic);
+ static int dp(View v,int n){return Math.round(n*v.getResources().getDisplayMetrics().density);}
+ static boolean arabic(View v){return "ar".equals(v.getResources().getConfiguration().getLocales().get(0).getLanguage());}
+ public static void decorate(Activity a){
+    ViewGroup root=a.findViewById(android.R.id.content);
+    root.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+    root.setOnApplyWindowInsetsListener((v,i)->{
+        v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());
+        return i;
+    });
+    root.requestApplyInsets();
+    if(!(a instanceof LockActivity)&&!(a instanceof AllInOneHubActivity)&&root.getChildCount()==1){
+        View page=root.getChildAt(0);root.removeView(page);
+        LinearLayout stack=new LinearLayout(a);stack.setOrientation(LinearLayout.VERTICAL);
+        Button back=new Button(a);back.setText(R.string.back);back.setOnClickListener(v->a.onBackPressed());
+        stack.addView(back,new LinearLayout.LayoutParams(-2,-2));
+        stack.addView(page,new LinearLayout.LayoutParams(-1,0,1));root.addView(stack);
+    }
+    styleTree(root);
+ }
+ static void styleTree(View v){
+    if(v instanceof TextView){
+        TextView t=(TextView)v;
+        boolean button=t instanceof Button,field=t instanceof EditText;
+        float sp=t.getTextSize()/t.getResources().getDisplayMetrics().scaledDensity;
+        boolean title=!button&&!field&&sp>=19;
+        if(arabic(t)&&!(t.getTransformationMethod() instanceof android.text.method.PasswordTransformationMethod)){
+            t.setTypeface(t.getResources().getFont(title?R.font.kufi:button?R.font.amiri_bold:R.font.amiri));
+            t.setTextSize(title?(sp>=23?24:20):button?19:18);t.setIncludeFontPadding(true);
+        }
+        if(button||field)t.setMinHeight(dp(t,50));
+        if(button&&!(t instanceof CompoundButton)){
+            t.setAllCaps(false);t.setTextColor(t.getContext().getColor(R.color.white));
+            t.setBackgroundResource(R.drawable.bg_button);
+            t.setPaddingRelative(dp(t,16),dp(t,10),dp(t,16),dp(t,10));
+            t.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
+            t.setCompoundDrawablePadding(dp(t,12));t.setElevation(dp(t,2));
+            if(!arabic(t))t.setTextSize(16);
+            int icon=ToolDirectory.icon(t.getId());
+            if(icon!=0)t.setCompoundDrawablesRelativeWithIntrinsicBounds(icon,0,0,0);
         }
     }
-
-    private static void styleTree(View view, boolean arabic) {
-        if (view instanceof TextView) {
-            TextView text = (TextView) view;
-            text.setTextDirection(arabic ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR);
-            if (arabic) {
-                text.setGravity((text.getGravity() & Gravity.VERTICAL_GRAVITY_MASK) | Gravity.RIGHT);
-            }
-        }
-
-        if (view instanceof Button) {
-            Button button = (Button) view;
-            button.setAllCaps(false);
-            button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            button.setTextColor(button.getResources().getColor(R.color.white, null));
-            button.setTextSize(14);
-            button.setMinHeight(dp(view, 50));
-            button.setGravity((arabic ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
-            button.setPadding(dp(view, 16), dp(view, 7), dp(view, 16), dp(view, 7));
-            button.setCompoundDrawablePadding(dp(view, 14));
-        }
-
-        if (view instanceof ViewGroup) {
-            ViewGroup group = (ViewGroup) view;
-            for (int i = 0; i < group.getChildCount(); i++) {
-                styleTree(group.getChildAt(i), arabic);
-            }
-        }
-    }
-
-    private static void installSafeBackButton(final Activity activity, final ViewGroup content, boolean arabic) {
-        final int buttonSize = dp(content, 46);
-        final FrameLayout holder = new FrameLayout(activity);
-        final FrameLayout.LayoutParams holderParams = new FrameLayout.LayoutParams(
-                buttonSize, buttonSize,
-                (arabic ? Gravity.END : Gravity.START) | Gravity.TOP
-        );
-        holderParams.setMargins(dp(content, 14), dp(content, 36), dp(content, 14), 0);
-
-        ImageButton back = new ImageButton(activity);
-        back.setImageResource(R.drawable.ic_back_silver);
-        back.setBackgroundResource(R.drawable.bg_back_button);
-        back.setContentDescription(activity.getString(R.string.back));
-        back.setPadding(dp(content, 11), dp(content, 11), dp(content, 11), dp(content, 11));
-        back.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
-        back.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { activity.onBackPressed(); }
+    if(v instanceof ViewGroup&&!(v instanceof AdapterView)){
+        ViewGroup group=(ViewGroup)v;
+        for(int i=0;i<group.getChildCount();i++)styleTree(group.getChildAt(i));
+        if(group instanceof LinearLayout)group.setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener(){
+            public void onChildViewAdded(View parent,View child){styleTree(child);}
+            public void onChildViewRemoved(View parent,View child){}
         });
-        holder.addView(back, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        content.addView(holder, holderParams);
-
-        final View page = content.getChildCount() > 1 ? content.getChildAt(0) : null;
-        final int originalLeft = page != null ? page.getPaddingLeft() : 0;
-        final int originalTop = page != null ? page.getPaddingTop() : 0;
-        final int originalRight = page != null ? page.getPaddingRight() : 0;
-        final int originalBottom = page != null ? page.getPaddingBottom() : 0;
-
-        if (page != null && page != holder) {
-            page.setPadding(originalLeft, originalTop + dp(page, 84),
-                    originalRight, originalBottom + dp(page, 36));
-        }
-
-        content.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
-            @Override public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
-                int safeTop = Math.max(dp(content, 28), insets.getSystemWindowInsetTop());
-                int safeBottom = Math.max(dp(content, 16), insets.getSystemWindowInsetBottom());
-
-                FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) holder.getLayoutParams();
-                lp.topMargin = safeTop + dp(content, 8);
-                holder.setLayoutParams(lp);
-
-                if (page != null && page != holder) {
-                    page.setPadding(
-                            originalLeft,
-                            originalTop + safeTop + dp(page, 60),
-                            originalRight,
-                            originalBottom + safeBottom + dp(page, 28)
-                    );
-                }
-                return insets;
-            }
-        });
-        content.requestApplyInsets();
     }
-
-    private static int dp(View view, int value) {
-        return (int) (value * view.getResources().getDisplayMetrics().density + 0.5f);
-    }
+ }
 }

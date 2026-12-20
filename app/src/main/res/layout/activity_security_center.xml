@@ -20,7 +20,7 @@
             android:textColor="@color/silver" android:gravity="center" android:layout_marginTop="18dp"/>
 
         <Button android:id="@+id/scanInstalledAppsButton" android:layout_width="match_parent"
-            android:layout_height="56dp" android:text="@string/scan_installed_apps"
+            android:layout_height="wrap_content" android:text="@string/scan_installed_apps"
             android:textStyle="bold" android:textColor="#04111B" android:background="@drawable/bg_button"
             android:layout_marginTop="10dp"/>
 
@@ -35,17 +35,17 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="horizontal" android:layout_marginTop="10dp">
                 <Button android:id="@+id/importHashButton" android:layout_width="0dp"
-                    android:layout_height="48dp" android:layout_weight="1" android:text="@string/import_hashes"
+                    android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/import_hashes"
                     android:textColor="@color/white" android:background="@drawable/bg_chip"/>
                 <Space android:layout_width="8dp" android:layout_height="1dp"/>
                 <Button android:id="@+id/clearHashButton" android:layout_width="0dp"
-                    android:layout_height="48dp" android:layout_weight="1" android:text="@string/clear_hashes"
+                    android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/clear_hashes"
                     android:textColor="@color/white" android:background="@drawable/bg_chip"/>
             </LinearLayout>
         </LinearLayout>
 
         <Button android:id="@+id/usageSettingsButton" android:layout_width="match_parent"
-            android:layout_height="48dp" android:text="@string/open_usage_settings"
+            android:layout_height="wrap_content" android:text="@string/open_usage_settings"
             android:textColor="@color/white" android:background="@drawable/bg_chip" android:layout_marginTop="12dp"/>
 
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"

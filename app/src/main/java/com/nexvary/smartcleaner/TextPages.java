@@ -18,7 +18,7 @@ final class TextPages {
     if(text.length()==0)throw new IOException();
     TextPaint paint=new TextPaint(Paint.ANTI_ALIAS_FLAG);paint.setTextSize(24);
     StaticLayout layout=StaticLayout.Builder.obtain(text,0,text.length(),paint,1140)
-        .setBreakStrategy(Layout.BREAK_STRATEGY_SIMPLE).setLineSpacing(4,1).build();
+        .setBreakStrategy(android.graphics.text.LineBreaker.BREAK_STRATEGY_SIMPLE).setLineSpacing(4,1).build();
     File tmp=File.createTempFile("text-", ".part",output.getParentFile());
     int pages=0;
     try{

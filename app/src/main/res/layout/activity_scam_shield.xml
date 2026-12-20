@@ -22,17 +22,17 @@
     android:textColor="@color/white" android:textStyle="bold" android:textSize="18sp"/>
    <TextView android:id="@+id/bankStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
     android:text="@string/bank_no_access_short" android:textColor="@color/success" android:textSize="14sp" android:layout_marginTop="6dp"/>
-   <Button android:id="@+id/bankProtectionButton" android:layout_width="match_parent" android:layout_height="50dp"
+   <Button android:id="@+id/bankProtectionButton" android:layout_width="match_parent" android:layout_height="wrap_content"
     android:text="@string/how_bank_protection_works" android:textColor="@color/white" android:background="@drawable/bg_chip" android:layout_marginTop="10dp"/>
   </LinearLayout>
-  <Button android:id="@+id/linkScannerButton" android:layout_width="match_parent" android:layout_height="52dp" android:text="@string/link_scanner" android:textStyle="bold" android:textColor="@color/white" android:background="@drawable/bg_chip" android:layout_marginTop="12dp"/>
-  <Button android:id="@+id/scanScamButton" android:layout_width="match_parent" android:layout_height="56dp"
+  <Button android:id="@+id/linkScannerButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/link_scanner" android:textStyle="bold" android:textColor="@color/white" android:background="@drawable/bg_chip" android:layout_marginTop="12dp"/>
+  <Button android:id="@+id/scanScamButton" android:layout_width="match_parent" android:layout_height="wrap_content"
    android:text="@string/scan_fraud_now" android:textStyle="bold" android:textColor="#04111B" android:background="@drawable/bg_button" android:layout_marginTop="12dp"/>
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="10dp">
-   <Button android:id="@+id/accessibilitySettings" android:layout_width="0dp" android:layout_height="50dp" android:layout_weight="1"
+   <Button android:id="@+id/accessibilitySettings" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
     android:text="@string/check_accessibility" android:textColor="@color/white" android:background="@drawable/bg_chip"/>
    <Space android:layout_width="8dp" android:layout_height="1dp"/>
-   <Button android:id="@+id/overlaySettings" android:layout_width="0dp" android:layout_height="50dp" android:layout_weight="1"
+   <Button android:id="@+id/overlaySettings" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
     android:text="@string/check_overlay" android:textColor="@color/white" android:background="@drawable/bg_chip"/>
   </LinearLayout>
   <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/apps_to_review"

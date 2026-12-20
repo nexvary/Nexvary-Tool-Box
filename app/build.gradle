@@ -19,9 +19,8 @@ android {
         internal {
             dimension "channel"
             applicationIdSuffix ".internal"
-            versionCode 152
+            versionCode 153
             versionName "13.0.0-internal"
-            manifestPlaceholders = [appLabel: "NEXVARY Tool Box 13 • Internal"]
         }
     }
     packaging { resources.excludes += ["META-INF/versions/9/OSGI-INF/MANIFEST.MF"] }

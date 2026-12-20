@@ -26,14 +26,15 @@ public class AllInOneHubActivity extends BaseActivity {
         bind(R.id.hubConverter, UniversalConverterActivity.class, R.drawable.ic_convert_blue);
 
         bind(R.id.hubAdvanced, AdvancedToolsActivity.class, R.drawable.ic_tools_gold);
-        bind(R.id.hubNextGen, NextGenToolsActivity.class, R.drawable.ic_tools_gold);
+        bind(R.id.hubNextGen, NextGenToolsActivity.class, R.drawable.ic_next);
         bind(R.id.hubSecurity, SafetyHubActivity.class, R.drawable.ic_security_emerald);
 
         bind(R.id.hubCleaner, MainActivity.class, R.drawable.ic_clean_green);
         bind(R.id.hubDuplicates, DuplicateDocumentFinderActivity.class, R.drawable.ic_batch_emerald);
-        bind(R.id.hubOrganizer, FolderOrganizerActivity.class, R.drawable.ic_docs_gold);
+        bind(R.id.hubOrganizer, FolderOrganizerActivity.class, R.drawable.ic_organize);
         bind(R.id.hubAbout, AboutActivity.class, R.drawable.ic_about_gold);
         bindExit(R.id.hubExit);
+        ToolDirectory.install(this);
 
         // Start with only the first category expanded, like a compact toolbox distribution menu.
         expand(R.id.menuMediaBody, R.id.menuMediaArrow, true);
@@ -61,7 +62,7 @@ public class AllInOneHubActivity extends BaseActivity {
 
     private void bind(int id, Class<?> target, int icon) {
         Button button = findViewById(id);
-        button.setOnClickListener(v -> startActivity(new Intent(this, target)));
+        button.setOnClickListener(v -> ToolDirectory.launch(this,target));
         button.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0, 0, 0);
         button.setCompoundDrawablePadding(14);
     }

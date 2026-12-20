@@ -451,7 +451,7 @@
     <string name="duplicate_group">مجموعة ملفات مكررة</string>
     <string name="duplicate_scan_summary">%1$d مجموعة مكررة • يمكن استعادة ما يصل إلى %2$s</string>
     <string name="nexvary_company_logo">شعار شركة NEXVARY</string>
-    <string name="dropdown_home_desc">قائمة أدوات منسدلة مستوحاة من توزيعات الأمن. افتح فقط القسم الذي تحتاجه.</string>
+    <string name="dropdown_home_desc">أدوات الملفات والوسائط والخصوصية دون اتصال</string>
     <string name="documents_files_section">المستندات والملفات</string>
     <string name="privacy_security_section">الخصوصية والحماية</string>
     <string name="storage_cleaning_section">التخزين والتنظيف</string>

@@ -452,7 +452,7 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
     <string name="duplicate_group">Duplicate group</string>
     <string name="duplicate_scan_summary">%1$d duplicate groups • up to %2$s reclaimable</string>
     <string name="nexvary_company_logo">NEXVARY company logo</string>
-    <string name="dropdown_home_desc">Expandable toolbox menu inspired by security distributions. Open only the category you need.</string>
+    <string name="dropdown_home_desc">Tools for your files, media and privacy · Offline</string>
     <string name="documents_files_section">Documents &amp; Files</string>
     <string name="privacy_security_section">Privacy &amp; Security</string>
     <string name="storage_cleaning_section">Storage &amp; Cleaning</string>

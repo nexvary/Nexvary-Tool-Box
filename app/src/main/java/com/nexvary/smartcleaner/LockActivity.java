@@ -27,6 +27,7 @@ public class LockActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_lock);
+        UiPolish.decorate(this);
         bindViews();
         renderState();
     }
@@ -94,7 +95,7 @@ public class LockActivity extends Activity {
         TextView text = new TextView(this);
         text.setText(getString(R.string.recovery_code_message) + "\n\n" + code);
         text.setTextSize(20);
-        text.setTextColor(Color.WHITE);
+        text.setTextColor(getColor(R.color.white));
         text.setPadding(40, 32, 40, 32);
         text.setTextIsSelectable(true);
 

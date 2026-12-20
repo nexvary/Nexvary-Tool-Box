@@ -36,7 +36,7 @@ public class ImageToolboxHubActivity extends BaseActivity {
  }
  private void bind(int id,Class<?> target,int icon){
   Button button=findViewById(id);
-  button.setOnClickListener(v->startActivity(new Intent(this,target)));
+  button.setOnClickListener(v->ToolDirectory.launch(this,target));
   button.setCompoundDrawablesRelativeWithIntrinsicBounds(icon,0,0,0);
   button.setCompoundDrawablePadding(16);
  }

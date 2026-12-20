@@ -1,0 +1,54 @@
+asset,source,license,sha256
+app/src/main/res/drawable-xxxhdpi/ic_about_gold.png,KDE Oxygen 6.1.0+dfsg-2/128x128/apps/office-address-book.png,LGPL-3.0-or-later,3ae2e9bf0912d37cd308a9432debb4163ffc815acd1ef3854f3f2151c3be0797
+app/src/main/res/drawable-xxxhdpi/ic_audio_gold.png,KDE Oxygen 6.1.0+dfsg-2/128x128/devices/audio-headphones.png,LGPL-3.0-or-later,4ff173eb60ba9290af445bc21e4e3fa5dfedbb429d81abd8713b68aef01bf2cb
+app/src/main/res/drawable-xxxhdpi/ic_batch_emerald.png,KDE Oxygen 6.1.0+dfsg-2/128x128/places/document-multiple.png,LGPL-3.0-or-later,b169861c1880a944443438aca1647ed5d582f60375a8905adfe25d6d99f4db5f
+app/src/main/res/drawable-xxxhdpi/ic_bg_emerald.png,KDE Oxygen 6.1.0+dfsg-2/128x128/categories/preferences-desktop-wallpaper.png,LGPL-3.0-or-later,dfd5ee226700401d0ea35f753e19ceec3a2861456de9ac41c6c1ea76abc0fa0d
+app/src/main/res/drawable-xxxhdpi/ic_border_silver.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/transform-crop-and-resize.png,LGPL-3.0-or-later,2a94dd817f7ae7a3d8fcdbab8e69b0829636d249a0d1088c5f75ac62be7583ab
+app/src/main/res/drawable-xxxhdpi/ic_clean_green.png,KDE Oxygen 6.1.0+dfsg-2/128x128/devices/drive-harddisk.png,LGPL-3.0-or-later,1700fbc7256e6041f2b76fbf833a00a70438931499e24cc701af3391bfb86d84
+app/src/main/res/drawable-xxxhdpi/ic_collage_purple.png,KDE Oxygen 6.1.0+dfsg-2/128x128/places/folder-images.png,LGPL-3.0-or-later,88ccf3fb225301c875f0eca07fa4968a77aca95ff3af1fe1263164347c95c978
+app/src/main/res/drawable-xxxhdpi/ic_convert_blue.png,KDE Oxygen 6.1.0+dfsg-2/128x128/categories/applications-engineering.png,LGPL-3.0-or-later,9c125e3e9a3b6f6c480ccfcd2f4ffb4d74c644c279b0b36a5d7243a0554b7ad7
+app/src/main/res/drawable-xxxhdpi/ic_docs_gold.png,KDE Oxygen 6.1.0+dfsg-2/128x128/places/folder-documents.png,LGPL-3.0-or-later,394cc648066fc1fdb8df3cb7e66fab34c844d203361e6f4587e368bb484c344b
+app/src/main/res/drawable-xxxhdpi/ic_edit_blue.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/document-edit.png,LGPL-3.0-or-later,af75dd9b22a973d4f46c8af26627c29237c1cb337f8d890ab5b1e2cc4a5dedf1
+app/src/main/res/drawable-xxxhdpi/ic_email_gold.png,KDE Oxygen 6.1.0+dfsg-2/128x128/apps/internet-mail.png,LGPL-3.0-or-later,955598b7127fd2df26186d153d3c9eff9ee4f687206660564f0e5efe9b2e6974
+app/src/main/res/drawable-xxxhdpi/ic_exit_red.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/application-exit.png,LGPL-3.0-or-later,3cc8b009d43ae815f6ab332ebc2140c57c5ad518dc93d063fae419af66965553
+app/src/main/res/drawable-xxxhdpi/ic_histogram_blue.png,KDE Oxygen 6.1.0+dfsg-2/128x128/apps/utilities-system-monitor.png,LGPL-3.0-or-later,245ca7a36f34a0983eb46af77980b6c9382b5a64ee8259964760d01cc169cdf3
+app/src/main/res/drawable-xxxhdpi/ic_images_emerald.png,KDE Oxygen 6.1.0+dfsg-2/128x128/devices/camera-photo.png,LGPL-3.0-or-later,5d001c4065cb352beb2625f1ee7536e2d5562ac6f3c84d3c0b2a63bc13cf0d8c
+app/src/main/res/drawable-xxxhdpi/ic_lock_emerald.png,KDE Oxygen 6.1.0+dfsg-2/128x128/status/dialog-password.png,LGPL-3.0-or-later,a696a68cdb4b5493b20ceb667e59e58060ac02d1c4daba5ee45985fe19e78b0f
+app/src/main/res/drawable-xxxhdpi/ic_meme_gold.png,KDE Oxygen 6.1.0+dfsg-2/128x128/mimetypes/image-png.png,LGPL-3.0-or-later,024f489301c3519d45187dde599061730ff8f9ba181e4a327a74be62482d0ed5
+app/src/main/res/drawable-xxxhdpi/ic_metadata_silver.png,KDE Oxygen 6.1.0+dfsg-2/128x128/apps/system-file-manager.png,LGPL-3.0-or-later,5c0191bfbc03216ae7a040ba61aab7f173d327633cbeff56592204e8c216b862
+app/src/main/res/drawable-xxxhdpi/ic_mosaic_purple.png,KDE Oxygen 6.1.0+dfsg-2/128x128/mimetypes/image-x-generic.png,LGPL-3.0-or-later,024f489301c3519d45187dde599061730ff8f9ba181e4a327a74be62482d0ed5
+app/src/main/res/drawable-xxxhdpi/ic_open_file_silver.png,KDE Oxygen 6.1.0+dfsg-2/128x128/places/folder-yellow.png,LGPL-3.0-or-later,13543317eb9575f9362a828de3b6b0db565af9d503a9473d41a977de488797ae
+app/src/main/res/drawable-xxxhdpi/ic_palette_gold.png,KDE Oxygen 6.1.0+dfsg-2/128x128/categories/applications-graphics.png,LGPL-3.0-or-later,bc69eba0f2b9a33fe6c222911710c38e20aef6ecb6b737148b1149ac498c0f73
+app/src/main/res/drawable-xxxhdpi/ic_pdf_orange.png,KDE Oxygen 6.1.0+dfsg-2/128x128/mimetypes/application-pdf.png,LGPL-3.0-or-later,208b904ce538bffcf01f3bbe64761c55edc07064e2afef60ad4b22cd76a0f703
+app/src/main/res/drawable-xxxhdpi/ic_qr_purple.png,KDE Oxygen 6.1.0+dfsg-2/128x128/devices/camera-web.png,LGPL-3.0-or-later,496b7291c28df1a5ddc32e8cbff90c9fc6fccea03ea0cc0f2c4f94d6889f5cc4
+app/src/main/res/drawable-xxxhdpi/ic_resize_emerald.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/transform-scale.png,LGPL-3.0-or-later,b534b66bd895d8b34dc0935f0032a9063032add394c8ab79f9d0fa4afd012860
+app/src/main/res/drawable-xxxhdpi/ic_rotate_blue.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/transform-move.png,LGPL-3.0-or-later,6317df3e380505329a94a7f7d6e3617d7ef3195af24a5e18384764dcb7c487b6
+app/src/main/res/drawable-xxxhdpi/ic_scan_gold.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/edit-find.png,LGPL-3.0-or-later,b863fe6e86db46695c92b6f4e683d80f743a35bfaba35af2c75671695875c702
+app/src/main/res/drawable-xxxhdpi/ic_security_emerald.png,KDE Oxygen 6.1.0+dfsg-2/128x128/status/security-high.png,LGPL-3.0-or-later,b0e1625344a8cba305af1e3176a70d3e2396518117e8191e420c80fbb522534b
+app/src/main/res/drawable-xxxhdpi/ic_tools_gold.png,KDE Oxygen 6.1.0+dfsg-2/128x128/categories/applications-utilities.png,LGPL-3.0-or-later,ba09744386879d6214d6b93e1d10c57d8ddca983cdd0526158d1c435d5c62043
+app/src/main/res/drawable-xxxhdpi/ic_vault_purple.png,KDE Oxygen 6.1.0+dfsg-2/128x128/places/folder-locked.png,LGPL-3.0-or-later,1cb47858562be81f9cd5254485eb1872f4154ab2fb82d89e5f6aac686c0e0c96
+app/src/main/res/drawable-xxxhdpi/ic_watermark_blue.png,KDE Oxygen 6.1.0+dfsg-2/128x128/apps/accessories-text-editor.png,LGPL-3.0-or-later,fc0305ae0d9a41cfcf64cad8d37a8d1ec52393de3847521700e8c6105bf5b614
+app/src/main/res/drawable-xxxhdpi/ic_web_blue.png,KDE Oxygen 6.1.0+dfsg-2/128x128/apps/internet-web-browser.png,LGPL-3.0-or-later,571bfc4cba73e3e420a2d9b90a8e169c5f1f045324656bcbed46f9abb0a7db49
+app/src/main/res/drawable-xxxhdpi/ic_next.png,KDE Oxygen 6.1.0+dfsg-2/128x128/categories/applications-science.png,LGPL-3.0-or-later,f5764e8f1bcf10f5d3ad87360632218f1654b24b803e12b53b10bdfe75c34f9a
+app/src/main/res/drawable-xxxhdpi/ic_backup.png,KDE Oxygen 6.1.0+dfsg-2/128x128/devices/media-floppy.png,LGPL-3.0-or-later,2d4f85a672866e2e8283f84283441ee1a2736fcc6f7895e4a1b658c7c4c5683e
+app/src/main/res/drawable-xxxhdpi/ic_archive.png,KDE Oxygen 6.1.0+dfsg-2/128x128/mimetypes/application-zip.png,LGPL-3.0-or-later,ce6b274fcafba0f8d7078d0c1dba14facbed0dd213fe5c6b949333228ffcdb97
+app/src/main/res/drawable-xxxhdpi/ic_clipboard.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/edit-paste.png,LGPL-3.0-or-later,d8705f6cd4b2e6377e5969a1ecd8a8306288f3f2d04c4ec19079e6bed63819cc
+app/src/main/res/drawable-xxxhdpi/ic_trash.png,KDE Oxygen 6.1.0+dfsg-2/128x128/places/user-trash-full.png,LGPL-3.0-or-later,83006f5c0c0697e89ebc651c504ed1492f8d4f99508c18ee088097ff44318c2d
+app/src/main/res/drawable-xxxhdpi/ic_video.png,KDE Oxygen 6.1.0+dfsg-2/128x128/devices/media-optical-dvd-video.png,LGPL-3.0-or-later,e8f173904e991c0c8bdaac62fc811a4a806df9a6f981b69b60645efaaa8d0ef9
+app/src/main/res/drawable-xxxhdpi/ic_info.png,KDE Oxygen 6.1.0+dfsg-2/128x128/status/dialog-information.png,LGPL-3.0-or-later,65808e9011ec37628d2eb838101114cc858ab93f13d7ff4c2aa041639bc829ae
+app/src/main/res/drawable-xxxhdpi/ic_sound.png,KDE Oxygen 6.1.0+dfsg-2/128x128/devices/audio-input-microphone.png,LGPL-3.0-or-later,cd3dc653c9dc5672b766909689fb7675886ffcf6e14eef804d276a3e4cacff65
+app/src/main/res/drawable-xxxhdpi/ic_contacts.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/view-pim-contacts.png,LGPL-3.0-or-later,2f43139b7958e02101615b7e8b24a7b289457f30165ed497c3093cb3e8a63359
+app/src/main/res/drawable-xxxhdpi/ic_books.png,KDE Oxygen 6.1.0+dfsg-2/128x128/apps/accessories-dictionary.png,LGPL-3.0-or-later,a097af972609855c50e3f98b35685e227157e63d123e5a91996c3e34492085c1
+app/src/main/res/drawable-xxxhdpi/ic_zoom.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/page-zoom.png,LGPL-3.0-or-later,7c29b1f65848c67d9499bbc00433416f34f291dd98349aef266a9e5f73e1341c
+app/src/main/res/drawable-xxxhdpi/ic_network.png,KDE Oxygen 6.1.0+dfsg-2/128x128/categories/preferences-system-network.png,LGPL-3.0-or-later,44757991680cc18e02c0a53417a80ef772e58f72253ed5600b675e259a62af1c
+app/src/main/res/drawable-xxxhdpi/ic_cards.png,KDE Oxygen 6.1.0+dfsg-2/128x128/places/folder-favorites.png,LGPL-3.0-or-later,fdbc9c98d858ba94fa4036dda41ea6f313b0f6fd7bc357c791e638f598529bf3
+app/src/main/res/drawable-xxxhdpi/ic_camera.png,KDE Oxygen 6.1.0+dfsg-2/128x128/places/folder-image.png,LGPL-3.0-or-later,88ccf3fb225301c875f0eca07fa4968a77aca95ff3af1fe1263164347c95c978
+app/src/main/res/drawable-xxxhdpi/ic_signature.png,KDE Oxygen 6.1.0+dfsg-2/128x128/places/certificate-server.png,LGPL-3.0-or-later,0ae71d366b7a63fb79abb7421fce9c1d5194960f8c1a992173b435482433ffcc
+app/src/main/res/drawable-xxxhdpi/ic_play.png,KDE Oxygen 6.1.0+dfsg-2/128x128/categories/applications-multimedia.png,LGPL-3.0-or-later,9fc482aa65a943410631d4a73e45be166be8fca3945d9991e402d7c288dd4535
+app/src/main/res/drawable-xxxhdpi/ic_organize.png,KDE Oxygen 6.1.0+dfsg-2/128x128/places/folder-activities.png,LGPL-3.0-or-later,e29c6d7303d9af21d0af11042276ac2d883afae2dbc54fef449b4b1a8dd0a1ca
+app/src/main/res/drawable-xxxhdpi/ic_settings.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/configure.png,LGPL-3.0-or-later,0f720f9f6660748e0a9a1dd5fd49cfb6c112a852f095d0ffd20fadc73c9909b4
+app/src/main/res/drawable-xxxhdpi/ic_image_file.png,KDE Oxygen 6.1.0+dfsg-2/128x128/mimetypes/image-jpeg.png,LGPL-3.0-or-later,024f489301c3519d45187dde599061730ff8f9ba181e4a327a74be62482d0ed5
+app/src/main/res/drawable-xxxhdpi/ic_find.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/system-search.png,LGPL-3.0-or-later,98df5200fcba355a2cde3ad7714164aef0cd91a49f77adca10f566708bb2f24f
+app/src/main/res/font/kufi_variable.ttf,https://github.com/google/fonts/tree/main/ofl/notokufiarabic,OFL-1.1,494f6b61469d7a02a2d63f0fc4930bb007388d8cfe551de5eb98354e100889f3
+app/src/main/res/font/amiri_bold.ttf,https://github.com/google/fonts/tree/main/ofl/amiri,OFL-1.1,cfccb794268e7d573d857e6d6a67f89cf8a053e8ffd85dfa0c8ec1bb36fc4827
+app/src/main/res/font/amiri.ttf,https://github.com/google/fonts/tree/main/ofl/amiri,OFL-1.1,ab391c4147d054c48976e98322ad0eefe1427aa0e0502a12a4c75d80a70cfcd7
