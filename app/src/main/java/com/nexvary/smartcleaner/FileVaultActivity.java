@@ -2,28 +2,19 @@ package com.nexvary.smartcleaner;
 import android.app.*;import android.os.*;import android.content.*;import android.net.*;import android.widget.*;import java.io.*;import java.util.*;
 public class FileVaultActivity extends BaseActivity{
  static final int PICK=8301;LinearLayout list;TextView status;
- @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_file_vault);list=findViewById(R.id.vaultList);status=findViewById(R.id.vaultStatus);findViewById(R.id.vaultImport).setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);});if(b!=null&&b.getString("pending")!=null)pending=new File(dir(),b.getString("pending"));render();}
+ @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_file_vault);list=findViewById(R.id.vaultList);status=findViewById(R.id.vaultStatus);findViewById(R.id.vaultImport).setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);});if(b!=null&&b.getString("pending")!=null)pending=new File(dir(),b.getString("pending"));if(b!=null)exportName=b.getString("exportName");render();}
  File dir(){File d=new File(getFilesDir(),"vault");d.mkdirs();return d;}
 
- private File pending;
- @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);if(pending!=null)b.putString("pending",pending.getName());}
+ private File pending;private String exportName;
+ @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);if(pending!=null){b.putString("pending",pending.getName());b.putString("exportName",exportName);}}
  @Override protected void onActivityResult(int r,int c,Intent d){
     super.onActivityResult(r,c,d);
     if(c!=RESULT_OK||d==null){pending=null;return;}
     if(r==PICK+1&&pending!=null){
-        File src=pending;pending=null;
+        File src=pending;pending=null;String name=exportName;
         work(status,()->{
-            File tmp=File.createTempFile("nv-", ".part",getCacheDir());
-            try{
-                try(OutputStream out=new FileOutputStream(tmp)){VaultCrypto.decrypt(src,out);}
-                try(InputStream in=new FileInputStream(tmp);OutputStream out=getContentResolver().openOutputStream(d.getData(),"w")){
-                    ArchiveIO.copy(in,out,tmp.length());
-                }catch(Exception failure){
-                    try{android.provider.DocumentsContract.deleteDocument(getContentResolver(),d.getData());}catch(Exception ignored){}
-                    throw failure;
-                }
-                return getString(R.string.export_ok);
-            }finally{tmp.delete();}
+            VaultExport.publish(this,src,d.getData(),name);
+            return getString(R.string.export_ok);
         });return;
     }
     if(r!=PICK)return;
@@ -63,8 +54,12 @@ public class FileVaultActivity extends BaseActivity{
  private final java.util.concurrent.ExecutorService names=java.util.concurrent.Executors.newSingleThreadExecutor();
  @Override protected void onDestroy(){names.shutdownNow();super.onDestroy();}
  void export(File f,String[] meta){
-    pending=f;
-    startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-        .setType(meta[1]).putExtra(Intent.EXTRA_TITLE,meta[0]),PICK+1);
+    EditText input=new EditText(this);input.setText(meta[0]);input.setSingleLine();
+    new AlertDialog.Builder(this).setTitle(R.string.export_copy).setMessage(R.string.export_note)
+        .setView(input).setNegativeButton(android.R.string.cancel,null).setPositiveButton(R.string.select_folder,(d,i)->{
+            pending=f;exportName=VaultFormat.safe(input.getText().toString());
+            startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE),PICK+1);
+        }).show();
+
  }
 }

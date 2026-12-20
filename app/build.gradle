@@ -19,7 +19,7 @@ android {
         internal {
             dimension "channel"
             applicationIdSuffix ".internal"
-            versionCode 153
+            versionCode 154
             versionName "13.0.0-internal"
         }
     }

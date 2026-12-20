@@ -6,11 +6,17 @@ import android.view.*;
 import android.widget.*;
 
 public final class UiPolish {
+ static android.content.Context localized(android.content.Context base){
+    String code=base.getSharedPreferences("file_hub",0).getString("ui_language","");
+    if(!code.equals("ar")&&!code.equals("en"))return base;
+    Configuration cfg=new Configuration(base.getResources().getConfiguration());
+    cfg.setLocale(new java.util.Locale(code));return base.createConfigurationContext(cfg);
+ }
  static int dp(View v,int n){return Math.round(n*v.getResources().getDisplayMetrics().density);}
  static boolean arabic(View v){return "ar".equals(v.getResources().getConfiguration().getLocales().get(0).getLanguage());}
  public static void decorate(Activity a){
     ViewGroup root=a.findViewById(android.R.id.content);
-    root.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+    root.setLayoutDirection(a.getResources().getConfiguration().getLayoutDirection());
     root.setOnApplyWindowInsetsListener((v,i)->{
         v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());
         return i;
@@ -43,6 +49,9 @@ public final class UiPolish {
             t.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
             t.setCompoundDrawablePadding(dp(t,12));t.setElevation(dp(t,2));
             if(!arabic(t))t.setTextSize(16);
+            if(t.getId()==R.id.lockPrimary||t.getId()==R.id.vaultImport||t.getId()==R.id.createBackup){
+                t.setTextColor(android.graphics.Color.WHITE);t.setBackgroundResource(R.drawable.bg_primary);t.setGravity(Gravity.CENTER);
+            }
             int icon=ToolDirectory.icon(t.getId());
             if(icon!=0)t.setCompoundDrawablesRelativeWithIntrinsicBounds(icon,0,0,0);
         }

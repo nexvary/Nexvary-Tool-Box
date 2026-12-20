@@ -34,6 +34,10 @@ public class AllInOneHubActivity extends BaseActivity {
         bind(R.id.hubOrganizer, FolderOrganizerActivity.class, R.drawable.ic_organize);
         bind(R.id.hubAbout, AboutActivity.class, R.drawable.ic_about_gold);
         bindExit(R.id.hubExit);
+        findViewById(R.id.switchLocale).setOnClickListener(v->{
+            getSharedPreferences("file_hub",0).edit().putString("ui_language",UiPolish.arabic(v)?"en":"ar").apply();
+            recreate();
+        });
         ToolDirectory.install(this);
 
         // Start with only the first category expanded, like a compact toolbox distribution menu.

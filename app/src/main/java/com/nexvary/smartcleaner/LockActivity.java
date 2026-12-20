@@ -14,7 +14,10 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-public class LockActivity extends Activity {
+public class LockActivity extends Activity{
+ @Override protected void attachBaseContext(android.content.Context base){
+    super.attachBaseContext(UiPolish.localized(base));
+ }
     private EditText pin;
     private EditText confirm;
     private TextView title;
@@ -116,7 +119,7 @@ public class LockActivity extends Activity {
         final EditText recovery = new EditText(this);
         recovery.setHint(R.string.recovery_code_hint);
         recovery.setSingleLine(true);
-        recovery.setTextColor(Color.WHITE);
+        recovery.setTextColor(getColor(R.color.white));
         recovery.setHintTextColor(0xFF8FA2B7);
         recovery.setPadding(24, 12, 24, 12);
 

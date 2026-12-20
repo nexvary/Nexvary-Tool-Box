@@ -200,7 +200,7 @@
     <string name="vault_saved">تم حفظ الملف المشفر داخل الخزنة المحلية.</string>
     <string name="vault_empty">الخزنة فارغة.</string>
     <string name="local_backup">نسخة احتياطية محلية</string>
-    <string name="backup_desc">نسخة إعدادات مشفّرة لهذا التثبيت فقط. إزالة التطبيق تفقدك المفتاح. لا تشمل الخزنة أو الجلسات أو الملفات الأخيرة أو بيانات الدخول.</string>
+    <string name="backup_desc">نسخة إعدادات مشفّرة لهذا التثبيت فقط. تفقد المفتاح عند الإزالة. لا تشمل الخزنة أو الجلسات أو السجلات أو بيانات الدخول.</string>
     <string name="create_backup">إنشاء نسخة محلية</string>
     <string name="duplicate_documents">باحث المستندات المكررة</string>
     <string name="select_folder">اختيار مجلد</string>
@@ -278,7 +278,7 @@
     <string name="no_matches">لا توجد نتائج.</string>
     <string name="matches_found">عدد النتائج: %1$d</string>
     <string name="audio_extractor">استخراج الصوت من الفيديو</string>
-    <string name="audio_extractor_desc">ينسخ مسار الصوت الموجود إلى حاوية MPEG-4 دون إعادة ترميز عندما يدعم Android المسار الأصلي.</string>
+    <string name="audio_extractor_desc">استخراج مسار AAC إلى M4A دون إعادة ترميز.</string>
     <string name="select_video">اختيار فيديو</string>
     <string name="audio_extract_note">تم نقل مسار الصوت دون إعادة ترميز.</string>
     <string name="metadata_editor">محرر بيانات JPEG الوصفية</string>
@@ -336,7 +336,7 @@
     <string name="end_second">ثانية النهاية</string>
     <string name="trim_audio">قص المقطع</string>
     <string name="audio_trim_note">يتم القص عبر إعادة تغليف المسار الصوتي المدعوم دون إعادة ترميز.</string>
-    <string name="audio_convert_desc">هذه النسخة تنفذ إعادة تغليف آمنة للصوت المدعوم. تحويل الترميز الكامل سيضاف فقط بعد التحقق ببناء Android فعلي.</string>
+    <string name="audio_convert_desc">إعادة تغليف صوت AAC بصيغة M4A دون إعادة ترميز. الترميزات الأخرى غير مدعومة.</string>
     <string name="remux_m4a">إعادة تغليف إلى M4A</string>
     <string name="audio_convert_note">تمت إعادة التغليف دون تحويل الترميز.</string>
     <string name="image_toolbox_hub">صندوق أدوات الصور</string>
@@ -513,4 +513,8 @@
 <string name="show_frequent">تذكّر الأدوات الأكثر استخدامًا</string>
 <string name="no_tools">لا توجد أدوات مطابقة</string>
 <string name="frequent_tools">الأكثر استخدامًا</string>
+<string name="switch_language">English</string>
+<string name="edition">صندوق الأدوات ١٣ · داخلي</string>
+<string name="home_brand">نيكسفاري ١٣</string>
+<string name="export_note">اختر اسمًا ومجلدًا قابلًا للكتابة. يُحفظ ملف جديد فقط. يلزم أن يدعم المجلد القراءة وإعادة التسمية.</string>
 </resources>

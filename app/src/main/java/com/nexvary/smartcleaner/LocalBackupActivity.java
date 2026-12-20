@@ -30,7 +30,7 @@ public class LocalBackupActivity extends BaseActivity {
     work(status,()->{
         if(code<4){
             Map<String,Object> values=new HashMap<>();
-            if((code&1)!=0)values.put("frequency",prefs.getBoolean("frequency",false));
+            if((code&1)!=0){values.put("frequency",prefs.getBoolean("frequency",false));values.put("ui_language",prefs.getString("ui_language",""));}
             if((code&2)!=0)values.put("fav",FileHubStore.fav(this));
             byte[] bytes=BackupCodec.encode(values,VaultCrypto.key("NEXVARY_SETTINGS_1"));
             try(OutputStream out=getContentResolver().openOutputStream(data.getData())){out.write(bytes);}
@@ -44,6 +44,7 @@ public class LocalBackupActivity extends BaseActivity {
         for(String k:map.keySet()){
             Object v=map.get(k);
             if(k.equals("frequency")&&v instanceof Boolean)summary.append("\n").append(getString(R.string.show_frequent)).append(" · ").append(v);
+            else if(k.equals("ui_language")&&Arrays.asList("","ar","en").contains(v))summary.append("\n").append("Language · ").append(v);
             else if(k.equals("fav")&&v instanceof Set)summary.append("\n").append(getString(R.string.fav_title)).append(" · ").append(((Set<?>)v).size());
             else throw new IOException();
         }
@@ -61,8 +62,10 @@ public class LocalBackupActivity extends BaseActivity {
         for(String k:map.keySet()){
             if(!old.containsKey(k))rollback.remove(k);
             else if(k.equals("fav"))rollback.putStringSet(k,(Set<String>)old.get(k));
+            else if(k.equals("ui_language"))rollback.putString(k,(String)old.get(k));
             else rollback.putBoolean(k,(Boolean)old.get(k));
             if(k.equals("fav"))edit.putStringSet(k,(Set<String>)map.get(k));
+            else if(k.equals("ui_language"))edit.putString(k,(String)map.get(k));
             else edit.putBoolean(k,(Boolean)map.get(k));
         }
         if(!edit.commit()){rollback.commit();throw new IOException();}

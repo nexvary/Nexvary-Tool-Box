@@ -108,11 +108,35 @@ final class ToolDirectory {
     SharedPreferences p=a.getSharedPreferences("file_hub",0);
     EditText search=a.findViewById(R.id.toolSearch);CheckBox toggle=a.findViewById(R.id.rememberTools);
     LinearLayout results=a.findViewById(R.id.toolResults);
+    LinearLayout quick=a.findViewById(R.id.quickTools);
+    Configuration display=a.getResources().getConfiguration();
+    boolean wide=display.screenWidthDp>=360&&display.fontScale<=1.15f;
+    LinearLayout pair=new LinearLayout(a);
+    pair.setOrientation(wide?LinearLayout.HORIZONTAL:LinearLayout.VERTICAL);
+    quick.addView(pair,new LinearLayout.LayoutParams(-1,-2));
+    for(int id:new int[]{R.id.hubDocuments,R.id.labVault}){
+        for(Entry item:all)if(item.id==id){
+            Button tile=new Button(a);tile.setText(item.label);
+            tile.setOnClickListener(v->launch(a,item.target));
+            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(wide?0:-1,wide?-1:-2,wide?1:0);
+            lp.setMargins(0,0,0,UiPolish.dp(tile,6));if(wide&&id==R.id.hubDocuments)lp.setMarginEnd(UiPolish.dp(tile,12));
+            pair.addView(tile,lp);
+            tile.setCompoundDrawablesRelativeWithIntrinsicBounds(0,item.image,0,0);
+            tile.setGravity(Gravity.CENTER);
+        }
+    }
     Context ar=language(a,"ar"),en=language(a,"en");
     toggle.setChecked(p.getBoolean("frequency",false));
     Runnable refresh=()->{
         String q=search.getText().toString().trim().toLowerCase(Locale.ROOT);
         results.removeAllViews();
+        quick.setVisibility(q.isEmpty()?View.VISIBLE:View.GONE);
+        if(!q.isEmpty())for(int id:new int[]{R.id.menuMediaBody,R.id.menuPrivacyBody,R.id.menuCompanyBody,R.id.menuStorageBody,R.id.menuDocumentsBody}){
+            View body=a.findViewById(id);if(body.getVisibility()==View.VISIBLE){
+                ViewGroup container=(ViewGroup)body.getParent();
+                container.getChildAt(container.indexOfChild(body)-1).performClick();
+            }
+        }
         ArrayList<Entry> entries=new ArrayList<>();Set<Class<?>> seen=new HashSet<>();
         for(Entry e:all){
             if(q.isEmpty()){

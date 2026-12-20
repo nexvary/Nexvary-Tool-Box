@@ -200,7 +200,7 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
     <string name="vault_saved">Encrypted file saved in the local vault.</string>
     <string name="vault_empty">Vault is empty.</string>
     <string name="local_backup">Local Backup</string>
-    <string name="backup_desc">Encrypted settings for this installation only. Uninstalling loses the key. Vault contents, sessions, recent files and credentials are excluded.</string>
+    <string name="backup_desc">Encrypted settings for this installation only. Uninstalling loses the key. Vault, sessions, history and credentials are excluded.</string>
     <string name="create_backup">CREATE LOCAL BACKUP</string>
     <string name="duplicate_documents">Duplicate Document Finder</string>
     <string name="select_folder">SELECT FOLDER</string>
@@ -278,7 +278,7 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
     <string name="no_matches">No matches found.</string>
     <string name="matches_found">Matches found: %1$d</string>
     <string name="audio_extractor">Extract Audio from Video</string>
-    <string name="audio_extractor_desc">Copies the existing audio track into an MPEG-4 container without re-encoding when the Android media stack supports the source track.</string>
+    <string name="audio_extractor_desc">Extract an AAC track into M4A without re-encoding.</string>
     <string name="select_video">SELECT VIDEO</string>
     <string name="audio_extract_note">Audio was remuxed, not transcoded.</string>
     <string name="metadata_editor">JPEG Metadata Editor</string>
@@ -336,7 +336,7 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
     <string name="end_second">End second</string>
     <string name="trim_audio">TRIM AUDIO</string>
     <string name="audio_trim_note">Trim is performed by remuxing the supported audio track without transcoding.</string>
-    <string name="audio_convert_desc">This build performs safe container remuxing for supported audio. Full codec conversion will be added only after real Android build verification.</string>
+    <string name="audio_convert_desc">Repackage AAC audio as M4A without re-encoding. Other codecs are unsupported.</string>
     <string name="remux_m4a">REMUX TO M4A</string>
     <string name="audio_convert_note">Remuxed without codec transcoding.</string>
     <string name="image_toolbox_hub">Image Toolbox</string>
@@ -513,4 +513,8 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
 <string name="show_frequent">Remember frequent tools</string>
 <string name="no_tools">No matching tools</string>
 <string name="frequent_tools">Frequent tools</string>
+<string name="switch_language">العربية</string>
+<string name="edition">Tool Box 13 · Internal</string>
+<string name="home_brand">NEXVARY 13</string>
+<string name="export_note">Choose a name and a writable folder. Uses a new copy only. The provider must support read-back and rename.</string>
 </resources>

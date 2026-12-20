@@ -1,6 +1,9 @@
 package com.nexvary.smartcleaner;
 import android.app.*;import android.os.*;import android.content.*;import android.widget.*;
 public class BaseActivity extends Activity{
+ @Override protected void attachBaseContext(android.content.Context base){
+    super.attachBaseContext(UiPolish.localized(base));
+ }
  private boolean lockGateShown=false;
  @Override protected void onCreate(Bundle b){super.onCreate(b);}
  @Override protected void onResume(){super.onResume();
