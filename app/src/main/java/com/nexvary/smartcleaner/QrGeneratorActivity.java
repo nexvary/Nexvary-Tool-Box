@@ -6,12 +6,12 @@ public class QrGeneratorActivity extends BaseActivity{
  @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_qr_generator);input=findViewById(R.id.qrGenerateText);image=findViewById(R.id.qrGeneratedImage);out=findViewById(R.id.qrGenerateStatus);input.addTextChangedListener(new android.text.TextWatcher(){
     public void beforeTextChanged(CharSequence s,int a,int b,int c){}
     public void onTextChanged(CharSequence s,int a,int b,int c){}
-    public void afterTextChanged(android.text.Editable text){bitmap=null;image.setImageDrawable(null);out.setText("");}
+    public void afterTextChanged(android.text.Editable text){bitmap=null;image.setImageBitmap(null);out.setText("");}
  });findViewById(R.id.generateQr).setOnClickListener(v->go());findViewById(R.id.saveQr).setOnClickListener(v->save());}
 
  void go(){
     String value=input.getText().toString();
-    bitmap=null;image.setImageDrawable(null);
+    bitmap=null;image.setImageBitmap(null);
     if(value.isEmpty()){out.setText("");return;}
     work(out,()->{
         int[] pixels=QrPixels.encode(value,900);
