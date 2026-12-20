@@ -1,16 +1,73 @@
 package com.nexvary.smartcleaner;
-import android.content.*;import android.graphics.*;import android.graphics.pdf.*;import android.net.*;import android.os.ParcelFileDescriptor;import java.io.*;
-public final class PdfTools{
- public static int pageCount(Context c,Uri u)throws Exception{try(ParcelFileDescriptor fd=c.getContentResolver().openFileDescriptor(u,"r");PdfRenderer r=new PdfRenderer(fd)){return r.getPageCount();}}
- public static File exportPage(Context c,Uri u,int pageIndex,File out)throws Exception{
-  try(ParcelFileDescriptor fd=c.getContentResolver().openFileDescriptor(u,"r");PdfRenderer r=new PdfRenderer(fd);PdfRenderer.Page p=r.openPage(pageIndex)){
-   Bitmap b=Bitmap.createBitmap(p.getWidth()*2,p.getHeight()*2,Bitmap.Config.ARGB_8888);b.eraseColor(Color.WHITE);p.render(b,null,null,PdfRenderer.Page.RENDER_MODE_FOR_PRINT);
-   PdfDocument d=new PdfDocument();PdfDocument.PageInfo pi=new PdfDocument.PageInfo.Builder(b.getWidth(),b.getHeight(),1).create();PdfDocument.Page np=d.startPage(pi);np.getCanvas().drawBitmap(b,0,0,null);d.finishPage(np);try(OutputStream os=new FileOutputStream(out)){d.writeTo(os);}d.close();b.recycle();
-  }return out;
+import android.content.Context;
+import android.net.Uri;
+import android.graphics.*;
+import java.io.*;
+import java.nio.file.Files;
+import com.tom_roush.pdfbox.io.MemoryUsageSetting;
+import com.tom_roush.pdfbox.pdmodel.*;
+import com.tom_roush.pdfbox.multipdf.PDFMergerUtility;
+import com.tom_roush.pdfbox.pdmodel.graphics.image.LosslessFactory;
+import com.tom_roush.pdfbox.pdmodel.common.PDRectangle;
+
+public final class PdfTools {
+ static MemoryUsageSetting memory(Context c){
+    return MemoryUsageSetting.setupMixed(16L<<20,512L<<20).setTempDir(c.getCacheDir());
  }
- public static File merge(Context c,Uri[] inputs,File out)throws Exception{
-  PdfDocument d=new PdfDocument();int no=1;
-  for(Uri u:inputs){try(ParcelFileDescriptor fd=c.getContentResolver().openFileDescriptor(u,"r");PdfRenderer r=new PdfRenderer(fd)){for(int i=0;i<r.getPageCount();i++){try(PdfRenderer.Page p=r.openPage(i)){Bitmap b=Bitmap.createBitmap(p.getWidth(),p.getHeight(),Bitmap.Config.ARGB_8888);b.eraseColor(Color.WHITE);p.render(b,null,null,PdfRenderer.Page.RENDER_MODE_FOR_PRINT);PdfDocument.PageInfo pi=new PdfDocument.PageInfo.Builder(b.getWidth(),b.getHeight(),no++).create();PdfDocument.Page np=d.startPage(pi);np.getCanvas().drawBitmap(b,0,0,null);d.finishPage(np);b.recycle();}}}}
-  try(OutputStream os=new FileOutputStream(out)){d.writeTo(os);}d.close();return out;
+ static PDDocument read(Context c,Uri u)throws IOException{
+    try(InputStream input=c.getContentResolver().openInputStream(u)){
+        PDDocument doc=PDDocument.load(input,memory(c));
+        if(doc.isEncrypted()){doc.close();throw new IOException("Protected PDF");}
+        return doc;
+    }
+ }
+ public static int pageCount(Context c,Uri u)throws Exception{
+    try(PDDocument d=read(c,u)){return d.getNumberOfPages();}
+ }
+ static File publish(Context c,PDDocument doc,File target)throws IOException{
+    File tmp=File.createTempFile("pdf-", ".part",target.getParentFile());
+    try{
+        doc.save(tmp);
+        try(PDDocument check=PDDocument.load(tmp,memory(c))){
+            if(check.getNumberOfPages()==0||check.getNumberOfPages()!=doc.getNumberOfPages())throw new IOException();
+        }
+        if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
+        Files.move(tmp.toPath(),target.toPath());return target;
+    }finally{tmp.delete();}
+ }
+ public static File exportPage(Context c,Uri u,int idx,File target)throws Exception{
+    try(PDDocument source=read(c,u);PDDocument doc=new PDDocument(memory(c))){
+        PDPage page=source.getPage(idx);
+        doc.importPage(page).setResources(page.getResources());
+        return publish(c,doc,target);
+    }
+ }
+ public static File merge(Context c,Uri[] inputs,File target)throws Exception{
+    PDFMergerUtility merger=new PDFMergerUtility();
+    try(PDDocument doc=new PDDocument(memory(c))){
+        for(Uri uri:inputs){
+            if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
+            try(PDDocument source=read(c,uri)){merger.appendDocument(doc,source);}
+        }
+        return publish(c,doc,target);
+    }
+ }
+ static File stamp(Context c,Uri u,String text,File target)throws IOException{
+    try(PDDocument doc=read(c,u)){
+        Bitmap mark=Bitmap.createBitmap(1200,220,Bitmap.Config.ARGB_8888);
+        Paint ink=new Paint(Paint.ANTI_ALIAS_FLAG);
+        ink.setTextSize(135);ink.setColor(0x99AD213C);
+        ink.setTextAlign(Paint.Align.CENTER);
+        ink.setTextSize(135*Math.min(1,1160/Math.max(1,ink.measureText(text))));
+        new Canvas(mark).drawText(text,600,145,ink);
+        var image=LosslessFactory.createFromImage(doc,mark);mark.recycle();
+        for(PDPage page:doc.getPages()){
+            PDRectangle box=page.getCropBox();float w=Math.min(box.getWidth()*.65f,box.getHeight()*3),h=w*220/1200;
+            try(PDPageContentStream stream=new PDPageContentStream(doc,page,PDPageContentStream.AppendMode.APPEND,true,true)){
+                stream.drawImage(image,box.getLowerLeftX()+(box.getWidth()-w)/2,box.getLowerLeftY()+(box.getHeight()-h)/2,w,h);
+            }
+        }
+        return publish(c,doc,target);
+    }
  }
 }

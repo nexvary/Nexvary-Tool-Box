@@ -3,5 +3,15 @@ import android.app.*;import android.os.*;import android.content.*;import android
 public class BatchResizeActivity extends BaseActivity{
  static final int PICK=12007;TextView status;EditText width;
  @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_batch_resize);status=findViewById(R.id.batchResizeStatus);width=findViewById(R.id.batchResizeWidth);findViewById(R.id.batchResizePick).setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("image/*");i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true);i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);});}
- @Override protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(r!=PICK||c!=RESULT_OK||d==null)return;ArrayList<Uri>us=new ArrayList<>();if(d.getClipData()!=null)for(int i=0;i<d.getClipData().getItemCount();i++)us.add(d.getClipData().getItemAt(i).getUri());else if(d.getData()!=null)us.add(d.getData());try{int tw=Math.max(64,Math.min(5000,Integer.parseInt(width.getText().toString())));File dir=new File(getExternalFilesDir(null),"Batch Resize");dir.mkdirs();int ok=0;for(Uri u:us){try{Bitmap b=MediaStore.Images.Media.getBitmap(getContentResolver(),u);int th=Math.max(1,(int)(b.getHeight()*(tw/(float)b.getWidth())));Bitmap o=Bitmap.createScaledBitmap(b,tw,th,true);File f=new File(dir,"resize_"+System.currentTimeMillis()+"_"+ok+".jpg");try(OutputStream os=new FileOutputStream(f)){o.compress(Bitmap.CompressFormat.JPEG,90,os);}ok++;}catch(Exception ignored){}}status.setText(getString(R.string.batch_resize_done,ok,dir.getAbsolutePath()));}catch(Exception e){status.setText(e.getMessage());}}
+ @Override protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(r!=PICK||c!=RESULT_OK||d==null)return;ArrayList<Uri>us=new ArrayList<>();if(d.getClipData()!=null)for(int i=0;i<d.getClipData().getItemCount();i++)us.add(d.getClipData().getItemAt(i).getUri());else if(d.getData()!=null)us.add(d.getData());String input=width.getText().toString();
+ work(status,()->{
+    int width=Integer.parseInt(input);if(width<0||width>5000)throw new IOException();
+    File dir=new File(getExternalFilesDir(null),width==0?"Batch Compressed":"Batch Resize");int ok=0;
+    for(Uri uri:us){
+        if(Thread.currentThread().isInterrupted())break;
+        try{ImageBatch.convert(this,uri,dir,width,Bitmap.CompressFormat.JPEG,width==0?80:90,"jpg");ok++;}catch(Exception ignored){}
+    }
+    return getString(R.string.file_count,ok,us.size())+"\n"+dir;
+ });
+ }
 }
