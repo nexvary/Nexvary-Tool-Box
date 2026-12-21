@@ -18,7 +18,7 @@ export ANDROID_USER_HOME="$RUNNER_TEMP/android"
 export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
 export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
 mkdir -p "$ANDROID_AVD_HOME"
-echo no | avdmanager create avd -n lab -k "$image" --force
+echo no | avdmanager create avd -d pixel_4 -n lab -k "$image" --force
 test -f "$ANDROID_AVD_HOME/lab.ini"
 emulator -list-avds | grep -Fx lab
 adb start-server
@@ -29,6 +29,10 @@ build || { sleep 10; build; }
 timeout 300 adb wait-for-device
 timeout 300 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
 adb shell 'input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0'
+adb shell wm size 720x1440
+adb shell wm density 320
+adb shell wm size
+sleep 3
 test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = "$api"
 adb install -r app/build/outputs/apk/internal/debug/*.apk
 adb install -r app/build/outputs/apk/androidTest/internal/debug/*.apk
@@ -44,6 +48,8 @@ adb exec-out run-as "$pkg" cat files/operations.tsv
 if [[ $api =~ ^(29|31|35|36)$ ]];then
   adb exec-out run-as "$pkg" cat files/inventory157.tsv
   adb exec-out run-as "$pkg" cat files/controls157.tsv
+  adb shell am instrument -w -r -e class "$base.AcceptanceTest#settingsFileRoundTrip" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/repeat"
+  grep -Fq "OK (1 test)" "$RUNNER_TEMP/repeat"
   adb shell am instrument -w -r -e class "$base.GuardTest,$base.MatrixTest#deleteConfirmation,$base.ExtendedTest,$base.RotationTest,$base.ScreenTest#imageDestination,$base.ScreenTest#screens" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/guards"
   grep -Fq 'OK (13 tests)' "$RUNNER_TEMP/guards"
   adb shell settings put system font_scale 2.0

@@ -66,7 +66,24 @@ public class MatrixTest {
         });
         test.waitForIdleSync();
         assertArrayEquals(data,java.nio.file.Files.readAllBytes(sample.toPath()));
-        test.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);test.waitForIdleSync();
+        UiAutomation ui=test.getUiAutomation();
+        android.accessibilityservice.AccessibilityServiceInfo info=ui.getServiceInfo();
+        info.flags|=android.accessibilityservice.AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;
+        ui.setServiceInfo(info);
+        boolean cancelled=false;
+        for(int attempt=0;attempt<60&&!cancelled;attempt++){
+            android.os.SystemClock.sleep(250);
+            android.view.accessibility.AccessibilityNodeInfo window=ui.getRootInActiveWindow();
+            if(window==null||!ctx.getPackageName().contentEquals(window.getPackageName()))continue;
+            if(window.findAccessibilityNodeInfosByText(sample.getName()).isEmpty())continue;
+            for(android.view.accessibility.AccessibilityNodeInfo button:window.findAccessibilityNodeInfosByViewId("android:id/button2")){
+                cancelled=button.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
+                break;
+            }
+        }
+        assertTrue("Cancel on the synthetic confirmation dialog",cancelled);
+        test.waitForIdleSync();
+        new JourneyTest().waitFor("dialog dismissed",a::hasWindowFocus);
         assertFalse(a.isFinishing());assertArrayEquals(data,java.nio.file.Files.readAllBytes(sample.toPath()));
     }finally{test.runOnMainSync(a::finish);sample.delete();}
  }

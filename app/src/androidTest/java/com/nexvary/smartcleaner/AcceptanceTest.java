@@ -81,7 +81,7 @@ public class AcceptanceTest {
     for(String lang:new String[]{"ar","en"}){
         lab.language(lang);
         LocalBackupActivity a=lab.open(LocalBackupActivity.class,null);
-        File f=new File(c.getCacheDir(),"prefs-"+lang+".nvb");
+        File f=new File(c.getCacheDir(),"prefs-"+lang+"-"+java.util.UUID.randomUUID()+".nvb");
         boolean old=a.prefs.getBoolean("frequency",false);
         boolean exists=a.prefs.contains("frequency");
         try{
@@ -94,6 +94,7 @@ public class AcceptanceTest {
             lab.test.runOnMainSync(()->a.apply(map));
             lab.waitFor("restored",()->a.prefs.getBoolean("frequency",false));
         }finally{
+            f.delete();
             if(exists)a.prefs.edit().putBoolean("frequency",old).commit();else a.prefs.edit().remove("frequency").commit();
             lab.close(a);
         }
