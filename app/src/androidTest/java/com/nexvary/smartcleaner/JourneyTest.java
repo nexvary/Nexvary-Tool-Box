@@ -58,7 +58,10 @@ public class JourneyTest {
         try{test.runOnMainSync(trigger);A a=type.cast(test.waitForMonitorWithTimeout(m,30000));assertNotNull(type.getName(),a);test.waitForIdleSync();return a;}
         finally{test.removeMonitor(m);}
     }
-    void close(Activity a){test.runOnMainSync(a::onBackPressed);test.waitForIdleSync();}
+    void close(Activity a){
+        test.runOnMainSync(a::onBackPressed);test.waitForIdleSync();
+        if(a.isFinishing())waitFor("activity destroyed before reuse: "+a.getLocalClassName(),a::isDestroyed);
+    }
     @Test public void filePdfBack()throws Exception{
         Uri pdf=sample("example.pdf","application/pdf","1.pdf");
         for(String lang:new String[]{"ar","en"}){

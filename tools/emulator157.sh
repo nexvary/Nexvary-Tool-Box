@@ -18,7 +18,7 @@ export ANDROID_USER_HOME="$RUNNER_TEMP/android"
 export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
 export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
 mkdir -p "$ANDROID_AVD_HOME"
-echo no | avdmanager create avd -d pixel_4 -n lab -k "$image" --force
+echo no | avdmanager create avd -n lab -k "$image" --force
 test -f "$ANDROID_AVD_HOME/lab.ini"
 emulator -list-avds | grep -Fx lab
 adb start-server
@@ -29,6 +29,7 @@ build || { sleep 10; build; }
 timeout 300 adb wait-for-device
 timeout 300 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
 adb shell 'input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0'
+adb shell settings put system screen_off_timeout 2147483647
 adb shell wm size 720x1440
 adb shell wm density 320
 adb shell wm size
@@ -38,26 +39,37 @@ adb install -r app/build/outputs/apk/internal/debug/*.apk
 adb install -r app/build/outputs/apk/androidTest/internal/debug/*.apk
 pkg=com.nexvary.smartcleaner.internal
 base=com.nexvary.smartcleaner
-classes="$base.DeviceTest,$base.Integrity157Test"
-if [[ $api =~ ^(29|31|35|36)$ ]];then
-  classes+=",$base.Large157Test,$base.AcceptanceTest,$base.Control157Test,$base.JourneyTest,$base.MatrixTest#measure,$base.ScreenTest#routes,$base.Inventory157Test,$base.StorageGrantTest"
-fi
-adb shell am instrument -w -r -e class "$classes" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/test-log"
-grep -Fq 'OK (' "$RUNNER_TEMP/test-log"
+failures=0
+# Exercise each independent group even if an earlier one failed. The job fails on
+# any assertion, crash, timeout, skipped test or missing result.
+exercise() {
+  local key=$1 count=$2 classes=$3 result="$RUNNER_TEMP/$1"
+  echo "Group $key API $api"
+  adb shell input keyevent KEYCODE_WAKEUP
+  adb shell wm dismiss-keyguard
+  if ! timeout 270 adb shell am instrument -w -r -e class "$classes" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$result" ||
+      ! grep -Eq "^OK \($count tests?\)" "$result" ||
+      [[ $(grep -c '^INSTRUMENTATION_STATUS_CODE: 0' "$result") -ne $count ]]; then
+    echo "::error::Failed $key on API $api"
+    failures=$((failures+1))
+    adb shell dumpsys window | grep mCurrentFocus || echo 'No window focus'
+    adb shell am force-stop "$pkg"
+  fi
+}
+exercise engines 15 "$base.DeviceTest,$base.Integrity157Test"
 adb exec-out run-as "$pkg" cat files/operations.tsv
 if [[ $api =~ ^(29|31|35|36)$ ]];then
+  exercise rotation 1 "$base.RotationTest"
+  exercise journeys 14 "$base.AcceptanceTest,$base.Control157Test,$base.JourneyTest"
+  exercise inventory 8 "$base.Large157Test,$base.MatrixTest#measure,$base.ScreenTest#routes,$base.Inventory157Test,$base.StorageGrantTest"
   adb exec-out run-as "$pkg" cat files/inventory157.tsv
   adb exec-out run-as "$pkg" cat files/controls157.tsv
-  adb shell am instrument -w -r -e class "$base.AcceptanceTest#settingsFileRoundTrip" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/repeat"
-  grep -Fq "OK (1 test)" "$RUNNER_TEMP/repeat"
-  adb shell am instrument -w -r -e class "$base.Dynamic157Test,$base.Outputs157Test" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/outputs"
-  grep -Fq "OK (8 tests)" "$RUNNER_TEMP/outputs"
-  adb shell am instrument -w -r -e class "$base.GuardTest,$base.MatrixTest#deleteConfirmation,$base.ExtendedTest,$base.RotationTest,$base.ScreenTest#imageDestination,$base.ScreenTest#screens" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/guards"
-  grep -Fq 'OK (13 tests)' "$RUNNER_TEMP/guards"
+  exercise repeat 1 "$base.AcceptanceTest#settingsFileRoundTrip"
+  exercise outputs 9 "$base.Dynamic157Test,$base.Outputs157Test,$base.Menu157Test"
+  exercise guards 12 "$base.GuardTest,$base.MatrixTest#deleteConfirmation,$base.ExtendedTest,$base.ScreenTest#imageDestination,$base.ScreenTest#screens"
   adb shell settings put system font_scale 2.0
   sleep 4
-  adb shell am instrument -w -r -e class "$base.ZoomTest" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/zoom"
-  grep -Fq 'INSTRUMENTATION_STATUS_CODE: 0' "$RUNNER_TEMP/zoom"
+  exercise zoom 1 "$base.ZoomTest"
   adb shell settings put system font_scale 1.0
   adb shell am force-stop "$pkg"
   adb shell am start -W -n "$pkg/$base.LockActivity"
@@ -67,3 +79,4 @@ if [[ $api =~ ^(29|31|35|36)$ ]];then
   adb shell dumpsys meminfo "$pkg" | grep TOTAL
   adb shell dumpsys gfxinfo "$pkg" | grep -Ei 'frames rendered|janky frames'
 fi
+exit "$failures"
