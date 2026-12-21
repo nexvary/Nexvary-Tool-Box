@@ -32,7 +32,7 @@ public class AppFileShredderActivity extends BaseActivity{
                     for(long left=actual.st_size;left>0;){
                         random.nextBytes(buf);int n=(int)Math.min(left,buf.length);out.write(buf,0,n);left-=n;
                         int percent=(int)(100*(actual.st_size-left)/actual.st_size);
-                        if(last!=percent){last=percent;runOnUiThread(()->status.setText(percent+"%"));}
+                        if(last!=percent){last=percent;runOnUiThread(()->status.setText(getString(R.string.percent157,percent)));}
                     }
                     fd.sync();
                 }finally{if(fd.valid())android.system.Os.close(fd);}

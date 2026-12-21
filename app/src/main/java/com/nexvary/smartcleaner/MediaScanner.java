@@ -147,7 +147,7 @@ public class MediaScanner {
         if (item.modified > 0 && nowSeconds - item.modified >= OLD_SECONDS) result.oldMedia.add(item);
     }
 
-    private void findExactDuplicates(ScanResult result) {
+    void findExactDuplicates(ScanResult result) {
         Map<Long, List<MediaItem>> sameSize = new HashMap<>();
         for (MediaItem item : result.all) {
             if (item.size <= 0 || !(item.mime.startsWith("image/") || item.mime.startsWith("video/"))) continue;
@@ -173,7 +173,10 @@ public class MediaScanner {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
             byte[] buffer = new byte[64 * 1024];
             int read;
-            while ((read = in.read(buffer)) != -1) digest.update(buffer, 0, read);
+            while ((read = in.read(buffer)) != -1) {
+                if(Thread.currentThread().isInterrupted())return null;
+                digest.update(buffer,0,read);
+            }
             StringBuilder out = new StringBuilder();
             for (byte b : digest.digest()) out.append(String.format(Locale.US, "%02x", b));
             return out.toString();

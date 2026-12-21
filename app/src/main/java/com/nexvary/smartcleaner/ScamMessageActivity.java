@@ -8,6 +8,6 @@ public class ScamMessageActivity extends BaseActivity{
  @Override protected void onAuthorized(){Intent i=getIntent();setIntent(new Intent());if(Intent.ACTION_SEND.equals(i.getAction())){String t=i.getStringExtra(Intent.EXTRA_TEXT);if(t!=null){input.setText(t);analyze();}}refresh();}
  void analyze(){String t=input.getText().toString();if(TextUtils.isEmpty(t)){result.setText(R.string.enter_message);return;}ScamTextAnalyzer.Result r=ScamTextAnalyzer.analyze(t);
  String level=r.score>=60?getString(R.string.high_risk):(r.score>=30?getString(R.string.review_risk):getString(R.string.low_risk));
- result.setText(level+"\n"+getString(R.string.risk_score,r.score)+"\n\n• "+TextUtils.join("\n• ",r.reasons));ScamHistoryStore.add(this,"MESSAGE",r.score,t.length()>80?t.substring(0,80):t);refresh();}
+ result.setText(getString(R.string.findings157,level,getString(R.string.risk_score,r.score),TextUtils.join("\n• ",r.reasons)));ScamHistoryStore.add(this,"MESSAGE",r.score,t.length()>80?t.substring(0,80):t);refresh();}
  void refresh(){String h=ScamHistoryStore.get(this);history.setText(h.isEmpty()?getString(R.string.no_scam_history):h);}
 }

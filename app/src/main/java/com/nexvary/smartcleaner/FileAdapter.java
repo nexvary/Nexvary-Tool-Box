@@ -29,8 +29,12 @@ public class FileAdapter extends BaseAdapter {
         h.check.setChecked(item.selected);
         h.check.setOnCheckedChangeListener((buttonView, isChecked) -> item.selected = isChecked);
         boolean excluded = ExclusionStore.isExcluded(convertView.getContext(), item);
-        h.name.setText((excluded ? "🔒 " : "") + item.name);
-        h.meta.setText(FormatUtils.bytes(item.size) + " • " + FormatUtils.date(item.modified) + (item.relativePath.isEmpty() ? "" : " • " + item.relativePath));
+        Context ctx=convertView.getContext();
+        h.check.setEnabled(!excluded);
+        h.check.setContentDescription(item.name);
+        h.name.setText(excluded?ctx.getString(R.string.protected157,item.name):item.name);
+        String summary=ctx.getString(R.string.pair157,FormatUtils.bytes(item.size),FormatUtils.date(item.modified));
+        h.meta.setText(item.relativePath.isEmpty()?summary:ctx.getString(R.string.pair157,summary,android.text.BidiFormatter.getInstance().unicodeWrap(item.relativePath)));
         h.open.setOnClickListener(v -> UniversalFileRouter.open((android.app.Activity) v.getContext(), item.uri));
         convertView.setOnClickListener(v -> { if (!ExclusionStore.isExcluded(v.getContext(), item)) item.selected = !item.selected; notifyDataSetChanged(); });
         return convertView;

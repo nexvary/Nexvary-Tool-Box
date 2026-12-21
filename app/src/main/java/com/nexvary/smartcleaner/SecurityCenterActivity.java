@@ -83,7 +83,7 @@ public class SecurityCenterActivity extends BaseActivity {
         card.setLayoutParams(lp);
 
         TextView title = new TextView(this);
-        title.setText(r.appName + "  •  " + getString(levelRes(r.level())) + "  " + r.score + "/100");
+        title.setText(getString(R.string.vendor157,r.appName,getString(levelRes(r.level())),r.score));
         title.setTextColor(getColor(levelColor(r.level())));
         title.setTextSize(15);
         title.setTypeface(null,android.graphics.Typeface.BOLD);
@@ -91,8 +91,7 @@ public class SecurityCenterActivity extends BaseActivity {
 
         TextView meta = new TextView(this);
         String source = r.systemApp ? getString(R.string.system_app) : (r.sideloaded ? getString(R.string.sideloaded_app) : getString(R.string.store_installed_app));
-        meta.setText(r.packageName + "\n" + getString(R.string.install_source) + ": " + r.installer +
-                "\n" + source + " • " + FormatUtils.bytes(r.apkSize));
+        meta.setText(getString(R.string.lines157,r.packageName,getString(R.string.pair157,getString(R.string.install_source),r.installer),source,FormatUtils.bytes(r.apkSize)));
         meta.setTextColor(getColor(R.color.muted));
         meta.setTextSize(12);
         meta.setPadding(0, dp(5), 0, 0);

@@ -14,9 +14,10 @@ final class AudioMux {
     if(external==null)throw new IOException();
     File dir=new File(external,"Audio Toolbox");
     Files.createDirectories(dir.toPath());
-    File tmp=File.createTempFile("mux-", ".part",c.getCacheDir());
     MediaExtractor ex=new MediaExtractor();
+    File tmp=null;
     try{
+        tmp=File.createTempFile("mux-", ".part",c.getCacheDir());
         ex.setDataSource(c,uri,null);int index=-1;
         for(int i=0;i<ex.getTrackCount();i++)
             if(MediaFormat.MIMETYPE_AUDIO_AAC.equals(ex.getTrackFormat(i).getString(MediaFormat.KEY_MIME))){index=i;break;}
@@ -53,6 +54,6 @@ final class AudioMux {
             Files.move(stage.toPath(),file.toPath());
             return file;
         }finally{stage.delete();}
-    }finally{ex.release();tmp.delete();}
+    }finally{ex.release();if(tmp!=null)tmp.delete();}
  }
 }

@@ -193,7 +193,7 @@
     <string name="export_page">تصدير الصفحة</string>
     <string name="merge_pdfs">دمج ملفات PDF</string>
     <string name="pdf_pages">عدد صفحات PDF: %1$d</string>
-    <string name="pdf_raster_note">يتم تقسيم ودمج PDF محليًا عبر عرض الصفحات وإنشاء PDF جديد. العناصر التفاعلية داخل PDF لا يتم الاحتفاظ بها.</string>
+    <string name="pdf_raster_note">يُحفظ النص القابل للبحث عند الدمج. لا تدعم الأداة تعديل الملفات الموقعة أو المحمية أو التعرّف الضوئي على النصوص.</string>
     <string name="encrypted_vault">خزنة الملفات المشفرة</string>
     <string name="vault_privacy">يتم تشفير ملفات الخزنة محليًا باستخدام AES-GCM ومفتاح Android Keystore ولا يتم رفعها.</string>
     <string name="import_to_vault">إضافة ملف إلى الخزنة</string>
@@ -467,7 +467,7 @@
 %3$s</string>
     <string name="no_matching_after_scan">لم يتم العثور على ملفات مطابقة في الفحص المكتمل.</string>
     <string name="could_not_delete_file">تعذر حذف الملف</string>
-    <string name="delete_done">تم</string>
+
     <string name="scan_access_problem">اكتمل الفحص لكن الوصول كان محدودًا بواسطة أندرويد أو مزود الملفات.
 %1$s
 %2$s</string>

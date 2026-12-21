@@ -44,7 +44,7 @@ public class MediaVaultActivity extends BaseActivity{
             try{
                 String[] meta=VaultCrypto.reader().load(f,null);
                 runOnUiThread(()->{
-                    t.setText(meta[0]+" · "+f.getName().substring(0,Math.min(6,f.getName().length())));
+                    t.setText(getString(R.string.pair157,meta[0],f.getName().substring(0,Math.min(6,f.getName().length()))));
                     t.setOnClickListener(v->new AlertDialog.Builder(this).setTitle(meta[0]).setPositiveButton(R.string.export_copy,(a,b)->export(f,meta)).setNeutralButton(R.string.preview_image,(a,b)->show(f)).setNegativeButton(android.R.string.cancel,null).show());
                 });
             }catch(Exception e){runOnUiThread(()->t.setText(R.string.open_failed));}
@@ -63,11 +63,12 @@ public class MediaVaultActivity extends BaseActivity{
 
  }
 
+ @Override protected void onStop(){preview.setImageDrawable(null);super.onStop();}
  void show(File f){work(status,()->{
     if(f.length()>32L*1024*1024)throw new IOException();
     ByteArrayOutputStream stream=new ByteArrayOutputStream();VaultCrypto.decrypt(f,stream);
     Bitmap bm=ImageDecoder.decodeBitmap(ImageDecoder.createSource(java.nio.ByteBuffer.wrap(stream.toByteArray())),
         (decoder,info,source)->decoder.setTargetSampleSize(Math.max(1,(Math.max(info.getSize().getWidth(),info.getSize().getHeight())+1535)/1536)));
-    runOnUiThread(()->preview.setImageBitmap(bm));return getString(R.string.media_decrypted_preview);
+    runOnUiThread(()->{if(SessionGuard.unlocked&&!isDestroyed()&&hasWindowFocus())preview.setImageBitmap(bm);else bm.recycle();});return getString(R.string.media_decrypted_preview);
  });}
 }

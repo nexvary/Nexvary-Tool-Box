@@ -29,6 +29,7 @@ public class LockActivity extends Activity{
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_lock);
         UiPolish.decorate(this);
         bindViews();
@@ -96,7 +97,7 @@ public class LockActivity extends Activity{
 
     private void showRecoveryCode(String code) {
         TextView text = new TextView(this);
-        text.setText(getString(R.string.recovery_code_message) + "\n\n" + code);
+        text.setText(getString(R.string.two_lines,getString(R.string.recovery_code_message),code));
         text.setTextSize(20);
         text.setTextColor(getColor(R.color.white));
         text.setPadding(40, 32, 40, 32);

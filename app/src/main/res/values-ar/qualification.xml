@@ -7,4 +7,17 @@
     <string name="link_report">%1$s\nالمخاطر %2$d/100\nالمضيف %3$s\n%4$s</string>
     <string name="custom_domain">أضفته إلى قائمتك</string>
     <string name="delete_prompt">عدد الملفات %1$d · %2$s\n\n%3$s</string>
+    <string name="pair157">%1$s · %2$s</string>
+    <string name="two_lines">%1$s\n%2$s</string>
+    <string name="image_dimensions">%1$d × %2$d</string>
+    <string name="used_format">%1$s · %2$s (%3$d%%)</string>
+    <string name="free_space_label">%1$s · %2$s متاحة</string>
+    <string name="lines157">%1$s\n%2$s\n%3$s\n%4$s</string>
+    <string name="findings157">%1$s\n%2$s\n• %3$s</string>
+    <string name="scenario157">%1$s\nإشارة الخطر · %2$s\nالإجراء · %3$s</string>
+    <string name="pub157">%1$s\nبصمة المفتاح العام\n%2$s</string>
+    <string name="percent157">%1$d%%</string>
+    <string name="unused157">غير مستخدم · %1$s · %2$s</string>
+    <string name="protected157">محمي · %1$s</string>
+    <string name="vendor157">%1$s · %2$s · %3$d/100</string>
 </resources>

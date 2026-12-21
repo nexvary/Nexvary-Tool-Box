@@ -108,7 +108,7 @@ public class DuplicateDocumentFinderActivity extends BaseActivity {
             runOnUiThread(() -> out.setText(text));
         } catch (Exception error) {
             runOnUiThread(() -> out.setText(
-                    getString(R.string.open_failed) + ": " + error.getMessage()));
+                    getString(R.string.open_failed)));
         }
     }
 

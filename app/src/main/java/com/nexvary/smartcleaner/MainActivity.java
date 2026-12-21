@@ -61,8 +61,8 @@ public class MainActivity extends BaseActivity {
         long used = Math.max(0, total - free);
         int percent = total == 0 ? 0 : (int) ((used * 100L) / total);
         storageProgress.setProgress(percent);
-        usedText.setText(getString(R.string.used) + ": " + FormatUtils.bytes(used) + " (" + percent + "%)");
-        freeText.setText(getString(R.string.free) + ": " + FormatUtils.bytes(free));
+        usedText.setText(getString(R.string.used_format,getString(R.string.used),FormatUtils.bytes(used),percent));
+        freeText.setText(getString(R.string.pair157,getString(R.string.free),FormatUtils.bytes(free)));
     }
 
     private boolean granted(String permission) {
@@ -264,7 +264,7 @@ public class MainActivity extends BaseActivity {
         title.setTypeface(null,android.graphics.Typeface.BOLD);
 
         TextView count = new TextView(this);
-        count.setText(items.size() + " • " + FormatUtils.bytes(totalSize(items)));
+        count.setText(getString(R.string.pair157,Integer.toString(items.size()),FormatUtils.bytes(totalSize(items))));
         count.setTextColor(items.isEmpty()
                 ? getColor(R.color.muted)
                 : getColor(R.color.electric_cyan));

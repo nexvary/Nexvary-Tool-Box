@@ -37,6 +37,7 @@ final class VaultExport {
             if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
             Uri children=DocumentsContract.buildChildDocumentsUriUsingTree(tree,DocumentsContract.getTreeDocumentId(tree));
             String safe=VaultFormat.safe(name);
+            if(safe.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>230)throw new IOException();
             try(android.database.Cursor cursor=cr.query(children,new String[]{DocumentsContract.Document.COLUMN_DISPLAY_NAME},null,null,null)){
                 if(cursor==null)throw new IOException();
                 while(cursor.moveToNext())if(safe.equalsIgnoreCase(cursor.getString(0))){

@@ -44,7 +44,7 @@ public class FileVaultActivity extends BaseActivity{
             try{
                 String[] meta=VaultCrypto.reader().load(f,null);
                 runOnUiThread(()->{
-                    t.setText(meta[0]+" · "+f.getName().substring(0,Math.min(6,f.getName().length())));
+                    t.setText(getString(R.string.pair157,meta[0],f.getName().substring(0,Math.min(6,f.getName().length()))));
                     t.setOnClickListener(v->export(f,meta));
                 });
             }catch(Exception e){runOnUiThread(()->t.setText(R.string.open_failed));}

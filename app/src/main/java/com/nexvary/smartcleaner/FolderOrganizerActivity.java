@@ -62,7 +62,7 @@ public class FolderOrganizerActivity extends BaseActivity {
             runOnUiThread(() -> out.setText(result.toString().trim()));
         } catch (Exception error) {
             runOnUiThread(() -> out.setText(
-                    getString(R.string.open_failed) + ": " + error.getMessage()));
+                    getString(R.string.open_failed)));
         }
     }
 

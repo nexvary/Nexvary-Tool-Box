@@ -49,7 +49,7 @@ public class DetailsActivity extends BaseActivity {
         if (items.isEmpty()) infoText.setText(R.string.no_items);
         else {
             long total = 0; for (MediaItem i : items) total += i.size;
-            infoText.setText(items.size() + " files • " + FormatUtils.bytes(total) + "\n" + getString(R.string.safe_delete));
+            infoText.setText(getString(R.string.delete_prompt,items.size(),FormatUtils.bytes(total),getString(R.string.safe_delete)));
         }
     }
 

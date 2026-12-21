@@ -16,17 +16,38 @@ final class ImageBatch {
         if((long)tw*th>12000000||Math.max(tw,th)>16000)throw new IllegalArgumentException();
         decoder.setTargetSize(tw,th);
     });
-    dir.mkdirs();File tmp=File.createTempFile("image-",".part",dir);
+    dir.mkdirs();
     try{
         if(format==Bitmap.CompressFormat.JPEG&&b.hasAlpha()){
             Bitmap flat=Bitmap.createBitmap(b.getWidth(),b.getHeight(),Bitmap.Config.ARGB_8888);
             Canvas canvas=new Canvas(flat);canvas.drawColor(Color.WHITE);canvas.drawBitmap(b,0,0,null);b.recycle();b=flat;
         }
+        File target=new File(dir,UUID.randomUUID()+"."+extension);
+        publish(b,format,quality,target);
+        return target;
+    }finally{b.recycle();}
+ }
+
+ static Bitmap editor(Context ctx,Uri uri)throws IOException{
+    return ImageDecoder.decodeBitmap(ImageDecoder.createSource(ctx.getContentResolver(),uri),(decoder,info,src)->{
+        decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
+        decoder.setMutableRequired(true);
+        int w=info.getSize().getWidth(),h=info.getSize().getHeight();
+        double limit=Math.min(6000000d,Runtime.getRuntime().maxMemory()/32d);
+        double scale=Math.min(1,Math.min(8192d/Math.max(w,h),Math.sqrt(limit/w/h)));
+        if(scale<1)decoder.setTargetSize(Math.max(1,(int)(w*scale)),Math.max(1,(int)(h*scale)));
+    });
+ }
+
+ static void publish(Bitmap b,Bitmap.CompressFormat format,int quality,File target)throws IOException{
+    File tmp=File.createTempFile("image-",".part",target.getParentFile());
+    try{
         try(OutputStream out=new FileOutputStream(tmp)){if(!b.compress(format,quality,out))throw new IOException();}
         BitmapFactory.Options check=new BitmapFactory.Options();check.inJustDecodeBounds=true;
         BitmapFactory.decodeFile(tmp.getPath(),check);
         if(check.outWidth!=b.getWidth()||check.outHeight!=b.getHeight())throw new IOException();
-        File target=new File(dir,UUID.randomUUID()+"."+extension);Files.move(tmp.toPath(),target.toPath());return target;
-    }finally{tmp.delete();b.recycle();}
+        if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
+        Files.move(tmp.toPath(),target.toPath());
+    }finally{tmp.delete();}
  }
 }

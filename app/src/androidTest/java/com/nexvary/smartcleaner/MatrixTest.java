@@ -19,7 +19,7 @@ public class MatrixTest {
     try(PrintWriter out=new PrintWriter(evidence)){
         out.println("lang,widthDp,orientation,font,theme,scope,measuredWidthPx,measuredHeightPx,direction");
         for(String lang:new String[]{"ar","en"})for(int w:new int[]{320,360,412,600})
-        for(boolean landscape:new boolean[]{false,true})for(float scale:new float[]{1,1.3f,2})
+        for(boolean landscape:new boolean[]{false,true})for(float scale:new float[]{1,1.25f,1.3f,1.5f,1.75f,2})
         for(boolean dark:new boolean[]{false,true}){
             Configuration cfg=new Configuration(ctx.getResources().getConfiguration());
             cfg.fontScale=scale;cfg.setLocale(new Locale(lang));

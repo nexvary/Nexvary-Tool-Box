@@ -87,4 +87,79 @@ public class StorageTest {
     var cues=SrtParser.parse("1\r\n00:01:02,300 --> 00:01:03,240\r\n<i>سلام</i>\r\n\r\nbad");
     assertEquals(1,cues.size());assertEquals(62300,cues.get(0).start);assertEquals(63240,cues.get(0).end);assertEquals("سلام",cues.get(0).text);
  }
+
+ @Test public void rejectIncompleteDirectoryAndAliases()throws Exception{
+    byte[] data=zip("nested/بحث.pdf");
+    for(int cut:new int[]{1,10,22,39}){
+        File dest=new File(dir.getRoot(),"target");
+        assertThrows(IOException.class,()->ArchiveIO.unpack(new ByteArrayInputStream(Arrays.copyOf(data,data.length-cut)),dest));
+        assertFalse(dest.exists());
+    }
+    for(String name:new String[]{"nested/../ok","./file","dir//file","C:/untitled","x/".repeat(35)+"deep"}){
+        assertThrows(IOException.class,()->ArchiveIO.unpack(new ByteArrayInputStream(zip(name)),new File(dir.getRoot(),"unsafe")));
+    }
+    assertEquals(0,dir.getRoot().list().length);
+ }
+ @Test public void interruptedExtractionAndExistingTarget()throws Exception{
+    File original=dir.newFolder("out");
+    File marker=new File(original,"ok");
+    Files.write(marker.toPath(),new byte[]{7});
+    byte[] data=zip("أ/empty","b");
+    assertThrows(IOException.class,()->ArchiveIO.unpack(new ByteArrayInputStream(data),original));
+    Thread.currentThread().interrupt();
+    try{
+        assertThrows(InterruptedIOException.class,()->ArchiveIO.unpack(new ByteArrayInputStream(data),new File(dir.getRoot(),"cancel")));
+    }finally{Thread.interrupted();}
+    assertArrayEquals(new byte[]{7},Files.readAllBytes(marker.toPath()));
+    assertEquals(1,dir.getRoot().list().length);
+ }
+ @Test public void symlinkCleanupNeverTraversesTarget()throws Exception{
+    File outside=dir.newFolder("keep");
+    File stage=dir.newFolder("stage");
+    Files.createSymbolicLink(new File(stage,"child").toPath(),outside.toPath());
+    ArchiveIO.discard(stage);
+    assertTrue(outside.exists());assertFalse(stage.exists());
+ }
+ @Test public void wrongKeyTruncationAndEmptyFile()throws Exception{
+    for(int len:new int[]{0,65535,65536,65537,4*1024*1024}){
+        byte[] data=new byte[len];new Random(len).nextBytes(data);
+        File f=save("مُستَند 🌍",data);byte[] before=Files.readAllBytes(f.toPath());
+        VaultFormat wrong=new VaultFormat(KeyGenerator.getInstance("AES").generateKey());
+        assertThrows(Exception.class,()->wrong.load(f,OutputStream.nullOutputStream()));
+        File cut=dir.newFile("cut"+len);
+        Files.write(cut.toPath(),Arrays.copyOf(before,before.length-1));
+        assertThrows(Exception.class,()->store.load(cut,OutputStream.nullOutputStream()));
+        ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+        assertEquals("مُستَند 🌍",store.load(f,bytes)[0]);
+        assertArrayEquals(data,bytes.toByteArray());assertArrayEquals(before,Files.readAllBytes(f.toPath()));
+    }
+ }
+ @Test public void legacyEncryptedZipReadOnly()throws Exception{
+    byte[] z=zip("ملف/عربي.pdf","a/file","b/file");
+    Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.ENCRYPT_MODE,key);
+    File f=dir.newFile("987.nvy");
+    try(DataOutputStream out=new DataOutputStream(new FileOutputStream(f))){
+        out.writeInt(12);out.write(c.getIV());out.write(c.doFinal(z));
+    }
+    byte[] before=Files.readAllBytes(f.toPath());
+    ByteArrayOutputStream decoded=new ByteArrayOutputStream();
+    assertEquals("legacy-987",store.load(f,decoded)[0]);assertArrayEquals(z,decoded.toByteArray());
+    File dest=new File(dir.getRoot(),"restored");
+    assertEquals(3,ArchiveIO.unpack(new ByteArrayInputStream(decoded.toByteArray()),dest));
+    assertArrayEquals(new byte[]{1},Files.readAllBytes(new File(dest,"ملف/عربي.pdf").toPath()));
+    assertArrayEquals(before,Files.readAllBytes(f.toPath()));
+ }
+ @Test public void lowSpaceAndBrokenDestinationNeverCommit()throws Exception{
+    File f=save("a",new byte[70000]);byte[] raw=Files.readAllBytes(f.toPath());
+    OutputStream out=new OutputStream(){public void write(int b)throws IOException{throw new IOException("simulated ENOSPC");}};
+    assertThrows(IOException.class,()->store.load(f,out));
+    assertArrayEquals(raw,Files.readAllBytes(f.toPath()));
+ }
+ @Test public void passwordsRespectBoundsAndRequestedClasses(){
+    for(int i=0;i<50;i++){
+        assertTrue(PasswordGenerator.generate(1,false).matches("[a-zA-Z0-9]{12}"));
+        String password=PasswordGenerator.generate(100,true);
+        assertEquals(64,password.length());assertTrue(password.matches(".*[^a-zA-Z0-9].*"));
+    }
+ }
 }

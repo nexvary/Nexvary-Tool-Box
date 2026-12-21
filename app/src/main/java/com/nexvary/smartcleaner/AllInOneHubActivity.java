@@ -99,7 +99,7 @@ public class AllInOneHubActivity extends BaseActivity {
     }
     private TextView card(Tool t,boolean result,boolean pair){
         TextView b=new TextView(this);b.setTag(t.id);b.setFocusable(true);
-        b.setText(t.label(ar)+(result?"   ·   "+labels[t.tab]:""));
+        b.setText(result?getString(R.string.pair157,t.label(ar),labels[t.tab]):t.label(ar));
         b.setTypeface(ar?getResources().getFont(R.font.amiri_bold):Typeface.DEFAULT_BOLD);
         b.setTextSize(ar?20:16);b.setTextColor(getColor(R.color.white));
         b.setBackgroundResource(R.drawable.bg_button);b.setGravity(pair?Gravity.CENTER:Gravity.START|Gravity.CENTER_VERTICAL);
@@ -110,7 +110,7 @@ public class AllInOneHubActivity extends BaseActivity {
         if(t.id.equals("main")&&!result){
             StatFs fs=new StatFs(Environment.getDataDirectory().getPath());
             String free=android.text.format.Formatter.formatShortFileSize(this,fs.getAvailableBytes());
-            b.setText(t.label(ar)+"   ·   "+free+tr(" متاحة"," free"));
+            b.setText(getString(R.string.free_space_label,t.label(ar),free));
             b.setBackgroundResource(R.drawable.nav_active);
         }
         return b;

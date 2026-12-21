@@ -43,12 +43,12 @@ public final class SimilarImageFinder {
     }
 
     private static Long aHash(ContentResolver resolver, MediaItem item) {
-        try (InputStream in = resolver.openInputStream(item.uri)) {
-            if (in == null) return null;
-            Bitmap original = BitmapFactory.decodeStream(in);
-            if (original == null) return null;
-            Bitmap b = Bitmap.createScaledBitmap(original, 8, 8, true);
-            if (b != original) original.recycle();
+        try {
+            Bitmap b=android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(resolver,item.uri),
+                (decoder,info,source)->{
+                    decoder.setAllocator(android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE);
+                    decoder.setTargetSize(8,8);
+                });
             int[] gray = new int[64]; long sum=0;
             for (int y=0;y<8;y++) for (int x=0;x<8;x++) {
                 int c=b.getPixel(x,y); int g=(int)(0.299*((c>>16)&255)+0.587*((c>>8)&255)+0.114*(c&255));
@@ -57,7 +57,7 @@ public final class SimilarImageFinder {
             b.recycle(); int avg=(int)(sum/64L); long h=0L;
             for (int i=0;i<64;i++) if (gray[i]>=avg) h |= (1L<<i);
             return h;
-        } catch (Throwable t) { return null; }
+        } catch (Exception t) { return null; }
     }
     private static final class Entry { final MediaItem item; final long hash; Entry(MediaItem i,long h){item=i;hash=h;} }
 }

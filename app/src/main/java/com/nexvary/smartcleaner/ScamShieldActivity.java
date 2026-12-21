@@ -106,7 +106,7 @@ public class ScamShieldActivity extends BaseActivity {
 
     private void addAppRow(String label,String pkg,int score,List<String> reasons){
         TextView t=new TextView(this);
-        t.setText(label+"\n"+pkg+"\nRisk "+score+" • "+join(reasons));
+        t.setText(getString(R.string.lines157,label,pkg,getString(R.string.risk_score,score),join(reasons)));
         t.setTextColor(getColor(R.color.white));
         t.setTextSize(14);
         t.setPadding(18,16,18,16);

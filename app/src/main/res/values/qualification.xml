@@ -15,4 +15,17 @@
     <string name="company_mail" translatable="false">info@nexvary.com</string>
     <string name="chevron157" translatable="false">›</string>
     <string name="url_example157" translatable="false">https://...</string>
+    <string name="pair157">%1$s · %2$s</string>
+    <string name="two_lines">%1$s\n%2$s</string>
+    <string name="image_dimensions">%1$d × %2$d</string>
+    <string name="used_format">%1$s · %2$s (%3$d%%)</string>
+    <string name="free_space_label">%1$s · %2$s free</string>
+    <string name="lines157">%1$s\n%2$s\n%3$s\n%4$s</string>
+    <string name="findings157">%1$s\n%2$s\n• %3$s</string>
+    <string name="scenario157">%1$s\nWarning sign · %2$s\nAction · %3$s</string>
+    <string name="pub157">%1$s\nPublic key fingerprint\n%2$s</string>
+    <string name="percent157">%1$d%%</string>
+    <string name="unused157">Unused · %1$s · %2$s</string>
+    <string name="protected157">Protected · %1$s</string>
+    <string name="vendor157">%1$s · %2$s · %3$d/100</string>
 </resources>
