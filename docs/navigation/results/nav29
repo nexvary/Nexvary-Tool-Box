@@ -1,0 +1,96 @@
+29
+    versionCode=155 minSdk=29 targetSdk=35
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+    versionCode=156 minSdk=29 targetSdk=35
+ScreenTest#upgrade155
+
+com.nexvary.smartcleaner.ScreenTest:
+Error in upgrade155(com.nexvary.smartcleaner.ScreenTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at org.junit.Assert.assertFalse(Assert.java:75)
+	at com.nexvary.smartcleaner.ScreenTest.upgrade155(ScreenTest.java:38)
+
+
+Time: 0.222
+There was 1 failure:
+1) upgrade155(com.nexvary.smartcleaner.ScreenTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at org.junit.Assert.assertFalse(Assert.java:75)
+	at com.nexvary.smartcleaner.ScreenTest.upgrade155(ScreenTest.java:38)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+ScreenTest#screens
+
+com.nexvary.smartcleaner.ScreenTest:.
+
+Time: 90.348
+
+OK (1 test)
+
+
+ScreenTest#routes
+
+com.nexvary.smartcleaner.ScreenTest:.
+
+Time: 76.876
+
+OK (1 test)
+
+
+ScreenTest#imageDestination
+
+com.nexvary.smartcleaner.ScreenTest:.
+
+Time: 9.882
+
+OK (1 test)
+
+
+DeviceTest
+
+com.nexvary.smartcleaner.DeviceTest:........
+
+Time: 9.775
+
+OK (8 tests)
+
+
+ExtendedTest
+
+com.nexvary.smartcleaner.ExtendedTest:
+Error in appSettings(com.nexvary.smartcleaner.ExtendedTest):
+java.lang.AssertionError: Expected clean synthetic profile
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.nexvary.smartcleaner.ExtendedTest.appSettings(ExtendedTest.java:51)
+...
+
+Time: 55.659
+There was 1 failure:
+1) appSettings(com.nexvary.smartcleaner.ExtendedTest)
+java.lang.AssertionError: Expected clean synthetic profile
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.nexvary.smartcleaner.ExtendedTest.appSettings(ExtendedTest.java:51)
+
+FAILURES!!!
+Tests run: 4,  Failures: 1
+
+
+GuardTest
+
+com.nexvary.smartcleaner.GuardTest:....
+
+Time: 24.084
+
+OK (4 tests)

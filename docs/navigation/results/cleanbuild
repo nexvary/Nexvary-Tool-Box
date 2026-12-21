@@ -1,0 +1,9 @@
+8bd038d78c1322e20877bff8a77bc87ec3f05664
+986bf306c4d1c9df36ca54cee310a1000ae91867
+VALIDATION OK: 108 XML files, 135 Java files
+Privacy checks OK: no INTERNET, no MANAGE_EXTERNAL_STORAGE
+71 routes, missing and duplicate controls verified
+UI ACTION GATE: PASS — 140 Buttons + 5 explicit clickable rows have action evidence
+BUILD SUCCESSFUL in 52s
+0 errors, 320 warnings
+e2d9caa116b940d35d035c3116b0d0e5eef239825ed936aed5cfb29908eadb03  app/build/outputs/apk/internal/debug/app-internal-debug.apk

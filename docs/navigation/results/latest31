@@ -1,0 +1,30 @@
+31
+    versionCode=156 minSdk=29 targetSdk=35
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+    versionCode=156 minSdk=29 targetSdk=35
+ScreenTest#upgrade155
+
+com.nexvary.smartcleaner.ScreenTest:.
+
+Time: 0.736
+
+OK (1 test)
+
+
+
+com.nexvary.smartcleaner.ZoomTest:.
+
+Time: 18.094
+
+OK (1 test)
+
+
+
+com.nexvary.smartcleaner.ScreenTest:.
+
+Time: 22.612
+
+OK (1 test)

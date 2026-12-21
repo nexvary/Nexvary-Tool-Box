@@ -1,0 +1,82 @@
+31
+    versionCode=155 minSdk=29 targetSdk=35
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+    versionCode=156 minSdk=29 targetSdk=35
+ScreenTest#upgrade155
+
+com.nexvary.smartcleaner.ScreenTest:.
+
+Time: 1.418
+
+OK (1 test)
+
+
+DeviceTest
+
+com.nexvary.smartcleaner.DeviceTest:........
+
+Time: 44.01
+
+OK (8 tests)
+
+
+ScreenTest#imageDestination
+
+com.nexvary.smartcleaner.ScreenTest:.
+
+Time: 24.571
+
+OK (1 test)
+
+
+MatrixTest
+
+com.nexvary.smartcleaner.MatrixTest:
+Error in deleteConfirmation(com.nexvary.smartcleaner.MatrixTest):
+java.lang.SecurityException: Injecting to another application requires INJECT_EVENTS permission
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.hardware.input.IInputManager$Stub$Proxy.injectInputEvent(IInputManager.java:1339)
+	at android.hardware.input.InputManager.injectInputEvent(InputManager.java:1091)
+	at android.app.Instrumentation.sendKeySync(Instrumentation.java:1091)
+	at android.app.Instrumentation.sendKeyDownUpSync(Instrumentation.java:1101)
+	at com.nexvary.smartcleaner.MatrixTest.deleteConfirmation(MatrixTest.java:69)
+	... 31 trimmed
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.input.InputManagerService.injectInputEventInternal(InputManagerService.java:877)
+	at com.android.server.input.InputManagerService.injectInputEvent(InputManagerService.java:829)
+	at android.hardware.input.IInputManager$Stub.onTransact(IInputManager.java:573)
+	at android.os.Binder.execTransactInternal(Binder.java:1179)
+	at android.os.Binder.execTransact(Binder.java:1143)
+
+.
+
+Time: 118.256
+There was 1 failure:
+1) deleteConfirmation(com.nexvary.smartcleaner.MatrixTest)
+java.lang.SecurityException: Injecting to another application requires INJECT_EVENTS permission
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:2426)
+	at android.os.Parcel.createException(Parcel.java:2410)
+	at android.os.Parcel.readException(Parcel.java:2393)
+	at android.os.Parcel.readException(Parcel.java:2335)
+	at android.hardware.input.IInputManager$Stub$Proxy.injectInputEvent(IInputManager.java:1339)
+	at android.hardware.input.InputManager.injectInputEvent(InputManager.java:1091)
+	at android.app.Instrumentation.sendKeySync(Instrumentation.java:1091)
+	at android.app.Instrumentation.sendKeyDownUpSync(Instrumentation.java:1101)
+	at com.nexvary.smartcleaner.MatrixTest.deleteConfirmation(MatrixTest.java:69)
+	... 31 trimmed
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.input.InputManagerService.injectInputEventInternal(InputManagerService.java:877)
+	at com.android.server.input.InputManagerService.injectInputEvent(InputManagerService.java:829)
+	at android.hardware.input.IInputManager$Stub.onTransact(IInputManager.java:573)
+	at android.os.Binder.execTransactInternal(Binder.java:1179)
+	at android.os.Binder.execTransact(Binder.java:1143)
+
+
+FAILURES!!!
+Tests run: 2,  Failures: 1

@@ -1,0 +1,15 @@
+package:com.nexvary.smartcleaner.internal.test
+package:com.nexvary.smartcleaner
+package:com.nexvary.smartcleaner.test
+package:com.nexvary.smartcleaner.internal
+1
+    versionCode=156 minSdk=29 targetSdk=35
+Starting: Intent { act=android.intent.action.MAIN cmp=com.nexvary.smartcleaner.internal/com.nexvary.smartcleaner.LockActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.nexvary.smartcleaner.internal/com.nexvary.smartcleaner.LockActivity
+TotalTime: 4806
+WaitTime: 4831
+Complete
+        TOTAL    44316    29212     9068        0    25290    19921     5368
+               TOTAL:    44316      TOTAL SWAP (KB):        0

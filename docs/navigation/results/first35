@@ -1,0 +1,16 @@
+35
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+    versionCode=156 minSdk=29 targetSdk=35
+DeviceTest
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+ScreenTest#imageDestination
+
+com.nexvary.smartcleaner.ScreenTest:.
+
+Time: 34.197
+
+OK (1 test)

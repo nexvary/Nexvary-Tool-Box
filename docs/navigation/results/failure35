@@ -1,0 +1,3 @@
+12-21 06:28:54.071   582  2198 E ActivityManager: ANR in com.nexvary.smartcleaner.internal
+12-21 06:28:54.071   582  2198 E ActivityManager: Reason: Process ProcessRecord{914f0a6 2020:com.nexvary.smartcleaner.internal/u0a148} failed to complete startup
+12-21 06:28:54.289   582  2198 I ActivityManager: Killing 2020:com.nexvary.smartcleaner.internal/u0a148 (adj 0): bg anr
