@@ -1,0 +1,10 @@
+﻿commit,Job,Result,url
+65ec008b16bab886085d219d950f77918a61bc5c,release-gate,success,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50897578618/job/157109480502
+65ec008b16bab886085d219d950f77918a61bc5c,compatibility (34),success,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50897578618/job/157109480932
+65ec008b16bab886085d219d950f77918a61bc5c,compatibility (31),failure,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50897578618/job/157109480941
+65ec008b16bab886085d219d950f77918a61bc5c,compatibility (33),success,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50897578618/job/157109480978
+65ec008b16bab886085d219d950f77918a61bc5c,compatibility (35),failure,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50897578618/job/157109480990
+65ec008b16bab886085d219d950f77918a61bc5c,compatibility (29),failure,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50897578618/job/157109481028
+65ec008b16bab886085d219d950f77918a61bc5c,compatibility (30),success,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50897578618/job/157109481056
+65ec008b16bab886085d219d950f77918a61bc5c,compatibility (36),failure,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50897578618/job/157109481236
+65ec008b16bab886085d219d950f77918a61bc5c,compatibility (32),success,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50897578618/job/157109481267

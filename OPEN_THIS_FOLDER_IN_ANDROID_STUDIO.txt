@@ -1,0 +1,11 @@
+NEXVARY TOOL BOX v12.4.0
+
+OPEN THIS EXACT EXTRACTED FOLDER IN ANDROID STUDIO.
+
+This folder must directly contain:
+- settings.gradle
+- build.gradle
+- gradle.properties
+- app/
+
+The project targets Android 15 / API 35.

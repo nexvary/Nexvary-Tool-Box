@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="10dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/dual_pane_manager" android:textColor="@color/electric_cyan" android:textStyle="bold" android:textSize="24sp"/>
+<TextView android:id="@+id/dualStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/success" android:layout_marginTop="5dp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+<Button android:id="@+id/pickLeftFolder" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/left_folder" android:background="@drawable/bg_chip" android:textColor="@color/white"/>
+<Space android:layout_width="6dp" android:layout_height="1dp"/>
+<Button android:id="@+id/pickRightFolder" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/right_folder" android:background="@drawable/bg_chip" android:textColor="@color/white"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:layout_marginTop="8dp">
+<ScrollView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"><LinearLayout android:id="@+id/leftPane" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/></ScrollView>
+<Space android:layout_width="6dp" android:layout_height="1dp"/>
+<ScrollView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"><LinearLayout android:id="@+id/rightPane" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/></ScrollView>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<Button android:id="@+id/copyLeftToRight" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/copy_right" android:background="@drawable/bg_button"/>
+<Space android:layout_width="6dp" android:layout_height="1dp"/>
+<Button android:id="@+id/copyRightToLeft" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/copy_left" android:background="@drawable/bg_button"/>
+</LinearLayout>
+</LinearLayout>

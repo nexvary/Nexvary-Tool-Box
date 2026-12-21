@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/zip_manager" android:textColor="@color/electric_cyan" android:textSize="24sp" android:textStyle="bold"/>
+ <Button android:id="@+id/extractZip" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/extract_safely" android:background="@drawable/bg_button" android:layout_marginTop="10dp"/>
+ <TextView android:id="@+id/zipStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/success" android:layout_marginTop="8dp"/>
+ <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp"><TextView android:id="@+id/zipContents" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:background="@drawable/bg_panel" android:padding="12dp" android:textIsSelectable="true"/></ScrollView>
+</LinearLayout>

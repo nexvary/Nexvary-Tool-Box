@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/qr_generator" android:textColor="@color/electric_cyan" android:textSize="26sp" android:textStyle="bold"/>
+<EditText android:importantForAutofill="no" android:inputType="textMultiLine" android:id="@+id/qrGenerateText" android:layout_width="match_parent" android:layout_height="100dp" android:hint="@string/qr_text_hint" android:textColor="@color/white" android:textColorHint="@color/muted" android:gravity="top" android:background="@drawable/bg_panel" android:padding="12dp" android:layout_marginTop="10dp"/>
+<Button android:id="@+id/generateQr" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/generate_qr" android:background="@drawable/bg_button" android:layout_marginTop="8dp"/>
+<ImageView android:id="@+id/qrGeneratedImage" android:layout_width="match_parent" android:layout_height="320dp" android:scaleType="fitCenter" android:contentDescription="@string/qr_preview" android:layout_marginTop="10dp"/>
+<Button android:id="@+id/saveQr" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/save_qr" android:background="@drawable/bg_chip" android:textColor="@color/white"/>
+<TextView android:id="@+id/qrGenerateStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/success" android:layout_marginTop="8dp"/>
+</LinearLayout></ScrollView>

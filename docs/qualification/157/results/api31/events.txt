@@ -1,0 +1,19 @@
+12-21 13:36:04.568   560   843 I am_anr  : [0,758,com.android.bluetooth,818462277,executing service com.android.bluetooth/.btservice.AdapterService]
+12-21 13:36:15.781   560   843 I am_anr  : [0,774,com.android.systemui,818462221,executing service com.android.systemui/.ImageWallpaper]
+12-21 13:37:46.801   560  1469 I am_anr  : [0,1269,com.android.inputmethod.latin,818462277,executing service com.android.inputmethod.latin/.LatinIME
+12-21 13:37:52.920   560  1469 I am_anr  : [0,1005,com.android.phone,952647245,executing service com.android.phone/.TelephonyDebugService]
+12-21 13:38:40.619   560  1810 I am_anr  : [0,1673,com.android.phone,952647245,executing service com.android.phone/.TelephonyDebugService]
+12-21 13:39:16.117   560  2014 I am_anr  : [0,1874,com.android.phone,952647245,executing service com.android.phone/.TelephonyDebugService]
+12-21 13:39:50.686   560  2241 I am_anr  : [0,2117,com.android.phone,952647245,executing service com.android.phone/.TelephonyDebugService]
+12-21 13:40:21.460   560  2421 I am_anr  : [0,2283,com.android.phone,952647245,executing service com.android.phone/.TelephonyDebugService]
+12-21 13:40:52.425   560  2668 I am_anr  : [0,2475,com.android.phone,952647245,executing service com.android.phone/.TelephonyDebugService]
+12-21 13:41:25.694   560  2897 I am_anr  : [0,2769,com.android.phone,952647245,executing service com.android.phone/.TelephonyDebugService]
+12-21 13:41:50.828   560  3021 I am_anr  : [0,2913,com.android.phone,952647245,executing service com.android.phone/.TelephonyDebugService]
+12-21 13:42:15.927   560  3140 I am_anr  : [0,3024,com.android.phone,952647245,executing service com.android.phone/.TelephonyDebugService]
+12-21 13:46:16.075   560   634 I am_crash: [2801,0,com.android.messaging,684211781,java.lang.NullPointerException,Attempt to invoke interface method
+12-21 13:47:41.848   560   601 I am_process_start_timeout: [0,3461,10076,com.android.messaging]
+12-21 13:47:43.981   560  3454 I am_anr  : [0,3427,com.android.imsserviceentitlement,814267973,Broadcast of Intent { act=android.telephony.action.CA
+12-21 13:47:50.194   560  3454 I am_anr  : [0,3146,com.android.phone,952647245,Broadcast of Intent { act=android.telephony.action.CARRIER_CONFIG_CHA
+12-21 13:48:55.679   560  3659 I am_anr  : [0,3565,com.android.phone,952647245,executing service com.android.phone/.TelephonyDebugService]
+12-21 13:49:28.851   560  3720 I am_anr  : [0,3669,com.android.phone,952647245,executing service com.android.phone/com.android.services.telephony.si
+12-21 13:49:55.147   560  3811 I am_anr  : [0,3725,com.android.phone,952647245,executing service com.android.phone/com.android.services.telephony.si

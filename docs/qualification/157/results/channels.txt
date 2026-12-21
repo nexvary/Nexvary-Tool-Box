@@ -1,0 +1,6 @@
+Performing Streamed Install
+Success
+package:com.nexvary.smartcleaner.internal.test
+package:com.nexvary.smartcleaner
+package:com.nexvary.smartcleaner.internal
+  mCurrentFocus=Window{7f8dd71 u0 com.android.launcher3/com.android.launcher3.Launcher}

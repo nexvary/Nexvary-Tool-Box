@@ -1,0 +1,22 @@
+<resources>
+    <color name="bg">#F2F6FA</color>
+    <color name="panel">#FFFFFF</color>
+    <color name="panel2">#E6F0F8</color>
+    <color name="panel3">#D6E7F5</color>
+    <color name="silver">#344D65</color>
+    <color name="silver_dim">#BCCFDE</color>
+    <color name="gold">#80541B</color>
+    <color name="gold_bright">#815000</color>
+    <color name="electric_blue">#165C99</color>
+    <color name="electric_cyan">#006475</color>
+
+
+
+    <color name="electric_green">#006753</color>
+
+    <color name="white">#142C41</color>
+    <color name="muted">#456174</color>
+    <color name="success">#00664D</color>
+    <color name="warning">#834F00</color>
+    <color name="danger">#AF2440</color>
+</resources>

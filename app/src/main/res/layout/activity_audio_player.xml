@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:padding="24dp">
+ <TextView android:id="@+id/audioStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/electric_cyan" android:textSize="20sp" android:textStyle="bold" android:gravity="center"/>
+ <Button android:id="@+id/audioPlay" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/play_pause" android:background="@drawable/bg_button" android:layout_marginTop="20dp"/>
+ <Button android:id="@+id/audioStop" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/stop_reset" android:background="@drawable/bg_chip" android:textColor="@color/white" android:layout_marginTop="10dp"/>
+</LinearLayout>

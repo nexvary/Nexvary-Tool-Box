@@ -1,0 +1,31 @@
+﻿case,scope,status,evidence
+REG,"71 unique actions, five owners, missing and duplicate negative tests",PASS,tools/check_ui_actions.py
+TAB,"5 tabs × 2 locales, return from search, back to Files",PASS,final29
+ROUTE,71 × 2 languages × card/search. Intent interception only,PASS,final29
+EDITOR,Open ImagePro via Edit,PASS,final29
+MATRIX,"96 measurements of five tab labels, direction and search",PASS,matrix.csv
+JOURNEY,"PDF back, photo copy, SRT loading + AAC, merge and vault, missing file + APK. URIs injected",PASS,final29
+SESSION,"Settings apply, timeout, QR and long text",PASS,final29
+GUARD,"Delete confirm, back, exit, link and message lock",PASS,final29
+UPDATE,"Persisted favorite, preferences and encrypted payload",PASS,seed31 + nav31
+API29,"Core device tests, 8",PASS,final29
+API31,"Core device tests, 8",PASS,nav31
+API35-first,"Clean boot, process failed during startup",FAIL,failure35 + first35
+API35-compile,"Precompiled tests, audio temporary file creation failed",FAIL,retry35 + fuse35
+API35-retry,DeviceTest after storage service restart,PASS,retest35
+API31-focus,System UI held focus during simulated back key,FAIL,nav31 + focus31
+API31-retry,Deletion cancellation after restoring focus,PASS,retry31
+ZOOM,200% font comparison on API 31,PASS,screens/zoom*.png
+VAULT,Capture after asynchronous vault metadata loading,PASS,vaultshots
+EXTRA,"Settings roundtrip + rejection, book samples, APK signals, scan handoff",PASS,additional31 or extra29
+ROTATE,Physical orientation change requested by test while searching,PASS,rotation
+SAF,"Real picker rotation, provider denial and revoked persisted grant",NOT_VERIFIED,missing-file simulation only
+A11Y,"TalkBack, hardware keyboard, system gestures",NOT_VERIFIED,manual QA required
+FINAL29,"Final header revision, upgrade from 155 after seed",PASS,latest29
+FINAL31,"Final header revision, 200% title on one line",PASS,latest31
+FINAL-ROUTES,Recheck localized requests on final build,PASS,latest29
+FINAL-SCREENS,Final bilingual screen run,PASS,latest29
+FINAL-ROTATION,Final search rotation,PASS,latest29
+FINAL-MATRIX,Final layout and cancel before delete,PASS,latest29
+FINAL-DEVICE,Final core suite,PASS,latest29
+PHONE,Physical device,NOT_VERIFIED,no personal device used

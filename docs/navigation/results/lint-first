@@ -1,0 +1,4 @@
+PdfToolsActivity.java:6: Error: Must be one of: View.VISIBLE, View.INVISIBLE, View.GONE [WrongConstant]
+PdfToolsActivity.java:6: Error: Must be one of: View.VISIBLE, View.INVISIBLE, View.GONE [WrongConstant]
+PdfToolsActivity.java:8: Error: Must be one of: View.VISIBLE, View.INVISIBLE, View.GONE [WrongConstant]
+activity_all_in_one_hub.xml:11: Error: No orientation specified, and the default is horizontal. This is a common source of bugs when children are added dynamically. [Orientation]

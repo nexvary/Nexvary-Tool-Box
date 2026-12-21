@@ -1,0 +1,77 @@
+29
+    versionCode=156 minSdk=29 targetSdk=35
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+    versionCode=156 minSdk=29 targetSdk=35
+MatrixTest
+
+com.nexvary.smartcleaner.MatrixTest:..
+
+Time: 37.994
+
+OK (2 tests)
+
+
+JourneyTest
+
+com.nexvary.smartcleaner.JourneyTest:.....
+
+Time: 102.384
+
+OK (5 tests)
+
+
+ExtendedTest
+
+com.nexvary.smartcleaner.ExtendedTest:....
+
+Time: 58.286
+
+OK (4 tests)
+
+
+GuardTest
+
+com.nexvary.smartcleaner.GuardTest:.....
+
+Time: 29.781
+
+OK (5 tests)
+
+
+ScreenTest#screens
+
+com.nexvary.smartcleaner.ScreenTest:.
+
+Time: 97.586
+
+OK (1 test)
+
+
+DeviceTest
+
+com.nexvary.smartcleaner.DeviceTest:........
+
+Time: 13.378
+
+OK (8 tests)
+
+
+ScreenTest#routes
+
+com.nexvary.smartcleaner.ScreenTest:.
+
+Time: 70.411
+
+OK (1 test)
+
+
+ScreenTest#imageDestination
+
+com.nexvary.smartcleaner.ScreenTest:.
+
+Time: 19.274
+
+OK (1 test)

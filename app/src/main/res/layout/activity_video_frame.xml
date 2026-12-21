@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="18dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/video_frame_extractor" android:textColor="@color/electric_cyan" android:textSize="26sp" android:textStyle="bold"/>
+<EditText android:importantForAutofill="no" android:id="@+id/frameSecond" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/second_number" android:inputType="numberDecimal" android:textColor="@color/white" android:textColorHint="@color/muted" android:background="@drawable/bg_chip" android:padding="12dp" android:layout_marginTop="12dp"/>
+<Button android:id="@+id/extractFrame" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/extract_frame" android:background="@drawable/bg_button" android:layout_marginTop="8dp"/>
+<TextView android:id="@+id/frameStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:background="@drawable/bg_panel" android:padding="14dp" android:layout_marginTop="12dp"/>
+</LinearLayout>

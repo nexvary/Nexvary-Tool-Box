@@ -1,0 +1,66 @@
+package com.nexvary.smartcleaner;
+import android.app.*;
+import android.content.*;
+import android.net.Uri;
+import android.provider.DocumentsContract;
+import android.widget.*;
+import java.io.*;
+import java.security.*;
+import java.util.UUID;
+
+/** Never open an existing user document for writing. Stage and verify the new sibling before renaming. */
+final class VaultExport {
+ static void publish(Context ctx,File src,Uri tree,String name)throws Exception{
+    File tmp=File.createTempFile("nv-",".part",ctx.getCacheDir());
+    try{
+        MessageDigest md=MessageDigest.getInstance("SHA-256");
+        String[] meta;
+        try(OutputStream out=new DigestOutputStream(new FileOutputStream(tmp),md)){
+            meta=VaultCrypto.reader().load(src,out);
+        }
+        publishFile(ctx,tmp,tree,name,meta[1],md.digest());
+    }finally{tmp.delete();}
+ }
+ static void publishFile(Context ctx,File tmp,Uri tree,String name,String mime,byte[] expected)throws Exception{
+        ContentResolver cr=ctx.getContentResolver();
+        Uri parent=DocumentsContract.buildDocumentUriUsingTree(tree,DocumentsContract.getTreeDocumentId(tree));
+        MessageDigest md=MessageDigest.getInstance("SHA-256");
+        Uri stage=DocumentsContract.createDocument(cr,parent,mime,"nv-"+UUID.randomUUID()+".part");
+        if(stage==null)throw new IOException();
+        try{
+            try(InputStream in=new FileInputStream(tmp);OutputStream out=cr.openOutputStream(stage)){
+                if(ArchiveIO.copy(in,out,tmp.length())!=tmp.length())throw new IOException();
+            }
+            try(InputStream in=new DigestInputStream(cr.openInputStream(stage),md)){
+                if(ArchiveIO.copy(in,null,tmp.length())!=tmp.length()||!MessageDigest.isEqual(md.digest(),expected))throw new IOException();
+            }
+            if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
+            Uri children=DocumentsContract.buildChildDocumentsUriUsingTree(tree,DocumentsContract.getTreeDocumentId(tree));
+            String safe=VaultFormat.safe(name);
+            if(safe.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>230)throw new IOException();
+            try(android.database.Cursor cursor=cr.query(children,new String[]{DocumentsContract.Document.COLUMN_DISPLAY_NAME},null,null,null)){
+                if(cursor==null)throw new IOException();
+                while(cursor.moveToNext())if(safe.equalsIgnoreCase(cursor.getString(0))){
+                    safe=UUID.randomUUID().toString().substring(0,8)+"-"+safe;break;
+                }
+            }
+            if(DocumentsContract.renameDocument(cr,stage,safe)==null)throw new IOException();
+        }catch(Exception e){
+            try{DocumentsContract.deleteDocument(cr,stage);}catch(Exception ignored){}
+            throw e;
+        }
+ }
+
+ static void copy(Context ctx,Uri src,Uri tree,String name)throws Exception{
+    ContentResolver cr=ctx.getContentResolver();
+    File tmp=File.createTempFile("nv-",".part",ctx.getCacheDir());
+    try{
+        MessageDigest md=MessageDigest.getInstance("SHA-256");
+        try(InputStream in=cr.openInputStream(src);OutputStream out=new DigestOutputStream(new FileOutputStream(tmp),md)){
+            ArchiveIO.copy(in,out,Long.MAX_VALUE);
+        }
+        String mime=cr.getType(src);
+        publishFile(ctx,tmp,tree,name,mime==null?"application/octet-stream":mime,md.digest());
+    }finally{tmp.delete();}
+ }
+}

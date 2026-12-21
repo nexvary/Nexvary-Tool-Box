@@ -1,0 +1,146 @@
+3a202ed6f5ceaf1c8466c229c80d4952dafe3f1c
+VALIDATION OK: 106 XML files, 136 Java files
+Privacy checks OK: no INTERNET, no MANAGE_EXTERNAL_STORAGE
+71 routes, missing and duplicate controls verified
+UI ACTION GATE: PASS — 140 Buttons + 5 explicit clickable rows have action evidence
+TOOLS matrix not recorded yet
+ACTION matrix not recorded yet
+Static contracts verified. Device coverage reported separately.
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :app:clean UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preInternalDebugBuild UP-TO-DATE
+> Task :app:mergeInternalDebugNativeDebugMetadata NO-SOURCE
+> Task :app:javaPreCompileInternalDebug
+> Task :app:generateInternalDebugResValues
+> Task :app:checkInternalDebugAarMetadata
+> Task :app:mapInternalDebugSourceSetPaths
+> Task :app:generateInternalDebugResources
+> Task :app:mergeInternalDebugResources
+> Task :app:packageInternalDebugResources
+> Task :app:createInternalDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksInternalDebug
+> Task :app:processInternalDebugMainManifest
+> Task :app:parseInternalDebugLocalResources
+> Task :app:processInternalDebugManifest
+> Task :app:mergeInternalDebugShaders
+> Task :app:compileInternalDebugShaders NO-SOURCE
+> Task :app:processInternalDebugManifestForPackage
+> Task :app:generateInternalDebugAssets UP-TO-DATE
+> Task :app:mergeInternalDebugAssets
+> Task :app:compressInternalDebugAssets
+> Task :app:checkInternalDebugDuplicateClasses
+> Task :app:desugarInternalDebugFileDependencies
+> Task :app:processInternalDebugResources
+> Task :app:mergeExtDexInternalDebug
+
+> Task :app:compileInternalDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderInternalDebug
+> Task :app:mergeInternalDebugGlobalSynthetics
+> Task :app:processInternalDebugJavaRes NO-SOURCE
+> Task :app:mergeLibDexInternalDebug
+> Task :app:mergeProjectDexInternalDebug
+> Task :app:mergeInternalDebugJniLibFolders
+> Task :app:mergeInternalDebugNativeLibs NO-SOURCE
+> Task :app:stripInternalDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningInternalDebug
+> Task :app:writeInternalDebugAppMetadata
+> Task :app:writeInternalDebugSigningConfigVersions
+> Task :app:bundleInternalDebugClassesToRuntimeJar
+> Task :app:bundleInternalDebugClassesToCompileJar
+> Task :app:preInternalDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileInternalDebugUnitTest
+> Task :app:compileInternalDebugUnitTestJavaWithJavac
+> Task :app:processInternalDebugUnitTestJavaRes NO-SOURCE
+> Task :app:mergeInternalDebugJavaResource
+> Task :app:testInternalDebugUnitTest
+> Task :app:preInternalDebugAndroidTestBuild SKIPPED
+> Task :app:generateInternalDebugAndroidTestResValues
+> Task :app:generateInternalDebugAndroidTestLintModel
+> Task :app:extractProguardFiles
+> Task :app:generateInternalDebugLintReportModel
+> Task :app:generateInternalDebugUnitTestLintModel
+> Task :app:packageInternalDebug
+> Task :app:createInternalDebugApkListingFileRedirect
+> Task :app:assembleInternalDebug
+> Task :app:javaPreCompileInternalDebugAndroidTest
+> Task :app:checkInternalDebugAndroidTestAarMetadata
+> Task :app:mapInternalDebugAndroidTestSourceSetPaths
+> Task :app:generateInternalDebugAndroidTestResources
+> Task :app:mergeInternalDebugAndroidTestResources
+> Task :app:processInternalDebugAndroidTestManifest
+> Task :app:processInternalDebugAndroidTestResources
+
+> Task :app:compileInternalDebugAndroidTestJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:mergeInternalDebugAndroidTestShaders
+> Task :app:compileInternalDebugAndroidTestShaders NO-SOURCE
+> Task :app:generateInternalDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeInternalDebugAndroidTestAssets
+> Task :app:compressInternalDebugAndroidTestAssets
+> Task :app:checkInternalDebugAndroidTestDuplicateClasses
+> Task :app:desugarInternalDebugAndroidTestFileDependencies
+> Task :app:mergeExtDexInternalDebugAndroidTest
+> Task :app:dexBuilderInternalDebugAndroidTest
+> Task :app:mergeInternalDebugAndroidTestGlobalSynthetics
+> Task :app:processInternalDebugAndroidTestJavaRes NO-SOURCE
+> Task :app:mergeInternalDebugAndroidTestJavaResource
+> Task :app:mergeLibDexInternalDebugAndroidTest
+> Task :app:mergeProjectDexInternalDebugAndroidTest
+> Task :app:mergeInternalDebugAndroidTestJniLibFolders
+> Task :app:mergeInternalDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripInternalDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningInternalDebugAndroidTest
+> Task :app:writeInternalDebugAndroidTestSigningConfigVersions
+> Task :app:packageInternalDebugAndroidTest
+> Task :app:createInternalDebugAndroidTestApkListingFileRedirect
+> Task :app:assembleInternalDebugAndroidTest
+> Task :app:sbom157
+> Task :app:lintAnalyzeInternalDebug
+> Task :app:lintAnalyzeInternalDebugAndroidTest
+> Task :app:lintAnalyzeInternalDebugUnitTest
+
+> Task :app:lintReportInternalDebug
+Wrote HTML report to file://proof157/app/build/reports/lint-results-internalDebug.html
+
+> Task :app:lintInternalDebug
+
+BUILD SUCCESSFUL in 1m 5s
+73 actionable tasks: 72 executed, 1 up-to-date
+56b1325ee819bd81644dae783d7dd60b1a213a8b82c049f4177f991ebe54c787  app/build/outputs/apk/internal/debug/app-internal-debug.apk
+56b1325ee819bd81644dae783d7dd60b1a213a8b82c049f4177f991ebe54c787  ../q/final.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate SHA-256 digest: c400dbbfbe2fa8aaea05c048e069d0827409fff8e82720c69ca2bb9b98e0a69c
+Signer #1 certificate SHA-1 digest: 64bbb05412750742d3ad75fbb4def6dd7d14328a
+Signer #1 certificate MD5 digest: 4502bd9811d3a06cd079ed1248d62acd
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: e3f1d4743cc29be08583017d4f798be5267d0e6719e1374022e5cee889d647d3
+Signer #1 public key SHA-1 digest: 65dea41a7a5b5accad4756e60911514009c1567c
+Signer #1 public key MD5 digest: cca77ebeaa89de776b9693f14f9938e6
+package: com.nexvary.smartcleaner.internal
+uses-permission: name='android.permission.READ_MEDIA_IMAGES'
+uses-permission: name='android.permission.READ_MEDIA_VIDEO'
+uses-permission: name='android.permission.READ_MEDIA_AUDIO'
+uses-permission: name='android.permission.READ_MEDIA_VISUAL_USER_SELECTED'
+uses-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='32'
+uses-permission: name='android.permission.PACKAGE_USAGE_STATS'
+package: name='com.nexvary.smartcleaner.internal' versionCode='157' versionName='13.0.0-internal' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'29'
+targetSdkVersion:'35'
+application: label='NEXVARY Tool Box 13 • Internal' icon='res/drawable/ic_launcher.xml'
+No errors detected in compressed data of app/build/outputs/apk/internal/debug/app-internal-debug.apk.
+APK identical

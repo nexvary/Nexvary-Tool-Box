@@ -1,0 +1,196 @@
+package com.nexvary.smartcleaner;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.text.InputType;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+public class LockActivity extends Activity{
+ @Override protected void attachBaseContext(android.content.Context base){
+    super.attachBaseContext(UiPolish.localized(base));
+ }
+    private EditText pin;
+    private EditText confirm;
+    private TextView title;
+    private TextView subtitle;
+    private TextView status;
+    private Button primary;
+    private Button forgot;
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        setContentView(R.layout.activity_lock);
+        UiPolish.decorate(this);
+        bindViews();
+        renderState();
+    }
+
+    private void bindViews() {
+        pin = findViewById(R.id.lockPin);
+        confirm = findViewById(R.id.lockConfirm);
+        title = findViewById(R.id.lockTitle);
+        subtitle = findViewById(R.id.lockSubtitle);
+        status = findViewById(R.id.lockStatus);
+        primary = findViewById(R.id.lockPrimary);
+        forgot = findViewById(R.id.lockForgot);
+        primary.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { handlePrimary(); }
+        });
+        forgot.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showRecoveryDialog(); }
+        });
+    }
+
+    private void renderState() {
+        boolean configured = PasscodeStore.configured(this);
+        confirm.setVisibility(configured ? View.GONE : View.VISIBLE);
+        forgot.setVisibility(configured ? View.VISIBLE : View.GONE);
+        title.setText(configured ? R.string.unlock_title : R.string.create_passcode);
+        subtitle.setText(configured ? R.string.unlock_desc : R.string.create_passcode_desc);
+        primary.setText(configured ? R.string.unlock : R.string.create_lock);
+    }
+
+    private boolean validPin(String value) {
+        return value != null && value.matches("\\d{4,8}");
+    }
+
+    private void handlePrimary() {
+        String value = pin.getText().toString();
+        if (!validPin(value)) {
+            status.setText(R.string.pin_rules);
+            return;
+        }
+
+        if (PasscodeStore.configured(this)) {
+            if (PasscodeStore.verifyPin(this, value)) {
+                SessionGuard.unlocked = true;
+                openHome();
+            } else {
+                status.setText(R.string.wrong_pin);
+            }
+            return;
+        }
+
+        if (!value.equals(confirm.getText().toString())) {
+            status.setText(R.string.pin_mismatch);
+            return;
+        }
+
+        try {
+            String recoveryCode = PasscodeStore.setup(this, value);
+            showRecoveryCode(recoveryCode);
+        } catch (Exception error) {
+            status.setText(R.string.lock_error);
+        }
+    }
+
+    private void showRecoveryCode(String code) {
+        TextView text = new TextView(this);
+        text.setText(getString(R.string.two_lines,getString(R.string.recovery_code_message),code));
+        text.setTextSize(20);
+        text.setTextColor(getColor(R.color.white));
+        text.setPadding(40, 32, 40, 32);
+        text.setTextIsSelectable(true);
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.recovery_code_title)
+                .setView(text)
+                .setCancelable(false)
+                .setPositiveButton(R.string.saved_recovery, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        SessionGuard.unlocked = true;
+                        openHome();
+                    }
+                })
+                .show();
+    }
+
+    private void showRecoveryDialog() {
+        final EditText recovery = new EditText(this);
+        recovery.setHint(R.string.recovery_code_hint);
+        recovery.setSingleLine(true);
+        recovery.setTextColor(getColor(R.color.white));
+        recovery.setHintTextColor(0xFF8FA2B7);
+        recovery.setPadding(24, 12, 24, 12);
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.offline_recovery)
+                .setMessage(R.string.recovery_enter_desc)
+                .setView(recovery)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.verify, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        if (PasscodeStore.verifyRecovery(LockActivity.this, recovery.getText().toString())) {
+                            showNewPinDialog();
+                        } else {
+                            status.setText(R.string.recovery_wrong);
+                        }
+                    }
+                })
+                .show();
+    }
+
+    private void showNewPinDialog() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(32, 16, 32, 8);
+
+        final EditText newPin = new EditText(this);
+        final EditText confirmPin = new EditText(this);
+        newPin.setHint(R.string.new_pin);
+        confirmPin.setHint(R.string.confirm_pin);
+        newPin.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        confirmPin.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        box.addView(newPin);
+        box.addView(confirmPin);
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.reset_pin)
+                .setView(box)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.save, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        String value = newPin.getText().toString();
+                        if (!validPin(value) || !value.equals(confirmPin.getText().toString())) {
+                            status.setText(R.string.pin_rules);
+                            return;
+                        }
+                        try {
+                            PasscodeStore.resetPin(LockActivity.this, value);
+                            SessionGuard.unlocked = true;
+                            openHome();
+                        } catch (Exception error) {
+                            status.setText(R.string.lock_error);
+                        }
+                    }
+                })
+                .show();
+    }
+
+    private void openHome() {
+        Intent launch = getIntent();
+        boolean coldStart = launch != null && Intent.ACTION_MAIN.equals(launch.getAction());
+        if (coldStart) {
+            Intent home = new Intent(this, AllInOneHubActivity.class);
+            home.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(home);
+        }
+        finish();
+    }
+
+    @Override
+    public void onBackPressed() {
+        Toast.makeText(this, R.string.lock_back_disabled, Toast.LENGTH_SHORT).show();
+    }
+}

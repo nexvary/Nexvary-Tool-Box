@@ -1,0 +1,23 @@
+Starting: Intent { cmp=com.nexvary.smartcleaner.internal/com.nexvary.smartcleaner.LockActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.nexvary.smartcleaner.internal/com.nexvary.smartcleaner.LockActivity
+TotalTime: 9905
+WaitTime: 10032
+Complete
+Starting: Intent { cmp=com.nexvary.smartcleaner.internal/com.nexvary.smartcleaner.LockActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: com.nexvary.smartcleaner.internal/com.nexvary.smartcleaner.LockActivity
+TotalTime: 1222
+WaitTime: 1436
+Complete
+  Native Heap    19236    18708        0        0    22908    18704     4203
+  Dalvik Heap     1047      956        0        0     2805     1269     1536
+        TOTAL    42412    26592     8568       44    25713    19973     5739
+           Java Heap:     6552
+         Native Heap:    18708
+               TOTAL:    42412      TOTAL SWAP (KB):       44
+Total frames rendered: 18
+Janky frames: 18 (100.00%)

@@ -1,0 +1,79 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+
+com.nexvary.smartcleaner.BaselineTest:.
+
+Time: 1.398
+
+OK (1 test)
+
+
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <set name="fav">
+        <string>content://example/test|before.pdf</string>
+    </set>
+    <string name="ui_language">ar</string>
+    <boolean name="frequency" value="true" />
+</map>
+29
+    versionCode=155 minSdk=29 targetSdk=35
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+    versionCode=156 minSdk=29 targetSdk=35
+ScreenTest#upgrade155
+
+com.nexvary.smartcleaner.ScreenTest:.
+
+Time: 0.759
+
+OK (1 test)
+
+
+ScreenTest#screens
+
+com.nexvary.smartcleaner.ScreenTest:.
+
+Time: 103.456
+
+OK (1 test)
+
+
+ScreenTest#routes
+
+com.nexvary.smartcleaner.ScreenTest:.
+
+Time: 52.507
+
+OK (1 test)
+
+
+RotationTest
+
+com.nexvary.smartcleaner.RotationTest:.
+
+Time: 9.03
+
+OK (1 test)
+
+
+MatrixTest
+
+com.nexvary.smartcleaner.MatrixTest:..
+
+Time: 32.225
+
+OK (2 tests)
+
+
+DeviceTest
+
+com.nexvary.smartcleaner.DeviceTest:........
+
+Time: 9.251
+
+OK (8 tests)

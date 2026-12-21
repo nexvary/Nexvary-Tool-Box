@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="18dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/duplicate_documents" android:textColor="@color/electric_cyan" android:textSize="26sp" android:textStyle="bold"/>
+<Button android:id="@+id/pickFolderDuplicates" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/select_phone_or_sd" android:background="@drawable/bg_button" android:layout_marginTop="12dp"/>
+<ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="10dp"><TextView android:id="@+id/duplicateResults" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textIsSelectable="true" android:background="@drawable/bg_panel" android:padding="14dp"/></ScrollView>
+</LinearLayout>

@@ -1,0 +1,521 @@
+<resources>
+    <string name="app_name">Nexvary Tool box</string>
+    <string name="tagline">Smart storage • Private by design</string>
+    <string name="scan_now">SCAN NOW</string>
+    <string name="ready">Ready to scan your device</string>
+    <string name="storage">Storage overview</string>
+    <string name="used">Used</string>
+    <string name="free">Free</string>
+    <string name="categories">Smart cleanup</string>
+    <string name="duplicates">Duplicate media</string>
+    <string name="duplicates_desc">Find exact duplicate photos and videos</string>
+    <string name="screenshots">Screenshots</string>
+    <string name="screenshots_desc">Old screenshots you may no longer need</string>
+    <string name="large_files">Large files</string>
+    <string name="large_files_desc">Media larger than 100 MB</string>
+    <string name="downloads">Downloads</string>
+    <string name="downloads_desc">Indexed files in Download folders</string>
+    <string name="apk_files">APK files</string>
+    <string name="apk_files_desc">Installer packages indexed by Android</string>
+    <string name="old_media">Old media</string>
+    <string name="old_media_desc">Media older than 180 days</string>
+    <string name="privacy_title">Private by design</string>
+    <string name="privacy_desc">Scanning happens on-device. Nothing is uploaded.</string>
+    <string name="permission_title">Media access required</string>
+    <string name="permission_desc">Allow access so Nexvary Tool box can analyze your photos, videos and audio. It never deletes automatically.</string>
+    <string name="grant">GRANT ACCESS</string>
+    <string name="cancel">Cancel</string>
+    <string name="no_items">No matching files found.</string>
+    <string name="select_all">SELECT ALL</string>
+    <string name="delete_selected">DELETE SELECTED</string>
+    <string name="safe_delete">Android will ask you to confirm before personal files are deleted.</string>
+    <string name="similar_images">Similar photos</string><string name="similar_images_desc">Visually similar photos detected on-device</string><string name="virus_scan">SECURITY SCAN</string><string name="apps_analysis">APP ANALYZER</string><string name="apps_desc">Largest launchable apps installed on this device</string><string name="virus_disclaimer">Offline static APK risk analysis. A low-risk result is not a guarantee that a file is malware-free.</string><string name="virus_ready">Scan indexed APK installers for suspicious indicators</string><string name="virus_scanning">Analyzing APK packages…</string><string name="start_security_scan">START SECURITY SCAN</string><string name="virus_summary">APKs scanned %1$d • High risk %2$d • Review %3$d</string>
+<string name="excluded_on">File protected from cleanup</string><string name="excluded_off">Protection removed</string><string name="protect_hint">Long-press a file to protect/unprotect it.</string><string name="grant_usage_access">GRANT USAGE ACCESS</string><string name="last_used">Last used: %1$s</string><string name="usage_not_available">Usage history unavailable</string>
+<string name="security_center">Security Center</string>
+<string name="security_center_desc">On-device analysis of installed apps, install sources, permissions and local threat hashes.</string>
+<string name="security_ready">Ready to analyze installed apps</string>
+<string name="scan_installed_apps">SCAN INSTALLED APPS</string>
+<string name="security_scanning_apps">Analyzing installed apps…</string>
+<string name="security_apps_summary">Apps scanned %1$d • High risk %2$d • Review %3$d</string>
+<string name="local_hash_database">Local threat hash database</string>
+<string name="hash_db_status">%1$d SHA-256 threat hashes stored locally</string>
+<string name="import_hashes">IMPORT HASHES</string>
+<string name="clear_hashes">CLEAR</string>
+<string name="hash_imported">New SHA-256 hashes imported %1$d</string>
+<string name="open_usage_settings">OPEN USAGE ACCESS SETTINGS</string>
+<string name="scan_results">Security results</string>
+<string name="security_history">Scan history</string>
+<string name="no_security_history">No security scans recorded yet.</string>
+<string name="security_disclaimer">Static risk analysis can identify suspicious indicators but cannot guarantee that an app is malware-free. Tap an app to open Android app details.</string>
+<string name="high_risk">HIGH RISK</string>
+<string name="review_risk">REVIEW</string>
+<string name="low_risk">LOW RISK</string>
+<string name="system_app">System app</string>
+<string name="sideloaded_app">Possible sideload</string>
+<string name="store_installed_app">Recognized installer</string>
+<string name="install_source">Installer</string>
+
+    <string name="scam_shield_ar">Financial Fraud Shield</string>
+    <string name="scam_desc">Checks device-level risk indicators that can be abused in scams, such as suspicious overlays, accessibility access, sideloaded apps and remote-control tools.</string>
+    <string name="bank_protection">Protected Banking Mode</string>
+    <string name="bank_no_access_short">Privacy guarantee: NEXVARY does not access, read or control your banking apps.</string>
+    <string name="bank_no_access_full">Nexvary Tool box does NOT log in to, read, inspect, capture, modify or control any banking application. It does not access bank balances, transactions, passwords, PINs, OTP codes or banking-app content. Banking Protection only checks security conditions on the Android device outside the banking app, such as risky permissions, overlays, accessibility services, sideloaded apps and remote-control indicators.</string>
+    <string name="how_bank_protection_works">HOW BANK PROTECTION WORKS</string>
+    <string name="scan_fraud_now">SCAN FRAUD RISK NOW</string>
+    <string name="check_accessibility">ACCESSIBILITY</string>
+    <string name="check_overlay">OVERLAY</string>
+    <string name="apps_to_review">Apps to review</string>
+    <string name="scam_privacy_notice">Privacy: this scan analyzes device security indicators locally. It does not read banking-app screens, credentials, balances, transactions, PINs or OTP codes.</string>
+    <string name="scam_score">Protection score: %1$d/100</string>
+    <string name="accessibility_active">One or more Accessibility services are enabled; review them if you did not enable them intentionally</string>
+
+    <string name="suspicious_apps_found">Non-system apps with elevated risk indicators %1$d</string>
+    <string name="no_high_scam_indicators">No elevated scam-risk app indicators detected in this scan</string>
+    <string name="possible_sideload">possible sideload</string>
+    <string name="remote_access_indicator">remote-control indicator</string>
+    <string name="ok">OK</string>
+    <string name="link_scanner">LINK SHIELD</string>
+    <string name="link_scanner_desc">Paste or share a suspicious link. NEXVARY checks the URL locally for phishing indicators and look-alike bank domains.</string>
+    <string name="check_link">CHECK LINK</string>
+    <string name="share_hint">Tip: from WhatsApp, SMS, Telegram or a browser, use Share → Nexvary Tool box to check a link.</string>
+    <string name="enter_link">Enter or share a link first.</string>
+    <string name="official_domain">OFFICIAL BANK DOMAIN</string>
+    <string name="message_shield">Scam Message Analyzer</string>
+    <string name="message_privacy">Paste or share suspicious text manually. NEXVARY does not request permission to read your SMS inbox.</string>
+    <string name="paste_suspicious_message">Paste a suspicious message here…</string>
+    <string name="analyze_message">ANALYZE MESSAGE</string>
+    <string name="enter_message">Enter or share a message first.</string>
+    <string name="risk_score">Risk: %1$d/100</string>
+    <string name="no_scam_history">No local scam-analysis history yet.</string>
+    <string name="clear_history">CLEAR LOCAL HISTORY</string>
+    <string name="banking_checklist">Banking Safety Checklist</string>
+    <string name="checklist_text">Before entering banking credentials:
+
+• End unexpected calls and remote-control sessions.
+• Never share OTP, PIN, CVV or passwords.
+• Review enabled Accessibility services.
+• Review apps allowed to appear over other apps.
+• Avoid installing APK files sent through messages.
+• Verify links using the official bank domain or app.
+• If money may have been transferred fraudulently, contact your bank immediately using its official number.</string>
+    <string name="check_unknown_sources">UNKNOWN APP SOURCES</string>
+    <string name="open_dialer">OPEN PHONE DIALER</string>
+
+
+
+
+    <string name="share_report">SHARE SAFETY REPORT</string>
+    <string name="report_header">NEXVARY local safety report</string>
+    <string name="anti_scam_rules">STOP • VERIFY • PROTECT
+
+Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-control apps at a caller’s request. Verify bank contacts and domains independently.</string>
+    <string name="paste_clipboard">PASTE</string>
+    <string name="add_trusted">TRUST DOMAIN</string>
+    <string name="trusted_added">Domain added to your local trusted list</string>
+    <string name="invalid_domain">Enter a valid domain first</string>
+
+
+<string name="emergency_shield">Emergency Scam Shield</string>
+<string name="emergency_privacy">Your trusted contact is stored locally. NEXVARY never calls or messages them automatically.</string>
+<string name="trusted_name">Trusted person name</string>
+<string name="trusted_phone">Trusted phone number</string>
+<string name="save_local">SAVE LOCALLY</string>
+<string name="call_trusted">CALL TRUSTED PERSON</string>
+<string name="i_may_be_scammed">I MAY BE GETTING SCAMMED</string>
+<string name="saved_local">Saved locally</string>
+<string name="emergency_steps">STOP. Do not send money or share codes. End remote access. Call your bank using its official number. If needed, call your trusted person. Preserve suspicious messages/screenshots as evidence.</string>
+<string name="scam_academy">Scam Pattern Academy</string>
+<string name="scam_academy_desc">Short offline scenarios teach the warning signs before a real scam happens.</string>
+<string name="qr_shield">QR Link Shield</string>
+<string name="qr_desc">Paste the text or URL decoded from a QR code and inspect it before opening.</string>
+<string name="enter_qr_payload">Paste QR content or URL</string>
+<string name="analyze_qr">ANALYZE QR CONTENT</string>
+<string name="safe_session">Safe Banking Session</string>
+<string name="safe_session_desc">A manual reminder mode that keeps a visible local state while you follow the banking safety checklist. It does not access the bank app.</string>
+<string name="start_safe_session">START SAFE SESSION</string>
+<string name="end_safe_session">END SESSION</string>
+<string name="safe_session_on">SAFE SESSION: ON</string>
+<string name="safe_session_off">SAFE SESSION: OFF</string>
+<string name="security_snapshot">Security Snapshot</string>
+<string name="snapshot_privacy">Snapshot reads Android security settings only; it does not read banking-app content.</string>
+<string name="refresh_snapshot">REFRESH SNAPSHOT</string>
+<string name="clipboard_shield">Clipboard Safety Check</string>
+<string name="clipboard_privacy">Clipboard is inspected only after you press the button. There is no background clipboard monitoring.</string>
+<string name="inspect_clipboard">INSPECT CLIPBOARD NOW</string>
+<string name="clipboard_empty">Clipboard is empty or unavailable.</string>
+    <string name="pdf_page">PDF page</string>
+    <string name="previous">PREVIOUS</string>
+    <string name="next">NEXT</string>
+    <string name="page_of">Page %1$d of %2$d</string>
+    <string name="open_failed">Unable to open file</string>
+    <string name="reading_document">Reading document…</string>
+    <string name="zip_manager">ZIP Manager</string>
+    <string name="extract_safely">EXTRACT SAFELY</string>
+    <string name="extracting">Extracting…</string>
+    <string name="extracted_files">Files extracted (%1$d) to:
+%2$s</string>
+    <string name="play_pause">PLAY / PAUSE</string>
+    <string name="stop_reset">STOP / RESET</string>
+    <string name="image_preview">Image preview</string>
+    <string name="rotate">ROTATE 90°</string>
+    <string name="grayscale">GRAYSCALE</string>
+    <string name="save_jpeg">SAVE COMPRESSED JPEG</string>
+    <string name="save_png">SAVE PNG</string>
+    <string name="privacy_clean_copy">CREATE METADATA-CLEAN COPY</string>
+    <string name="saved_to">Saved to:
+%1$s</string>
+    <string name="extension_mismatch">Warning: extension does not match detected file signature</string>
+    <string name="extension_consistent">Extension/signature check: consistent or not identifiable</string>
+    <string name="file_size">Size in bytes %1$d</string>
+    <string name="safe_open">Safe Open</string>
+    <string name="file_integrity">File Integrity &amp; SHA-256</string>
+    <string name="open_file">OPEN FILE</string>
+    <string name="no_viewer">No compatible viewer found</string>
+    <string name="universal_file_hub">Universal File Hub</string>
+    <string name="file_hub_desc">Open documents, archives, media and images through one privacy-first hub using Android\'s document picker.</string>
+    <string name="select_file">SELECT ANY FILE</string>
+    <string name="favorite">FAVORITE</string>
+    <string name="recent_files">Recent files</string>
+    <string name="favorites">Favorites</string>
+    <string name="no_recent">No recent files yet.</string>
+    <string name="no_favorites">No favorites yet.</string>
+    <string name="secure_share">Secure Share</string>
+    <string name="secure_share_note">The file is checked locally before you choose another app to receive it. Sharing happens only after your confirmation.</string>
+    <string name="share_after_check">SHARE AFTER CHECK</string>
+
+
+
+    <string name="no_readable_text">No readable text found.</string>
+    <string name="load_subtitle">LOAD SRT</string>
+    <string name="subtitle_loaded">Subtitle cues loaded %1$d</string>
+    <string name="pdf_tools">PDF Tools</string>
+    <string name="page_number">Page number</string>
+    <string name="export_page">EXPORT PAGE</string>
+    <string name="merge_pdfs">MERGE PDF FILES</string>
+    <string name="pdf_pages">PDF pages: %1$d</string>
+    <string name="pdf_raster_note">Merge preserves searchable text. Editing signed or protected files and optical character recognition are unsupported.</string>
+    <string name="encrypted_vault">Encrypted File Vault</string>
+    <string name="vault_privacy">Vault files are encrypted locally with AES-GCM and an Android Keystore key. They are not uploaded.</string>
+    <string name="import_to_vault">IMPORT FILE TO VAULT</string>
+
+    <string name="vault_empty">Vault is empty.</string>
+    <string name="local_backup">Local Backup</string>
+    <string name="backup_desc">Encrypted settings for this installation only. Uninstalling loses the key. Vault, sessions, history and credentials are excluded.</string>
+    <string name="create_backup">CREATE LOCAL BACKUP</string>
+    <string name="duplicate_documents">Duplicate Document Finder</string>
+    <string name="select_folder">SELECT FOLDER</string>
+
+    <string name="no_duplicates">No exact duplicate files found in the selected folder.</string>
+    <string name="smart_organizer">Smart Folder Analyzer</string>
+    <string name="organizer_desc">Analyzes the top level of a selected folder and shows how files are distributed by type. It does not move files automatically.</string>
+    <string name="universal_converter">Universal Converter</string>
+    <string name="convert_jpeg">IMAGE → JPEG</string>
+    <string name="convert_png">IMAGE → PNG</string>
+    <string name="convert_webp">IMAGE → WEBP</string>
+    <string name="text_to_pdf">TEXT → PDF</string>
+    <string name="document_scanner">Document Scanner</string>
+    <string name="scanner_desc">Uses the device camera app to capture a document into Pictures/NEXVARY Scans, then opens the image editor. NEXVARY itself does not request camera permission.</string>
+    <string name="capture_document">CAPTURE DOCUMENT</string>
+    <string name="scan_captured">Document captured. Opening image tools…</string>
+
+
+
+
+    <string name="password_generator">Password Generator</string>
+    <string name="include_symbols">Include symbols</string>
+    <string name="generate">GENERATE</string>
+    <string name="copy">COPY</string>
+    <string name="copied">Copied</string>
+    <string name="checksum_compare">Checksum Compare</string>
+    <string name="select_file_a">SELECT FILE A</string>
+    <string name="select_file_b">SELECT FILE B</string>
+    <string name="comparing">Comparing…</string>
+    <string name="files_identical">Files are identical (same SHA-256)</string>
+    <string name="files_different">Files are different</string>
+    <string name="smart_clipboard">Smart Clipboard</string>
+    <string name="clipboard_history_privacy">Clipboard history is captured only when you press the button and is stored locally.</string>
+    <string name="capture_clipboard">CAPTURE CURRENT CLIPBOARD</string>
+    <string name="clipboard_history_empty">No captured clipboard items.</string>
+
+    <string name="video_frame_extractor">Video Frame Extractor</string>
+    <string name="second_number">Second, e.g. 12.5</string>
+    <string name="extract_frame">EXTRACT FRAME</string>
+    <string name="app_file_shredder">App File Shredder</string>
+    <string name="shredder_note">Long-press a file to overwrite then delete it. This feature is limited to NEXVARY-owned app storage. Flash storage may retain lower-level remnants due to wear leveling.</string>
+    <string name="no_app_files">No app-owned files found.</string>
+    <string name="shred_done">File overwritten and deleted.</string>
+    <string name="shred_failed">Unable to shred file</string>
+    <string name="secure_archive">Encrypted Secure Archive</string>
+    <string name="secure_archive_desc">Selected files are packed into a ZIP payload and encrypted locally with AES-GCM using Android Keystore. This is a NEXVARY .nva archive, not a standard password ZIP.</string>
+    <string name="select_files_encrypt">SELECT FILES &amp; ENCRYPT</string>
+    <string name="batch_image_compressor">Batch Image Compressor</string>
+    <string name="batch_image_desc" formatted="false">Select multiple images and create JPEG copies at 80% quality in NEXVARY app storage.</string>
+    <string name="select_images">SELECT IMAGES</string>
+
+    <string name="pdf_visual_stamp">PDF Visual Stamp</string>
+    <string name="pdf_stamp_note">Adds a visible text watermark by rendering pages into a new PDF. This is not a cryptographic digital signature.</string>
+    <string name="stamp_text">Stamp text</string>
+    <string name="apply_stamp">APPLY VISUAL STAMP</string>
+
+
+    <string name="restore_secure_archive">RESTORE NEXVARY ARCHIVE</string>
+    <string name="archive_restored">Files restored (%1$d) to:
+%2$s</string>
+    <string name="digital_signature">Digital File Signature</string>
+    <string name="signature_desc">Creates a detached RSA/SHA-256 signature using a device-held Android Keystore key. The signature proves a file matches the key that signed it; it is not a government or certificate-authority identity.</string>
+    <string name="select_and_sign">SELECT FILE &amp; SIGN</string>
+    <string name="verify_signature">VERIFY WITH .SIG</string>
+    <string name="select_file_first">Select a file first.</string>
+    <string name="signature_created">Signature created:
+%1$s</string>
+    <string name="signature_valid">SIGNATURE VALID</string>
+    <string name="signature_invalid">SIGNATURE INVALID</string>
+    <string name="epub_search">EPUB Search</string>
+    <string name="select_epub">SELECT EPUB</string>
+    <string name="search_text">Search text</string>
+    <string name="search">SEARCH</string>
+    <string name="no_matches">No matches found.</string>
+    <string name="matches_found">Matches found: %1$d</string>
+    <string name="audio_extractor">Extract Audio from Video</string>
+    <string name="audio_extractor_desc">Extract an AAC track into M4A without re-encoding.</string>
+    <string name="select_video">SELECT VIDEO</string>
+
+    <string name="metadata_editor">JPEG Metadata Editor</string>
+    <string name="select_jpeg">SELECT JPEG</string>
+    <string name="image_description">Image description</string>
+    <string name="artist_author">Artist / Author</string>
+    <string name="copyright_text">Copyright</string>
+    <string name="save_metadata_copy">SAVE EDITED COPY</string>
+    <string name="qr_generator">Offline QR Generator</string>
+    <string name="qr_text_hint">Text, URL or contact information</string>
+    <string name="generate_qr">GENERATE QR</string>
+    <string name="qr_preview">QR preview</string>
+    <string name="save_qr">SAVE QR</string>
+    <string name="qr_generated_offline">QR generated locally.</string>
+    <string name="barcode_reader">QR / Barcode Image Reader</string>
+    <string name="barcode_reader_desc">Select an image containing a QR code or common barcode. Decoding is local and does not activate the camera.</string>
+    <string name="select_barcode_image">SELECT IMAGE</string>
+    <string name="no_barcode_found">No supported barcode could be decoded from this image.</string>
+    <string name="media_vault">Encrypted Media Vault</string>
+    <string name="media_vault_desc">Selected images are encrypted locally with AES-GCM. Decryption for preview happens in memory.</string>
+    <string name="import_images_vault">IMPORT IMAGES</string>
+    <string name="media_preview">Decrypted media preview</string>
+
+    <string name="media_decrypted_preview">Decrypted locally for preview.</string>
+    <string name="dual_pane_manager">Dual-Pane File Manager</string>
+    <string name="left_folder">LEFT FOLDER</string>
+    <string name="right_folder">RIGHT FOLDER</string>
+    <string name="copy_right">COPY →</string>
+    <string name="copy_left">← COPY</string>
+    <string name="selected_file">Selected: %1$s</string>
+    <string name="copy_complete">Copied: %1$s</string>
+    <string name="pdf_text_search">PDF Text Search (Lite)</string>
+    <string name="select_pdf">SELECT PDF</string>
+    <string name="pdf_search_note">Best-effort offline search for common PDF text streams. Scanned/image-only PDFs and complex font encodings may not be searchable.</string>
+    <string name="pdf_search_limited_none">No searchable match found. This PDF may use image pages or an unsupported text encoding.</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <string name="audio_trim">Trim Audio</string>
+    <string name="audio_converter">Repackage as M4A</string>
+    <string name="start_second">Start second</string>
+    <string name="end_second">End second</string>
+    <string name="trim_audio">TRIM AUDIO</string>
+
+    <string name="audio_convert_desc">Repackage AAC audio as M4A without re-encoding. Other codecs are unsupported.</string>
+    <string name="remux_m4a">REMUX TO M4A</string>
+    <string name="audio_convert_note">Remuxed without codec transcoding.</string>
+
+
+    <string name="image_editor">Image Editor</string>
+
+
+
+
+
+
+
+    <string name="image_pro">Image Pro Editor</string>
+    <string name="select_image">SELECT IMAGE</string>
+    <string name="width">Width</string>
+    <string name="height">Height</string>
+    <string name="resize">RESIZE</string>
+    <string name="flip_h">FLIP H</string>
+    <string name="flip_v">FLIP V</string>
+    <string name="blur">BLUR</string>
+    <string name="sharpen">SHARPEN</string>
+    <string name="text_overlay">Text overlay</string>
+    <string name="add_text">ADD TEXT</string>
+    <string name="color_palette">Color Palette Extractor</string>
+    <string name="palette_ready">Dominant palette extracted locally.</string>
+    <string name="color_bg_remover">Color Background Remover</string>
+    <string name="color_bg_remover_desc">Removes pixels similar to the image\'s top-left corner color. This is a local color-key tool, not AI background removal.</string>
+    <string name="remove_bg_color">REMOVE COLOR BACKGROUND</string>
+    <string name="background_removed_color">Background color removed. Adjust tolerance and save as PNG.</string>
+    <string name="image_adjust">Image Adjustments</string>
+    <string name="brightness">Brightness</string>
+    <string name="contrast">Contrast</string>
+    <string name="saturation">Saturation</string>
+    <string name="apply_adjustments">APPLY ADJUSTMENTS</string>
+    <string name="invert">Invert</string>
+    <string name="sepia">Sepia</string>
+    <string name="vignette">Vignette</string>
+    <string name="free_rotate">Free Rotate</string>
+    <string name="apply_rotation">APPLY ROTATION</string>
+    <string name="rotation_applied">Rotation applied: %1$.0f°</string>
+    <string name="pixelate">Pixelate / Mosaic</string>
+    <string name="apply_pixelate">APPLY PIXELATE</string>
+    <string name="border_shadow">Border &amp; Shadow</string>
+    <string name="border_size">Border size</string>
+    <string name="shadow_size">Shadow size</string>
+    <string name="apply">APPLY</string>
+    <string name="meme_maker">Meme Maker</string>
+    <string name="top_text">Top text</string>
+    <string name="bottom_text">Bottom text</string>
+    <string name="watermark_tool">Watermark Tool</string>
+    <string name="watermark_text">Watermark text</string>
+    <string name="batch_resize">Batch Resize</string>
+    <string name="target_width">Target width (px)</string>
+
+    <string name="image_to_pdf">Images to PDF</string>
+    <string name="image_to_pdf_desc">Select multiple images and create one local PDF.</string>
+    <string name="pdf_to_images">PDF to Images</string>
+    <string name="pdf_to_images_desc">Render every PDF page to a local PNG image.</string>
+    <string name="pdf_images_done">Pages rendered (%1$d) to:
+%2$s</string>
+    <string name="histogram">Brightness Histogram</string>
+    <string name="collage_maker">Collage Maker</string>
+    <string name="collage_desc">Select up to four images for a 2-column collage.</string>
+    <string name="select_up_to_four">SELECT UP TO 4 IMAGES</string>
+    <string name="back">Back</string>
+
+    <string name="security_lock">Application lock</string>
+    <string name="unlock_title">Unlock Nexvary Tool box</string>
+    <string name="unlock_desc">Enter your offline passcode to continue.</string>
+    <string name="create_passcode">Create app passcode</string>
+    <string name="create_passcode_desc">Choose a 4–8 digit PIN. A recovery code will be generated and stored only as a hash on this device.</string>
+    <string name="pin_hint">4–8 digit PIN</string>
+    <string name="confirm_pin">Confirm PIN</string>
+    <string name="unlock">Unlock</string>
+    <string name="create_lock">Create lock</string>
+    <string name="forgot_pin">Forgot PIN? Offline recovery</string>
+    <string name="pin_rules">PIN must contain 4 to 8 digits.</string>
+    <string name="wrong_pin">Incorrect PIN.</string>
+    <string name="pin_mismatch">PIN confirmation does not match.</string>
+    <string name="lock_error">Could not update the offline lock.</string>
+    <string name="recovery_code_title">Offline recovery code</string>
+    <string name="recovery_code_message">Save this recovery code somewhere safe. Nexvary cannot recover it for you because it never leaves this device.</string>
+    <string name="saved_recovery">I saved the code</string>
+    <string name="offline_recovery">Offline PIN recovery</string>
+    <string name="recovery_enter_desc">Enter the recovery code generated when the lock was created.</string>
+    <string name="recovery_code_hint">XXXX-XXXX-XXXX-XXXX</string>
+    <string name="verify">Verify</string>
+    <string name="recovery_wrong">Recovery code is incorrect.</string>
+    <string name="new_pin">New PIN</string>
+    <string name="reset_pin">Reset PIN</string>
+    <string name="save">Save</string>
+    <string name="offline_lock_note">No email, cloud account or internet is used. Your PIN and recovery code are never stored in plain text.</string>
+    <string name="lock_back_disabled">Unlock or recover the app passcode to continue.</string>
+
+
+
+
+
+
+    <string name="phone_storage">Phone storage</string>
+    <string name="sd_card">SD card</string>
+    <string name="choose_other_folder">Choose another folder</string>
+    <string name="choose_storage_location">Choose storage to scan</string>
+    <string name="select_phone_or_sd">SCAN PHONE OR SD CARD</string>
+
+
+
+
+
+
+    <string name="scanning_storage">Scanning selected storage…</string>
+    <string name="duplicate_group">Duplicate group</string>
+    <string name="duplicate_scan_summary">Duplicate groups %1$d • up to %2$s reclaimable</string>
+    <string name="nexvary_company_logo">NEXVARY company logo</string>
+
+
+
+
+
+
+    <string name="scan_folder_or_sd">SCAN FOLDER / SD CARD</string>
+    <string name="scan_not_started">No scan has run yet</string>
+    <string name="scan_not_started_desc">Tap SCAN NOW for the media library, or SCAN FOLDER / SD CARD for a user-selected storage location. Zero counts are not shown before a real scan.</string>
+    <string name="media_permission_denied">Media access was not granted. You can still scan a folder or SD card.</string>
+    <string name="scanning_media">Scanning accessible media…</string>
+    <string name="full_media_access">Full media access</string>
+    <string name="partial_media_access">Limited media access — results include only items Android allows this app to see</string>
+    <string name="folder_scan_access">Selected folder / storage access</string>
+    <string name="scan_complete_summary">Files analyzed %1$d • Review candidates %2$s
+%3$s</string>
+    <string name="no_matching_after_scan">No matching files were found in the completed scan.</string>
+    <string name="could_not_delete_file">Could not delete file</string>
+
+    <string name="scan_access_problem">Scan finished but Android/provider access was limited.
+%1$s
+%2$s</string>
+    <string name="scan_completed_empty">Scan completed. No files were visible in this source.
+%1$s</string>
+    <string name="about_nexvary">About NEXVARY</string>
+    <string name="about_nexvary_desc">Official NEXVARY contact channels and company links.</string>
+    <string name="connect_with_nexvary">OFFICIAL CONTACTS</string>
+    <string name="website">Website</string>
+    <string name="facebook">Facebook</string>
+    <string name="email">Email</string>
+    <string name="youtube">YouTube</string>
+    <string name="x_twitter">X / Twitter</string>
+    <string name="nexvary_official">NEXVARY Official</string>
+    <string name="nexvary_youtube_handle">\@NexvaryInc</string>
+    <string name="nexvary_x_handle">\@Nexvary</string>
+    <string name="no_app_for_link">No compatible app is installed to open this link.</string>
+    <string name="could_not_open_link">Could not open this link.</string>
+
+    <string name="about_button">About &amp; Contact</string>
+
+
+<string name="working">Working…</string>
+<string name="file_count">Completed %1$d of %2$d</string>
+<string name="export_ok">Copy saved</string>
+<string name="export_copy">Save a copy</string>
+<string name="preview_image">Preview</string>
+<string name="confirm_destroy">Permanent deletion starts on confirmation. Physical erasure on flash storage cannot be guaranteed.</string>
+<string name="risk_empty">Local hash list is empty. Static analysis only. No guarantee of safety.</string>
+<string name="risk_match">Hash matches the local risk list</string>
+<string name="risk_unknown">Cannot read or parse this package. Risk unknown.</string>
+<string name="prefs_title">Home preferences</string>
+<string name="fav_title">Favourite file references (private)</string>
+<string name="restore_prefs">Review and restore</string>
+<string name="legacy_prefs">Inspect old JSON</string>
+<string name="legacy_note">Legacy text values cannot reliably restore types. No changes. Groups found</string>
+<string name="replace_prefs">Replace the listed settings? File access permissions are never restored.</string>
+<string name="pdf_limit">UTF-8 text only. Maximum 500,000 characters. Larger files are rejected.</string>
+<string name="tool_search">Find a tool</string>
+<string name="show_frequent">Remember frequent tools</string>
+<string name="no_tools">No matching tools</string>
+<string name="frequent_tools">Frequent tools</string>
+
+<string name="edition">Tool Box 13 · Internal</string>
+
+<string name="export_note">Choose a name and a writable folder. Uses a new copy only. The provider must support read-back and rename.</string>
+<string name="link_unknown">Unknown · local checks cannot establish safety</string>
+<string name="settings_menu">Settings and exit</string>
+    <string name="no_visible_apps157">No apps with a visible launcher were found.</string>
+</resources>

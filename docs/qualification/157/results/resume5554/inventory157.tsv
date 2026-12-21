@@ -1,0 +1,8 @@
+AboutActivity.aboutWebsite	intent android.intent.action.VIEW
+AboutActivity.aboutFacebook	intent android.intent.action.VIEW
+AboutActivity.aboutEmail	intent android.intent.action.VIEW
+AboutActivity.aboutYouTube	intent android.intent.action.VIEW
+AboutActivity.aboutX	intent android.intent.action.VIEW
+AllInOneHubActivity.options	visible
+AllInOneHubActivity.toolSearch	visible
+AppsAnalyzerActivity.usageAccessButton	intent android.settings.USAGE_ACCESS_SETTINGS

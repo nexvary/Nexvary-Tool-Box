@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/secure_share" android:textColor="@color/electric_cyan" android:textStyle="bold" android:textSize="25sp"/>
+ <TextView android:id="@+id/shareCheckResult" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:textColor="@color/white" android:textIsSelectable="true" android:background="@drawable/bg_panel" android:padding="14dp" android:layout_marginTop="12dp"/>
+ <Button android:id="@+id/shareAfterCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/share_after_check" android:background="@drawable/bg_button" android:layout_marginTop="10dp"/>
+</LinearLayout>

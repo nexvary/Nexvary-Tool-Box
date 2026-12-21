@@ -1,0 +1,11 @@
+package com.nexvary.smartcleaner;
+import java.security.MessageDigest;import android.app.*;import android.os.*;import android.content.*;import android.net.*;import android.widget.*;import java.io.*;import java.util.*;
+public class DigitalSignatureActivity extends BaseActivity{
+ static final int FILE=9501,SIG=9502;Uri file;TextView out;
+ @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_digital_signature);out=findViewById(R.id.signatureResult);findViewById(R.id.pickSignFile).setOnClickListener(v->pick(FILE,"*/*"));findViewById(R.id.verifySignature).setOnClickListener(v->{if(file==null){out.setText(R.string.select_file_first);return;}pick(SIG,"*/*");});}
+ void pick(int r,String type){Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType(type);i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,r);}
+ @Override protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(c!=RESULT_OK||d==null)return;if(r==FILE){file=d.getData();sign();}else if(r==SIG)verify(d.getData());}
+ void sign(){try{byte[]sig;try(InputStream in=getContentResolver().openInputStream(file)){sig=DigitalSignatureUtils.sign(in);}File dir=new File(getExternalFilesDir(null),"Signatures");dir.mkdirs();File sf=new File(dir,FileTypeUtils.displayName(this,file)+"."+System.currentTimeMillis()+".sig");try(OutputStream o=new FileOutputStream(sf)){o.write(sig);}out.setText(getString(R.string.pub157,getString(R.string.signature_created,sf.getAbsolutePath()),sha(DigitalSignatureUtils.publicKey().getEncoded())));}catch(Exception e){out.setText(R.string.open_failed);}}
+ void verify(Uri sigUri){try{byte[]sig;try(InputStream i=getContentResolver().openInputStream(sigUri);ByteArrayOutputStream b=new ByteArrayOutputStream()){ArchiveIO.copy(i,b,16384);sig=b.toByteArray();}boolean ok;try(InputStream in=getContentResolver().openInputStream(file)){ok=DigitalSignatureUtils.verify(in,sig);}out.setText(ok?R.string.signature_valid:R.string.signature_invalid);}catch(Exception e){out.setText(R.string.open_failed);}}
+ String sha(byte[]x)throws Exception{MessageDigest m=MessageDigest.getInstance("SHA-256");StringBuilder s=new StringBuilder();for(byte b:m.digest(x))s.append(String.format(Locale.US,"%02x",b));return s.toString();}
+}

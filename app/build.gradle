@@ -1,0 +1,48 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.nexvary.smartcleaner'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.nexvary.smartcleaner'
+        minSdk 29
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        targetSdk 35
+        versionCode 151
+        versionName '12.4.0'
+    }
+
+    flavorDimensions "channel"
+    productFlavors {
+        original { dimension "channel" }
+        internal {
+            dimension "channel"
+            applicationIdSuffix ".internal"
+            versionCode 157
+            versionName "13.0.0-internal"
+        }
+    }
+    packaging { resources.excludes += ["META-INF/versions/9/OSGI-INF/MANIFEST.MF"] }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+
+dependencies {
+    implementation 'com.google.zxing:core:3.5.3'
+    implementation("com.tom-roush:pdfbox-android:2.0.27.0") {
+        // No CMS or PKIX operations. Reject protected and signed PDFs before editing.
+        exclude group: "org.bouncycastle", module: "bcpkix-jdk15to18"
+    }
+    testImplementation "junit:junit:4.13.2"
+    androidTestImplementation "androidx.test:runner:1.6.2"
+}

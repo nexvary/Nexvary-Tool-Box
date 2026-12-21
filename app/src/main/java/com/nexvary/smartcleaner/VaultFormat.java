@@ -1,0 +1,80 @@
+package com.nexvary.smartcleaner;
+
+import java.io.*;
+import java.util.*;
+import javax.crypto.*;
+import javax.crypto.spec.GCMParameterSpec;
+import java.nio.ByteBuffer;
+
+/** Authenticated metadata and ordered chunks. An authenticated empty record terminates each stream. */
+final class VaultFormat {
+    static final int MAGIC=0x4e565931, BLOCK=65536;
+    static String safe(String n) {
+        if(n==null||n.isEmpty()||n.equals(".")||n.equals(".."))return "file";
+        return n.replaceAll("[/\\\\\\p{Cntrl}\\u202a-\\u202e\\u2066-\\u2069]","_");
+    }
+    private final SecretKey key;
+    VaultFormat(SecretKey key){this.key=key;}
+    private byte[] aad(UUID id,int index){
+        return ByteBuffer.allocate(24).putInt(MAGIC).putLong(id.getMostSignificantBits()).putLong(id.getLeastSignificantBits()).putInt(index).array();
+    }
+    void save(InputStream in, File dest,String name,String type)throws Exception{
+        File tmp=File.createTempFile("vault-", ".part",dest.getParentFile());
+        try{
+            try(DataOutputStream out=new DataOutputStream(new BufferedOutputStream(new FileOutputStream(tmp)))){
+                UUID id=UUID.randomUUID();
+                out.writeInt(MAGIC);out.writeLong(id.getMostSignificantBits());out.writeLong(id.getLeastSignificantBits());
+                ByteArrayOutputStream b=new ByteArrayOutputStream();
+                DataOutputStream meta=new DataOutputStream(b);
+                meta.writeUTF(safe(name));meta.writeUTF(type==null?"application/octet-stream":type);
+                if(b.size()>BLOCK)throw new IOException();
+                write(out,id,0,b.toByteArray(),b.size());
+                byte[] buf=new byte[BLOCK];int i=1,n;
+                while((n=in.read(buf))!=-1){
+                    if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
+                    if(n>0)write(out,id,i++,buf,n);
+                }
+                write(out,id,i,buf,0);
+            }
+            java.nio.file.Files.move(tmp.toPath(),dest.toPath());
+        }finally{tmp.delete();}
+    }
+    private void write(DataOutputStream out,UUID id,int i,byte[] data,int len)throws Exception{
+        Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.ENCRYPT_MODE,key);
+        c.updateAAD(aad(id,i));out.writeInt(len);out.write(c.getIV());out.write(c.doFinal(data,0,len));
+    }
+    private byte[] read(DataInputStream in,UUID id,int i)throws Exception{
+        int n=in.readInt();if(n<0||n>BLOCK)throw new IOException();
+        byte[] iv=new byte[12],data=new byte[n+16];in.readFully(iv);in.readFully(data);
+        Cipher c=Cipher.getInstance("AES/GCM/NoPadding");
+        c.init(Cipher.DECRYPT_MODE,key,new GCMParameterSpec(128,iv));c.updateAAD(aad(id,i));
+        return c.doFinal(data);
+    }
+    String[] load(File f,OutputStream out)throws Exception{
+        try(DataInputStream in=new DataInputStream(new BufferedInputStream(new FileInputStream(f)))){
+            int first=in.readInt();
+            if(first!=MAGIC){
+                if(first!=12)throw new IOException();
+                if(out!=null){
+                    byte[] iv=new byte[first];in.readFully(iv);
+                    Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.DECRYPT_MODE,key,new GCMParameterSpec(128,iv));
+                    byte[] buf=new byte[BLOCK];int n;
+                    while((n=in.read(buf))!=-1){byte[] b=c.update(buf,0,n);if(b!=null)out.write(b);}
+                    out.write(c.doFinal());
+                }
+                return new String[]{"legacy-"+safe(f.getName().replaceFirst("[.]nvy$","")),"application/octet-stream"};
+            }
+            UUID id=new UUID(in.readLong(),in.readLong());
+            DataInputStream meta=new DataInputStream(new ByteArrayInputStream(read(in,id,0)));
+            String[] result={safe(meta.readUTF()),meta.readUTF()};
+            if(out!=null){
+                for(int i=1;;i++){
+                    if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
+                    byte[] data=read(in,id,i);if(data.length==0)break;out.write(data);
+                }
+                if(in.read()!=-1)throw new IOException();
+            }
+            return result;
+        }
+    }
+}

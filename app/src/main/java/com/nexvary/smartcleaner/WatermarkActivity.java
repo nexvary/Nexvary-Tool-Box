@@ -1,0 +1,10 @@
+package com.nexvary.smartcleaner;
+import android.app.*;import android.os.*;import android.content.*;import android.graphics.*;import android.provider.MediaStore;import android.widget.*;import java.io.*;
+public class WatermarkActivity extends BaseActivity{
+ static final int PICK=12006;Bitmap bmp;ImageView image;EditText text;SeekBar alpha;TextView status;
+ @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_watermark);image=findViewById(R.id.watermarkImage);text=findViewById(R.id.watermarkText);alpha=findViewById(R.id.watermarkAlpha);status=findViewById(R.id.watermarkStatus);findViewById(R.id.watermarkPick).setOnClickListener(v->pick());findViewById(R.id.watermarkApply).setOnClickListener(v->apply());findViewById(R.id.watermarkSave).setOnClickListener(v->save());}
+ void pick(){Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("image/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);}
+ @Override protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(r==PICK&&c==RESULT_OK&&d!=null)try{bmp=ImageBatch.editor(this,d.getData());image.setImageBitmap(bmp);}catch(Exception e){status.setText(R.string.open_failed);}}
+ void apply(){if(bmp==null)return;String s=text.getText().toString();if(s.isEmpty())return;Bitmap o=bmp.copy(Bitmap.Config.ARGB_8888,true);Canvas c=new Canvas(o);Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);p.setColor(Color.WHITE);p.setAlpha(Math.max(20,alpha.getProgress()));p.setTextSize(Math.max(24,o.getWidth()/20f));for(int y=60;y<o.getHeight();y+=Math.max(100,o.getHeight()/5))for(int x=20;x<o.getWidth();x+=Math.max(180,o.getWidth()/3)){c.save();c.rotate(-25,x,y);c.drawText(s,x,y,p);c.restore();}bmp=o;image.setImageBitmap(bmp);}
+ void save(){if(bmp==null)return;try{File d=new File(getExternalFilesDir(null),"Image Pro");d.mkdirs();File f=new File(d,"watermark_"+System.currentTimeMillis()+".png");ImageBatch.publish(bmp,Bitmap.CompressFormat.PNG,100,f);status.setText(getString(R.string.saved_to,f.getAbsolutePath()));}catch(Exception e){status.setText(R.string.open_failed);}}
+}

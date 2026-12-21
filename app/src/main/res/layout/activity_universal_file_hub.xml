@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/universal_file_hub" android:textColor="@color/electric_cyan" android:textStyle="bold" android:textSize="26sp"/>
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/file_hub_desc" android:textColor="@color/muted" android:layout_marginTop="6dp"/>
+ <Button android:id="@+id/pickAnyFile" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/select_file" android:background="@drawable/bg_button" android:layout_marginTop="12dp"/>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+  <Button android:id="@+id/openSafeFile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/safe_open" android:background="@drawable/bg_chip" android:textColor="@color/white"/>
+  <Space android:layout_width="8dp" android:layout_height="1dp"/>
+  <Button android:id="@+id/favoriteCurrent" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/favorite" android:background="@drawable/bg_chip" android:textColor="@color/white"/>
+ </LinearLayout>
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/recent_files" android:textColor="@color/white" android:textStyle="bold" android:textSize="18sp" android:layout_marginTop="18dp"/>
+ <LinearLayout android:id="@+id/recentFiles" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp"/>
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/favorites" android:textColor="@color/white" android:textStyle="bold" android:textSize="18sp" android:layout_marginTop="16dp"/>
+ <LinearLayout android:id="@+id/favoriteFiles" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp"/>
+</LinearLayout></ScrollView>

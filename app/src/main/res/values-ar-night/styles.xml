@@ -1,0 +1,18 @@
+<resources>
+    <style name="Theme.NexvarySmartCleaner" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">@font/amiri</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:colorAccent">@color/electric_blue</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:alertDialogTheme">@style/MessageTheme</item>
+    </style>
+    <style name="MessageTheme" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:fontFamily">@font/amiri</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+</resources>

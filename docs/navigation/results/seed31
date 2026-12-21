@@ -1,0 +1,18 @@
+Performing Streamed Install
+Success
+
+com.nexvary.smartcleaner.BaselineTest:.
+
+Time: 1.896
+
+OK (1 test)
+
+
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <set name="fav">
+        <string>content://example/test|before.pdf</string>
+    </set>
+    <string name="ui_language">ar</string>
+    <boolean name="frequency" value="true" />
+</map>

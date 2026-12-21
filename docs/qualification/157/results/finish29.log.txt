@@ -1,0 +1,66 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Success
+Performing Streamed Install
+Success
+
+Time: 4.616
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+
+Time: 314.676
+
+OK (2 tests)
+
+
+INSTRUMENTATION_CODE: -1
+Performing Streamed Install
+Success
+Success
+DeviceTest,com.nexvary.smartcleaner.Integrity157Test Mon Dec 21 11:48:12 UTC 2026
+Time: 56.807
+
+OK (15 tests)
+
+
+INSTRUMENTATION_CODE: -1
+AcceptanceTest,com.nexvary.smartcleaner.Control157Test,com.nexvary.smartcleaner.JourneyTest Mon Dec 21 11:49:21 UTC 2026
+
+FAILURES!!!
+Tests run: 14,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1
+ScreenTest#routes,com.nexvary.smartcleaner.ScreenTest#imageDestination,com.nexvary.smartcleaner.MatrixTest#measure Mon Dec 21 11:54:29 UTC 2026
+Time: 150.965
+
+OK (3 tests)
+
+
+INSTRUMENTATION_CODE: -1
+ScreenTest#screens,com.nexvary.smartcleaner.VaultScreenTest Mon Dec 21 11:57:07 UTC 2026
+Time: 134.359
+
+OK (2 tests)
+
+
+INSTRUMENTATION_CODE: -1
+GuardTest,com.nexvary.smartcleaner.MatrixTest#deleteConfirmation,com.nexvary.smartcleaner.RotationTest,com.nexvary.smartcleaner.ExtendedTest Mon Dec 21 11:59:29 UTC 2026
+Time: 127.066
+
+OK (11 tests)
+
+
+INSTRUMENTATION_CODE: -1
+ZoomTest Mon Dec 21 12:01:50 UTC 2026
+Time: 12.403
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1

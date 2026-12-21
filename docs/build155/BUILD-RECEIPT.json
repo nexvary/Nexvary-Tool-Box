@@ -1,0 +1,59 @@
+{
+  "product": "NEXVARY Tool Box 13 • Internal",
+  "package": "com.nexvary.smartcleaner.internal",
+  "versionName": "13.0.0-internal",
+  "versionCode": 155,
+  "minSdk": 29,
+  "targetSdk": 35,
+  "apk": "NEXVARY-Tool-Box-13.0.0-internal.apk",
+  "size": 16033820,
+  "sha256": "439be5a27bd0b2763effe30c2805e73fc71a82060936f833543aaa91bd9e114a",
+  "certificateSHA256": "c400dbbfbe2fa8aaea05c048e069d0827409fff8e82720c69ca2bb9b98e0a69c",
+  "signature": "Android Debug v2, temporary test key outside Git",
+  "base": "dfc4281b70bd5ae1e369a7398c6eb23ab4377c5c",
+  "apkCommit": "daf34bbe88c51bfa53110b567364b616b007fe4e",
+  "deliveryCommit": "daf34bbe88c51bfa53110b567364b616b007fe4e",
+  "branch": "feature/tool-box-13-internal",
+  "gitStatus": "",
+  "tools": {
+    "JDK": "Corretto 17.0.21.1",
+    "Gradle": "8.9",
+    "AGP": "8.7.3",
+    "SDK": "Android 35",
+    "buildTools": "34.0.0 and 35.0.0 installed"
+  },
+  "commands": [
+    "python3 tools/validate.py",
+    "python3 tools/check_ui_actions.py",
+    "./gradlew --offline --no-daemon clean :app:assembleInternalDebug :app:testInternalDebugUnitTest :app:assembleInternalDebugAndroidTest :app:lintInternalDebug",
+    "apksigner verify --verbose --print-certs NEXVARY-Tool-Box-13.0.0-internal.apk",
+    "aapt dump badging NEXVARY-Tool-Box-13.0.0-internal.apk",
+    "adb install -r NEXVARY-Tool-Box-13.0.0-internal.apk",
+    "adb shell am instrument -w -e class com.nexvary.smartcleaner.DeviceTest,com.nexvary.smartcleaner.ScreenTest#imageDestination com.nexvary.smartcleaner.internal.test/androidx.test.runner.AndroidJUnitRunner",
+    "adb shell am instrument -w -e class com.nexvary.smartcleaner.ExtendedTest com.nexvary.smartcleaner.internal.test/androidx.test.runner.AndroidJUnitRunner",
+    "adb shell am instrument -w -e class com.nexvary.smartcleaner.ScreenTest#screens com.nexvary.smartcleaner.internal.test/androidx.test.runner.AndroidJUnitRunner",
+    "adb shell am instrument -w -e class com.nexvary.smartcleaner.MatrixTest com.nexvary.smartcleaner.internal.test/androidx.test.runner.AndroidJUnitRunner",
+    "adb shell am instrument -w -e class com.nexvary.smartcleaner.GuardTest com.nexvary.smartcleaner.internal.test/androidx.test.runner.AndroidJUnitRunner"
+  ],
+  "incrementalCostUSD": 0,
+  "extendedTestSource": "TEST-RESULTS/extra/",
+  "captureAPI29": "UI-REVIEW",
+  "deviceTests": {
+    "API 29": {
+      "core": 9,
+      "extra": 4,
+      "screenCaptureBuild": "155",
+      "matrixBuild": "155",
+      "guard": 4
+    },
+    "API 31": true,
+    "API 35": true
+  },
+  "scopes": {
+    "UI": "155",
+    "measurements": "155",
+    "ADB": "software emulators, no physical device",
+    "SDK31-35": "DeviceTest class identical across instrumentation builds 154 and 155"
+  },
+  "sourceZipSHA256": "b7f2faf5e4ff03a9496e6e04093e8c45703c93d4ca4dd8348615719ae9755e4f"
+}

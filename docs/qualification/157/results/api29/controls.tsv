@@ -1,0 +1,36 @@
+BorderShadowActivity.borderApply	activated
+BorderShadowActivity.borderSave	activated
+FreeRotateActivity.rotateApply	activated
+FreeRotateActivity.rotateSave	activated
+PixelateActivity.pixelApply	activated
+PixelateActivity.pixelSave	activated
+ColorBackgroundRemoverActivity.bgRemove	activated
+ColorBackgroundRemoverActivity.bgSave	activated
+MemeMakerActivity.memeApply	activated
+MemeMakerActivity.memeSave	activated
+WatermarkActivity.watermarkApply	activated
+WatermarkActivity.watermarkSave	activated
+CollageActivity.collageSave	activated
+ImageProActivity.proResize	activated
+ImageProActivity.proCrop43	activated
+ImageProActivity.proCropSquare	activated
+ImageProActivity.proFlipH	activated
+ImageProActivity.proFlipH	activated
+ImageProActivity.proFlipV	activated
+ImageProActivity.proFlipV	activated
+ImageProActivity.proBlur	activated
+ImageProActivity.proSharpen	activated
+ImageProActivity.proText	activated
+ImageProActivity.proSave	activated
+ImageAdjustActivity.adjustBrightness	set 60
+ImageAdjustActivity.adjustContrast	set 60
+ImageAdjustActivity.adjustSaturation	set 60
+ImageAdjustActivity.adjustApply	activated
+ImageAdjustActivity.adjustInvert	activated
+ImageAdjustActivity.adjustSepia	activated
+ImageAdjustActivity.adjustVignette	activated
+ImageAdjustActivity.adjustSave	activated
+LinkScannerActivity.checkLinkButton	activated
+LinkScannerActivity.checkLinkButton	activated
+ScamMessageActivity.analyzeMessageButton	activated
+ScamMessageActivity.clearScamHistory	activated
