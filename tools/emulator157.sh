@@ -14,10 +14,18 @@ if ! test -w /dev/kvm; then
   sudo setfacl -m "u:$(id -un):rw" /dev/kvm
 fi
 sdkmanager --install "platform-tools" "emulator" "$image"
+export ANDROID_USER_HOME="$RUNNER_TEMP/android"
+export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 echo no | avdmanager create avd -n lab -k "$image" --force
+test -f "$ANDROID_AVD_HOME/lab.ini"
+emulator -list-avds | grep -Fx lab
+adb start-server
 emulator -avd lab -accel on -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >"$RUNNER_TEMP/emulator.log" 2>&1 &
 trap 'adb emu kill || tail -40 "$RUNNER_TEMP/emulator.log"' EXIT
-./gradlew --no-daemon assembleInternalDebug assembleInternalDebugAndroidTest
+build() { ./gradlew --no-daemon assembleInternalDebug assembleInternalDebugAndroidTest; }
+build || { sleep 10; build; }
 timeout 300 adb wait-for-device
 timeout 300 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
 adb shell 'input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0'
@@ -28,7 +36,7 @@ pkg=com.nexvary.smartcleaner.internal
 base=com.nexvary.smartcleaner
 classes="$base.DeviceTest,$base.Integrity157Test"
 if [[ $api == 35 ]];then
-  classes+=",$base.AcceptanceTest,$base.Control157Test,$base.JourneyTest,$base.MatrixTest#measure,$base.ScreenTest#routes"
+  classes+=",$base.Large157Test,$base.AcceptanceTest,$base.Control157Test,$base.JourneyTest,$base.MatrixTest#measure,$base.ScreenTest#routes,$base.Inventory157Test,$base.StorageGrantTest"
 fi
 adb shell am instrument -w -r -e class "$classes" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/test-log"
 grep -Fq 'OK (' "$RUNNER_TEMP/test-log"

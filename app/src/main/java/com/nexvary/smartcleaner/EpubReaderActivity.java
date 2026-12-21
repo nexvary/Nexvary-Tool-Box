@@ -45,39 +45,11 @@ public class EpubReaderActivity extends BaseActivity {
     }
 
     private String readEpub(Uri uri) {
-        StringBuilder output = new StringBuilder();
         try {
-            InputStream input = getContentResolver().openInputStream(uri);
-            if (input == null) return getString(R.string.open_failed);
-            try (ZipInputStream zip = new ZipInputStream(input)) {
-                ZipEntry entry;
-                byte[] buffer = new byte[8192];
-                while ((entry = zip.getNextEntry()) != null) {
-                    if (entry.isDirectory()) continue;
-                    String name = entry.getName().toLowerCase(Locale.ROOT);
-                    if (!(name.endsWith(".xhtml") || name.endsWith(".html") || name.endsWith(".htm"))) continue;
-
-                    ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-                    int read;
-                    while ((read = zip.read(buffer)) > 0) bytes.write(buffer, 0, read);
-                    String html = new String(bytes.toByteArray(), "UTF-8");
-                    String text = html
-                            .replaceAll("(?is)<script.*?</script>", " ")
-                            .replaceAll("(?is)<style.*?</style>", " ")
-                            .replaceAll("<[^>]+>", " ")
-                            .replace("&nbsp;", " ")
-                            .replace("&amp;", "&")
-                            .replace("&lt;", "<")
-                            .replace("&gt;", ">")
-                            .replaceAll("[ \\t]+", " ");
-                    output.append(text).append("\n\n");
-                    if (output.length() > 1_500_000) break;
-                }
-            }
-            if (output.length() == 0) return getString(R.string.no_readable_text);
-            return output.toString().trim();
-        } catch (Exception error) {
-            return getString(R.string.open_failed) + ": " + String.valueOf(error.getMessage());
+            String value=DocumentSearch.epub(this,uri);
+            return value.isEmpty()?getString(R.string.no_readable_text):value;
+        } catch(Exception error){
+            return getString(R.string.open_failed);
         }
     }
 
