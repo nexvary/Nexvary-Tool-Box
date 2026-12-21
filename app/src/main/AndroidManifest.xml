@@ -7,7 +7,14 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <!-- Optional special access granted via Settings. AppsAnalyzer checks AppOps before querying. -->
     <uses-permission tools:ignore="ProtectedPermissions" android:name="android.permission.PACKAGE_USAGE_STATS" />
-<application
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+    <application
+        android:dataExtractionRules="@xml/extraction"
         android:name=".NexvaryApp"
         android:allowBackup="false"
         android:icon="@drawable/ic_launcher"

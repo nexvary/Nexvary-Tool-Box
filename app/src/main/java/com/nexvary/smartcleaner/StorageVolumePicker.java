@@ -48,12 +48,7 @@ public final class StorageVolumePicker {
                         return;
                     }
                     StorageVolume volume = usable.get(which);
-                    Intent intent;
-                    if (Build.VERSION.SDK_INT >= 29) {
-                        intent = volume.createOpenDocumentTreeIntent();
-                    } else {
-                        intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
-                    }
+                    Intent intent = volume.createOpenDocumentTreeIntent();
                     intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
                             | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
                             | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);

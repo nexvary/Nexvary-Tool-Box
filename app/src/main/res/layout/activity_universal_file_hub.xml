@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/universal_file_hub" android:textColor="@color/electric_cyan" android:textStyle="bold" android:textSize="26sp"/>
  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/file_hub_desc" android:textColor="@color/muted" android:layout_marginTop="6dp"/>
  <Button android:id="@+id/pickAnyFile" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/select_file" android:background="@drawable/bg_button" android:layout_marginTop="12dp"/>

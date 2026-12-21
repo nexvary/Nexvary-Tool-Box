@@ -1,0 +1,18 @@
+<resources>
+    <string name="link_title">NEXVARY LINK SHIELD</string>
+    <string name="scam_title157">NEXVARY SCAM SHIELD</string>
+    <string name="security_title157">NEXVARY SECURITY</string>
+    <string name="batch_report">Succeeded %1$d · failed %2$d · skipped %3$d</string>
+    <string name="batch_entry">%1$d · %2$s</string>
+    <string name="link_report">%1$s\nRisk %2$d/100\nHost %3$s\n%4$s</string>
+    <string name="custom_domain">On your list</string>
+    <string name="delete_prompt">Files selected %1$d · %2$s\n\n%3$s</string>
+    <string name="brand157" translatable="false">NEXVARY</string>
+    <string name="placeholder157" translatable="false">--</string>
+    <string name="square_ratio" translatable="false">1:1</string>
+    <string name="landscape_ratio" translatable="false">4:3</string>
+    <string name="company_address" translatable="false">nexvary.com</string>
+    <string name="company_mail" translatable="false">info@nexvary.com</string>
+    <string name="chevron157" translatable="false">›</string>
+    <string name="url_example157" translatable="false">https://...</string>
+</resources>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
   <TextView android:id="@+id/imageStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/electric_cyan" android:textStyle="bold"/>
   <ImageView android:id="@+id/imagePreview" android:layout_width="match_parent" android:layout_height="360dp" android:scaleType="fitCenter" android:contentDescription="@string/image_preview" android:layout_marginTop="8dp"/>

@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     android:fillViewport="true"
     android:clipToPadding="false"
-    android:background="@color/bg">
+   >
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -83,11 +83,11 @@
                     android:text="@string/website" android:textColor="@color/white"
                     android:textSize="16sp" android:textStyle="bold"/>
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="nexvary.com" android:textColor="@color/electric_cyan"
+                    android:text="@string/company_address" android:textColor="@color/electric_cyan"
                     android:textSize="13sp"/>
             </LinearLayout>
             <TextView android:layout_width="28dp" android:layout_height="match_parent"
-                android:gravity="center" android:text="›" android:textColor="@color/silver"
+                android:gravity="center" android:text="@string/chevron157" android:textColor="@color/silver"
                 android:textSize="28sp"/>
         </LinearLayout>
 
@@ -117,7 +117,7 @@
                     android:textSize="13sp"/>
             </LinearLayout>
             <TextView android:layout_width="28dp" android:layout_height="match_parent"
-                android:gravity="center" android:text="›" android:textColor="@color/silver"
+                android:gravity="center" android:text="@string/chevron157" android:textColor="@color/silver"
                 android:textSize="28sp"/>
         </LinearLayout>
 
@@ -143,11 +143,11 @@
                     android:text="@string/email" android:textColor="@color/white"
                     android:textSize="16sp" android:textStyle="bold"/>
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="info@nexvary.com" android:textColor="@color/gold_bright"
+                    android:text="@string/company_mail" android:textColor="@color/gold_bright"
                     android:textSize="13sp"/>
             </LinearLayout>
             <TextView android:layout_width="28dp" android:layout_height="match_parent"
-                android:gravity="center" android:text="›" android:textColor="@color/silver"
+                android:gravity="center" android:text="@string/chevron157" android:textColor="@color/silver"
                 android:textSize="28sp"/>
         </LinearLayout>
 
@@ -177,7 +177,7 @@
                     android:textSize="13sp"/>
             </LinearLayout>
             <TextView android:layout_width="28dp" android:layout_height="match_parent"
-                android:gravity="center" android:text="›" android:textColor="@color/silver"
+                android:gravity="center" android:text="@string/chevron157" android:textColor="@color/silver"
                 android:textSize="28sp"/>
         </LinearLayout>
 
@@ -207,7 +207,7 @@
                     android:textSize="13sp"/>
             </LinearLayout>
             <TextView android:layout_width="28dp" android:layout_height="match_parent"
-                android:gravity="center" android:text="›" android:textColor="@color/silver"
+                android:gravity="center" android:text="@string/chevron157" android:textColor="@color/silver"
                 android:textSize="28sp"/>
         </LinearLayout>
     </LinearLayout>

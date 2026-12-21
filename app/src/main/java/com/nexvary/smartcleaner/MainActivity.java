@@ -66,8 +66,7 @@ public class MainActivity extends BaseActivity {
     }
 
     private boolean granted(String permission) {
-        return Build.VERSION.SDK_INT < 23
-                || checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
+        return checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
     }
 
     private boolean hasAnyMediaPermission() {
@@ -117,9 +116,6 @@ public class MainActivity extends BaseActivity {
         } else {
             List<String> permissions = new ArrayList<>();
             permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE);
-            if (Build.VERSION.SDK_INT <= 28) {
-                permissions.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
-            }
             requestPermissions(permissions.toArray(new String[0]), REQ_MEDIA);
         }
     }

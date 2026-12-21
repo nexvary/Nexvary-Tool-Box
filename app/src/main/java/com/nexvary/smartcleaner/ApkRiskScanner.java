@@ -47,7 +47,7 @@ public final class ApkRiskScanner {
             int dangerous=0; if(pi.requestedPermissions!=null) for(String p:pi.requestedPermissions){if(HIGH.contains(p)){dangerous++; r.reasons.add("Sensitive permission: "+shortName(p));}}
             r.score += Math.min(55, dangerous*9);
             Signature sig=null;
-            if(Build.VERSION.SDK_INT>=28 && pi.signingInfo!=null){Signature[] a=pi.signingInfo.hasMultipleSigners()?pi.signingInfo.getApkContentsSigners():pi.signingInfo.getSigningCertificateHistory(); if(a!=null&&a.length>0)sig=a[0];}
+            if(pi.signingInfo!=null){Signature[] a=pi.signingInfo.hasMultipleSigners()?pi.signingInfo.getApkContentsSigners():pi.signingInfo.getSigningCertificateHistory(); if(a!=null&&a.length>0)sig=a[0];}
             else if(pi.signatures!=null&&pi.signatures.length>0)sig=pi.signatures[0];
             if(sig==null){r.score+=30;r.reasons.add("No signing certificate detected");} else r.signerSha256=hex(MessageDigest.getInstance("SHA-256").digest(sig.toByteArray()));
             String n=item.name.toLowerCase(Locale.ROOT); if(n.contains("mod")||n.contains("crack")||n.contains("patched")){r.score+=20;r.reasons.add("Filename suggests a modified package");}

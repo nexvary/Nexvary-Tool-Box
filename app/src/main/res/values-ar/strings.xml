@@ -29,7 +29,7 @@
     <string name="select_all">تحديد الكل</string>
     <string name="delete_selected">حذف المحدد</string>
     <string name="safe_delete">سيطلب Android تأكيدك قبل حذف الملفات الشخصية.</string>
-    <string name="similar_images">صور متشابهة</string><string name="similar_images_desc">صور متشابهة بصريًا تم اكتشافها على الجهاز</string><string name="virus_scan">فحص الأمان</string><string name="apps_analysis">تحليل التطبيقات</string><string name="apps_desc">أكبر التطبيقات القابلة للتشغيل المثبتة على الجهاز</string><string name="virus_disclaimer">تحليل ثابت لملفات APK بدون إنترنت. انخفاض درجة المخاطر لا يضمن أن الملف خالٍ تمامًا من البرمجيات الضارة.</string><string name="virus_ready">افحص ملفات APK المفهرسة بحثًا عن مؤشرات مريبة</string><string name="virus_scanning">جارٍ تحليل حزم APK…</string><string name="start_security_scan">ابدأ فحص الأمان</string><string name="virus_summary">تم فحص %1$d APK • مرتفع الخطورة %2$d • يحتاج مراجعة %3$d</string><string name="smart_suggestion">اقتراح ذكي</string>
+    <string name="similar_images">صور متشابهة</string><string name="similar_images_desc">صور متشابهة بصريًا تم اكتشافها على الجهاز</string><string name="virus_scan">فحص الأمان</string><string name="apps_analysis">تحليل التطبيقات</string><string name="apps_desc">أكبر التطبيقات القابلة للتشغيل المثبتة على الجهاز</string><string name="virus_disclaimer">تحليل ثابت لملفات APK بدون إنترنت. انخفاض درجة المخاطر لا يضمن أن الملف خالٍ تمامًا من البرمجيات الضارة.</string><string name="virus_ready">افحص ملفات APK المفهرسة بحثًا عن مؤشرات مريبة</string><string name="virus_scanning">جارٍ تحليل حزم APK…</string><string name="start_security_scan">ابدأ فحص الأمان</string><string name="virus_summary">تم فحص %1$d APK • مرتفع الخطورة %2$d • يحتاج مراجعة %3$d</string>
 <string name="excluded_on">تم استثناء الملف من التنظيف</string><string name="excluded_off">تم إلغاء الاستثناء</string><string name="protect_hint">اضغط مطولًا على أي ملف لحمايته أو إلغاء حمايته.</string><string name="grant_usage_access">منح الوصول لسجل الاستخدام</string><string name="last_used">آخر استخدام: %1$s</string><string name="usage_not_available">سجل الاستخدام غير متاح</string>
 <string name="security_center">مركز الأمان</string>
 <string name="security_center_desc">تحليل محلي للتطبيقات المثبتة ومصدر التثبيت والصلاحيات وبصمات التهديدات المحلية.</string>
@@ -54,7 +54,7 @@
 <string name="sideloaded_app">تثبيت خارجي محتمل</string>
 <string name="store_installed_app">مصدر تثبيت معروف</string>
 <string name="install_source">مصدر التثبيت</string>
-    <string name="scam_shield_button">درع الاحتيال • حماية الخدمات البنكية</string>
+
     <string name="scam_shield_ar">درع الاحتيال المالي</string>
     <string name="scam_desc">يفحص مؤشرات الخطر على مستوى الهاتف التي قد تُستغل في الاحتيال، مثل الظهور فوق التطبيقات وخدمات تسهيلات الاستخدام والتطبيقات المثبتة من مصادر غير معروفة وأدوات التحكم عن بُعد.</string>
     <string name="bank_protection">وضع حماية الخدمات البنكية</string>
@@ -68,7 +68,7 @@
     <string name="scam_privacy_notice">الخصوصية: يتم تحليل مؤشرات أمان الجهاز محليًا. لا يقرأ التطبيق شاشات التطبيقات البنكية أو بيانات الدخول أو الأرصدة أو المعاملات أو PIN أو OTP.</string>
     <string name="scam_score">درجة الحماية: %1$d/100</string>
     <string name="accessibility_active">هناك خدمة أو أكثر من خدمات تسهيلات الاستخدام مفعلة؛ راجعها إذا لم تقم بتفعيلها بنفسك</string>
-    <string name="own_overlay_note">لدى NEXVARY نفسه صلاحية الظهور فوق التطبيقات؛ راجع الحاجة إليها</string>
+
     <string name="suspicious_apps_found">يوجد %1$d تطبيق غير نظامي لديه مؤشرات خطر مرتفعة مرتبطة بالاحتيال</string>
     <string name="no_high_scam_indicators">لم يتم اكتشاف مؤشرات مرتفعة لخطر الاحتيال في هذا الفحص</string>
     <string name="possible_sideload">تثبيت محتمل من خارج متجر معروف</string>
@@ -100,10 +100,10 @@
 • إذا اشتبهت في تحويل احتيالي فاتصل بالبنك فورًا باستخدام رقمه الرسمي.</string>
     <string name="check_unknown_sources">مصادر التطبيقات غير المعروفة</string>
     <string name="open_dialer">فتح تطبيق الهاتف</string>
-    <string name="safety_hub">مركز NEXVARY للحماية</string>
-    <string name="safety_hub_desc">مكان واحد لفحص مخاطر الجهاز والروابط والرسائل المشبوهة. تطبيقات البنوك تظل خارج وصول NEXVARY.</string>
-    <string name="device_risk_scan">فحص مخاطر الاحتيال بالجهاز</string>
-    <string name="link_shield">درع الروابط</string>
+
+
+
+
     <string name="share_report">مشاركة تقرير الأمان</string>
     <string name="report_header">تقرير أمان NEXVARY المحلي</string>
     <string name="anti_scam_rules">توقف • تحقق • احمِ نفسك
@@ -113,8 +113,8 @@
     <string name="add_trusted">وثّق النطاق</string>
     <string name="trusted_added">تمت إضافة النطاق إلى قائمتك المحلية الموثوقة</string>
     <string name="invalid_domain">أدخل نطاقًا صالحًا أولاً</string>
-<string name="creative_protection">مختبر الحماية الإبداعية</string>
-<string name="creative_desc">أدوات تجريبية تحافظ على الخصوصية وتهدف إلى قطع أنماط الاحتيال الشائعة قبل كشف المال أو بيانات الدخول.</string>
+
+
 <string name="emergency_shield">درع طوارئ الاحتيال</string>
 <string name="emergency_privacy">يُحفظ الشخص الموثوق محليًا. لا يتصل NEXVARY به ولا يراسله تلقائيًا.</string>
 <string name="trusted_name">اسم الشخص الموثوق</string>
@@ -182,9 +182,9 @@
     <string name="secure_share">مشاركة آمنة</string>
     <string name="secure_share_note">يتم فحص الملف محليًا قبل اختيار التطبيق الذي سيستلمه. لا تتم المشاركة إلا بعد تأكيدك.</string>
     <string name="share_after_check">مشاركة بعد الفحص</string>
-    <string name="utility_suite">حزمة أدوات NEXVARY</string>
-    <string name="utility_suite_desc">قارئ مستندات وملفات مضغوطة ووسائط وصور وأدوات أمان للملفات في مكان واحد.</string>
-    <string name="utility_privacy">يتم فتح الملفات عبر نظام اختيار الملفات في Android. لا يرفع NEXVARY المستندات أو الوسائط أو محتوى تطبيقات البنوك.</string>
+
+
+
     <string name="no_readable_text">لم يتم العثور على نص قابل للقراءة.</string>
     <string name="load_subtitle">تحميل SRT</string>
     <string name="subtitle_loaded">تم تحميل %1$d مقطع ترجمة</string>
@@ -197,14 +197,14 @@
     <string name="encrypted_vault">خزنة الملفات المشفرة</string>
     <string name="vault_privacy">يتم تشفير ملفات الخزنة محليًا باستخدام AES-GCM ومفتاح Android Keystore ولا يتم رفعها.</string>
     <string name="import_to_vault">إضافة ملف إلى الخزنة</string>
-    <string name="vault_saved">تم حفظ الملف المشفر داخل الخزنة المحلية.</string>
+
     <string name="vault_empty">الخزنة فارغة.</string>
     <string name="local_backup">نسخة احتياطية محلية</string>
     <string name="backup_desc">نسخة إعدادات مشفّرة لهذا التثبيت فقط. تفقد المفتاح عند الإزالة. لا تشمل الخزنة أو الجلسات أو السجلات أو بيانات الدخول.</string>
     <string name="create_backup">إنشاء نسخة محلية</string>
     <string name="duplicate_documents">باحث المستندات المكررة</string>
     <string name="select_folder">اختيار مجلد</string>
-    <string name="scanning">جارٍ الفحص…</string>
+
     <string name="no_duplicates">لم يتم العثور على ملفات متطابقة تمامًا في المجلد المحدد.</string>
     <string name="smart_organizer">محلل المجلد الذكي</string>
     <string name="organizer_desc">يحلل المستوى الأعلى من المجلد المحدد ويعرض توزيع الملفات حسب النوع ولا ينقل الملفات تلقائيًا.</string>
@@ -217,10 +217,10 @@
     <string name="scanner_desc">يستخدم تطبيق الكاميرا في الجهاز لالتقاط المستند داخل Pictures/NEXVARY Scans ثم يفتح محرر الصور. لا يطلب NEXVARY نفسه صلاحية الكاميرا.</string>
     <string name="capture_document">التقاط مستند</string>
     <string name="scan_captured">تم التقاط المستند. جارٍ فتح أدوات الصور…</string>
-    <string name="document_lab">مختبر مستندات NEXVARY</string>
-    <string name="document_lab_desc">أدوات خاصة لقراءة وتحويل وتنظيم وتشفير وفحص المستندات محليًا.</string>
-    <string name="epub_reader">قارئ EPUB</string>
-    <string name="subtitle_player">فيديو + ترجمة SRT</string>
+
+
+
+
     <string name="password_generator">مولد كلمات المرور</string>
     <string name="include_symbols">تضمين الرموز</string>
     <string name="generate">توليد</string>
@@ -236,7 +236,7 @@
     <string name="clipboard_history_privacy">لا يتم حفظ محتوى الحافظة إلا عند ضغط الزر ويتم التخزين محليًا.</string>
     <string name="capture_clipboard">حفظ محتوى الحافظة الحالي</string>
     <string name="clipboard_history_empty">لا توجد عناصر محفوظة من الحافظة.</string>
-    <string name="media_info">مركز معلومات الوسائط</string>
+
     <string name="video_frame_extractor">استخراج لقطة من الفيديو</string>
     <string name="second_number">الثانية، مثال 12.5</string>
     <string name="extract_frame">استخراج اللقطة</string>
@@ -251,14 +251,13 @@
     <string name="batch_image_compressor">ضاغط الصور الدفعي</string>
     <string name="batch_image_desc" formatted="false">اختر عدة صور لإنشاء نسخ JPEG بجودة 80% داخل مساحة NEXVARY.</string>
     <string name="select_images">اختيار الصور</string>
-    <string name="batch_done">تم ضغط %1$d صورة إلى:
-%2$s</string>
+
     <string name="pdf_visual_stamp">ختم مرئي لملف PDF</string>
     <string name="pdf_stamp_note">يضيف علامة نصية مرئية عبر إعادة إنشاء صفحات PDF. هذا ليس توقيعًا رقميًا تشفيريًا.</string>
     <string name="stamp_text">نص الختم</string>
     <string name="apply_stamp">تطبيق الختم المرئي</string>
-    <string name="advanced_tools">أدوات الخصوصية المتقدمة</string>
-    <string name="advanced_tools_desc">أدوات محلية لكلمات المرور والحافظة وملفات التطبيق والأرشيف المشفر والوسائط وسلامة المستندات.</string>
+
+
     <string name="restore_secure_archive">استعادة أرشيف NEXVARY</string>
     <string name="archive_restored">تمت استعادة %1$d ملف إلى:
 %2$s</string>
@@ -280,7 +279,7 @@
     <string name="audio_extractor">استخراج الصوت من الفيديو</string>
     <string name="audio_extractor_desc">استخراج مسار AAC إلى M4A دون إعادة ترميز.</string>
     <string name="select_video">اختيار فيديو</string>
-    <string name="audio_extract_note">تم نقل مسار الصوت دون إعادة ترميز.</string>
+
     <string name="metadata_editor">محرر بيانات JPEG الوصفية</string>
     <string name="select_jpeg">اختيار JPEG</string>
     <string name="image_description">وصف الصورة</string>
@@ -301,7 +300,7 @@
     <string name="media_vault_desc">يتم تشفير الصور المحددة محليًا باستخدام AES-GCM، ويتم فكها للمعاينة داخل الذاكرة.</string>
     <string name="import_images_vault">إضافة صور للخزنة</string>
     <string name="media_preview">معاينة الوسائط بعد فك التشفير</string>
-    <string name="media_vault_saved">تم تشفير %1$d صورة.</string>
+
     <string name="media_decrypted_preview">تم فك التشفير محليًا للمعاينة.</string>
     <string name="dual_pane_manager">مدير ملفات ثنائي اللوحة</string>
     <string name="left_folder">المجلد الأيسر</string>
@@ -314,40 +313,40 @@
     <string name="select_pdf">اختيار PDF</string>
     <string name="pdf_search_note">بحث محلي تقريبي داخل تدفقات النص الشائعة في PDF. ملفات PDF المصورة أو ذات ترميزات الخطوط المعقدة قد لا تكون قابلة للبحث.</string>
     <string name="pdf_search_limited_none">لم يتم العثور على نتيجة قابلة للبحث. قد يكون PDF عبارة عن صور أو يستخدم ترميزًا غير مدعوم.</string>
-    <string name="nextgen_tools">أدوات الجيل التالي</string>
-    <string name="nextgen_tools_desc">أدوات محلية لسلامة المستندات وQR والوسائط والبيانات الوصفية والبحث والتخزين المشفر.</string>
-    <string name="load_reciters">تحميل القراء</string>
-    <string name="search_reciter">البحث عن قارئ</string>
-    <string name="play_surah">تشغيل السورة</string>
-    <string name="stop">إيقاف</string>
-    <string name="loading_reciters">جارٍ تحميل القراء…</string>
-    <string name="reciters_loaded">تم تحميل %1$d قارئ</string>
-    <string name="network_error">خطأ في الاتصال</string>
-    <string name="surah_not_available">السورة المختارة غير متاحة لهذا القارئ/المصحف.</string>
-    <string name="playing_reciter">يعمل الآن %1$s • السورة %2$d</string>
-    <string name="buffering">جارٍ التحميل…</string>
-    <string name="playback_error">خطأ في التشغيل</string>
-    <string name="audio_toolbox">صندوق أدوات الصوت</string>
-    <string name="audio_toolbox_desc">أدوات صوتية محلية مع الاستخراج والتشغيل.</string>
-    <string name="audio_player">مشغل الصوت</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <string name="audio_trim">قص الصوت</string>
     <string name="audio_converter">تغليف بصيغة M4A</string>
     <string name="start_second">ثانية البداية</string>
     <string name="end_second">ثانية النهاية</string>
     <string name="trim_audio">قص المقطع</string>
-    <string name="audio_trim_note">يتم القص عبر إعادة تغليف المسار الصوتي المدعوم دون إعادة ترميز.</string>
+
     <string name="audio_convert_desc">إعادة تغليف صوت AAC بصيغة M4A دون إعادة ترميز. الترميزات الأخرى غير مدعومة.</string>
     <string name="remux_m4a">إعادة تغليف إلى M4A</string>
     <string name="audio_convert_note">تمت إعادة التغليف دون تحويل الترميز.</string>
-    <string name="image_toolbox_hub">صندوق أدوات الصور</string>
-    <string name="image_toolbox_desc">أدوات صور واسعة مستوحاة من تنوع Image Toolbox لكن بهوية NEXVARY ومعالجة محلية قدر الإمكان.</string>
+
+
     <string name="image_editor">محرر الصور</string>
-    <string name="all_in_one_hub">NEXVARY الشامل</string>
-    <string name="ayah_number">رقم الآية</string>
-    <string name="jump">انتقال</string>
-    <string name="bookmark">حفظ</string>
-    <string name="last_read">آخر قراءة</string>
-    <string name="bookmark_saved">تم حفظ الموضع</string>
+
+
+
+
+
+
     <string name="image_pro">محرر الصور الاحترافي</string>
     <string name="select_image">اختيار صورة</string>
     <string name="width">العرض</string>
@@ -389,8 +388,7 @@
     <string name="watermark_text">نص العلامة المائية</string>
     <string name="batch_resize">تغيير مقاس دفعي</string>
     <string name="target_width">العرض المستهدف بالبكسل</string>
-    <string name="batch_resize_done">تم تغيير مقاس %1$d صورة إلى:
-%2$s</string>
+
     <string name="image_to_pdf">تحويل الصور إلى PDF</string>
     <string name="image_to_pdf_desc">اختر عدة صور لإنشاء ملف PDF محلي واحد.</string>
     <string name="pdf_to_images">تحويل PDF إلى صور</string>
@@ -402,7 +400,7 @@
     <string name="collage_desc">اختر حتى أربع صور لإنشاء كولاج بعمودين.</string>
     <string name="select_up_to_four">اختيار حتى 4 صور</string>
     <string name="back">رجوع</string>
-    <string name="back_stays_in_app">أنت الآن في الصفحة الرئيسية لتطبيق Nexvary Tool box.</string>
+
     <string name="security_lock">قفل التطبيق</string>
     <string name="unlock_title">فتح Nexvary Tool box</string>
     <string name="unlock_desc">أدخل رمز المرور المحلي للمتابعة.</string>
@@ -430,33 +428,33 @@
     <string name="save">حفظ</string>
     <string name="offline_lock_note">لا بريد إلكتروني ولا حساب سحابي ولا إنترنت. لا يُحفظ PIN أو رمز الاستعادة كنص صريح.</string>
     <string name="lock_back_disabled">افتح التطبيق أو استخدم الاستعادة للمتابعة.</string>
-    <string name="core_toolboxes">الأدوات الرئيسية</string>
-    <string name="privacy_security_tools">الخصوصية والحماية</string>
-    <string name="image_editing_section">التحرير والتحسين</string>
-    <string name="create_design_section">الإنشاء والتصميم</string>
-    <string name="convert_manage_section">التحويل والإدارة</string>
-    <string name="cleaner_center">مركز التنظيف والتخزين</string>
+
+
+
+
+
+
     <string name="phone_storage">ذاكرة الهاتف</string>
     <string name="sd_card">بطاقة SD</string>
     <string name="choose_other_folder">اختيار مجلد آخر</string>
     <string name="choose_storage_location">اختر وحدة التخزين للفحص</string>
     <string name="select_phone_or_sd">فحص الهاتف أو بطاقة SD</string>
-    <string name="mushaf_selector_desc">اختر السورة، وستفتح القراءة في صفحة مصحف بيضاء مستقلة بملء الشاشة مع تقسيم صفحات المصحف العثماني القياسي إلى 604 صفحات.</string>
-    <string name="choose_surah">اختر السورة</string>
-    <string name="start_fullscreen_reading">بدء القراءة بملء الشاشة</string>
-    <string name="continue_last_page">متابعة آخر صفحة</string>
-    <string name="previous_page">الصفحة السابقة</string>
-    <string name="next_page">الصفحة التالية</string>
+
+
+
+
+
+
     <string name="scanning_storage">جارٍ فحص وحدة التخزين المحددة…</string>
     <string name="duplicate_group">مجموعة ملفات مكررة</string>
     <string name="duplicate_scan_summary">%1$d مجموعة مكررة • يمكن استعادة ما يصل إلى %2$s</string>
     <string name="nexvary_company_logo">شعار شركة NEXVARY</string>
-    <string name="dropdown_home_desc">أدوات الملفات والوسائط والخصوصية دون اتصال</string>
-    <string name="documents_files_section">المستندات والملفات</string>
-    <string name="privacy_security_section">الخصوصية والحماية</string>
-    <string name="storage_cleaning_section">التخزين والتنظيف</string>
-    <string name="expand_section">فتح القسم</string>
-    <string name="collapse_section">طي القسم</string>
+
+
+
+
+
+
     <string name="scan_folder_or_sd">فحص مجلد أو بطاقة SD</string>
     <string name="scan_not_started">لم يتم إجراء فحص بعد</string>
     <string name="scan_not_started_desc">اضغط «ابدأ الفحص» لفحص مكتبة الوسائط، أو «فحص مجلد أو بطاقة SD» لفحص موقع تخزين تختاره. لن تظهر أرقام صفرية قبل إجراء فحص حقيقي.</string>
@@ -488,11 +486,11 @@
     <string name="nexvary_x_handle">\@Nexvary</string>
     <string name="no_app_for_link">لا يوجد تطبيق متوافق لفتح هذا الرابط.</string>
     <string name="could_not_open_link">تعذر فتح هذا الرابط.</string>
-    <string name="company_section">NEXVARY</string>
+
     <string name="about_button">عنا والتواصل</string>
-    <string name="exit_app">الخروج من التطبيق</string>
-    <string name="media_section">الوسائط</string>
-    <string name="all_in_one_desc">التنظيف والأمان والصور والصوت والمستندات وQR والخصوصية في تطبيق واحد.</string>
+
+
+
 <string name="working">جارٍ التنفيذ…</string>
 <string name="file_count">اكتمل %1$d من %2$d</string>
 <string name="export_ok">حُفظت النسخة</string>
@@ -513,9 +511,9 @@
 <string name="show_frequent">تذكّر الأدوات الأكثر استخدامًا</string>
 <string name="no_tools">لا توجد أدوات مطابقة</string>
 <string name="frequent_tools">الأكثر استخدامًا</string>
-<string name="switch_language">English</string>
+
 <string name="edition">صندوق الأدوات ١٣ · داخلي</string>
-<string name="home_brand">نيكسفاري ١٣</string>
+
 <string name="export_note">اختر اسمًا ومجلدًا قابلًا للكتابة. يُحفظ ملف جديد فقط. يلزم أن يدعم المجلد القراءة وإعادة التسمية.</string>
 <string name="link_unknown">غير معروف · لا تثبت الفحوص المحلية أمان الرابط</string>
 <string name="settings_menu">الإعدادات والخروج</string></resources>

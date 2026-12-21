@@ -61,7 +61,7 @@ public class DetailsActivity extends BaseActivity {
         final long totalBytes = bytes;
         new AlertDialog.Builder(this)
                 .setTitle(R.string.delete_selected)
-                .setMessage(selected.size() + " files • " + FormatUtils.bytes(totalBytes) + "\n\n" + getString(R.string.safe_delete))
+                .setMessage(getString(R.string.delete_prompt,selected.size(),FormatUtils.bytes(totalBytes),getString(R.string.safe_delete)))
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.delete_selected, (d, w) -> requestSystemDelete(selected))
                 .show();
@@ -69,84 +69,61 @@ public class DetailsActivity extends BaseActivity {
 
     private void requestSystemDelete(ArrayList<MediaItem> selected) {
         ArrayList<Uri> mediaUris = new ArrayList<>();
-        boolean deletedDocument = false;
-
-        for (MediaItem item : selected) {
-            Uri uri = item.uri;
-            boolean documentUri = Build.VERSION.SDK_INT >= 19
-                    && DocumentsContract.isDocumentUri(this, uri);
-            if (documentUri) {
-                try {
-                    if (DocumentsContract.deleteDocument(getContentResolver(), uri)) {
-                        deletedDocument = true;
-                    }
-                } catch (Exception error) {
-                    Toast.makeText(this,
-                            getString(R.string.could_not_delete_file) + ": " + item.name,
-                            Toast.LENGTH_SHORT).show();
-                }
-            } else {
-                mediaUris.add(uri);
+        ArrayList<MediaItem> deleted=new ArrayList<>();
+        ArrayList<MediaItem> media=new ArrayList<>();
+        for(MediaItem item:selected){
+            if(DocumentsContract.isDocumentUri(this,item.uri)){
+                try{
+                    if(DocumentsContract.deleteDocument(getContentResolver(),item.uri))deleted.add(item);
+                }catch(Exception ignored){ /* Leave this row available for retry. */ }
+            }else{
+                media.add(item);
+                mediaUris.add(item.uri);
             }
         }
-
-        if (!mediaUris.isEmpty() && Build.VERSION.SDK_INT >= 30) {
-            try {
-                PendingIntent pi = MediaStore.createDeleteRequest(getContentResolver(), mediaUris);
-                startIntentSenderForResult(pi.getIntentSender(), REQ_DELETE, null, 0, 0, 0);
-            } catch (Exception error) {
-                Toast.makeText(this, String.valueOf(error.getMessage()), Toast.LENGTH_LONG).show();
+        if(!media.isEmpty()&&Build.VERSION.SDK_INT>=30){
+            try{
+                PendingIntent pi=MediaStore.createDeleteRequest(getContentResolver(),mediaUris);
+                pending.clear();
+                pending.addAll(media);
+                startIntentSenderForResult(pi.getIntentSender(),REQ_DELETE,null,0,0,0);
+            }catch(Exception e){
+                pending.clear();
+                Toast.makeText(this,R.string.could_not_delete_file,Toast.LENGTH_SHORT).show();
             }
-            if (deletedDocument) refreshDeletedDocumentsOnly(selected);
+            if(selected.size()!=media.size())refreshDeleted(deleted,selected.size()-media.size());
             return;
         }
-
-        if (!mediaUris.isEmpty()) {
-            for (Uri uri : mediaUris) {
-                try {
-                    getContentResolver().delete(uri, null, null);
-                } catch (RecoverableSecurityException rse) {
-                    if (Build.VERSION.SDK_INT >= 29) {
-                        try {
-                            startIntentSenderForResult(
-                                    rse.getUserAction().getActionIntent().getIntentSender(),
-                                    REQ_DELETE, null, 0, 0, 0);
-                        } catch (IntentSender.SendIntentException ignored) {}
-                    }
-                } catch (Exception ignored) {}
-            }
+        for(MediaItem item:media){
+            try{
+                if(getContentResolver().delete(item.uri,null,null)>0)deleted.add(item);
+            }catch(RecoverableSecurityException e){
+                if(pending.isEmpty()){
+                    try{
+                        pending.add(item);
+                        startIntentSenderForResult(e.getUserAction().getActionIntent().getIntentSender(),REQ_DELETE,null,0,0,0);
+                    }catch(IntentSender.SendIntentException ignored){pending.clear();}
+                }
+            }catch(Exception ignored){ /* Failed items remain selected. */ }
         }
-
-        refreshAfterDelete();
+        if(selected.size()>pending.size())refreshDeleted(deleted,selected.size()-pending.size());
     }
 
-    private void refreshDeletedDocumentsOnly(ArrayList<MediaItem> selected) {
-        ArrayList<MediaItem> deleted = new ArrayList<>();
-        for (MediaItem item : selected) {
-            if (item.selected
-                    && Build.VERSION.SDK_INT >= 19
-                    && DocumentsContract.isDocumentUri(this, item.uri)) {
-                deleted.add(item);
-            }
-        }
+    private final ArrayList<MediaItem> pending=new ArrayList<>();
+    @Override protected void onActivityResult(int code,int result,Intent data){
+        super.onActivityResult(code,result,data);
+        if(code!=REQ_DELETE)return;
+        ArrayList<MediaItem> requested=new ArrayList<>(pending);
+        pending.clear();
+        if(result!=RESULT_OK||requested.isEmpty())return;
+        if(Build.VERSION.SDK_INT>=30)refreshDeleted(requested,requested.size());
+        else requestSystemDelete(requested);
+    }
+    private void refreshDeleted(ArrayList<MediaItem> deleted,int count){
         ScanStore.removeItems(deleted);
         items.removeAll(deleted);
         adapter.notifyDataSetChanged();
         updateInfo();
-    }
-
-    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQ_DELETE && resultCode == RESULT_OK) refreshAfterDelete();
-    }
-
-    private void refreshAfterDelete() {
-        ArrayList<MediaItem> deleted = new ArrayList<>();
-        for (MediaItem item : items) if (item.selected) deleted.add(item);
-        ScanStore.removeItems(deleted);
-        items.removeAll(deleted);
-        adapter.notifyDataSetChanged();
-        updateInfo();
-        Toast.makeText(this, R.string.delete_done, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this,getString(R.string.file_count,deleted.size(),count),Toast.LENGTH_SHORT).show();
     }
 }

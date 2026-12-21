@@ -6,12 +6,21 @@ public class BatchImageCompressorActivity extends BaseActivity{
  @Override protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(r!=PICK||c!=RESULT_OK||d==null)return;ArrayList<Uri>us=new ArrayList<>();if(d.getClipData()!=null)for(int i=0;i<d.getClipData().getItemCount();i++)us.add(d.getClipData().getItemAt(i).getUri());else if(d.getData()!=null)us.add(d.getData());String input="0";
  work(status,()->{
     int width=Integer.parseInt(input);if(width<0||width>5000)throw new IOException();
-    File dir=new File(getExternalFilesDir(null),width==0?"Batch Compressed":"Batch Resize");int ok=0;
+    File dir=new File(getExternalFilesDir(null),width==0?"Batch Compressed":"Batch Resize");int ok=0,failed=0;
+    StringBuilder report=new StringBuilder();
     for(Uri uri:us){
         if(Thread.currentThread().isInterrupted())break;
-        try{ImageBatch.convert(this,uri,dir,width,Bitmap.CompressFormat.JPEG,width==0?80:90,"jpg");ok++;}catch(Exception ignored){}
+        String result;
+        try{
+            result=ImageBatch.convert(this,uri,dir,width,Bitmap.CompressFormat.JPEG,width==0?80:90,"jpg").getName();
+            ok++;
+        }catch(Exception error){
+            failed++;
+            result=getString(R.string.open_failed);
+        }
+        report.append("\n").append(getString(R.string.batch_entry,ok+failed,result));
     }
-    return getString(R.string.file_count,ok,us.size())+"\n"+dir;
+    return getString(R.string.batch_report,ok,failed,us.size()-ok-failed)+"\n"+dir+report;
  });
  }
 }

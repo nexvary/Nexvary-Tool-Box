@@ -41,7 +41,6 @@ public class MediaScanner {
     }
 
     private boolean granted(String permission) {
-        if (android.os.Build.VERSION.SDK_INT < 23) return true;
         return context.checkSelfPermission(permission) == android.content.pm.PackageManager.PERMISSION_GRANTED;
     }
 
