@@ -37,7 +37,12 @@ public class AllInOneHubActivity extends BaseActivity {
         scroll=findViewById(R.id.toolsScroll);search=findViewById(R.id.toolSearch);
         title=findViewById(R.id.tabTitle);ar=UiPolish.arabic(title);labels=ar?AR:EN;
         prefs=getSharedPreferences("file_hub",0);
-        if(getResources().getConfiguration().screenHeightDp<400)title.setTextSize(16);
+        Configuration display=getResources().getConfiguration();
+        if(display.fontScale>1.3f&&display.screenWidthDp<500){
+            findViewById(R.id.brandWord).setVisibility(View.GONE);
+            title.setTextSize(18);
+        }
+        if(display.screenHeightDp<400)title.setTextSize(16);
         if(ar){title.setTypeface(getResources().getFont(R.font.kufi));search.setTypeface(getResources().getFont(R.font.amiri));}
         search.setCompoundDrawablesRelative(icon(R.drawable.ic_zoom,24),null,null,null);
         search.setCompoundDrawablePadding(dp(10));

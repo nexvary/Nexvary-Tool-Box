@@ -18,6 +18,8 @@ public class ZoomTest {
     test.waitForIdleSync();Bitmap[] bitmap=new Bitmap[1];
     test.runOnMainSync(()->{
         View v=a.getWindow().getDecorView();
+        android.widget.TextView title=a.findViewById(R.id.tabTitle);
+        assertEquals(1,title.getLineCount());
         bitmap[0]=Bitmap.createBitmap(v.getWidth(),v.getHeight(),Bitmap.Config.ARGB_8888);
         v.draw(new Canvas(bitmap[0]));a.finish();
     });
