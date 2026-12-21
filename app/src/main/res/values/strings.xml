@@ -516,4 +516,6 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
 
 <string name="export_note">Choose a name and a writable folder. Uses a new copy only. The provider must support read-back and rename.</string>
 <string name="link_unknown">Unknown · local checks cannot establish safety</string>
-<string name="settings_menu">Settings and exit</string></resources>
+<string name="settings_menu">Settings and exit</string>
+    <string name="no_visible_apps157">No apps with a visible launcher were found.</string>
+</resources>
