@@ -50,6 +50,8 @@ if [[ $api =~ ^(29|31|35|36)$ ]];then
   adb exec-out run-as "$pkg" cat files/controls157.tsv
   adb shell am instrument -w -r -e class "$base.AcceptanceTest#settingsFileRoundTrip" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/repeat"
   grep -Fq "OK (1 test)" "$RUNNER_TEMP/repeat"
+  adb shell am instrument -w -r -e class "$base.Dynamic157Test,$base.Outputs157Test" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/outputs"
+  grep -Fq "OK (8 tests)" "$RUNNER_TEMP/outputs"
   adb shell am instrument -w -r -e class "$base.GuardTest,$base.MatrixTest#deleteConfirmation,$base.ExtendedTest,$base.RotationTest,$base.ScreenTest#imageDestination,$base.ScreenTest#screens" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/guards"
   grep -Fq 'OK (13 tests)' "$RUNNER_TEMP/guards"
   adb shell settings put system font_scale 2.0
