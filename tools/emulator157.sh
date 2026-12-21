@@ -3,7 +3,7 @@
 set -euo pipefail
 api=$1
 case "$api" in
-  30|32|33|34) target=default ;;
+  29|30|31|32|33|34) target=default ;;
   35|36) target=google_apis ;;
   *) exit 2 ;;
 esac
@@ -35,9 +35,27 @@ adb install -r app/build/outputs/apk/androidTest/internal/debug/*.apk
 pkg=com.nexvary.smartcleaner.internal
 base=com.nexvary.smartcleaner
 classes="$base.DeviceTest,$base.Integrity157Test"
-if [[ $api == 35 ]];then
+if [[ $api =~ ^(29|31|35|36)$ ]];then
   classes+=",$base.Large157Test,$base.AcceptanceTest,$base.Control157Test,$base.JourneyTest,$base.MatrixTest#measure,$base.ScreenTest#routes,$base.Inventory157Test,$base.StorageGrantTest"
 fi
 adb shell am instrument -w -r -e class "$classes" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/test-log"
 grep -Fq 'OK (' "$RUNNER_TEMP/test-log"
 adb exec-out run-as "$pkg" cat files/operations.tsv
+if [[ $api =~ ^(29|31|35|36)$ ]];then
+  adb exec-out run-as "$pkg" cat files/inventory157.tsv
+  adb exec-out run-as "$pkg" cat files/controls157.tsv
+  adb shell am instrument -w -r -e class "$base.GuardTest,$base.MatrixTest#deleteConfirmation,$base.ExtendedTest,$base.RotationTest,$base.ScreenTest#imageDestination,$base.ScreenTest#screens" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/guards"
+  grep -Fq 'OK (13 tests)' "$RUNNER_TEMP/guards"
+  adb shell settings put system font_scale 2.0
+  sleep 4
+  adb shell am instrument -w -r -e class "$base.ZoomTest" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/zoom"
+  grep -Fq 'INSTRUMENTATION_STATUS_CODE: 0' "$RUNNER_TEMP/zoom"
+  adb shell settings put system font_scale 1.0
+  adb shell am force-stop "$pkg"
+  adb shell am start -W -n "$pkg/$base.LockActivity"
+  adb shell input keyevent HOME
+  sleep 2
+  adb shell am start -W -n "$pkg/$base.LockActivity"
+  adb shell dumpsys meminfo "$pkg" | grep TOTAL
+  adb shell dumpsys gfxinfo "$pkg" | grep -Ei 'frames rendered|janky frames'
+fi
