@@ -51,7 +51,7 @@ public final class ApkRiskScanner {
             else if(pi.signatures!=null&&pi.signatures.length>0)sig=pi.signatures[0];
             if(sig==null){r.score+=30;r.reasons.add("No signing certificate detected");} else r.signerSha256=hex(MessageDigest.getInstance("SHA-256").digest(sig.toByteArray()));
             String n=item.name.toLowerCase(Locale.ROOT); if(n.contains("mod")||n.contains("crack")||n.contains("patched")){r.score+=20;r.reasons.add("Filename suggests a modified package");}
-            if(item.size<20*1024){r.score+=15;r.reasons.add("Unusually small APK package");}
+            if(temp.length()<20*1024){r.score+=15;r.reasons.add("Unusually small APK package");}
             if(r.reasons.isEmpty()) r.reasons.add("No obvious static risk indicators found");
         if(empty)r.reasons.add(context.getString(R.string.risk_empty));
         } catch(Exception e){r.reasons.add(context.getString(R.string.risk_unknown));if(r.score==100)return finish(r);r.verdict="UNKNOWN";return r;}

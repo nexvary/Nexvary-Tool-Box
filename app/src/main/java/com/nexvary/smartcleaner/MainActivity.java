@@ -36,8 +36,6 @@ public class MainActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        findViewById(R.id.allInOneButton).setOnClickListener(
-                v -> startActivity(new Intent(this, AllInOneHubActivity.class)));
 
         storageProgress = findViewById(R.id.storageProgress);
         usedText = findViewById(R.id.usedText);
@@ -47,36 +45,14 @@ public class MainActivity extends BaseActivity {
         folderScanButton = findViewById(R.id.folderScanButton);
         categoryContainer = findViewById(R.id.categoryContainer);
 
-        Button virusButton = findViewById(R.id.virusButton);
-        Button appsButton = findViewById(R.id.appsButton);
-        Button securityCenterButton = findViewById(R.id.securityCenterButton);
-        Button scamShieldButton = findViewById(R.id.scamShieldButton);
-        Button safetyHubButton = findViewById(R.id.safetyHubButton);
-        Button utilitySuiteButton = findViewById(R.id.utilitySuiteButton);
 
         updateStorage();
         renderScanState();
 
         scanButton.setOnClickListener(v -> ensurePermissionAndScan());
         folderScanButton.setOnClickListener(v -> StorageVolumePicker.choose(this, REQ_TREE));
-        virusButton.setOnClickListener(v -> startActivity(new Intent(this, VirusScanActivity.class)));
-        appsButton.setOnClickListener(v -> startActivity(new Intent(this, AppsAnalyzerActivity.class)));
-        securityCenterButton.setOnClickListener(v -> startActivity(new Intent(this, SecurityCenterActivity.class)));
-        scamShieldButton.setOnClickListener(v -> startActivity(new Intent(this, ScamShieldActivity.class)));
-        safetyHubButton.setOnClickListener(v -> startActivity(new Intent(this, SafetyHubActivity.class)));
-        utilitySuiteButton.setOnClickListener(v -> startActivity(new Intent(this, UtilitySuiteActivity.class)));
     }
 
-    @Override protected void onResume() {
-        super.onResume();
-        if (!autoScanStarted && !ScanStore.completed && hasAnyMediaPermission()) {
-            autoScanStarted = true;
-            startMediaScan();
-        } else if (!ScanStore.completed && !hasAnyMediaPermission() && !permissionPromptShown) {
-            permissionPromptShown = true;
-            ensurePermissionAndScan();
-        }
-    }
 
     private void updateStorage() {
         StatFs stat = new StatFs(Environment.getDataDirectory().getAbsolutePath());

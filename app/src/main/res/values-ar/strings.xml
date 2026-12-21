@@ -509,7 +509,7 @@
 <string name="legacy_note">لا يمكن تحديد أنواع القيم النصية القديمة بأمان. لم تتغير الإعدادات. عدد المجموعات</string>
 <string name="replace_prefs">استبدال الإعدادات المعروضة؟ لا تُستعاد أذونات الملفات.</string>
 <string name="pdf_limit">نص UTF-8 فقط. الحد ٥٠٠ ألف محرف. يُرفض الملف الأكبر.</string>
-<string name="tool_search">ابحث عن أداة بالعربية أو الإنجليزية</string>
+<string name="tool_search">ابحث عن أداة</string>
 <string name="show_frequent">تذكّر الأدوات الأكثر استخدامًا</string>
 <string name="no_tools">لا توجد أدوات مطابقة</string>
 <string name="frequent_tools">الأكثر استخدامًا</string>
@@ -517,4 +517,4 @@
 <string name="edition">صندوق الأدوات ١٣ · داخلي</string>
 <string name="home_brand">نيكسفاري ١٣</string>
 <string name="export_note">اختر اسمًا ومجلدًا قابلًا للكتابة. يُحفظ ملف جديد فقط. يلزم أن يدعم المجلد القراءة وإعادة التسمية.</string>
-</resources>
+<string name="settings_menu">الإعدادات والخروج</string></resources>

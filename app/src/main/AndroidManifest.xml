@@ -29,7 +29,7 @@
         </activity>
         <activity android:name=".BankingSafetyActivity" android:exported="false" />
         <activity android:name=".SafetyHubActivity" android:exported="false" />
-        <activity android:name=".CreativeProtectionActivity" android:exported="false" />
+
         <activity android:name=".EmergencyShieldActivity" android:exported="false" />
         <activity android:name=".ScamAcademyActivity" android:exported="false" />
         <activity android:name=".QrPayloadAnalyzerActivity" android:exported="false" />
@@ -47,7 +47,7 @@
         <activity android:name=".SafeOpenActivity" android:exported="false" />
         <activity android:name=".UniversalFileHubActivity" android:exported="false" />
         <activity android:name=".SecureShareActivity" android:exported="false" />
-        <activity android:name=".UtilitySuiteActivity" android:exported="false" />
+
         <activity android:name=".EpubReaderActivity" android:exported="false" />
         <activity android:name=".SubtitleVideoActivity" android:exported="false" />
         <activity android:name=".PdfToolsActivity" android:exported="false" />
@@ -57,7 +57,7 @@
         <activity android:name=".FolderOrganizerActivity" android:exported="false" />
         <activity android:name=".UniversalConverterActivity" android:exported="false" />
         <activity android:name=".DocumentScannerActivity" android:exported="false" />
-        <activity android:name=".DocumentLabActivity" android:exported="false" />
+
         <activity android:name=".PasswordGeneratorActivity" android:exported="false" />
         <activity android:name=".ChecksumCompareActivity" android:exported="false" />
         <activity android:name=".SmartClipboardActivity" android:exported="false" />
@@ -67,7 +67,7 @@
         <activity android:name=".SecureArchiveActivity" android:exported="false" />
         <activity android:name=".BatchImageCompressorActivity" android:exported="false" />
         <activity android:name=".PdfStampActivity" android:exported="false" />
-        <activity android:name=".AdvancedToolsActivity" android:exported="false" />
+
         <activity android:name=".DigitalSignatureActivity" android:exported="false" />
         <activity android:name=".EpubSearchActivity" android:exported="false" />
         <activity android:name=".AudioExtractActivity" android:exported="false" />
@@ -77,14 +77,14 @@
         <activity android:name=".MediaVaultActivity" android:exported="false" />
         <activity android:name=".DualPaneFileManagerActivity" android:exported="false" />
         <activity android:name=".PdfTextSearchActivity" android:exported="false" />
-        <activity android:name=".NextGenToolsActivity" android:exported="false" />
-        <activity android:name=".AudioToolboxActivity" android:exported="false" />
+
+
         <activity android:name=".AudioPlayerPickerActivity" android:exported="false" />
         <activity android:name=".AudioTrimActivity" android:exported="false" />
         <activity android:name=".AudioTrimPickerActivity" android:exported="false" />
         <activity android:name=".AudioConvertActivity" android:exported="false" />
         <activity android:name=".AudioConvertPickerActivity" android:exported="false" />
-        <activity android:name=".ImageToolboxHubActivity" android:exported="false" />
+
         <activity android:name=".ImagePickerActivity" android:exported="false" />
         <activity android:name=".AllInOneHubActivity" android:exported="false" />
         <activity android:name=".AboutActivity" android:exported="false" />
@@ -122,5 +122,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".ImagePreviewActivity" android:exported="false" />
     </application>
 </manifest>

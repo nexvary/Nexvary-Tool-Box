@@ -26,10 +26,10 @@ public final class UiPolish {
         View page=root.getChildAt(0);root.removeView(page);
         LinearLayout stack=new LinearLayout(a);stack.setOrientation(LinearLayout.VERTICAL);
         Button back=new Button(a);back.setText(R.string.back);back.setOnClickListener(v->a.onBackPressed());
-        stack.addView(back,new LinearLayout.LayoutParams(-2,-2));
+        back.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_open_file_silver,0,0,0); LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(-2,-2);bp.setMargins(dp(back,16),dp(back,6),dp(back,16),dp(back,6));stack.addView(back,bp);
         stack.addView(page,new LinearLayout.LayoutParams(-1,0,1));root.addView(stack);
     }
-    styleTree(root);
+    if(!(a instanceof AllInOneHubActivity))styleTree(root);
  }
  static void styleTree(View v){
     if(v instanceof TextView){
@@ -52,8 +52,6 @@ public final class UiPolish {
             if(t.getId()==R.id.lockPrimary||t.getId()==R.id.vaultImport||t.getId()==R.id.createBackup){
                 t.setTextColor(android.graphics.Color.WHITE);t.setBackgroundResource(R.drawable.bg_primary);t.setGravity(Gravity.CENTER);
             }
-            int icon=ToolDirectory.icon(t.getId());
-            if(icon!=0)t.setCompoundDrawablesRelativeWithIntrinsicBounds(icon,0,0,0);
         }
     }
     if(v instanceof ViewGroup&&!(v instanceof AdapterView)){

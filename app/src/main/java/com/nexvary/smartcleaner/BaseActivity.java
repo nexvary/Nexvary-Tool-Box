@@ -17,7 +17,7 @@ public class BaseActivity extends Activity{
  @Override protected void onPause(){super.onPause();if(SessionGuard.unlocked)lockGateShown=false;}
  @Override public void setContentView(int layoutResID){super.setContentView(layoutResID);UiPolish.decorate(this);}
  @Override public void onBackPressed(){
-  if(this instanceof AllInOneHubActivity||isTaskRoot()){
+  if(isTaskRoot()){
    SessionGuard.unlocked=false;
    finishAffinity();
    return;

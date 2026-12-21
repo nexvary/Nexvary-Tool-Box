@@ -509,7 +509,7 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
 <string name="legacy_note">Legacy text values cannot reliably restore types. No changes. Groups found</string>
 <string name="replace_prefs">Replace the listed settings? File access permissions are never restored.</string>
 <string name="pdf_limit">UTF-8 text only. Maximum 500,000 characters. Larger files are rejected.</string>
-<string name="tool_search">Find a tool in English or Arabic</string>
+<string name="tool_search">Find a tool</string>
 <string name="show_frequent">Remember frequent tools</string>
 <string name="no_tools">No matching tools</string>
 <string name="frequent_tools">Frequent tools</string>
@@ -517,4 +517,4 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
 <string name="edition">Tool Box 13 · Internal</string>
 <string name="home_brand">NEXVARY 13</string>
 <string name="export_note">Choose a name and a writable folder. Uses a new copy only. The provider must support read-back and rename.</string>
-</resources>
+<string name="settings_menu">Settings and exit</string></resources>

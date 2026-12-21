@@ -10,7 +10,7 @@ public final class UniversalFileRouter{
   else if(e.equals("zip"))c=ZipManagerActivity.class;
   else if(Arrays.asList("mp4","mkv","webm","3gp","avi","mov","m4v").contains(e))c=VideoPlayerActivity.class;
   else if(Arrays.asList("mp3","wav","ogg","m4a","aac","flac").contains(e))c=AudioPlayerActivity.class;
-  else if(Arrays.asList("jpg","jpeg","png","webp","gif","bmp").contains(e))c=ImageToolsActivity.class;
+  else if(Arrays.asList("jpg","jpeg","png","webp","gif","bmp").contains(e))c=ImagePreviewActivity.class;
   if(c!=null){Intent i=new Intent(a,c);i.setData(u);i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);a.startActivity(i);FileHubStore.recent(a,u.toString(),n);}
   else {Intent i=new Intent(Intent.ACTION_VIEW);i.setDataAndType(u,a.getContentResolver().getType(u));i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);try{a.startActivity(i);}catch(Exception ex){android.widget.Toast.makeText(a,R.string.no_viewer,android.widget.Toast.LENGTH_SHORT).show();}}
  }

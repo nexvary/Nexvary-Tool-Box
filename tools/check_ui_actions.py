@@ -70,12 +70,33 @@ for p in JAVA.glob('*.java'):
         if target.endswith('Activity') and f'android:name=".{target}"' not in manifest:
             errors.append(f'{p.name}: Activity {target} missing from manifest')
 
+import csv
+with (ROOT/'docs/navigation/tools.csv').open(encoding='utf-8') as file:
+    tools=list(csv.DictReader(file))
+def validate_registry(source):
+    entries=re.findall(r'new Tool\("([^"]+)", (\d), .*?, (\w+Activity)\.class, "([^"]*)"\)',source)
+    expected={(t['id'],t['tab'],t['activity'],t['direct_picker']) for t in tools}
+    if len(expected)!=71 or set(entries)!=expected or len({x[0] for x in entries})!=len(entries):
+        raise ValueError('missing, duplicated or misrouted action')
+    for key,tab,activity,mime in entries:
+        if activity not in classes or f'android:name=".{activity}"' not in manifest:
+            raise ValueError('missing activity '+activity)
+    if {x[1] for x in entries}!=set('01234'):
+        raise ValueError('missing tab')
+registry=java_files['ToolRegistry.java']
+validate_registry(registry)
+line=next(line for line in registry.splitlines() if 'new Tool("' in line)
+for broken in (registry.replace(line,''), registry+'\n'+line):
+    try:validate_registry(broken)
+    except ValueError:continue
+    errors.append('negative registry test unexpectedly passed')
+print('71 routes, missing and duplicate controls verified')
 required=[
  ('AllInOneHubActivity.java','R.id.hubExit','explicit Exit button'),
  ('AllInOneHubActivity.java','finishAffinity()','explicit Exit closes task'),
  ('AllInOneHubActivity.java','SessionGuard.unlocked = false','explicit Exit locks session'),
  ('BaseActivity.java','super.onBackPressed()','subpage Back navigation'),
- ('BaseActivity.java','this instanceof AllInOneHubActivity','home Back branch'),
+ ('AllInOneHubActivity.java','else if(tab!=0)select(0)','home Back branch'),
  ('BaseActivity.java','finishAffinity()','home Back exits task'),
  ('AboutActivity.java','R.id.aboutWebsite','Website row'),
  ('AboutActivity.java','R.id.aboutFacebook','Facebook row'),
