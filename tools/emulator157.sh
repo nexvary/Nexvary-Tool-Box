@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Standard public hosted runners only. No product keys, uploads or credentials.
+set -euo pipefail
+api=$1
+case "$api" in
+  30|32|33|34) target=default ;;
+  35|36) target=google_apis ;;
+  *) exit 2 ;;
+esac
+export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+image="system-images;android-$api;$target;x86_64"
+test -e /dev/kvm
+if ! test -w /dev/kvm; then
+  sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+fi
+sdkmanager --install "platform-tools" "emulator" "$image"
+echo no | avdmanager create avd -n lab -k "$image" --force
+emulator -avd lab -accel on -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >"$RUNNER_TEMP/emulator.log" 2>&1 &
+trap 'adb emu kill || tail -40 "$RUNNER_TEMP/emulator.log"' EXIT
+./gradlew --no-daemon assembleInternalDebug assembleInternalDebugAndroidTest
+timeout 300 adb wait-for-device
+timeout 300 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
+adb shell 'input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0'
+test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = "$api"
+adb install -r app/build/outputs/apk/internal/debug/*.apk
+adb install -r app/build/outputs/apk/androidTest/internal/debug/*.apk
+pkg=com.nexvary.smartcleaner.internal
+base=com.nexvary.smartcleaner
+classes="$base.DeviceTest,$base.Integrity157Test"
+if [[ $api == 35 ]];then
+  classes+=",$base.AcceptanceTest,$base.Control157Test,$base.JourneyTest,$base.MatrixTest#measure,$base.ScreenTest#routes"
+fi
+adb shell am instrument -w -r -e class "$classes" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/test-log"
+grep -Fq 'OK (' "$RUNNER_TEMP/test-log"
+adb exec-out run-as "$pkg" cat files/operations.tsv

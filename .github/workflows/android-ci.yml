@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
 
       - name: Set up JDK 17
@@ -66,3 +68,22 @@ jobs:
           name: Nexvary-Tool-Box-debug-apk
           path: app/build/outputs/apk/internal/debug/*.apk
           if-no-files-found: error
+
+  compatibility:
+    if: github.event_name == 'pull_request' && !github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 32, 33, 34, 35, 36]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Exercise internal build with synthetic fixtures
+        run: bash tools/emulator157.sh ${{ matrix.api }}
