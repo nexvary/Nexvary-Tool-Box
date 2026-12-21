@@ -1,0 +1,2 @@
+mCurrentFocus=Window{8bc74dc u0 Application Not Responding: com.android.systemui}
+  mCurrentFocus=Window{8bc74dc u0 Application Not Responding: com.android.systemui}

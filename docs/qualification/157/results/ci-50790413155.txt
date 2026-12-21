@@ -1,0 +1,12 @@
+compatibility (30) ERROR        | Unknown AVD name [lab], use -list-avds to see valid list.
+compatibility (30) ##[error]Process completed with exit code 124.
+compatibility (36) ERROR        | Unknown AVD name [lab], use -list-avds to see valid list.
+compatibility (36) ##[error]Process completed with exit code 124.
+compatibility (33) ERROR        | Unknown AVD name [lab], use -list-avds to see valid list.
+compatibility (33) ##[error]Process completed with exit code 124.
+compatibility (34) ERROR        | Unknown AVD name [lab], use -list-avds to see valid list.
+compatibility (34) ##[error]Process completed with exit code 124.
+compatibility (32) ERROR        | Unknown AVD name [lab], use -list-avds to see valid list.
+compatibility (32) ##[error]Process completed with exit code 1.
+compatibility (35) ERROR        | Unknown AVD name [lab], use -list-avds to see valid list.
+compatibility (35) ##[error]Process completed with exit code 124.

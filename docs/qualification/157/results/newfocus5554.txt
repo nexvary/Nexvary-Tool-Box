@@ -1,0 +1,2 @@
+mCurrentFocus=Window{765a375 u0 Application Not Responding: com.android.launcher3}
+  mCurrentFocus=Window{765a375 u0 Application Not Responding: com.android.launcher3}

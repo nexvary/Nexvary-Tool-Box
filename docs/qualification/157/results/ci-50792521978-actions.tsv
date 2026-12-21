@@ -1,0 +1,776 @@
+compatibility (29) AboutActivity.aboutWebsite	intent android.intent.action.VIEW
+compatibility (29) AboutActivity.aboutFacebook	intent android.intent.action.VIEW
+compatibility (29) AboutActivity.aboutEmail	intent android.intent.action.VIEW
+compatibility (29) AboutActivity.aboutYouTube	intent android.intent.action.VIEW
+compatibility (29) AboutActivity.aboutX	intent android.intent.action.VIEW
+compatibility (29) AllInOneHubActivity.options	visible
+compatibility (29) AllInOneHubActivity.toolSearch	visible
+compatibility (29) AppsAnalyzerActivity.usageAccessButton	intent android.settings.USAGE_ACCESS_SETTINGS
+compatibility (29) AudioConvertActivity.remuxM4a	visible
+compatibility (29) AudioExtractActivity.pickVideoForAudio	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) AudioPlayerActivity.audioPlay	visible
+compatibility (29) AudioPlayerActivity.audioStop	visible
+compatibility (29) AudioTrimActivity.runTrim	visible
+compatibility (29) BankingSafetyActivity.openAccessibility	intent android.settings.ACCESSIBILITY_SETTINGS
+compatibility (29) BankingSafetyActivity.openOverlay	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+compatibility (29) BankingSafetyActivity.openInstallSources	intent android.settings.MANAGE_UNKNOWN_APP_SOURCES
+compatibility (29) BankingSafetyActivity.dialEmergency	visible
+compatibility (29) BarcodeImageReaderActivity.pickBarcodeImage	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) BatchImageCompressorActivity.pickBatchImages	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) BatchResizeActivity.batchResizePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) BorderShadowActivity.borderPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) BorderShadowActivity.borderSize	visible
+compatibility (29) BorderShadowActivity.shadowSize	visible
+compatibility (29) BorderShadowActivity.borderApply	visible
+compatibility (29) BorderShadowActivity.borderSave	visible
+compatibility (29) ChecksumCompareActivity.pickFileA	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) ChecksumCompareActivity.pickFileB	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) ClipboardSafetyActivity.inspectClipboard	visible
+compatibility (29) CollageActivity.collagePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) CollageActivity.collageSave	visible
+compatibility (29) ColorBackgroundRemoverActivity.bgPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) ColorBackgroundRemoverActivity.bgTolerance	visible
+compatibility (29) ColorBackgroundRemoverActivity.bgRemove	visible
+compatibility (29) ColorBackgroundRemoverActivity.bgSave	visible
+compatibility (29) ColorPaletteActivity.palettePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) DetailsActivity.selectAllButton	visible
+compatibility (29) DetailsActivity.deleteButton	visible
+compatibility (29) DigitalSignatureActivity.pickSignFile	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) DigitalSignatureActivity.verifySignature	visible
+compatibility (29) DocumentScannerActivity.captureDocument	visible
+compatibility (29) DualPaneFileManagerActivity.pickLeftFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+compatibility (29) DualPaneFileManagerActivity.pickRightFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+compatibility (29) DualPaneFileManagerActivity.copyLeftToRight	visible
+compatibility (29) DualPaneFileManagerActivity.copyRightToLeft	visible
+compatibility (29) DuplicateDocumentFinderActivity.pickFolderDuplicates	activated
+compatibility (29) EmergencyShieldActivity.saveTrusted	visible
+compatibility (29) EmergencyShieldActivity.callTrusted	visible
+compatibility (29) EmergencyShieldActivity.emergencyMode	visible
+compatibility (29) EpubSearchActivity.pickEpubSearch	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) EpubSearchActivity.runEpubSearch	visible
+compatibility (29) FileVaultActivity.vaultImport	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) FolderOrganizerActivity.pickFolderOrganizer	activated
+compatibility (29) FreeRotateActivity.rotatePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) FreeRotateActivity.rotateAngle	visible
+compatibility (29) FreeRotateActivity.rotateApply	visible
+compatibility (29) FreeRotateActivity.rotateSave	visible
+compatibility (29) HistogramActivity.histogramPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) ImageAdjustActivity.adjustPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) ImageAdjustActivity.adjustBrightness	visible
+compatibility (29) ImageAdjustActivity.adjustContrast	visible
+compatibility (29) ImageAdjustActivity.adjustSaturation	visible
+compatibility (29) ImageAdjustActivity.adjustApply	visible
+compatibility (29) ImageAdjustActivity.adjustInvert	visible
+compatibility (29) ImageAdjustActivity.adjustSepia	visible
+compatibility (29) ImageAdjustActivity.adjustVignette	visible
+compatibility (29) ImageAdjustActivity.adjustSave	visible
+compatibility (29) ImagePreviewActivity.editCopy	visible
+compatibility (29) ImageProActivity.proPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) ImageProActivity.proResize	visible
+compatibility (29) ImageProActivity.proCropSquare	visible
+compatibility (29) ImageProActivity.proCrop43	visible
+compatibility (29) ImageProActivity.proFlipH	visible
+compatibility (29) ImageProActivity.proFlipV	visible
+compatibility (29) ImageProActivity.proBlur	visible
+compatibility (29) ImageProActivity.proSharpen	visible
+compatibility (29) ImageProActivity.proText	visible
+compatibility (29) ImageProActivity.proSave	visible
+compatibility (29) ImageToPdfActivity.imagePdfPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) ImageToolsActivity.rotateImage	visible
+compatibility (29) ImageToolsActivity.grayImage	visible
+compatibility (29) ImageToolsActivity.saveJpeg	visible
+compatibility (29) ImageToolsActivity.savePng	visible
+compatibility (29) ImageToolsActivity.cleanMetadata	visible
+compatibility (29) LinkScannerActivity.pasteClipboardButton	visible
+compatibility (29) LinkScannerActivity.addTrustedButton	visible
+compatibility (29) LinkScannerActivity.checkLinkButton	visible
+compatibility (29) LocalBackupActivity.createBackup	visible
+compatibility (29) LocalBackupActivity.restorePrefs	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) LocalBackupActivity.legacyPrefs	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) LockActivity.lockPrimary	visible
+compatibility (29) LockActivity.lockForgot	attached-hidden
+compatibility (29) MainActivity.scanButton	visible
+compatibility (29) MainActivity.folderScanButton	visible
+compatibility (29) MediaVaultActivity.importMediaVault	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) MemeMakerActivity.memePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) MemeMakerActivity.memeApply	visible
+compatibility (29) MemeMakerActivity.memeSave	visible
+compatibility (29) MetadataEditorActivity.pickMetadataImage	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) MetadataEditorActivity.saveMetadataCopy	visible
+compatibility (29) PasswordGeneratorActivity.passwordLength	visible
+compatibility (29) PasswordGeneratorActivity.passwordSymbols	visible
+compatibility (29) PasswordGeneratorActivity.generatePassword	visible
+compatibility (29) PasswordGeneratorActivity.copyPassword	visible
+compatibility (29) PdfReaderActivity.pdfPrev	visible
+compatibility (29) PdfReaderActivity.pdfNext	visible
+compatibility (29) PdfStampActivity.applyStamp	visible
+compatibility (29) PdfTextSearchActivity.pickPdfSearch	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) PdfTextSearchActivity.runPdfSearch	visible
+compatibility (29) PdfToImagesActivity.pdfImagesPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) PdfToolsActivity.exportPdfPage	visible
+compatibility (29) PdfToolsActivity.mergePdfs	attached-hidden
+compatibility (29) PixelateActivity.pixelPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) PixelateActivity.pixelSize	visible
+compatibility (29) PixelateActivity.pixelApply	visible
+compatibility (29) PixelateActivity.pixelSave	visible
+compatibility (29) QrGeneratorActivity.generateQr	visible
+compatibility (29) QrGeneratorActivity.saveQr	visible
+compatibility (29) QrPayloadAnalyzerActivity.analyzeQrPayload	visible
+compatibility (29) SafeOpenActivity.safeOpenIntegrity	visible
+compatibility (29) SafeOpenActivity.safeOpenContinue	visible
+compatibility (29) SafeSessionActivity.startSafeSession	visible
+compatibility (29) SafeSessionActivity.endSafeSession	visible
+compatibility (29) SafeSessionActivity.safeSessionChecklist	internal com.nexvary.smartcleaner.BankingSafetyActivity
+compatibility (29) SafetyHubActivity.shareSafetyReport	intent android.intent.action.CHOOSER
+compatibility (29) ScamMessageActivity.analyzeMessageButton	visible
+compatibility (29) ScamMessageActivity.clearScamHistory	visible
+compatibility (29) ScamShieldActivity.bankProtectionButton	visible
+compatibility (29) ScamShieldActivity.linkScannerButton	internal com.nexvary.smartcleaner.LinkScannerActivity
+compatibility (29) ScamShieldActivity.scanScamButton	visible
+compatibility (29) ScamShieldActivity.accessibilitySettings	intent android.settings.ACCESSIBILITY_SETTINGS
+compatibility (29) ScamShieldActivity.overlaySettings	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+compatibility (29) SecureArchiveActivity.createSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) SecureArchiveActivity.restoreSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) SecureShareActivity.shareAfterCheck	intent android.intent.action.CHOOSER
+compatibility (29) SecurityCenterActivity.scanInstalledAppsButton	visible
+compatibility (29) SecurityCenterActivity.importHashButton	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) SecurityCenterActivity.clearHashButton	visible
+compatibility (29) SecurityCenterActivity.usageSettingsButton	intent android.settings.USAGE_ACCESS_SETTINGS
+compatibility (29) SecuritySnapshotActivity.refreshSnapshot	activated
+compatibility (29) SecuritySnapshotActivity.shareSnapshot	intent android.intent.action.CHOOSER
+compatibility (29) SmartClipboardActivity.captureClipboard	visible
+compatibility (29) SmartClipboardActivity.clearClipboardHistory	visible
+compatibility (29) SubtitleVideoActivity.pickSubtitle	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) UniversalConverterActivity.pickConvertFile	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) UniversalConverterActivity.convertJpeg	visible
+compatibility (29) UniversalConverterActivity.convertPng	visible
+compatibility (29) UniversalConverterActivity.convertWebp	visible
+compatibility (29) UniversalConverterActivity.convertTextPdf	visible
+compatibility (29) UniversalFileHubActivity.pickAnyFile	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) UniversalFileHubActivity.openSafeFile	visible
+compatibility (29) UniversalFileHubActivity.favoriteCurrent	visible
+compatibility (29) VideoFrameActivity.extractFrame	visible
+compatibility (29) VirusScanActivity.virusScanButton	visible
+compatibility (29) WatermarkActivity.watermarkPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (29) WatermarkActivity.watermarkAlpha	visible
+compatibility (29) WatermarkActivity.watermarkApply	visible
+compatibility (29) WatermarkActivity.watermarkSave	visible
+compatibility (29) ZipManagerActivity.extractZip	visible
+compatibility (29) BorderShadowActivity.borderApply	activated
+compatibility (29) BorderShadowActivity.borderSave	activated
+compatibility (29) FreeRotateActivity.rotateApply	activated
+compatibility (29) FreeRotateActivity.rotateSave	activated
+compatibility (29) PixelateActivity.pixelApply	activated
+compatibility (29) PixelateActivity.pixelSave	activated
+compatibility (29) ColorBackgroundRemoverActivity.bgRemove	activated
+compatibility (29) ColorBackgroundRemoverActivity.bgSave	activated
+compatibility (29) MemeMakerActivity.memeApply	activated
+compatibility (29) MemeMakerActivity.memeSave	activated
+compatibility (29) WatermarkActivity.watermarkApply	activated
+compatibility (29) WatermarkActivity.watermarkSave	activated
+compatibility (29) CollageActivity.collageSave	activated
+compatibility (29) ImageProActivity.proResize	activated
+compatibility (29) ImageProActivity.proCrop43	activated
+compatibility (29) ImageProActivity.proCropSquare	activated
+compatibility (29) ImageProActivity.proFlipH	activated
+compatibility (29) ImageProActivity.proFlipH	activated
+compatibility (29) ImageProActivity.proFlipV	activated
+compatibility (29) ImageProActivity.proFlipV	activated
+compatibility (29) ImageProActivity.proBlur	activated
+compatibility (29) ImageProActivity.proSharpen	activated
+compatibility (29) ImageProActivity.proText	activated
+compatibility (29) ImageProActivity.proSave	activated
+compatibility (29) ImageAdjustActivity.adjustBrightness	set 60
+compatibility (29) ImageAdjustActivity.adjustContrast	set 60
+compatibility (29) ImageAdjustActivity.adjustSaturation	set 60
+compatibility (29) ImageAdjustActivity.adjustApply	activated
+compatibility (29) ImageAdjustActivity.adjustInvert	activated
+compatibility (29) ImageAdjustActivity.adjustSepia	activated
+compatibility (29) ImageAdjustActivity.adjustVignette	activated
+compatibility (29) ImageAdjustActivity.adjustSave	activated
+compatibility (29) LinkScannerActivity.checkLinkButton	activated
+compatibility (29) LinkScannerActivity.checkLinkButton	activated
+compatibility (29) ScamMessageActivity.analyzeMessageButton	activated
+compatibility (29) ScamMessageActivity.clearScamHistory	activated
+compatibility (31) AboutActivity.aboutWebsite	intent android.intent.action.VIEW
+compatibility (31) AboutActivity.aboutFacebook	intent android.intent.action.VIEW
+compatibility (31) AboutActivity.aboutEmail	intent android.intent.action.VIEW
+compatibility (31) AboutActivity.aboutYouTube	intent android.intent.action.VIEW
+compatibility (31) AboutActivity.aboutX	intent android.intent.action.VIEW
+compatibility (31) AllInOneHubActivity.options	visible
+compatibility (31) AllInOneHubActivity.toolSearch	visible
+compatibility (31) AppsAnalyzerActivity.usageAccessButton	intent android.settings.USAGE_ACCESS_SETTINGS
+compatibility (31) AudioConvertActivity.remuxM4a	visible
+compatibility (31) AudioExtractActivity.pickVideoForAudio	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) AudioPlayerActivity.audioPlay	visible
+compatibility (31) AudioPlayerActivity.audioStop	visible
+compatibility (31) AudioTrimActivity.runTrim	visible
+compatibility (31) BankingSafetyActivity.openAccessibility	intent android.settings.ACCESSIBILITY_SETTINGS
+compatibility (31) BankingSafetyActivity.openOverlay	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+compatibility (31) BankingSafetyActivity.openInstallSources	intent android.settings.MANAGE_UNKNOWN_APP_SOURCES
+compatibility (31) BankingSafetyActivity.dialEmergency	visible
+compatibility (31) BarcodeImageReaderActivity.pickBarcodeImage	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) BatchImageCompressorActivity.pickBatchImages	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) BatchResizeActivity.batchResizePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) BorderShadowActivity.borderPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) BorderShadowActivity.borderSize	visible
+compatibility (31) BorderShadowActivity.shadowSize	visible
+compatibility (31) BorderShadowActivity.borderApply	visible
+compatibility (31) BorderShadowActivity.borderSave	visible
+compatibility (31) ChecksumCompareActivity.pickFileA	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) ChecksumCompareActivity.pickFileB	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) ClipboardSafetyActivity.inspectClipboard	visible
+compatibility (31) CollageActivity.collagePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) CollageActivity.collageSave	visible
+compatibility (31) ColorBackgroundRemoverActivity.bgPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) ColorBackgroundRemoverActivity.bgTolerance	visible
+compatibility (31) ColorBackgroundRemoverActivity.bgRemove	visible
+compatibility (31) ColorBackgroundRemoverActivity.bgSave	visible
+compatibility (31) ColorPaletteActivity.palettePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) DetailsActivity.selectAllButton	visible
+compatibility (31) DetailsActivity.deleteButton	visible
+compatibility (31) DigitalSignatureActivity.pickSignFile	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) DigitalSignatureActivity.verifySignature	visible
+compatibility (31) DocumentScannerActivity.captureDocument	visible
+compatibility (31) DualPaneFileManagerActivity.pickLeftFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+compatibility (31) DualPaneFileManagerActivity.pickRightFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+compatibility (31) DualPaneFileManagerActivity.copyLeftToRight	visible
+compatibility (31) DualPaneFileManagerActivity.copyRightToLeft	visible
+compatibility (31) DuplicateDocumentFinderActivity.pickFolderDuplicates	activated
+compatibility (31) EmergencyShieldActivity.saveTrusted	visible
+compatibility (31) EmergencyShieldActivity.callTrusted	visible
+compatibility (31) EmergencyShieldActivity.emergencyMode	visible
+compatibility (31) EpubSearchActivity.pickEpubSearch	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) EpubSearchActivity.runEpubSearch	visible
+compatibility (31) FileVaultActivity.vaultImport	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) FolderOrganizerActivity.pickFolderOrganizer	activated
+compatibility (31) FreeRotateActivity.rotatePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) FreeRotateActivity.rotateAngle	visible
+compatibility (31) FreeRotateActivity.rotateApply	visible
+compatibility (31) FreeRotateActivity.rotateSave	visible
+compatibility (31) HistogramActivity.histogramPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) ImageAdjustActivity.adjustPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) ImageAdjustActivity.adjustBrightness	visible
+compatibility (31) ImageAdjustActivity.adjustContrast	visible
+compatibility (31) ImageAdjustActivity.adjustSaturation	visible
+compatibility (31) ImageAdjustActivity.adjustApply	visible
+compatibility (31) ImageAdjustActivity.adjustInvert	visible
+compatibility (31) ImageAdjustActivity.adjustSepia	visible
+compatibility (31) ImageAdjustActivity.adjustVignette	visible
+compatibility (31) ImageAdjustActivity.adjustSave	visible
+compatibility (31) ImagePreviewActivity.editCopy	visible
+compatibility (31) ImageProActivity.proPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) ImageProActivity.proResize	visible
+compatibility (31) ImageProActivity.proCropSquare	visible
+compatibility (31) ImageProActivity.proCrop43	visible
+compatibility (31) ImageProActivity.proFlipH	visible
+compatibility (31) ImageProActivity.proFlipV	visible
+compatibility (31) ImageProActivity.proBlur	visible
+compatibility (31) ImageProActivity.proSharpen	visible
+compatibility (31) ImageProActivity.proText	visible
+compatibility (31) ImageProActivity.proSave	visible
+compatibility (31) ImageToPdfActivity.imagePdfPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) ImageToolsActivity.rotateImage	visible
+compatibility (31) ImageToolsActivity.grayImage	visible
+compatibility (31) ImageToolsActivity.saveJpeg	visible
+compatibility (31) ImageToolsActivity.savePng	visible
+compatibility (31) ImageToolsActivity.cleanMetadata	visible
+compatibility (31) LinkScannerActivity.pasteClipboardButton	visible
+compatibility (31) LinkScannerActivity.addTrustedButton	visible
+compatibility (31) LinkScannerActivity.checkLinkButton	visible
+compatibility (31) LocalBackupActivity.createBackup	visible
+compatibility (31) LocalBackupActivity.restorePrefs	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) LocalBackupActivity.legacyPrefs	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) LockActivity.lockPrimary	visible
+compatibility (31) LockActivity.lockForgot	attached-hidden
+compatibility (31) MainActivity.scanButton	visible
+compatibility (31) MainActivity.folderScanButton	visible
+compatibility (31) MediaVaultActivity.importMediaVault	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) MemeMakerActivity.memePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) MemeMakerActivity.memeApply	visible
+compatibility (31) MemeMakerActivity.memeSave	visible
+compatibility (31) MetadataEditorActivity.pickMetadataImage	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) MetadataEditorActivity.saveMetadataCopy	visible
+compatibility (31) PasswordGeneratorActivity.passwordLength	visible
+compatibility (31) PasswordGeneratorActivity.passwordSymbols	visible
+compatibility (31) PasswordGeneratorActivity.generatePassword	visible
+compatibility (31) PasswordGeneratorActivity.copyPassword	visible
+compatibility (31) PdfReaderActivity.pdfPrev	visible
+compatibility (31) PdfReaderActivity.pdfNext	visible
+compatibility (31) PdfStampActivity.applyStamp	visible
+compatibility (31) PdfTextSearchActivity.pickPdfSearch	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) PdfTextSearchActivity.runPdfSearch	visible
+compatibility (31) PdfToImagesActivity.pdfImagesPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) PdfToolsActivity.exportPdfPage	visible
+compatibility (31) PdfToolsActivity.mergePdfs	attached-hidden
+compatibility (31) PixelateActivity.pixelPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) PixelateActivity.pixelSize	visible
+compatibility (31) PixelateActivity.pixelApply	visible
+compatibility (31) PixelateActivity.pixelSave	visible
+compatibility (31) QrGeneratorActivity.generateQr	visible
+compatibility (31) QrGeneratorActivity.saveQr	visible
+compatibility (31) QrPayloadAnalyzerActivity.analyzeQrPayload	visible
+compatibility (31) SafeOpenActivity.safeOpenIntegrity	visible
+compatibility (31) SafeOpenActivity.safeOpenContinue	visible
+compatibility (31) SafeSessionActivity.startSafeSession	visible
+compatibility (31) SafeSessionActivity.endSafeSession	visible
+compatibility (31) SafeSessionActivity.safeSessionChecklist	internal com.nexvary.smartcleaner.BankingSafetyActivity
+compatibility (31) SafetyHubActivity.shareSafetyReport	intent android.intent.action.CHOOSER
+compatibility (31) ScamMessageActivity.analyzeMessageButton	visible
+compatibility (31) ScamMessageActivity.clearScamHistory	visible
+compatibility (31) ScamShieldActivity.bankProtectionButton	visible
+compatibility (31) ScamShieldActivity.linkScannerButton	internal com.nexvary.smartcleaner.LinkScannerActivity
+compatibility (31) ScamShieldActivity.scanScamButton	visible
+compatibility (31) ScamShieldActivity.accessibilitySettings	intent android.settings.ACCESSIBILITY_SETTINGS
+compatibility (31) ScamShieldActivity.overlaySettings	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+compatibility (31) SecureArchiveActivity.createSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) SecureArchiveActivity.restoreSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) SecureShareActivity.shareAfterCheck	intent android.intent.action.CHOOSER
+compatibility (31) SecurityCenterActivity.scanInstalledAppsButton	visible
+compatibility (31) SecurityCenterActivity.importHashButton	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) SecurityCenterActivity.clearHashButton	visible
+compatibility (31) SecurityCenterActivity.usageSettingsButton	intent android.settings.USAGE_ACCESS_SETTINGS
+compatibility (31) SecuritySnapshotActivity.refreshSnapshot	activated
+compatibility (31) SecuritySnapshotActivity.shareSnapshot	intent android.intent.action.CHOOSER
+compatibility (31) SmartClipboardActivity.captureClipboard	visible
+compatibility (31) SmartClipboardActivity.clearClipboardHistory	visible
+compatibility (31) SubtitleVideoActivity.pickSubtitle	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) UniversalConverterActivity.pickConvertFile	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) UniversalConverterActivity.convertJpeg	visible
+compatibility (31) UniversalConverterActivity.convertPng	visible
+compatibility (31) UniversalConverterActivity.convertWebp	visible
+compatibility (31) UniversalConverterActivity.convertTextPdf	visible
+compatibility (31) UniversalFileHubActivity.pickAnyFile	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) UniversalFileHubActivity.openSafeFile	visible
+compatibility (31) UniversalFileHubActivity.favoriteCurrent	visible
+compatibility (31) VideoFrameActivity.extractFrame	visible
+compatibility (31) VirusScanActivity.virusScanButton	visible
+compatibility (31) WatermarkActivity.watermarkPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (31) WatermarkActivity.watermarkAlpha	visible
+compatibility (31) WatermarkActivity.watermarkApply	visible
+compatibility (31) WatermarkActivity.watermarkSave	visible
+compatibility (31) ZipManagerActivity.extractZip	visible
+compatibility (31) BorderShadowActivity.borderApply	activated
+compatibility (31) BorderShadowActivity.borderSave	activated
+compatibility (31) FreeRotateActivity.rotateApply	activated
+compatibility (31) FreeRotateActivity.rotateSave	activated
+compatibility (31) PixelateActivity.pixelApply	activated
+compatibility (31) PixelateActivity.pixelSave	activated
+compatibility (31) ColorBackgroundRemoverActivity.bgRemove	activated
+compatibility (31) ColorBackgroundRemoverActivity.bgSave	activated
+compatibility (31) MemeMakerActivity.memeApply	activated
+compatibility (31) MemeMakerActivity.memeSave	activated
+compatibility (31) WatermarkActivity.watermarkApply	activated
+compatibility (31) WatermarkActivity.watermarkSave	activated
+compatibility (31) CollageActivity.collageSave	activated
+compatibility (31) ImageProActivity.proResize	activated
+compatibility (31) ImageProActivity.proCrop43	activated
+compatibility (31) ImageProActivity.proCropSquare	activated
+compatibility (31) ImageProActivity.proFlipH	activated
+compatibility (31) ImageProActivity.proFlipH	activated
+compatibility (31) ImageProActivity.proFlipV	activated
+compatibility (31) ImageProActivity.proFlipV	activated
+compatibility (31) ImageProActivity.proBlur	activated
+compatibility (31) ImageProActivity.proSharpen	activated
+compatibility (31) ImageProActivity.proText	activated
+compatibility (31) ImageProActivity.proSave	activated
+compatibility (31) ImageAdjustActivity.adjustBrightness	set 60
+compatibility (31) ImageAdjustActivity.adjustContrast	set 60
+compatibility (31) ImageAdjustActivity.adjustSaturation	set 60
+compatibility (31) ImageAdjustActivity.adjustApply	activated
+compatibility (31) ImageAdjustActivity.adjustInvert	activated
+compatibility (31) ImageAdjustActivity.adjustSepia	activated
+compatibility (31) ImageAdjustActivity.adjustVignette	activated
+compatibility (31) ImageAdjustActivity.adjustSave	activated
+compatibility (31) LinkScannerActivity.checkLinkButton	activated
+compatibility (31) LinkScannerActivity.checkLinkButton	activated
+compatibility (31) ScamMessageActivity.analyzeMessageButton	activated
+compatibility (31) ScamMessageActivity.clearScamHistory	activated
+compatibility (36) AboutActivity.aboutWebsite	intent android.intent.action.VIEW
+compatibility (36) AboutActivity.aboutFacebook	intent android.intent.action.VIEW
+compatibility (36) AboutActivity.aboutEmail	intent android.intent.action.VIEW
+compatibility (36) AboutActivity.aboutYouTube	intent android.intent.action.VIEW
+compatibility (36) AboutActivity.aboutX	intent android.intent.action.VIEW
+compatibility (36) AllInOneHubActivity.options	visible
+compatibility (36) AllInOneHubActivity.toolSearch	visible
+compatibility (36) AppsAnalyzerActivity.usageAccessButton	intent android.settings.USAGE_ACCESS_SETTINGS
+compatibility (36) AudioConvertActivity.remuxM4a	visible
+compatibility (36) AudioExtractActivity.pickVideoForAudio	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) AudioPlayerActivity.audioPlay	visible
+compatibility (36) AudioPlayerActivity.audioStop	visible
+compatibility (36) AudioTrimActivity.runTrim	visible
+compatibility (36) BankingSafetyActivity.openAccessibility	intent android.settings.ACCESSIBILITY_SETTINGS
+compatibility (36) BankingSafetyActivity.openOverlay	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+compatibility (36) BankingSafetyActivity.openInstallSources	intent android.settings.MANAGE_UNKNOWN_APP_SOURCES
+compatibility (36) BankingSafetyActivity.dialEmergency	visible
+compatibility (36) BarcodeImageReaderActivity.pickBarcodeImage	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) BatchImageCompressorActivity.pickBatchImages	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) BatchResizeActivity.batchResizePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) BorderShadowActivity.borderPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) BorderShadowActivity.borderSize	visible
+compatibility (36) BorderShadowActivity.shadowSize	visible
+compatibility (36) BorderShadowActivity.borderApply	visible
+compatibility (36) BorderShadowActivity.borderSave	visible
+compatibility (36) ChecksumCompareActivity.pickFileA	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) ChecksumCompareActivity.pickFileB	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) ClipboardSafetyActivity.inspectClipboard	visible
+compatibility (36) CollageActivity.collagePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) CollageActivity.collageSave	visible
+compatibility (36) ColorBackgroundRemoverActivity.bgPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) ColorBackgroundRemoverActivity.bgTolerance	visible
+compatibility (36) ColorBackgroundRemoverActivity.bgRemove	visible
+compatibility (36) ColorBackgroundRemoverActivity.bgSave	visible
+compatibility (36) ColorPaletteActivity.palettePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) DetailsActivity.selectAllButton	visible
+compatibility (36) DetailsActivity.deleteButton	visible
+compatibility (36) DigitalSignatureActivity.pickSignFile	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) DigitalSignatureActivity.verifySignature	visible
+compatibility (36) DocumentScannerActivity.captureDocument	visible
+compatibility (36) DualPaneFileManagerActivity.pickLeftFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+compatibility (36) DualPaneFileManagerActivity.pickRightFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+compatibility (36) DualPaneFileManagerActivity.copyLeftToRight	visible
+compatibility (36) DualPaneFileManagerActivity.copyRightToLeft	visible
+compatibility (36) DuplicateDocumentFinderActivity.pickFolderDuplicates	activated
+compatibility (36) EmergencyShieldActivity.saveTrusted	visible
+compatibility (36) EmergencyShieldActivity.callTrusted	visible
+compatibility (36) EmergencyShieldActivity.emergencyMode	visible
+compatibility (36) EpubSearchActivity.pickEpubSearch	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) EpubSearchActivity.runEpubSearch	visible
+compatibility (36) FileVaultActivity.vaultImport	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) FolderOrganizerActivity.pickFolderOrganizer	activated
+compatibility (36) FreeRotateActivity.rotatePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) FreeRotateActivity.rotateAngle	visible
+compatibility (36) FreeRotateActivity.rotateApply	visible
+compatibility (36) FreeRotateActivity.rotateSave	visible
+compatibility (36) HistogramActivity.histogramPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) ImageAdjustActivity.adjustPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) ImageAdjustActivity.adjustBrightness	visible
+compatibility (36) ImageAdjustActivity.adjustContrast	visible
+compatibility (36) ImageAdjustActivity.adjustSaturation	visible
+compatibility (36) ImageAdjustActivity.adjustApply	visible
+compatibility (36) ImageAdjustActivity.adjustInvert	visible
+compatibility (36) ImageAdjustActivity.adjustSepia	visible
+compatibility (36) ImageAdjustActivity.adjustVignette	visible
+compatibility (36) ImageAdjustActivity.adjustSave	visible
+compatibility (36) ImagePreviewActivity.editCopy	visible
+compatibility (36) ImageProActivity.proPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) ImageProActivity.proResize	visible
+compatibility (36) ImageProActivity.proCropSquare	visible
+compatibility (36) ImageProActivity.proCrop43	visible
+compatibility (36) ImageProActivity.proFlipH	visible
+compatibility (36) ImageProActivity.proFlipV	visible
+compatibility (36) ImageProActivity.proBlur	visible
+compatibility (36) ImageProActivity.proSharpen	visible
+compatibility (36) ImageProActivity.proText	visible
+compatibility (36) ImageProActivity.proSave	visible
+compatibility (36) ImageToPdfActivity.imagePdfPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) ImageToolsActivity.rotateImage	visible
+compatibility (36) ImageToolsActivity.grayImage	visible
+compatibility (36) ImageToolsActivity.saveJpeg	visible
+compatibility (36) ImageToolsActivity.savePng	visible
+compatibility (36) ImageToolsActivity.cleanMetadata	visible
+compatibility (36) LinkScannerActivity.pasteClipboardButton	visible
+compatibility (36) LinkScannerActivity.addTrustedButton	visible
+compatibility (36) LinkScannerActivity.checkLinkButton	visible
+compatibility (36) LocalBackupActivity.createBackup	visible
+compatibility (36) LocalBackupActivity.restorePrefs	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) LocalBackupActivity.legacyPrefs	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) LockActivity.lockPrimary	visible
+compatibility (36) LockActivity.lockForgot	attached-hidden
+compatibility (36) MainActivity.scanButton	visible
+compatibility (36) MainActivity.folderScanButton	visible
+compatibility (36) MediaVaultActivity.importMediaVault	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) MemeMakerActivity.memePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) MemeMakerActivity.memeApply	visible
+compatibility (36) MemeMakerActivity.memeSave	visible
+compatibility (36) MetadataEditorActivity.pickMetadataImage	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) MetadataEditorActivity.saveMetadataCopy	visible
+compatibility (36) PasswordGeneratorActivity.passwordLength	visible
+compatibility (36) PasswordGeneratorActivity.passwordSymbols	visible
+compatibility (36) PasswordGeneratorActivity.generatePassword	visible
+compatibility (36) PasswordGeneratorActivity.copyPassword	visible
+compatibility (36) PdfReaderActivity.pdfPrev	visible
+compatibility (36) PdfReaderActivity.pdfNext	visible
+compatibility (36) PdfStampActivity.applyStamp	visible
+compatibility (36) PdfTextSearchActivity.pickPdfSearch	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) PdfTextSearchActivity.runPdfSearch	visible
+compatibility (36) PdfToImagesActivity.pdfImagesPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) PdfToolsActivity.exportPdfPage	visible
+compatibility (36) PdfToolsActivity.mergePdfs	attached-hidden
+compatibility (36) PixelateActivity.pixelPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) PixelateActivity.pixelSize	visible
+compatibility (36) PixelateActivity.pixelApply	visible
+compatibility (36) PixelateActivity.pixelSave	visible
+compatibility (36) QrGeneratorActivity.generateQr	visible
+compatibility (36) QrGeneratorActivity.saveQr	visible
+compatibility (36) QrPayloadAnalyzerActivity.analyzeQrPayload	visible
+compatibility (36) SafeOpenActivity.safeOpenIntegrity	visible
+compatibility (36) SafeOpenActivity.safeOpenContinue	visible
+compatibility (36) SafeSessionActivity.startSafeSession	visible
+compatibility (36) SafeSessionActivity.endSafeSession	visible
+compatibility (36) SafeSessionActivity.safeSessionChecklist	internal com.nexvary.smartcleaner.BankingSafetyActivity
+compatibility (36) SafetyHubActivity.shareSafetyReport	intent android.intent.action.CHOOSER
+compatibility (36) ScamMessageActivity.analyzeMessageButton	visible
+compatibility (36) ScamMessageActivity.clearScamHistory	visible
+compatibility (36) ScamShieldActivity.bankProtectionButton	visible
+compatibility (36) ScamShieldActivity.linkScannerButton	internal com.nexvary.smartcleaner.LinkScannerActivity
+compatibility (36) ScamShieldActivity.scanScamButton	visible
+compatibility (36) ScamShieldActivity.accessibilitySettings	intent android.settings.ACCESSIBILITY_SETTINGS
+compatibility (36) ScamShieldActivity.overlaySettings	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+compatibility (36) SecureArchiveActivity.createSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) SecureArchiveActivity.restoreSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) SecureShareActivity.shareAfterCheck	intent android.intent.action.CHOOSER
+compatibility (36) SecurityCenterActivity.scanInstalledAppsButton	visible
+compatibility (36) SecurityCenterActivity.importHashButton	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) SecurityCenterActivity.clearHashButton	visible
+compatibility (36) SecurityCenterActivity.usageSettingsButton	intent android.settings.USAGE_ACCESS_SETTINGS
+compatibility (36) SecuritySnapshotActivity.refreshSnapshot	activated
+compatibility (36) SecuritySnapshotActivity.shareSnapshot	intent android.intent.action.CHOOSER
+compatibility (36) SmartClipboardActivity.captureClipboard	visible
+compatibility (36) SmartClipboardActivity.clearClipboardHistory	visible
+compatibility (36) SubtitleVideoActivity.pickSubtitle	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) UniversalConverterActivity.pickConvertFile	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) UniversalConverterActivity.convertJpeg	visible
+compatibility (36) UniversalConverterActivity.convertPng	visible
+compatibility (36) UniversalConverterActivity.convertWebp	visible
+compatibility (36) UniversalConverterActivity.convertTextPdf	visible
+compatibility (36) UniversalFileHubActivity.pickAnyFile	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) UniversalFileHubActivity.openSafeFile	visible
+compatibility (36) UniversalFileHubActivity.favoriteCurrent	visible
+compatibility (36) VideoFrameActivity.extractFrame	visible
+compatibility (36) VirusScanActivity.virusScanButton	visible
+compatibility (36) WatermarkActivity.watermarkPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (36) WatermarkActivity.watermarkAlpha	visible
+compatibility (36) WatermarkActivity.watermarkApply	visible
+compatibility (36) WatermarkActivity.watermarkSave	visible
+compatibility (36) ZipManagerActivity.extractZip	visible
+compatibility (36) BorderShadowActivity.borderApply	activated
+compatibility (36) BorderShadowActivity.borderSave	activated
+compatibility (36) FreeRotateActivity.rotateApply	activated
+compatibility (36) FreeRotateActivity.rotateSave	activated
+compatibility (36) PixelateActivity.pixelApply	activated
+compatibility (36) PixelateActivity.pixelSave	activated
+compatibility (36) ColorBackgroundRemoverActivity.bgRemove	activated
+compatibility (36) ColorBackgroundRemoverActivity.bgSave	activated
+compatibility (36) MemeMakerActivity.memeApply	activated
+compatibility (36) MemeMakerActivity.memeSave	activated
+compatibility (36) WatermarkActivity.watermarkApply	activated
+compatibility (36) WatermarkActivity.watermarkSave	activated
+compatibility (36) CollageActivity.collageSave	activated
+compatibility (36) ImageProActivity.proResize	activated
+compatibility (36) ImageProActivity.proCrop43	activated
+compatibility (36) ImageProActivity.proCropSquare	activated
+compatibility (36) ImageProActivity.proFlipH	activated
+compatibility (36) ImageProActivity.proFlipH	activated
+compatibility (36) ImageProActivity.proFlipV	activated
+compatibility (36) ImageProActivity.proFlipV	activated
+compatibility (36) ImageProActivity.proBlur	activated
+compatibility (36) ImageProActivity.proSharpen	activated
+compatibility (36) ImageProActivity.proText	activated
+compatibility (36) ImageProActivity.proSave	activated
+compatibility (36) ImageAdjustActivity.adjustBrightness	set 60
+compatibility (36) ImageAdjustActivity.adjustContrast	set 60
+compatibility (36) ImageAdjustActivity.adjustSaturation	set 60
+compatibility (36) ImageAdjustActivity.adjustApply	activated
+compatibility (36) ImageAdjustActivity.adjustInvert	activated
+compatibility (36) ImageAdjustActivity.adjustSepia	activated
+compatibility (36) ImageAdjustActivity.adjustVignette	activated
+compatibility (36) ImageAdjustActivity.adjustSave	activated
+compatibility (36) LinkScannerActivity.checkLinkButton	activated
+compatibility (36) LinkScannerActivity.checkLinkButton	activated
+compatibility (36) ScamMessageActivity.analyzeMessageButton	activated
+compatibility (36) ScamMessageActivity.clearScamHistory	activated
+compatibility (35) AboutActivity.aboutWebsite	intent android.intent.action.VIEW
+compatibility (35) AboutActivity.aboutFacebook	intent android.intent.action.VIEW
+compatibility (35) AboutActivity.aboutEmail	intent android.intent.action.VIEW
+compatibility (35) AboutActivity.aboutYouTube	intent android.intent.action.VIEW
+compatibility (35) AboutActivity.aboutX	intent android.intent.action.VIEW
+compatibility (35) AllInOneHubActivity.options	visible
+compatibility (35) AllInOneHubActivity.toolSearch	visible
+compatibility (35) AppsAnalyzerActivity.usageAccessButton	intent android.settings.USAGE_ACCESS_SETTINGS
+compatibility (35) AudioConvertActivity.remuxM4a	visible
+compatibility (35) AudioExtractActivity.pickVideoForAudio	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) AudioPlayerActivity.audioPlay	visible
+compatibility (35) AudioPlayerActivity.audioStop	visible
+compatibility (35) AudioTrimActivity.runTrim	visible
+compatibility (35) BankingSafetyActivity.openAccessibility	intent android.settings.ACCESSIBILITY_SETTINGS
+compatibility (35) BankingSafetyActivity.openOverlay	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+compatibility (35) BankingSafetyActivity.openInstallSources	intent android.settings.MANAGE_UNKNOWN_APP_SOURCES
+compatibility (35) BankingSafetyActivity.dialEmergency	visible
+compatibility (35) BarcodeImageReaderActivity.pickBarcodeImage	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) BatchImageCompressorActivity.pickBatchImages	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) BatchResizeActivity.batchResizePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) BorderShadowActivity.borderPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) BorderShadowActivity.borderSize	visible
+compatibility (35) BorderShadowActivity.shadowSize	visible
+compatibility (35) BorderShadowActivity.borderApply	visible
+compatibility (35) BorderShadowActivity.borderSave	visible
+compatibility (35) ChecksumCompareActivity.pickFileA	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) ChecksumCompareActivity.pickFileB	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) ClipboardSafetyActivity.inspectClipboard	visible
+compatibility (35) CollageActivity.collagePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) CollageActivity.collageSave	visible
+compatibility (35) ColorBackgroundRemoverActivity.bgPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) ColorBackgroundRemoverActivity.bgTolerance	visible
+compatibility (35) ColorBackgroundRemoverActivity.bgRemove	visible
+compatibility (35) ColorBackgroundRemoverActivity.bgSave	visible
+compatibility (35) ColorPaletteActivity.palettePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) DetailsActivity.selectAllButton	visible
+compatibility (35) DetailsActivity.deleteButton	visible
+compatibility (35) DigitalSignatureActivity.pickSignFile	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) DigitalSignatureActivity.verifySignature	visible
+compatibility (35) DocumentScannerActivity.captureDocument	visible
+compatibility (35) DualPaneFileManagerActivity.pickLeftFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+compatibility (35) DualPaneFileManagerActivity.pickRightFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+compatibility (35) DualPaneFileManagerActivity.copyLeftToRight	visible
+compatibility (35) DualPaneFileManagerActivity.copyRightToLeft	visible
+compatibility (35) DuplicateDocumentFinderActivity.pickFolderDuplicates	activated
+compatibility (35) EmergencyShieldActivity.saveTrusted	visible
+compatibility (35) EmergencyShieldActivity.callTrusted	visible
+compatibility (35) EmergencyShieldActivity.emergencyMode	visible
+compatibility (35) EpubSearchActivity.pickEpubSearch	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) EpubSearchActivity.runEpubSearch	visible
+compatibility (35) FileVaultActivity.vaultImport	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) FolderOrganizerActivity.pickFolderOrganizer	activated
+compatibility (35) FreeRotateActivity.rotatePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) FreeRotateActivity.rotateAngle	visible
+compatibility (35) FreeRotateActivity.rotateApply	visible
+compatibility (35) FreeRotateActivity.rotateSave	visible
+compatibility (35) HistogramActivity.histogramPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) ImageAdjustActivity.adjustPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) ImageAdjustActivity.adjustBrightness	visible
+compatibility (35) ImageAdjustActivity.adjustContrast	visible
+compatibility (35) ImageAdjustActivity.adjustSaturation	visible
+compatibility (35) ImageAdjustActivity.adjustApply	visible
+compatibility (35) ImageAdjustActivity.adjustInvert	visible
+compatibility (35) ImageAdjustActivity.adjustSepia	visible
+compatibility (35) ImageAdjustActivity.adjustVignette	visible
+compatibility (35) ImageAdjustActivity.adjustSave	visible
+compatibility (35) ImagePreviewActivity.editCopy	visible
+compatibility (35) ImageProActivity.proPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) ImageProActivity.proResize	visible
+compatibility (35) ImageProActivity.proCropSquare	visible
+compatibility (35) ImageProActivity.proCrop43	visible
+compatibility (35) ImageProActivity.proFlipH	visible
+compatibility (35) ImageProActivity.proFlipV	visible
+compatibility (35) ImageProActivity.proBlur	visible
+compatibility (35) ImageProActivity.proSharpen	visible
+compatibility (35) ImageProActivity.proText	visible
+compatibility (35) ImageProActivity.proSave	visible
+compatibility (35) ImageToPdfActivity.imagePdfPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) ImageToolsActivity.rotateImage	visible
+compatibility (35) ImageToolsActivity.grayImage	visible
+compatibility (35) ImageToolsActivity.saveJpeg	visible
+compatibility (35) ImageToolsActivity.savePng	visible
+compatibility (35) ImageToolsActivity.cleanMetadata	visible
+compatibility (35) LinkScannerActivity.pasteClipboardButton	visible
+compatibility (35) LinkScannerActivity.addTrustedButton	visible
+compatibility (35) LinkScannerActivity.checkLinkButton	visible
+compatibility (35) LocalBackupActivity.createBackup	visible
+compatibility (35) LocalBackupActivity.restorePrefs	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) LocalBackupActivity.legacyPrefs	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) LockActivity.lockPrimary	visible
+compatibility (35) LockActivity.lockForgot	attached-hidden
+compatibility (35) MainActivity.scanButton	visible
+compatibility (35) MainActivity.folderScanButton	visible
+compatibility (35) MediaVaultActivity.importMediaVault	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) MemeMakerActivity.memePick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) MemeMakerActivity.memeApply	visible
+compatibility (35) MemeMakerActivity.memeSave	visible
+compatibility (35) MetadataEditorActivity.pickMetadataImage	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) MetadataEditorActivity.saveMetadataCopy	visible
+compatibility (35) PasswordGeneratorActivity.passwordLength	visible
+compatibility (35) PasswordGeneratorActivity.passwordSymbols	visible
+compatibility (35) PasswordGeneratorActivity.generatePassword	visible
+compatibility (35) PasswordGeneratorActivity.copyPassword	visible
+compatibility (35) PdfReaderActivity.pdfPrev	visible
+compatibility (35) PdfReaderActivity.pdfNext	visible
+compatibility (35) PdfStampActivity.applyStamp	visible
+compatibility (35) PdfTextSearchActivity.pickPdfSearch	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) PdfTextSearchActivity.runPdfSearch	visible
+compatibility (35) PdfToImagesActivity.pdfImagesPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) PdfToolsActivity.exportPdfPage	visible
+compatibility (35) PdfToolsActivity.mergePdfs	attached-hidden
+compatibility (35) PixelateActivity.pixelPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) PixelateActivity.pixelSize	visible
+compatibility (35) PixelateActivity.pixelApply	visible
+compatibility (35) PixelateActivity.pixelSave	visible
+compatibility (35) QrGeneratorActivity.generateQr	visible
+compatibility (35) QrGeneratorActivity.saveQr	visible
+compatibility (35) QrPayloadAnalyzerActivity.analyzeQrPayload	visible
+compatibility (35) SafeOpenActivity.safeOpenIntegrity	visible
+compatibility (35) SafeOpenActivity.safeOpenContinue	visible
+compatibility (35) SafeSessionActivity.startSafeSession	visible
+compatibility (35) SafeSessionActivity.endSafeSession	visible
+compatibility (35) SafeSessionActivity.safeSessionChecklist	internal com.nexvary.smartcleaner.BankingSafetyActivity
+compatibility (35) SafetyHubActivity.shareSafetyReport	intent android.intent.action.CHOOSER
+compatibility (35) ScamMessageActivity.analyzeMessageButton	visible
+compatibility (35) ScamMessageActivity.clearScamHistory	visible
+compatibility (35) ScamShieldActivity.bankProtectionButton	visible
+compatibility (35) ScamShieldActivity.linkScannerButton	internal com.nexvary.smartcleaner.LinkScannerActivity
+compatibility (35) ScamShieldActivity.scanScamButton	visible
+compatibility (35) ScamShieldActivity.accessibilitySettings	intent android.settings.ACCESSIBILITY_SETTINGS
+compatibility (35) ScamShieldActivity.overlaySettings	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+compatibility (35) SecureArchiveActivity.createSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) SecureArchiveActivity.restoreSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) SecureShareActivity.shareAfterCheck	intent android.intent.action.CHOOSER
+compatibility (35) SecurityCenterActivity.scanInstalledAppsButton	visible
+compatibility (35) SecurityCenterActivity.importHashButton	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) SecurityCenterActivity.clearHashButton	visible
+compatibility (35) SecurityCenterActivity.usageSettingsButton	intent android.settings.USAGE_ACCESS_SETTINGS
+compatibility (35) SecuritySnapshotActivity.refreshSnapshot	activated
+compatibility (35) SecuritySnapshotActivity.shareSnapshot	intent android.intent.action.CHOOSER
+compatibility (35) SmartClipboardActivity.captureClipboard	visible
+compatibility (35) SmartClipboardActivity.clearClipboardHistory	visible
+compatibility (35) SubtitleVideoActivity.pickSubtitle	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) UniversalConverterActivity.pickConvertFile	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) UniversalConverterActivity.convertJpeg	visible
+compatibility (35) UniversalConverterActivity.convertPng	visible
+compatibility (35) UniversalConverterActivity.convertWebp	visible
+compatibility (35) UniversalConverterActivity.convertTextPdf	visible
+compatibility (35) UniversalFileHubActivity.pickAnyFile	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) UniversalFileHubActivity.openSafeFile	visible
+compatibility (35) UniversalFileHubActivity.favoriteCurrent	visible
+compatibility (35) VideoFrameActivity.extractFrame	visible
+compatibility (35) VirusScanActivity.virusScanButton	visible
+compatibility (35) WatermarkActivity.watermarkPick	intent android.intent.action.OPEN_DOCUMENT
+compatibility (35) WatermarkActivity.watermarkAlpha	visible
+compatibility (35) WatermarkActivity.watermarkApply	visible
+compatibility (35) WatermarkActivity.watermarkSave	visible
+compatibility (35) ZipManagerActivity.extractZip	visible
+compatibility (35) BorderShadowActivity.borderApply	activated
+compatibility (35) BorderShadowActivity.borderSave	activated
+compatibility (35) FreeRotateActivity.rotateApply	activated
+compatibility (35) FreeRotateActivity.rotateSave	activated
+compatibility (35) PixelateActivity.pixelApply	activated
+compatibility (35) PixelateActivity.pixelSave	activated
+compatibility (35) ColorBackgroundRemoverActivity.bgRemove	activated
+compatibility (35) ColorBackgroundRemoverActivity.bgSave	activated
+compatibility (35) MemeMakerActivity.memeApply	activated
+compatibility (35) MemeMakerActivity.memeSave	activated
+compatibility (35) WatermarkActivity.watermarkApply	activated
+compatibility (35) WatermarkActivity.watermarkSave	activated
+compatibility (35) CollageActivity.collageSave	activated
+compatibility (35) ImageProActivity.proResize	activated
+compatibility (35) ImageProActivity.proCrop43	activated
+compatibility (35) ImageProActivity.proCropSquare	activated
+compatibility (35) ImageProActivity.proFlipH	activated
+compatibility (35) ImageProActivity.proFlipH	activated
+compatibility (35) ImageProActivity.proFlipV	activated
+compatibility (35) ImageProActivity.proFlipV	activated
+compatibility (35) ImageProActivity.proBlur	activated
+compatibility (35) ImageProActivity.proSharpen	activated
+compatibility (35) ImageProActivity.proText	activated
+compatibility (35) ImageProActivity.proSave	activated
+compatibility (35) ImageAdjustActivity.adjustBrightness	set 60
+compatibility (35) ImageAdjustActivity.adjustContrast	set 60
+compatibility (35) ImageAdjustActivity.adjustSaturation	set 60
+compatibility (35) ImageAdjustActivity.adjustApply	activated
+compatibility (35) ImageAdjustActivity.adjustInvert	activated
+compatibility (35) ImageAdjustActivity.adjustSepia	activated
+compatibility (35) ImageAdjustActivity.adjustVignette	activated
+compatibility (35) ImageAdjustActivity.adjustSave	activated
+compatibility (35) LinkScannerActivity.checkLinkButton	activated
+compatibility (35) LinkScannerActivity.checkLinkButton	activated
+compatibility (35) ScamMessageActivity.analyzeMessageButton	activated
+compatibility (35) ScamMessageActivity.clearScamHistory	activated

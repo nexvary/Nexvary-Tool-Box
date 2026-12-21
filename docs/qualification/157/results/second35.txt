@@ -1,0 +1,21 @@
+35
+156
+e2d9caa116b940d35d035c3116b0d0e5eef239825ed936aed5cfb29908eadb03  b156/NEXVARY-Tool-Box-13.0.0-Internal-B156.apk
+    versionCode=156 minSdk=29 targetSdk=35
+    versionName=13.0.0-internal
+
+com.nexvary.smartcleaner.ContinuityTest:.
+
+Time: 49.346
+
+OK (1 test)
+
+
+157
+56b1325ee819bd81644dae783d7dd60b1a213a8b82c049f4177f991ebe54c787  q/final.apk
+Performing Streamed Install
+Success
+    versionCode=157 minSdk=29 targetSdk=35
+    versionName=13.0.0-internal
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0

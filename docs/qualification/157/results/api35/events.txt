@@ -1,0 +1,26 @@
+12-21 14:14:00.532  1515  8721 I am_anr  : [0,8655,com.android.phone,952647245,Process ProcessRecord{7074851 8655:com.android.phone/1001} failed to
+12-21 14:14:29.487  1515  8806 I am_anr  : [0,8732,com.android.phone,952647245,Process ProcessRecord{7074851 8732:com.android.phone/1001} failed to
+12-21 14:15:03.121  1515  8907 I am_anr  : [0,8826,com.android.phone,952647245,Process ProcessRecord{7074851 8826:com.android.phone/1001} failed to
+12-21 14:15:38.375  1515  8979 I am_anr  : [0,8912,com.android.phone,952647245,Process ProcessRecord{7074851 8912:com.android.phone/1001} failed to
+12-21 14:16:14.763  1515  9025 I am_anr  : [0,8984,com.android.phone,952647245,Process ProcessRecord{7074851 8984:com.android.phone/1001} failed to
+12-21 14:16:49.362  1515  9074 I am_anr  : [0,9045,com.android.phone,952647245,Process ProcessRecord{7074851 9045:com.android.phone/1001} failed to
+12-21 14:17:19.716  1515  9115 I am_anr  : [0,9077,com.android.phone,952647245,Process ProcessRecord{7074851 9077:com.android.phone/1001} failed to
+12-21 14:17:57.524  1515  9181 I am_anr  : [0,9125,com.android.phone,952647245,Process ProcessRecord{7074851 9125:com.android.phone/1001} failed to
+12-21 14:18:09.590  1515  9198 I am_anr  : [0,9099,com.android.bluetooth,550026821,executing service com.android.bluetooth/.avrcpcontroller.Bluetoot
+12-21 14:18:34.796  1515  9216 I am_anr  : [0,9183,com.android.phone,952647245,Process ProcessRecord{7074851 9183:com.android.phone/1001} failed to
+12-21 14:19:16.031  1515  9282 I am_anr  : [0,9238,com.android.phone,952647245,Process ProcessRecord{7074851 9238:com.android.phone/1001} failed to
+12-21 14:19:50.069  1515  9361 I am_anr  : [0,9290,com.android.phone,952647245,Process ProcessRecord{7074851 9290:com.android.phone/1001} failed to
+12-21 14:20:22.125  1515  9444 I am_anr  : [0,9372,com.android.phone,952647245,Process ProcessRecord{7074851 9372:com.android.phone/1001} failed to
+12-21 14:20:56.871  1515  9524 I am_anr  : [0,9452,com.android.phone,952647245,Process ProcessRecord{7074851 9452:com.android.phone/1001} failed to
+12-21 14:21:31.993  1515  9601 I am_anr  : [0,9545,com.android.phone,952647245,Process ProcessRecord{7074851 9545:com.android.phone/1001} failed to
+12-21 14:22:08.351  1515  9654 I am_anr  : [0,9605,com.android.phone,952647245,Process ProcessRecord{7074851 9605:com.android.phone/1001} failed to
+12-21 14:22:54.216  1515  9700 I am_anr  : [0,9678,com.android.phone,952647245,Process ProcessRecord{7074851 9678:com.android.phone/1001} failed to
+12-21 14:23:35.865  1515  9780 I am_anr  : [0,9715,com.android.phone,952647245,Process ProcessRecord{7074851 9715:com.android.phone/1001} failed to
+12-21 14:24:09.487  1515  9838 I am_anr  : [0,9787,com.android.phone,952647245,Process ProcessRecord{7074851 9787:com.android.phone/1001} failed to
+12-21 14:24:42.986  1515  9892 I am_anr  : [0,9849,com.android.phone,952647245,Process ProcessRecord{7074851 9849:com.android.phone/1001} failed to
+12-21 14:25:17.465  1515  9970 I am_anr  : [0,9898,com.android.phone,952647245,Process ProcessRecord{7074851 9898:com.android.phone/1001} failed to
+12-21 14:25:36.106  1515  9992 I am_anr  : [0,9899,com.android.bluetooth,550026821,executing service com.android.bluetooth/.avrcpcontroller.Bluetoot
+12-21 14:25:59.478  1515 10064 I am_anr  : [0,9979,com.android.phone,952647245,Process ProcessRecord{7074851 9979:com.android.phone/1001} failed to
+12-21 14:26:30.429  1515 10126 I am_anr  : [0,10069,com.android.phone,952647245,Process ProcessRecord{7074851 10069:com.android.phone/1001} failed t
+12-21 14:27:01.515  1515 10193 I am_anr  : [0,10148,com.android.phone,952647245,Process ProcessRecord{7074851 10148:com.android.phone/1001} failed t
+12-21 14:27:35.308  1515 10308 I am_anr  : [0,10198,com.android.phone,952647245,Process ProcessRecord{7074851 10198:com.android.phone/1001} failed t

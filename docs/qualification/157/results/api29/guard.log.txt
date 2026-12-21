@@ -1,0 +1,239 @@
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+com.nexvary.smartcleaner.GuardTest:
+INSTRUMENTATION_STATUS: test=exitLocks
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=exitLocks
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=syntheticDelete
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Missing file confirmation
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.nexvary.smartcleaner.GuardTest.syntheticDelete(GuardTest.java:47)
+
+INSTRUMENTATION_STATUS: stream=
+Error in syntheticDelete(com.nexvary.smartcleaner.GuardTest):
+java.lang.AssertionError: Missing file confirmation
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.nexvary.smartcleaner.GuardTest.syntheticDelete(GuardTest.java:47)
+
+INSTRUMENTATION_STATUS: test=syntheticDelete
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=homeBackLocks
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=homeBackLocks
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=linkRequiresUnlock
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=linkRequiresUnlock
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=shareRequiresUnlock
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=shareRequiresUnlock
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+com.nexvary.smartcleaner.MatrixTest:
+INSTRUMENTATION_STATUS: test=deleteConfirmation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stack=java.lang.SecurityException: Injecting to another application requires INJECT_EVENTS permission
+	at android.os.Parcel.createException(Parcel.java:2071)
+	at android.os.Parcel.readException(Parcel.java:2039)
+	at android.os.Parcel.readException(Parcel.java:1987)
+	at android.hardware.input.IInputManager$Stub$Proxy.injectInputEvent(IInputManager.java:859)
+	at android.hardware.input.InputManager.injectInputEvent(InputManager.java:886)
+	at android.app.Instrumentation.sendKeySync(Instrumentation.java:1063)
+	at android.app.Instrumentation.sendKeyDownUpSync(Instrumentation.java:1073)
+	at com.nexvary.smartcleaner.MatrixTest.deleteConfirmation(MatrixTest.java:69)
+	... 31 trimmed
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.input.InputManagerService.injectInputEventInternal(InputManagerService.java:641)
+	at com.android.server.input.InputManagerService.injectInputEvent(InputManagerService.java:615)
+	at android.hardware.input.IInputManager$Stub.onTransact(IInputManager.java:392)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+
+
+INSTRUMENTATION_STATUS: stream=
+Error in deleteConfirmation(com.nexvary.smartcleaner.MatrixTest):
+java.lang.SecurityException: Injecting to another application requires INJECT_EVENTS permission
+	at android.os.Parcel.createException(Parcel.java:2071)
+	at android.os.Parcel.readException(Parcel.java:2039)
+	at android.os.Parcel.readException(Parcel.java:1987)
+	at android.hardware.input.IInputManager$Stub$Proxy.injectInputEvent(IInputManager.java:859)
+	at android.hardware.input.InputManager.injectInputEvent(InputManager.java:886)
+	at android.app.Instrumentation.sendKeySync(Instrumentation.java:1063)
+	at android.app.Instrumentation.sendKeyDownUpSync(Instrumentation.java:1073)
+	at com.nexvary.smartcleaner.MatrixTest.deleteConfirmation(MatrixTest.java:69)
+	... 31 trimmed
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.input.InputManagerService.injectInputEventInternal(InputManagerService.java:641)
+	at com.android.server.input.InputManagerService.injectInputEvent(InputManagerService.java:615)
+	at android.hardware.input.IInputManager$Stub.onTransact(IInputManager.java:392)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+
+
+INSTRUMENTATION_STATUS: test=deleteConfirmation
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.RotationTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+com.nexvary.smartcleaner.RotationTest:
+INSTRUMENTATION_STATUS: test=rotateAndCancel
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.RotationTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=rotateAndCancel
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+com.nexvary.smartcleaner.ExtendedTest:
+INSTRUMENTATION_STATUS: test=appSettings
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=appSettings
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=largeDocument
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=largeDocument
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=qrButton
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=qrButton
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=sessionTimeout
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=sessionTimeout
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 198.712
+There were 2 failures:
+1) syntheticDelete(com.nexvary.smartcleaner.GuardTest)
+java.lang.AssertionError: Missing file confirmation
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.nexvary.smartcleaner.GuardTest.syntheticDelete(GuardTest.java:47)
+2) deleteConfirmation(com.nexvary.smartcleaner.MatrixTest)
+java.lang.SecurityException: Injecting to another application requires INJECT_EVENTS permission
+	at android.os.Parcel.createException(Parcel.java:2071)
+	at android.os.Parcel.readException(Parcel.java:2039)
+	at android.os.Parcel.readException(Parcel.java:1987)
+	at android.hardware.input.IInputManager$Stub$Proxy.injectInputEvent(IInputManager.java:859)
+	at android.hardware.input.InputManager.injectInputEvent(InputManager.java:886)
+	at android.app.Instrumentation.sendKeySync(Instrumentation.java:1063)
+	at android.app.Instrumentation.sendKeyDownUpSync(Instrumentation.java:1073)
+	at com.nexvary.smartcleaner.MatrixTest.deleteConfirmation(MatrixTest.java:69)
+	... 31 trimmed
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.input.InputManagerService.injectInputEventInternal(InputManagerService.java:641)
+	at com.android.server.input.InputManagerService.injectInputEvent(InputManagerService.java:615)
+	at android.hardware.input.IInputManager$Stub.onTransact(IInputManager.java:392)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+
+
+FAILURES!!!
+Tests run: 11,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1

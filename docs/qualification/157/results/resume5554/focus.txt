@@ -1,0 +1,11 @@
+mCurrentFocus=null
+12-21 23:05:11.450   569   602 I input_focus: [Focus request bf1a855 com.nexvary.smartcleaner.internal/com.nexvary.smartcleaner.AllInOneHubActivity,reason=UpdateInputWindows]
+12-21 23:05:13.240   569   700 I input_focus: [Focus entering bf1a855 com.nexvary.smartcleaner.internal/com.nexvary.smartcleaner.AllInOneHubActivity (server),reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-21 23:05:14.509   569   700 I input_focus: [Focus leaving bf1a855 com.nexvary.smartcleaner.internal/com.nexvary.smartcleaner.AllInOneHubActivity (server),reason=NO_WINDOW]
+12-21 23:05:17.642   569  2683 I am_anr  : [0,2629,com.android.systemui,818462221,Process ProcessRecord{f1b2c6a 2629:com.android.systemui/u0a120} failed to complete startup]
+12-21 23:05:34.354   569  2683 I am_anr  : [0,2644,com.android.phone,952647245,Process ProcessRecord{66d421e 2644:com.android.phone/1001} failed to complete startup]
+12-21 23:06:01.366   569   602 I input_focus: [Focus request a7af7a6 com.nexvary.smartcleaner.internal/com.nexvary.smartcleaner.LockActivity,reason=UpdateInputWindows]
+12-21 23:06:02.571   569   700 I input_focus: [Focus entering a7af7a6 com.nexvary.smartcleaner.internal/com.nexvary.smartcleaner.LockActivity (server),reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-21 23:06:04.902   569  2854 I am_anr  : [0,2754,com.android.systemui,818462221,Process ProcessRecord{f1b2c6a 2754:com.android.systemui/u0a120} failed to complete startup]
+12-21 23:06:31.602   569  2854 I am_anr  : [0,2768,com.android.phone,952647245,Process ProcessRecord{66d421e 2768:com.android.phone/1001} failed to complete startup]
+12-21 23:06:43.815   569   700 I input_focus: [Focus leaving a7af7a6 com.nexvary.smartcleaner.internal/com.nexvary.smartcleaner.LockActivity (server),reason=NO_WINDOW]

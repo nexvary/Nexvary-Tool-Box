@@ -1,0 +1,331 @@
+﻿Build,ID,Severity,Path,Line,Message
+156,ApplySharedPref,Warning,app/src/main/java/com/nexvary/smartcleaner/LocalBackupActivity.java,71,"Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+156,ExifInterface,Warning,app/src/main/java/com/nexvary/smartcleaner/MetadataEditorActivity.java,2,Avoid using `android.media.ExifInterface`; use `androidx.exifinterface.media.ExifInterface` instead
+156,AppBundleLocaleChanges,Warning,app/src/main/java/com/nexvary/smartcleaner/UiPolish.java,13,"Found dynamic locale changes, but did not find corresponding Play Core library calls for downloading languages and splitting by language is not disabled in the `bundle` configuration"
+156,QueryPermissionsNeeded,Warning,app/src/main/java/com/nexvary/smartcleaner/AppsAnalyzerActivity.java,7,Consider adding a `<queries>` declaration to your manifest when calling this method; see https://g.co/dev/packagevisibility for details
+156,QueryPermissionsNeeded,Warning,app/src/main/java/com/nexvary/smartcleaner/InstalledAppRiskScanner.java,37,Consider adding a `<queries>` declaration to your manifest when calling this method; see https://g.co/dev/packagevisibility for details
+156,QueryPermissionsNeeded,Warning,app/src/main/java/com/nexvary/smartcleaner/ScamShieldActivity.java,70,"As of Android 11, this method no longer returns information about all apps; see https://g.co/dev/packagevisibility for details"
+156,VectorRaster,Warning,app/src/main/res/drawable/nexvary_company_logo.xml,2,Limit vector icons sizes to 200×200 to keep icon drawing fast; see https://developer.android.com/studio/write/vector-asset-studio#when for more
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,32,"Formatting %d followed by words (""high""): This should probably be a plural rather than a string"
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,39,"Formatting %d followed by words (""apps""): This should probably be a plural rather than a string"
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,44,"Formatting %d followed by words (""new""): This should probably be a plural rather than a string"
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,72,"Formatting %d followed by words (""non""): This should probably be a plural rather than a string"
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,155,"Formatting %d followed by words (""files""): This should probably be a plural rather than a string"
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,169,"Formatting %d followed by words (""bytes""): This should probably be a plural rather than a string"
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,190,"Formatting %d followed by words (""subtitle""): This should probably be a plural rather than a string"
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,254,"Formatting %d followed by words (""images""): This should probably be a plural rather than a string"
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,263,"Formatting %d followed by words (""files""): This should probably be a plural rather than a string"
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,304,"Formatting %d followed by words (""image""): This should probably be a plural rather than a string"
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,324,"Formatting %d followed by words (""reciters""): This should probably be a plural rather than a string"
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,393,"Formatting %d followed by words (""images""): This should probably be a plural rather than a string"
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,399,"Formatting %d followed by words (""pages""): This should probably be a plural rather than a string"
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,453,"Formatting %d followed by words (""duplicate""): This should probably be a plural rather than a string"
+156,PluralsCandidate,Warning,app/src/main/res/values/strings.xml,469,"Formatting %d followed by words (""files""): This should probably be a plural rather than a string"
+156,TrustAllX509TrustManager,Warning,gcache/caches/modules-2/files-2.1/org.bouncycastle/bcpkix-jdk15to18/1.72/32faf4d74dbc333fb3a7a6c80c30417cf888fc7a/bcpkix-jdk15to18-1.72.jar,,"`checkClientTrusted` is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers"
+156,TrustAllX509TrustManager,Warning,gcache/caches/modules-2/files-2.1/org.bouncycastle/bcpkix-jdk15to18/1.72/32faf4d74dbc333fb3a7a6c80c30417cf888fc7a/bcpkix-jdk15to18-1.72.jar,,"`checkClientTrusted` is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers"
+156,TrustAllX509TrustManager,Warning,gcache/caches/modules-2/files-2.1/org.bouncycastle/bcpkix-jdk15to18/1.72/32faf4d74dbc333fb3a7a6c80c30417cf888fc7a/bcpkix-jdk15to18-1.72.jar,,"`checkServerTrusted` is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers"
+156,DataExtractionRules,Warning,app/src/main/AndroidManifest.xml,12,The attribute `android:allowBackup` is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute `android:dataExtractionRules` specifying an `@xml` resource which configures cloud backups and device transfers on Android 12 and higher.
+156,ObsoleteSdkInt,Warning,app/src/main/java/com/nexvary/smartcleaner/ApkRiskScanner.java,50,Unnecessary; SDK_INT is always >= 29
+156,ObsoleteSdkInt,Warning,app/src/main/java/com/nexvary/smartcleaner/DetailsActivity.java,76,Unnecessary; SDK_INT is always >= 29
+156,ObsoleteSdkInt,Warning,app/src/main/java/com/nexvary/smartcleaner/DetailsActivity.java,109,Unnecessary; SDK_INT is always >= 29
+156,ObsoleteSdkInt,Warning,app/src/main/java/com/nexvary/smartcleaner/DetailsActivity.java,127,Unnecessary; SDK_INT is always >= 29
+156,ObsoleteSdkInt,Warning,app/src/main/java/com/nexvary/smartcleaner/MainActivity.java,69,Unnecessary; SDK_INT is never < 29
+156,ObsoleteSdkInt,Warning,app/src/main/java/com/nexvary/smartcleaner/MainActivity.java,120,Unnecessary; SDK_INT is never < 29
+156,ObsoleteSdkInt,Warning,app/src/main/java/com/nexvary/smartcleaner/MediaScanner.java,44,Unnecessary; SDK_INT is never < 29
+156,ObsoleteSdkInt,Warning,app/src/main/java/com/nexvary/smartcleaner/StorageVolumePicker.java,52,Unnecessary; SDK_INT is always >= 29
+156,NestedWeights,Warning,app/src/main/res/layout/activity_dual_pane.xml,11,Nested weights are bad for performance
+156,Overdraw,Warning,app/src/main/res/layout/activity_about.xml,7,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_all_in_one_hub.xml,1,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_apps.xml,1,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_audio_convert.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_audio_extract.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_audio_player.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_audio_trim.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_banking_safety.xml,1,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_barcode_reader.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_batch_image.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_batch_resize.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_bg_remover.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_border_shadow.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_checksum_compare.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_clipboard_safety.xml,1,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_collage.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_color_palette.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_converter.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_details.xml,6,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_digital_signature.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_document_scanner.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_dual_pane.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_duplicate_docs.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_emergency_shield.xml,1,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_epub_search.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_file_integrity.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_file_shredder.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_file_vault.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_folder_organizer.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_free_rotate.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_histogram.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_image_adjust.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_image_pro.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_image_to_pdf.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_image_tools.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_link_scanner.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_lock.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_main.xml,4,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_media_info.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_media_vault.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_meme_maker.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_metadata_editor.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_office_reader.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_password_generator.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_pdf_reader.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_pdf_search.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_pdf_stamp.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_pdf_to_images.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_pdf_tools.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_pixelate.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_qr_generator.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_qr_payload.xml,1,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_safe_open.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_safe_session.xml,1,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_safety_hub.xml,1,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_scam_academy.xml,1,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_scam_message.xml,1,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_scam_shield.xml,3,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_secure_archive.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_secure_share.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_security_center.xml,4,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_security_snapshot.xml,1,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_smart_clipboard.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_subtitle_video.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_universal_file_hub.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_video_frame.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_video_player.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_virus_scan.xml,1,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_watermark.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,Overdraw,Warning,app/src/main/res/layout/activity_zip_manager.xml,2,Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.NexvarySmartCleaner`)
+156,UnusedResources,Warning,app/src/main/res/drawable/bg_menu_child.xml,1,The resource `R.drawable.bg_menu_child` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/drawable/bg_menu_header.xml,1,The resource `R.drawable.bg_menu_header` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/drawable/bg_section_chip.xml,1,The resource `R.drawable.bg_section_chip` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/colors.xml,12,The resource `R.color.purple` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/colors.xml,13,The resource `R.color.purple_bright` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/colors.xml,14,The resource `R.color.emerald` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/colors.xml,16,The resource `R.color.amber` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/drawable/ic_back_gold.xml,1,The resource `R.drawable.ic_back_gold` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/drawable/ic_back_silver.xml,1,The resource `R.drawable.ic_back_silver` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/drawable-xxxhdpi/ic_contacts.png,,The resource `R.drawable.ic_contacts` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/drawable-xxxhdpi/ic_exit_red.png,,The resource `R.drawable.ic_exit_red` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/drawable-xxxhdpi/ic_image_file.png,,The resource `R.drawable.ic_image_file` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/drawable-xxxhdpi/ic_next.png,,The resource `R.drawable.ic_next` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/drawable-xxxhdpi/ic_tools_gold.png,,The resource `R.drawable.ic_tools_gold` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,32,The resource `R.string.smart_suggestion` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,57,The resource `R.string.scam_shield_button` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,71,The resource `R.string.own_overlay_note` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,103,The resource `R.string.safety_hub` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,104,The resource `R.string.safety_hub_desc` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,105,The resource `R.string.device_risk_scan` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,106,The resource `R.string.link_shield` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,116,The resource `R.string.creative_protection` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,117,The resource `R.string.creative_desc` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,185,The resource `R.string.utility_suite` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,186,The resource `R.string.utility_suite_desc` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,187,The resource `R.string.utility_privacy` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,200,The resource `R.string.vault_saved` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,207,The resource `R.string.scanning` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,220,The resource `R.string.document_lab` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,221,The resource `R.string.document_lab_desc` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,222,The resource `R.string.epub_reader` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,223,The resource `R.string.subtitle_player` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,239,The resource `R.string.media_info` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,254,The resource `R.string.batch_done` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,260,The resource `R.string.advanced_tools` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,261,The resource `R.string.advanced_tools_desc` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,283,The resource `R.string.audio_extract_note` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,304,The resource `R.string.media_vault_saved` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,317,The resource `R.string.nextgen_tools` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,318,The resource `R.string.nextgen_tools_desc` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,319,The resource `R.string.load_reciters` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,320,The resource `R.string.search_reciter` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,321,The resource `R.string.play_surah` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,322,The resource `R.string.stop` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,323,The resource `R.string.loading_reciters` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,324,The resource `R.string.reciters_loaded` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,325,The resource `R.string.network_error` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,326,The resource `R.string.surah_not_available` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,327,The resource `R.string.playing_reciter` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,328,The resource `R.string.buffering` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,329,The resource `R.string.playback_error` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,330,The resource `R.string.audio_toolbox` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,331,The resource `R.string.audio_toolbox_desc` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,332,The resource `R.string.audio_player` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,338,The resource `R.string.audio_trim_note` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,342,The resource `R.string.image_toolbox_hub` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,343,The resource `R.string.image_toolbox_desc` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,345,The resource `R.string.all_in_one_hub` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,346,The resource `R.string.all_in_one_desc` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,347,The resource `R.string.ayah_number` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,348,The resource `R.string.jump` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,349,The resource `R.string.bookmark` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,350,The resource `R.string.last_read` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,351,The resource `R.string.bookmark_saved` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,393,The resource `R.string.batch_resize_done` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,406,The resource `R.string.back_stays_in_app` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,434,The resource `R.string.core_toolboxes` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,435,The resource `R.string.privacy_security_tools` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,436,The resource `R.string.image_editing_section` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,437,The resource `R.string.create_design_section` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,438,The resource `R.string.convert_manage_section` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,439,The resource `R.string.cleaner_center` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,445,The resource `R.string.mushaf_selector_desc` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,446,The resource `R.string.choose_surah` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,447,The resource `R.string.start_fullscreen_reading` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,448,The resource `R.string.continue_last_page` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,449,The resource `R.string.previous_page` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,450,The resource `R.string.next_page` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,455,The resource `R.string.dropdown_home_desc` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,456,The resource `R.string.documents_files_section` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,457,The resource `R.string.privacy_security_section` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,458,The resource `R.string.storage_cleaning_section` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,459,The resource `R.string.expand_section` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,460,The resource `R.string.collapse_section` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,492,The resource `R.string.company_section` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,494,The resource `R.string.exit_app` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,495,The resource `R.string.media_section` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,516,The resource `R.string.switch_language` appears to be unused
+156,UnusedResources,Warning,app/src/main/res/values/strings.xml,518,The resource `R.string.home_brand` appears to be unused
+156,RedundantNamespace,Warning,app/src/main/res/layout/activity_local_backup.xml,2,This namespace declaration is redundant
+156,UnusedNamespace,Warning,app/src/main/res/layout/activity_local_backup.xml,2,Unused namespace declaration xmlns:android; already declared on the root element
+156,IconDuplicates,Warning,app/src/main/res/drawable-xxxhdpi/ic_collage_purple.png,,"The following unrelated icon files have identical contents: ic_camera.png, ic_collage_purple.png"
+156,IconDuplicates,Warning,app/src/main/res/drawable-xxxhdpi/ic_mosaic_purple.png,,"The following unrelated icon files have identical contents: ic_image_file.png, ic_meme_gold.png, ic_mosaic_purple.png"
+156,ButtonStyle,Warning,app/src/main/res/layout/activity_image_adjust.xml,10,"Buttons in button bars should be borderless; use `style=""?android:attr/buttonBarButtonStyle""` (and `?android:attr/buttonBarStyle` on the parent)"
+156,ButtonStyle,Warning,app/src/main/res/layout/activity_image_adjust.xml,10,"Buttons in button bars should be borderless; use `style=""?android:attr/buttonBarButtonStyle""` (and `?android:attr/buttonBarStyle` on the parent)"
+156,ButtonStyle,Warning,app/src/main/res/layout/activity_image_adjust.xml,10,"Buttons in button bars should be borderless; use `style=""?android:attr/buttonBarButtonStyle""` (and `?android:attr/buttonBarStyle` on the parent)"
+156,ButtonStyle,Warning,app/src/main/res/layout/activity_image_pro.xml,7,"Buttons in button bars should be borderless; use `style=""?android:attr/buttonBarButtonStyle""` (and `?android:attr/buttonBarStyle` on the parent)"
+156,ButtonStyle,Warning,app/src/main/res/layout/activity_image_pro.xml,7,"Buttons in button bars should be borderless; use `style=""?android:attr/buttonBarButtonStyle""` (and `?android:attr/buttonBarStyle` on the parent)"
+156,ButtonStyle,Warning,app/src/main/res/layout/activity_image_pro.xml,7,"Buttons in button bars should be borderless; use `style=""?android:attr/buttonBarButtonStyle""` (and `?android:attr/buttonBarStyle` on the parent)"
+156,ButtonStyle,Warning,app/src/main/res/layout/activity_image_pro.xml,7,"Buttons in button bars should be borderless; use `style=""?android:attr/buttonBarButtonStyle""` (and `?android:attr/buttonBarStyle` on the parent)"
+156,ButtonStyle,Warning,app/src/main/res/layout/activity_image_pro.xml,8,"Buttons in button bars should be borderless; use `style=""?android:attr/buttonBarButtonStyle""` (and `?android:attr/buttonBarStyle` on the parent)"
+156,ButtonStyle,Warning,app/src/main/res/layout/activity_image_pro.xml,8,"Buttons in button bars should be borderless; use `style=""?android:attr/buttonBarButtonStyle""` (and `?android:attr/buttonBarStyle` on the parent)"
+156,TextFields,Warning,app/src/main/res/layout/activity_emergency_shield.xml,1,This text field does not specify an `inputType`
+156,TextFields,Warning,app/src/main/res/layout/activity_epub_search.xml,5,This text field does not specify an `inputType`
+156,TextFields,Warning,app/src/main/res/layout/activity_image_pro.xml,9,This text field does not specify an `inputType`
+156,TextFields,Warning,app/src/main/res/layout/activity_meme_maker.xml,2,This text field does not specify an `inputType`
+156,TextFields,Warning,app/src/main/res/layout/activity_meme_maker.xml,2,This text field does not specify an `inputType`
+156,TextFields,Warning,app/src/main/res/layout/activity_metadata_editor.xml,5,This text field does not specify an `inputType`
+156,TextFields,Warning,app/src/main/res/layout/activity_metadata_editor.xml,6,This text field does not specify an `inputType`
+156,TextFields,Warning,app/src/main/res/layout/activity_metadata_editor.xml,7,This text field does not specify an `inputType`
+156,TextFields,Warning,app/src/main/res/layout/activity_pdf_search.xml,6,This text field does not specify an `inputType`
+156,TextFields,Warning,app/src/main/res/layout/activity_pdf_stamp.xml,5,This text field does not specify an `inputType`
+156,TextFields,Warning,app/src/main/res/layout/activity_qr_generator.xml,4,This text field does not specify an `inputType`
+156,TextFields,Warning,app/src/main/res/layout/activity_qr_payload.xml,1,This text field does not specify an `inputType`
+156,TextFields,Warning,app/src/main/res/layout/activity_scam_message.xml,1,This text field does not specify an `inputType`
+156,TextFields,Warning,app/src/main/res/layout/activity_watermark.xml,2,This text field does not specify an `inputType`
+156,Autofill,Warning,app/src/main/res/layout/activity_audio_trim.xml,4,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_audio_trim.xml,5,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_batch_resize.xml,2,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_emergency_shield.xml,1,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_emergency_shield.xml,1,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_epub_search.xml,5,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_image_pro.xml,6,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_image_pro.xml,6,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_image_pro.xml,9,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_link_scanner.xml,7,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_lock.xml,9,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_lock.xml,10,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_meme_maker.xml,2,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_meme_maker.xml,2,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_metadata_editor.xml,5,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_metadata_editor.xml,6,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_metadata_editor.xml,7,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_pdf_search.xml,6,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_pdf_stamp.xml,5,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_pdf_tools.xml,5,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_qr_generator.xml,4,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_qr_payload.xml,1,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_scam_message.xml,1,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_video_frame.xml,4,Missing `autofillHints` attribute
+156,Autofill,Warning,app/src/main/res/layout/activity_watermark.xml,2,Missing `autofillHints` attribute
+156,ButtonCase,Warning,app/src/main/res/values/strings.xml,27,"The standard Android way to capitalize CANCEL is ""Cancel"" (tip: use `@android:string/cancel` instead)"
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/AllInOneHubActivity.java,102,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/AllInOneHubActivity.java,113,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/AppFileShredderActivity.java,35,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/AppsAnalyzerActivity.java,7,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/AppsAnalyzerActivity.java,7,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/ChecksumCompareActivity.java,8,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/ClipboardSafetyActivity.java,6,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/DetailsActivity.java,52,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/DetailsActivity.java,52,String literal in `setText` can not be translated. Use Android resources instead.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/DigitalSignatureActivity.java,8,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/DigitalSignatureActivity.java,8,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/DigitalSignatureActivity.java,9,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/DocumentScannerActivity.java,7,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/DualPaneFileManagerActivity.java,12,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/DualPaneFileManagerActivity.java,12,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/DualPaneFileManagerActivity.java,13,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/DuplicateDocumentFinderActivity.java,111,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/EpubSearchActivity.java,7,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/FileAdapter.java,32,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/FileAdapter.java,33,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/FileIntegrityActivity.java,5,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/FileVaultActivity.java,47,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/FolderOrganizerActivity.java,65,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/ImageProActivity.java,9,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/ImageToolsActivity.java,10,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/ImageToolsActivity.java,10,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/ImageToolsActivity.java,20,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/LinkScannerActivity.java,31,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/LockActivity.java,99,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/MainActivity.java,64,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/MainActivity.java,65,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/MainActivity.java,271,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/MediaInfoActivity.java,5,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/MediaVaultActivity.java,47,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/MetadataEditorActivity.java,7,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/MetadataEditorActivity.java,8,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/OfficeReaderActivity.java,5,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/PdfReaderActivity.java,18,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/PdfTextSearchActivity.java,7,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/PdfToolsActivity.java,10,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/PdfToolsActivity.java,11,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/QrPayloadAnalyzerActivity.java,6,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/ScamAcademyActivity.java,5,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/ScamMessageActivity.java,11,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/ScamShieldActivity.java,109,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/SecureShareActivity.java,5,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/SecurityCenterActivity.java,86,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/SecurityCenterActivity.java,86,String literal in `setText` can not be translated. Use Android resources instead.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/SecurityCenterActivity.java,94,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/TextReaderActivity.java,5,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/VideoFrameActivity.java,6,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/VirusScanActivity.java,33,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/ZipManagerActivity.java,5,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,SetTextI18n,Warning,app/src/main/java/com/nexvary/smartcleaner/ZipManagerActivity.java,6,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+156,HardcodedText,Warning,app/src/main/res/layout/activity_about.xml,86,"Hardcoded string ""nexvary.com"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_about.xml,90,"Hardcoded string ""›"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_about.xml,120,"Hardcoded string ""›"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_about.xml,146,"Hardcoded string ""info@nexvary.com"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_about.xml,150,"Hardcoded string ""›"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_about.xml,180,"Hardcoded string ""›"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_about.xml,210,"Hardcoded string ""›"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_all_in_one_hub.xml,4,"Hardcoded string ""NEXVARY"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_image_pro.xml,7,"Hardcoded string ""1:1"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_image_pro.xml,7,"Hardcoded string ""4:3"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_link_scanner.xml,4,"Hardcoded string ""NEXVARY LINK SHIELD"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_link_scanner.xml,7,"Hardcoded string ""https://..."", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_lock.xml,4,"Hardcoded string ""NEXVARY"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_main.xml,10,"Hardcoded string ""NEXVARY"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_main.xml,27,"Hardcoded string ""--"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_main.xml,28,"Hardcoded string ""--"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_scam_shield.xml,7,"Hardcoded string ""NEXVARY SCAM SHIELD"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_scam_shield.xml,15,"Hardcoded string ""--"", should use `@string` resource"
+156,HardcodedText,Warning,app/src/main/res/layout/activity_security_center.xml,9,"Hardcoded string ""NEXVARY SECURITY"", should use `@string` resource"
+157,ApplySharedPref,Warning,app/src/main/java/com/nexvary/smartcleaner/LocalBackupActivity.java,83,"Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+157,ExifInterface,Warning,app/src/main/java/com/nexvary/smartcleaner/MetadataEditorActivity.java,2,Avoid using `android.media.ExifInterface`; use `androidx.exifinterface.media.ExifInterface` instead
+157,AppBundleLocaleChanges,Warning,app/src/main/java/com/nexvary/smartcleaner/UiPolish.java,13,"Found dynamic locale changes, but did not find corresponding Play Core library calls for downloading languages and splitting by language is not disabled in the `bundle` configuration"
+157,QueryPermissionsNeeded,Warning,app/src/main/java/com/nexvary/smartcleaner/ScamShieldActivity.java,70,"As of Android 11, this method no longer returns information about all apps; see https://g.co/dev/packagevisibility for details"
+157,VectorRaster,Warning,app/src/main/res/drawable/nexvary_company_logo.xml,2,Limit vector icons sizes to 200×200 to keep icon drawing fast; see https://developer.android.com/studio/write/vector-asset-studio#when for more
+157,MergeRootFrame,Warning,app/src/main/res/layout/activity_subtitle_video.xml,2,This `<FrameLayout>` can be replaced with a `<merge>` tag
+157,MergeRootFrame,Warning,app/src/main/res/layout/activity_video_player.xml,2,This `<FrameLayout>` can be replaced with a `<merge>` tag
+157,NestedWeights,Warning,app/src/main/res/layout/activity_dual_pane.xml,11,Nested weights are bad for performance
+157,IconDuplicates,Warning,app/src/main/res/drawable-xxxhdpi/ic_collage_purple.png,,"The following unrelated icon files have identical contents: ic_camera.png, ic_collage_purple.png"
+157,IconDuplicates,Warning,app/src/main/res/drawable-xxxhdpi/ic_mosaic_purple.png,,"The following unrelated icon files have identical contents: ic_meme_gold.png, ic_mosaic_purple.png"

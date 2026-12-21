@@ -1,0 +1,40 @@
+29
+155
+439be5a27bd0b2763effe30c2805e73fc71a82060936f833543aaa91bd9e114a  b155/NEXVARY-Tool-Box-13.0.0-internal.apk
+Success
+    versionCode=155 minSdk=29 targetSdk=35
+    versionName=13.0.0-internal
+
+com.nexvary.smartcleaner.ContinuityTest:.
+
+Time: 4.078
+
+OK (1 test)
+
+
+156
+e2d9caa116b940d35d035c3116b0d0e5eef239825ed936aed5cfb29908eadb03  b156/NEXVARY-Tool-Box-13.0.0-Internal-B156.apk
+Performing Streamed Install
+Success
+    versionCode=156 minSdk=29 targetSdk=35
+    versionName=13.0.0-internal
+
+com.nexvary.smartcleaner.ContinuityTest:.
+
+Time: 4.535
+
+OK (1 test)
+
+
+157
+51b6a264fde90f8cc2679ad5fc5e174ce33fe20652b4dd4fb7cd4f39fb5c2055  q/final.apk
+Performing Streamed Install
+Success
+    versionCode=157 minSdk=29 targetSdk=35
+    versionName=13.0.0-internal
+
+com.nexvary.smartcleaner.ContinuityTest:.
+
+Time: 3.474
+
+OK (1 test)
