@@ -24,8 +24,7 @@ emulator -list-avds | grep -Fx lab
 adb start-server
 emulator -avd lab -accel on -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >"$RUNNER_TEMP/emulator.log" 2>&1 &
 trap 'adb emu kill || tail -40 "$RUNNER_TEMP/emulator.log"' EXIT
-build() { ./gradlew --no-daemon assembleInternalDebug assembleInternalDebugAndroidTest; }
-build || { sleep 10; build; }
+bash tools/ci-build157.sh assembleInternalDebug assembleInternalDebugAndroidTest
 timeout 300 adb wait-for-device
 timeout 300 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
 adb shell 'input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0'
@@ -80,6 +79,12 @@ if [[ $api =~ ^(29|31|35|36)$ ]];then
   adb shell input keyevent HOME
   sleep 2
   adb shell am start -W -n "$pkg/$base.LockActivity"
+  # Wait for the foreground activity to resume before querying its process.
+  for attempt in {1..15}; do
+    if adb shell dumpsys window | grep mCurrentFocus | grep -F "$pkg"; then break; fi
+    sleep 1
+  done
+  adb shell dumpsys window | grep mCurrentFocus | grep -F "$pkg"
   adb shell dumpsys meminfo "$pkg" | grep TOTAL
   adb shell dumpsys gfxinfo "$pkg" | grep -Ei 'frames rendered|janky frames'
 fi

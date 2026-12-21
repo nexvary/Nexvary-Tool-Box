@@ -42,7 +42,7 @@ jobs:
         run: python3 tools/qualify157.py
 
       - name: Android clean build
-        run: ./gradlew --no-daemon --stacktrace clean assembleInternalDebug assembleInternalDebugAndroidTest -I tools/sbom157.gradle :app:sbom157
+        run: bash tools/ci-build157.sh --stacktrace clean assembleInternalDebug assembleInternalDebugAndroidTest -I tools/sbom157.gradle :app:sbom157
 
       - name: Verify runner package and signature structure
         run: |

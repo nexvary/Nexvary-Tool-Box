@@ -124,6 +124,7 @@ public class Dynamic157Test {
             Activity a=media?lab.open(MediaVaultActivity.class,null):lab.open(FileVaultActivity.class,null);
             try{
                 LinearLayout box=media?((MediaVaultActivity)a).list:((FileVaultActivity)a).list;
+                lab.waitFor("vault foreground",a::hasWindowFocus);
                 lab.waitFor("vault child",()->{
                     for(int j=0;j<box.getChildCount();j++){
                         TextView row=(TextView)box.getChildAt(j);
@@ -132,10 +133,26 @@ public class Dynamic157Test {
                     return false;
                 });
                 lab.waitFor("modal",()->!a.hasWindowFocus());
-                i.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);
-                lab.waitFor("cancel",a::hasWindowFocus);
+                UiAutomation ui=i.getUiAutomation();
+                android.accessibilityservice.AccessibilityServiceInfo info=ui.getServiceInfo();
+                info.flags|=android.accessibilityservice.AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;
+                ui.setServiceInfo(info);
+                boolean cancelled=false;
+                for(int attempt=0;attempt<100&&!cancelled;attempt++){
+                    SystemClock.sleep(150);
+                    android.view.accessibility.AccessibilityNodeInfo dialog=ui.getRootInActiveWindow();
+                    if(dialog==null||!c.getPackageName().contentEquals(dialog.getPackageName()))continue;
+                    for(android.view.accessibility.AccessibilityNodeInfo button:dialog.findAccessibilityNodeInfosByViewId("android:id/button2")){
+                        if(button.isVisibleToUser()&&button.isEnabled()){
+                            cancelled=button.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
+                            break;
+                        }
+                    }
+                }
+                assertTrue("Explicit vault dialog cancel",cancelled);
+                lab.waitFor("cancel",()->!a.isFinishing()&&!a.isDestroyed()&&a.hasWindowFocus());
                 assertArrayEquals(digest,java.nio.file.Files.readAllBytes(f.toPath()));
-            }finally{lab.close(a);f.delete();}
+            }finally{i.runOnMainSync(()->{if(!a.isDestroyed())a.finish();});f.delete();}
         }
     }
 }
