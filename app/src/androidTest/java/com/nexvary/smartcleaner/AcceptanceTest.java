@@ -62,4 +62,41 @@ public class AcceptanceTest {
     ApkRiskResult bad=engine.scan(new MediaItem(Uri.fromFile(new File(c.getCacheDir(),"missing.apk")),"missing.apk",0,0,"",""));
     assertEquals("UNKNOWN",bad.verdict);assertTrue(bad.reasons.contains(c.getString(R.string.risk_unknown)));
  }
+ @Test public void scanHandoff()throws Exception{
+    for(String lang:new String[]{"ar","en"}){
+        lab.language(lang);
+        Uri picture=lab.sample("camera.png","image/png",null);
+        DocumentScannerActivity scanner=lab.open(DocumentScannerActivity.class,null);
+        ImageToolsActivity editor=lab.follow(ImageToolsActivity.class,()->{
+            scanner.captureUri=picture;
+            scanner.onActivityResult(8701,Activity.RESULT_OK,null);
+        });
+        assertEquals(picture,editor.uri);assertTrue(scanner.isFinishing());
+        lab.test.runOnMainSync(()->editor.findViewById(R.id.saveJpeg).performClick());
+        assertTrue(editor.isFinishing());
+        assertTrue(editor.status.getText().toString().contains(".jpg"));
+    }
+ }
+ @Test public void settingsFileRoundTrip()throws Exception{
+    for(String lang:new String[]{"ar","en"}){
+        lab.language(lang);
+        LocalBackupActivity a=lab.open(LocalBackupActivity.class,null);
+        File f=new File(c.getCacheDir(),"prefs.nvb");
+        boolean old=a.prefs.getBoolean("frequency",false);
+        boolean exists=a.prefs.contains("frequency");
+        try{
+            a.prefs.edit().putBoolean("frequency",true).commit();
+            lab.test.runOnMainSync(()->a.onActivityResult(1,Activity.RESULT_OK,new Intent().setData(Uri.fromFile(f))));
+            lab.waitFor("saved",()->a.status.getText().toString().equals(a.getString(R.string.export_ok)));
+            a.prefs.edit().putBoolean("frequency",false).commit();
+            Map<String,Object> map=BackupCodec.decode(java.nio.file.Files.readAllBytes(f.toPath()),VaultCrypto.key("NEXVARY_SETTINGS_1"));
+            assertEquals(lang,map.get("ui_language"));
+            lab.test.runOnMainSync(()->a.apply(map));
+            lab.waitFor("restored",()->a.prefs.getBoolean("frequency",false));
+        }finally{
+            if(exists)a.prefs.edit().putBoolean("frequency",old).commit();else a.prefs.edit().remove("frequency").commit();
+            lab.close(a);
+        }
+    }
+ }
 }

@@ -13,7 +13,7 @@ tabs=['Files','Media','Edit','Documents','Protection']
 def origin(activity):
     matches=[]
     for p in previous.glob('*Activity.java'):
-        if activity+'.class' in p.read_text():
+        if re.search(r'\b'+activity+r'\.class',p.read_text()):
             matches.append(p.stem)
     if activity+'.class' in (previous/'UniversalFileRouter.java').read_text():
         matches.append('UniversalFileRouter')
@@ -24,20 +24,23 @@ en,ar=strings(''),strings('-ar')
 def route(owner):
     return tabs[int(owner['tab'])]+'/'+owner['section'] if owner else 'Shared'
 def condition(s):
-    return ' | '.join(dict.fromkeys(re.findall(r'ACTION_(?:OPEN_DOCUMENT_TREE|OPEN_DOCUMENT|CREATE_DOCUMENT|IMAGE_CAPTURE)|requestPermissions|ACTION_SEND|ACTION_VIEW|setType\("[^"]+"',s))) or 'in-app'
+    return ' | '.join(dict.fromkeys(re.findall(r'ACTION_(?:OPEN_DOCUMENT_TREE|OPEN_DOCUMENT|CREATE_DOCUMENT|IMAGE_CAPTURE)|requestPermissions|ACTION_SEND|ACTION_VIEW|setType\("[^"]+"\)',s))) or 'in-app'
 attr='{http://schemas.android.com/apk/res/android}'
 rows=[]
+ordinals={}
 for t in tools:
     target=t['activity']
     text=(root/src/(target+'.java')).read_text()
     before=origin(target)
     if t['id']=='pdf_merge':before='PdfToolsActivity/mergePdfs'
+    if t['id']=='safety_hub':before='SafetyHubActivity/shareSafetyReport'
     if t['id']=='image_preview':before='UniversalFileRouter to editor'
-    rows.append([t['id'],'tool',route(t),t['en'],t['ar'],t['direct_picker'] or condition(text),before,target,'picker + read grant' if t['direct_picker'] else condition(text),'Open '+target,'ScreenTest.routes / '+t['id']])
+    rows.append([t['id'],'tool',route(t),t['en'],t['ar'],t['direct_picker'] or condition(text),before,target,'picker + read grant' if t['direct_picker'] else condition(text),t['en']+' ('+target+')','ScreenTest.routes / '+t['id']])
 for p in sorted((root/src).glob('*Activity.java')):
     text=p.read_text()
     owner=owners.get(p.stem) or owners.get(p.stem.replace('Activity','PickerActivity'))
     if p.stem=='ImageToolsActivity':owner=owners['ImagePickerActivity']
+    if p.stem=='EpubReaderActivity':owner=owners['EpubPickerActivity']
     if p.stem=='DetailsActivity':owner=owners['MainActivity']
     for layout in set(re.findall(r'setContentView\(R.layout.(\w+)',text)):
         for item in ET.parse(res/'layout'/(layout+'.xml')).iter():
@@ -49,7 +52,9 @@ for p in sorted((root/src).glob('*Activity.java')):
         for n,m in enumerate(re.finditer(r'(\w+)\.setOnClickListener\(',line)):
             key=m[1]
             if re.search(r'\b'+key+r'\s*=\s*findViewById',text):continue
-            rows.append([f'{p.stem}.{key}.{i}.{n}','dynamic',route(owner),key,'إجراء '+key,'runtime',p.stem,p.stem+':'+str(i),condition(text),'callback '+key,'select generated row and check state'])
+            tag=f'{p.stem}.{key}'
+            ordinals[tag]=ordinals.get(tag,0)+1
+            rows.append([f'{tag}.dynamic.{ordinals[tag]}' ,'dynamic',route(owner),key,'إجراء '+key,'runtime',p.stem,p.stem+':'+str(i),condition(text),'callback '+key,'select generated row and check state'])
 for name in ['PdfReader','EpubReader','OfficeReader','TextReader','ZipManager','VideoPlayer','AudioPlayer','ImagePreview']:
     owner=owners.get(name+'Activity') or owners[name.replace('EpubReader','Epub')+'PickerActivity']
     rows.append(['router.'+name,'context',route(owner),owner['en'],owner['ar'],'file URI','SafeOpen > UniversalFileRouter',name+'Activity','read grant + confirmation','Open selected file','same URI; back'])
