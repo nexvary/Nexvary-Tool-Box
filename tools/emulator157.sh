@@ -66,7 +66,10 @@ if [[ $api =~ ^(29|31|35|36)$ ]];then
   adb exec-out run-as "$pkg" cat files/controls157.tsv
   exercise repeat 1 "$base.AcceptanceTest#settingsFileRoundTrip"
   exercise outputs 9 "$base.Dynamic157Test,$base.Outputs157Test,$base.Menu157Test"
-  exercise guards 12 "$base.GuardTest,$base.MatrixTest#deleteConfirmation,$base.ExtendedTest,$base.ScreenTest#imageDestination,$base.ScreenTest#screens"
+  exercise guards 6 "$base.GuardTest,$base.MatrixTest#deleteConfirmation"
+  exercise screens 2 "$base.ScreenTest#imageDestination,$base.ScreenTest#screens"
+  # Session timeout leaves the process locked. Keep that state out of other test groups.
+  exercise extended 4 "$base.ExtendedTest"
   adb shell settings put system font_scale 2.0
   sleep 4
   exercise zoom 1 "$base.ZoomTest"
