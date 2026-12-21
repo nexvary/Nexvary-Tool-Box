@@ -82,7 +82,7 @@ for jf in java_files:
 WIDGET_ALLOWED={
  'EditText': {'setTypeface','setCompoundDrawablesRelative','setCompoundDrawablePadding','length','clearFocus','getWindowToken','hasFocus','addTextChangedListener','getText','setHint','setHintTextColor','setInputType','setPadding','setSingleLine','setText','setTextColor','setVisibility'},
  'Button': {'setAllCaps','setTypeface','setTextColor','getResources','setTextSize','setMinHeight','setGravity','setPadding','setCompoundDrawablePadding','setCompoundDrawablesWithIntrinsicBounds','setCompoundDrawablesRelativeWithIntrinsicBounds','setEnabled','setOnClickListener','setText','setVisibility'},
- 'ImageView': {'setImageBitmap','setImageResource','setContentDescription','setPadding','setBackgroundResource','setOnClickListener'},
+ 'ImageView': {'setImageDrawable','setImageBitmap','setImageResource','setContentDescription','setPadding','setBackgroundResource','setOnClickListener'},
  'SeekBar': {'getProgress','setMax','setOnSeekBarChangeListener','setProgress'},
  'Spinner': {'setAdapter','setOnItemSelectedListener','setOnTouchListener','setSelection'},
  'ListView': {'setAdapter','setOnItemLongClickListener'},

@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Synthetic documents in the instrumentation APK's separate UID only. -->
+        <provider android:name="com.nexvary.smartcleaner.TestDocuments157"
+            android:authorities="com.nexvary.smartcleaner.internal.test.fixture"
+            android:permission="android.permission.MANAGE_DOCUMENTS"
+            android:grantUriPermissions="true" android:exported="true"/>
+        <receiver android:name="com.nexvary.smartcleaner.TestGrant157"
+            android:permission="android.permission.DUMP" android:exported="true"/>
+    </application>
+</manifest>
