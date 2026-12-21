@@ -10,8 +10,11 @@ import java.util.UUID;
 final class AudioMux {
  static File save(Context c,Uri uri,long start,long end)throws Exception{
     if(start<0||end<=start)throw new IOException();
-    File dir=new File(c.getExternalFilesDir(null),"Audio Toolbox");dir.mkdirs();
-    File tmp=File.createTempFile("mux-", ".part",dir);
+    File external=c.getExternalFilesDir(null);
+    if(external==null)throw new IOException();
+    File dir=new File(external,"Audio Toolbox");
+    Files.createDirectories(dir.toPath());
+    File tmp=File.createTempFile("mux-", ".part",c.getCacheDir());
     MediaExtractor ex=new MediaExtractor();
     try{
         ex.setDataSource(c,uri,null);int index=-1;
@@ -40,7 +43,16 @@ final class AudioMux {
         MediaExtractor verify=new MediaExtractor();
         try{verify.setDataSource(tmp.getPath());verify.selectTrack(0);if(verify.getSampleSize()<=0)throw new IOException();}
         finally{verify.release();}
-        File file=new File(dir,UUID.randomUUID()+".m4a");Files.move(tmp.toPath(),file.toPath());return file;
+        File file=new File(dir,UUID.randomUUID()+".m4a");
+        File stage=File.createTempFile("mux-", ".part",dir);
+        try{
+            try(InputStream in=new FileInputStream(tmp);OutputStream out=new FileOutputStream(stage)){
+                if(ArchiveIO.copy(in,out,tmp.length())!=tmp.length())throw new IOException();
+            }
+            if(stage.length()!=tmp.length()||Thread.currentThread().isInterrupted())throw new IOException();
+            Files.move(stage.toPath(),file.toPath());
+            return file;
+        }finally{stage.delete();}
     }finally{ex.release();tmp.delete();}
  }
 }

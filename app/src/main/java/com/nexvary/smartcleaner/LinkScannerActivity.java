@@ -27,7 +27,7 @@ public class LinkScannerActivity extends BaseActivity {
         String s=input.getText().toString().trim(); if(TextUtils.isEmpty(s)){result.setText(R.string.enter_link); return;}
         LinkRiskAnalyzer.Result r=LinkRiskAnalyzer.analyze(s);
         boolean customTrusted=TrustedDomainStore.matches(this,r.host);
-        String level=(r.officialBankDomain||customTrusted)?getString(R.string.official_domain):(r.score>=60?getString(R.string.high_risk):(r.score>=30?getString(R.string.review_risk):getString(R.string.low_risk)));
+        String level=r.officialBankDomain?getString(R.string.official_domain):(r.score>=60?getString(R.string.high_risk):(r.score>=30?getString(R.string.review_risk):getString(R.string.link_unknown)));
         result.setText(level+"\nRisk: "+r.score+"/100\nHost: "+(r.host==null?"?":r.host)+"\n\n• "+TextUtils.join("\n• ",r.reasons));
         ScamHistoryStore.add(this,"LINK",r.score,r.host==null?s:r.host);
     }

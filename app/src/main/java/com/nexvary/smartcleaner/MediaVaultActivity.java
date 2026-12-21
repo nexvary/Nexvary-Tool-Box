@@ -24,7 +24,7 @@ public class MediaVaultActivity extends BaseActivity{
     work(status,()->{
         int count=0;
         for(Uri u:us){
-            if(Thread.currentThread().isInterrupted())break;
+            if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
             try(InputStream in=getContentResolver().openInputStream(u)){
                 VaultCrypto.store().save(in,new File(dir(),UUID.randomUUID()+".nvy"),FileTypeUtils.displayName(this,u),getContentResolver().getType(u));count++;
             }catch(Exception ignored){}
@@ -42,7 +42,7 @@ public class MediaVaultActivity extends BaseActivity{
         Button t=new Button(this);t.setText(R.string.working);list.addView(t);
         names.execute(()->{
             try{
-                String[] meta=VaultCrypto.store().load(f,null);
+                String[] meta=VaultCrypto.reader().load(f,null);
                 runOnUiThread(()->{
                     t.setText(meta[0]+" · "+f.getName().substring(0,Math.min(6,f.getName().length())));
                     t.setOnClickListener(v->new AlertDialog.Builder(this).setTitle(meta[0]).setPositiveButton(R.string.export_copy,(a,b)->export(f,meta)).setNeutralButton(R.string.preview_image,(a,b)->show(f)).setNegativeButton(android.R.string.cancel,null).show());

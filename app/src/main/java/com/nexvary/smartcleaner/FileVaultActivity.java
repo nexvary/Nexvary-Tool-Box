@@ -2,7 +2,7 @@ package com.nexvary.smartcleaner;
 import android.app.*;import android.os.*;import android.content.*;import android.net.*;import android.widget.*;import java.io.*;import java.util.*;
 public class FileVaultActivity extends BaseActivity{
  static final int PICK=8301;LinearLayout list;TextView status;
- @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_file_vault);list=findViewById(R.id.vaultList);status=findViewById(R.id.vaultStatus);findViewById(R.id.vaultImport).setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);});if(b!=null&&b.getString("pending")!=null)pending=new File(dir(),b.getString("pending"));if(b!=null)exportName=b.getString("exportName");render();}
+ @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_file_vault);list=findViewById(R.id.vaultList);status=findViewById(R.id.vaultStatus);findViewById(R.id.vaultImport).setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true);i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);});if(b!=null&&b.getString("pending")!=null)pending=new File(dir(),b.getString("pending"));if(b!=null)exportName=b.getString("exportName");render();}
  File dir(){File d=new File(getFilesDir(),"vault");d.mkdirs();return d;}
 
  private File pending;private String exportName;
@@ -24,7 +24,7 @@ public class FileVaultActivity extends BaseActivity{
     work(status,()->{
         int count=0;
         for(Uri u:us){
-            if(Thread.currentThread().isInterrupted())break;
+            if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
             try(InputStream in=getContentResolver().openInputStream(u)){
                 VaultCrypto.store().save(in,new File(dir(),UUID.randomUUID()+".nvy"),FileTypeUtils.displayName(this,u),getContentResolver().getType(u));count++;
             }catch(Exception ignored){}
@@ -42,7 +42,7 @@ public class FileVaultActivity extends BaseActivity{
         Button t=new Button(this);t.setText(R.string.working);list.addView(t);
         names.execute(()->{
             try{
-                String[] meta=VaultCrypto.store().load(f,null);
+                String[] meta=VaultCrypto.reader().load(f,null);
                 runOnUiThread(()->{
                     t.setText(meta[0]+" · "+f.getName().substring(0,Math.min(6,f.getName().length())));
                     t.setOnClickListener(v->export(f,meta));

@@ -33,13 +33,25 @@ public class LocalBackupActivity extends BaseActivity {
             if((code&1)!=0){values.put("frequency",prefs.getBoolean("frequency",false));values.put("ui_language",prefs.getString("ui_language",""));}
             if((code&2)!=0)values.put("fav",FileHubStore.fav(this));
             byte[] bytes=BackupCodec.encode(values,VaultCrypto.key("NEXVARY_SETTINGS_1"));
-            try(OutputStream out=getContentResolver().openOutputStream(data.getData())){out.write(bytes);}
+            android.net.Uri dest=data.getData();
+            // ACTION_CREATE_DOCUMENT may return an existing document. Refuse nonempty or unreadable destinations.
+            if("file".equals(dest.getScheme())){
+                java.nio.file.Files.write(new File(dest.getPath()).toPath(),bytes,java.nio.file.StandardOpenOption.CREATE_NEW);
+            }else{
+                try(InputStream in=getContentResolver().openInputStream(dest)){
+                    if(in==null||in.read()!=-1)throw new IOException();
+                }
+                try(OutputStream out=getContentResolver().openOutputStream(dest)){out.write(bytes);}
+            }
+            ByteArrayOutputStream check=new ByteArrayOutputStream();
+            try(InputStream in=getContentResolver().openInputStream(dest)){ArchiveIO.copy(in,check,bytes.length);}
+            if(!Arrays.equals(bytes,check.toByteArray()))throw new IOException();
             return getString(R.string.export_ok);
         }
         ByteArrayOutputStream bytes=new ByteArrayOutputStream();
         try(InputStream in=getContentResolver().openInputStream(data.getData())){ArchiveIO.copy(in,bytes,BackupCodec.MAX);}
         if(code==5)return getString(R.string.legacy_note)+" · "+new org.json.JSONObject(bytes.toString("UTF-8")).length();
-        Map<String,Object> map=BackupCodec.decode(bytes.toByteArray(),VaultCrypto.key("NEXVARY_SETTINGS_1"));
+        Map<String,Object> map=BackupCodec.decode(bytes.toByteArray(),VaultCrypto.existing("NEXVARY_SETTINGS_1"));
         StringBuilder summary=new StringBuilder(getString(R.string.replace_prefs));
         for(String k:map.keySet()){
             Object v=map.get(k);

@@ -5,7 +5,7 @@ public class BaseActivity extends Activity{
     super.attachBaseContext(UiPolish.localized(base));
  }
  private boolean lockGateShown=false;
- @Override protected void onCreate(Bundle b){super.onCreate(b);}
+ @Override protected void onCreate(Bundle b){super.onCreate(b);if(this instanceof FileVaultActivity||this instanceof MediaVaultActivity||this instanceof SecureArchiveActivity||this instanceof PasswordGeneratorActivity)getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);}
  @Override protected void onResume(){super.onResume();
   if(!SessionGuard.unlocked&&!lockGateShown){
    getWindow().getDecorView().setVisibility(android.view.View.INVISIBLE); lockGateShown=true;
@@ -35,7 +35,7 @@ public class BaseActivity extends Activity{
  private boolean busy;
  protected void work(TextView status, java.util.concurrent.Callable<String> job){
     if(busy)return;
-    busy=true; status.setText(R.string.working);
+    busy=true; status.setAccessibilityLiveRegion(android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE); status.setText(R.string.working);
     jobs.execute(()->{
         String result;
         try{result=job.call();}catch(Exception ex){result=getString(R.string.open_failed);}

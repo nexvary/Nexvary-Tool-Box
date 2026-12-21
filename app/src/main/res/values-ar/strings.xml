@@ -517,4 +517,5 @@
 <string name="edition">صندوق الأدوات ١٣ · داخلي</string>
 <string name="home_brand">نيكسفاري ١٣</string>
 <string name="export_note">اختر اسمًا ومجلدًا قابلًا للكتابة. يُحفظ ملف جديد فقط. يلزم أن يدعم المجلد القراءة وإعادة التسمية.</string>
+<string name="link_unknown">غير معروف · لا تثبت الفحوص المحلية أمان الرابط</string>
 <string name="settings_menu">الإعدادات والخروج</string></resources>

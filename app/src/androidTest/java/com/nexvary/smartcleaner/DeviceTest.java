@@ -20,7 +20,7 @@ public class DeviceTest {
     assertTrue(ctx.getPackageName().endsWith(".internal"));
     tmp=java.nio.file.Files.createTempDirectory(ctx.getCacheDir().toPath(),"test-").toFile();
  }
- @After public void clean(){if(tmp!=null)ArchiveIO.discard(tmp);}
+ @After public void clean()throws IOException{if(tmp!=null)ArchiveIO.discard(tmp);}
  Uri input(String name)throws Exception{
     File f=new File(tmp,name);
     try(InputStream in=test.getContext().getAssets().open(name);OutputStream out=new FileOutputStream(f)){

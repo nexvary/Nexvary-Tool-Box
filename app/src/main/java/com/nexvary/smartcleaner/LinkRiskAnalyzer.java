@@ -46,7 +46,7 @@ public final class LinkRiskAnalyzer {
             String low=text.toLowerCase(Locale.ROOT);
             if(low.matches(".*(otp|pin|verify|urgent|suspend|update|prize|wallet|instapay|bank|account).*")) { r.score+=10; r.reasons.add("Contains financial/urgent lure terms"); }
             r.score=Math.min(100,r.score);
-            if(r.reasons.isEmpty()) r.reasons.add("No obvious local phishing indicators found");
+            if(r.reasons.isEmpty()) r.reasons.add("Unknown");
         } catch(Exception ex){ r.score=80; r.reasons.add("Unable to safely parse URL"); }
         return r;
     }

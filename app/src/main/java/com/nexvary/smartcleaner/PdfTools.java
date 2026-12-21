@@ -17,7 +17,7 @@ public final class PdfTools {
  static PDDocument read(Context c,Uri u)throws IOException{
     try(InputStream input=c.getContentResolver().openInputStream(u)){
         PDDocument doc=PDDocument.load(input,memory(c));
-        if(doc.isEncrypted()){doc.close();throw new IOException("Protected PDF");}
+        if(doc.isEncrypted()||!doc.getSignatureDictionaries().isEmpty()){doc.close();throw new IOException("Protected PDF");}
         return doc;
     }
  }

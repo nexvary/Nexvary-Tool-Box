@@ -81,7 +81,7 @@ public class AcceptanceTest {
     for(String lang:new String[]{"ar","en"}){
         lab.language(lang);
         LocalBackupActivity a=lab.open(LocalBackupActivity.class,null);
-        File f=new File(c.getCacheDir(),"prefs.nvb");
+        File f=new File(c.getCacheDir(),"prefs-"+lang+".nvb");
         boolean old=a.prefs.getBoolean("frequency",false);
         boolean exists=a.prefs.contains("frequency");
         try{
