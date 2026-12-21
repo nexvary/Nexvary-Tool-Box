@@ -331,7 +331,7 @@
     <string name="audio_toolbox_desc">أدوات صوتية محلية مع الاستخراج والتشغيل.</string>
     <string name="audio_player">مشغل الصوت</string>
     <string name="audio_trim">قص الصوت</string>
-    <string name="audio_converter">محول الصوت</string>
+    <string name="audio_converter">تغليف بصيغة M4A</string>
     <string name="start_second">ثانية البداية</string>
     <string name="end_second">ثانية النهاية</string>
     <string name="trim_audio">قص المقطع</string>

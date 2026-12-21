@@ -25,13 +25,39 @@ public final class UiPolish {
     if(!(a instanceof LockActivity)&&!(a instanceof AllInOneHubActivity)&&root.getChildCount()==1){
         View page=root.getChildAt(0);root.removeView(page);
         LinearLayout stack=new LinearLayout(a);stack.setOrientation(LinearLayout.VERTICAL);
-        Button back=new Button(a);back.setText(R.string.back);back.setOnClickListener(v->a.onBackPressed());
-        back.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_open_file_silver,0,0,0); LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(-2,-2);bp.setMargins(dp(back,16),dp(back,6),dp(back,16),dp(back,6));stack.addView(back,bp);
+        LinearLayout rail=new LinearLayout(a);
+        rail.setGravity(Gravity.CENTER_VERTICAL);rail.setBackgroundColor(a.getColor(R.color.panel));
+        rail.setPaddingRelative(dp(root,6),0,dp(root,16),0);
+        boolean ar=arabic(root);
+        ImageButton back=new ImageButton(a);
+        back.setImageResource(ar?R.drawable.nav_go_next:R.drawable.nav_go_previous);
+        back.setContentDescription(a.getString(R.string.back));
+        back.setBackgroundResource(R.drawable.nav_idle);
+        back.setScaleType(ImageView.ScaleType.FIT_CENTER);int pad=dp(root,12);
+        back.setPadding(pad,pad,pad,pad);back.setOnClickListener(v->a.onBackPressed());
+        rail.addView(back,new LinearLayout.LayoutParams(dp(root,52),dp(root,52)));
+        String name=a.getClass().getSimpleName().replace("Activity","");
+        if(name.equals("ImageTools"))name="Image";
+        String label="NEXVARY";int icon=R.drawable.ic_about_gold;
+        for(ToolRegistry.Tool t:ToolRegistry.ALL){
+            String target=t.target.getSimpleName();
+            if(target.equals(name+"Activity")||target.equals(name+"PickerActivity")){
+                label=ar?t.sectionAr:t.section;icon=t.icon;break;
+            }
+        }
+        TextView caption=new TextView(a);caption.setTag("section-title");
+        caption.setText(label);caption.setTextSize(16);caption.setTextColor(a.getColor(R.color.electric_cyan));
+        caption.setTypeface(ar?a.getResources().getFont(R.font.kufi):Typeface.DEFAULT_BOLD);
+        rail.addView(caption,new LinearLayout.LayoutParams(0,-2,1));
+        ImageView art=new ImageView(a);art.setImageResource(icon);
+        rail.addView(art,new LinearLayout.LayoutParams(dp(root,32),dp(root,32)));
+        stack.addView(rail,new LinearLayout.LayoutParams(-1,-2));
         stack.addView(page,new LinearLayout.LayoutParams(-1,0,1));root.addView(stack);
     }
     if(!(a instanceof AllInOneHubActivity))styleTree(root);
  }
  static void styleTree(View v){
+    if("section-title".equals(v.getTag()))return;
     if(v instanceof TextView){
         TextView t=(TextView)v;
         boolean button=t instanceof Button,field=t instanceof EditText;
@@ -56,6 +82,22 @@ public final class UiPolish {
     }
     if(v instanceof ViewGroup&&!(v instanceof AdapterView)){
         ViewGroup group=(ViewGroup)v;
+        if(group instanceof LinearLayout){
+            LinearLayout line=(LinearLayout)group;
+            Configuration cfg=line.getResources().getConfiguration();
+            if(line.getOrientation()==LinearLayout.HORIZONTAL && (cfg.screenWidthDp<355||cfg.fontScale>1.2f)){
+                int buttons=0;
+                for(int i=0;i<line.getChildCount();i++)if(line.getChildAt(i) instanceof Button)buttons++;
+                if(buttons>1){
+                    line.setOrientation(LinearLayout.VERTICAL);
+                    for(int i=0;i<line.getChildCount();i++){
+                        View child=line.getChildAt(i);
+                        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
+                        lp.topMargin=dp(v,6);child.setLayoutParams(lp);
+                    }
+                }
+            }
+        }
         for(int i=0;i<group.getChildCount();i++)styleTree(group.getChildAt(i));
         if(group instanceof LinearLayout)group.setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener(){
             public void onChildViewAdded(View parent,View child){styleTree(child);}

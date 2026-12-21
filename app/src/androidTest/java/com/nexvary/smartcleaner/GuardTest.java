@@ -59,6 +59,14 @@ public class GuardTest {
     test.runOnMainSync(a::onBackPressed);test.waitForIdleSync();
     assertFalse(SessionGuard.unlocked);assertTrue(a.isFinishing());
  }
+ @Test public void linkRequiresUnlock(){
+    SessionGuard.unlocked=false;
+    Instrumentation.ActivityMonitor m=test.addMonitor(LockActivity.class.getName(),null,false);
+    c.startActivity(new Intent(c,LinkScannerActivity.class).setAction(Intent.ACTION_SEND).setType("text/plain")
+        .putExtra(Intent.EXTRA_TEXT,"https://example.invalid/").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+    Activity a=test.waitForMonitorWithTimeout(m,30000);test.removeMonitor(m);assertNotNull(a);
+    assertFalse(SessionGuard.unlocked);test.runOnMainSync(a::finishAffinity);
+ }
  @Test public void shareRequiresUnlock(){
     SessionGuard.unlocked=false;
     Instrumentation.ActivityMonitor m=test.addMonitor(LockActivity.class.getName(),null,false);

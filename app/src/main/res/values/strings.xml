@@ -331,7 +331,7 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
     <string name="audio_toolbox_desc">Local audio utilities plus extraction and playback.</string>
     <string name="audio_player">Audio Player</string>
     <string name="audio_trim">Trim Audio</string>
-    <string name="audio_converter">Audio Converter</string>
+    <string name="audio_converter">Repackage as M4A</string>
     <string name="start_second">Start second</string>
     <string name="end_second">End second</string>
     <string name="trim_audio">TRIM AUDIO</string>

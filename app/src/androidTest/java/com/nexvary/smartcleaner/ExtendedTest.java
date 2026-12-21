@@ -48,7 +48,8 @@ public final class ExtendedTest {
     SessionGuard.unlocked=true;
     LocalBackupActivity a=(LocalBackupActivity)test.startActivitySync(new Intent(c,LocalBackupActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     SharedPreferences prefs=a.prefs;
-    if(prefs.contains("fav")||prefs.contains("frequency")){test.runOnMainSync(a::finish);fail("Expected clean synthetic profile");}
+    boolean hadFrequency=prefs.contains("frequency"), old=prefs.getBoolean("frequency",false);
+    if(prefs.contains("fav")){test.runOnMainSync(a::finish);fail("Expected clean synthetic profile");}
     try{
         Map<String,Object> input=new HashMap<>();input.put("fav",new HashSet<>(Arrays.asList("simulation","بحث.pdf")));input.put("frequency",true);
         var key=VaultCrypto.key("NEXVARY_SETTINGS_1");
@@ -56,7 +57,7 @@ public final class ExtendedTest {
         test.runOnMainSync(()->a.apply(restored));
         for(int i=0;i<100&&!prefs.contains("fav");i++)SystemClock.sleep(100);
         assertTrue(prefs.getBoolean("frequency",false));assertEquals(input.get("fav"),prefs.getStringSet("fav",null));
-    }finally{prefs.edit().remove("frequency").remove("fav").commit();test.runOnMainSync(a::finish);}
+    }finally{SharedPreferences.Editor clean=prefs.edit().remove("frequency").remove("fav");if(hadFrequency)clean.putBoolean("frequency",old);clean.commit();test.runOnMainSync(a::finish);}
  }
  @Test public void sessionTimeout()throws Exception{
     SessionGuard.unlocked=true;

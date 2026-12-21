@@ -37,6 +37,7 @@ public class AllInOneHubActivity extends BaseActivity {
         scroll=findViewById(R.id.toolsScroll);search=findViewById(R.id.toolSearch);
         title=findViewById(R.id.tabTitle);ar=UiPolish.arabic(title);labels=ar?AR:EN;
         prefs=getSharedPreferences("file_hub",0);
+        if(getResources().getConfiguration().screenHeightDp<400)title.setTextSize(16);
         if(ar){title.setTypeface(getResources().getFont(R.font.kufi));search.setTypeface(getResources().getFont(R.font.amiri));}
         search.setCompoundDrawablesRelative(icon(R.drawable.ic_zoom,24),null,null,null);
         search.setCompoundDrawablePadding(dp(10));
@@ -181,14 +182,20 @@ public class AllInOneHubActivity extends BaseActivity {
         Uri u=clip!=null&&clip.getItemCount()>0?clip.getItemAt(0).getUri():data.getData();
         if(u==null||!"content".equals(u.getScheme())){failed();return;}
         Intent next=new Intent(this,t.target).setData(u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        if(merge){next.setClipData(clip);next.putExtra("merge",true);}
+        if(merge){
+            for(int i=0;i<clip.getItemCount();i++){
+                Uri file=clip.getItemAt(i).getUri();
+                if(file==null||!"content".equals(file.getScheme())){failed();return;}
+            }
+            next.setClipData(clip);next.putExtra("merge",true);}
         try{startActivity(next);}catch(SecurityException e){failed();}
     }
     AlertDialog options;
     void menu(){
         LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(16),dp(10),dp(16),dp(16));
-        AlertDialog dialog=new AlertDialog.Builder(this).setView(box).create();
+        ScrollView scroller=new ScrollView(this);scroller.addView(box);
+        AlertDialog dialog=new AlertDialog.Builder(this).setView(scroller).create();
         String[] items={tr("اللغة  ·  English","Language  ·  العربية"),getString(R.string.about_button),
             tr("مسح سجل الاستخدام","Clear history"),tr("قفل وخروج","Lock and exit")};
         CheckBox opt=new CheckBox(this);opt.setText(tr("تذكّر الأدوات المتكررة","Remember frequent tools"));

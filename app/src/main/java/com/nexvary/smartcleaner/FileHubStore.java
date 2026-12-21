@@ -13,7 +13,8 @@ public final class FileHubStore{
  public static String recent(Context c){return c.getSharedPreferences(P,0).getString("recent","");}
  public static void toggleFav(Context c,String uri,String name){
    Set<String>s=new HashSet<>(c.getSharedPreferences(P,0).getStringSet("fav",new HashSet<>()));String v=uri+"|"+name;
-   if(s.contains(v))s.remove(v);else s.add(v);c.getSharedPreferences(P,0).edit().putStringSet("fav",s).apply();
+   if(s.contains(v))s.remove(v);else s.add(v);
+   c.getSharedPreferences(P,0).edit().putStringSet("fav",s).apply();
  }
  public static Set<String> fav(Context c){return new HashSet<>(c.getSharedPreferences(P,0).getStringSet("fav",new HashSet<>()));}
 }

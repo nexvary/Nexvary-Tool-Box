@@ -29,12 +29,20 @@ public class MatrixTest {
             Context local=new ContextThemeWrapper(ctx.createConfigurationContext(cfg),R.style.Theme_NexvarySmartCleaner);
             test.runOnMainSync(()->{
                 View page=LayoutInflater.from(local).inflate(R.layout.activity_all_in_one_hub,null);
+                LinearLayout tabs=page.findViewById(R.id.tabBar);
+                for(int i=0;i<5;i++)tabs.addView(AllInOneHubActivity.tabLabel(local,i),new LinearLayout.LayoutParams(0,-1,1));
                 page.setLayoutDirection(cfg.getLayoutDirection());UiPolish.styleTree(page);
                 int width=UiPolish.dp(page,w),height=UiPolish.dp(page,cfg.screenHeightDp);
                 page.measure(View.MeasureSpec.makeMeasureSpec(width,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(height,View.MeasureSpec.EXACTLY));
                 page.layout(0,0,width,height);
                 View search=page.findViewById(R.id.toolSearch);
-                out.println(lang+","+w+","+(landscape?"landscape":"portrait")+","+scale+","+(dark?"night":"day")+",home XML search field,"+search.getWidth()+","+search.getHeight()+","+page.getLayoutDirection());
+                for(int i=0;i<5;i++){
+                    TextView b=(TextView)tabs.getChildAt(i);
+                    assertTrue(b.getWidth()>=UiPolish.dp(b,48));assertTrue(b.getHeight()>=UiPolish.dp(b,48));
+                    assertTrue(lang+" "+w+" "+b.getText(),b.getLayout().getEllipsisCount(0)==0&&b.getLayout().getLineWidth(0)<=b.getWidth()+1);
+                    assertEquals(i==0?0:Integer.signum(b.getLeft()-tabs.getChildAt(i-1).getLeft()),i==0?0:lang.equals("ar")?-1:1);
+                }
+                out.println(lang+","+w+","+(landscape?"landscape":"portrait")+","+scale+","+(dark?"night":"day")+",search + five tab labels,"+search.getWidth()+","+search.getHeight()+","+page.getLayoutDirection());
                 out.flush();
                 assertTrue(search.getHeight()>=UiPolish.dp(page,48));assertTrue(search.getWidth()>0&&search.getWidth()<=width);
                 assertEquals(lang.equals("ar")?1:0,page.getLayoutDirection());
