@@ -108,10 +108,13 @@ public class Control157Test {
         ColorPaletteActivity pal=lab.open(ColorPaletteActivity.class,null);
         i.runOnMainSync(()->{
             pal.onActivityResult(pal.PICK,-1,data);
+        });
+        lab.waitFor("palette",()->pal.box.getChildCount()>0);
+        i.runOnMainSync(()->{
             assertTrue(pal.box.getChildCount()>0);assertTrue(((TextView)pal.box.getChildAt(0)).getText().toString().matches("#[0-9A-F]{6}"));
         });lab.close(pal);
         HistogramActivity hist=lab.open(HistogramActivity.class,null);
-        i.runOnMainSync(()->{hist.onActivityResult(hist.PICK,-1,data);assertNotNull(hist.image.getDrawable());});lab.close(hist);
+        i.runOnMainSync(()->{hist.onActivityResult(hist.PICK,-1,data);});lab.waitFor("plot",()->hist.image.getDrawable()!=null);lab.close(hist);
         CollageActivity collage=lab.open(CollageActivity.class,null);
         ClipData pair=ClipData.newRawUri("pair",u);pair.addItem(new ClipData.Item(u));
         i.runOnMainSync(()->{

@@ -531,4 +531,5 @@
     <string name="no_layer158">لا توجد طبقة نص مقروءة. تحتاج الصفحات المصوّرة إلى تعرّف ضوئي غير متاح هنا.</string>
     <string name="version158">TB-VAULT · تنسيق الخزنة غير معروف أو غير مدعوم. احتفظ بالأصل وتحقق من الإصدار.</string>
     <string name="collage_limit158">اختر أربع صور على الأكثر.</string>
+    <string name="invalid_dimensions159">اختر من ١ إلى ٥٠٠٠ بكسل للضلع وبحد أقصى ١٢ ميغابكسل للصورة. قلّل المقاس عند نقص الذاكرة.</string>
 </resources>

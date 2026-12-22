@@ -76,6 +76,9 @@ public class Outputs157Test {
             i.runOnMainSync(()->{
                 h.onActivityResult(h.PICK,0,null);
                 h.onActivityResult(h.PICK,-1,data);
+            });
+            lab.waitFor("image analysis complete",()->h.image.getDrawable()!=null);
+            i.runOnMainSync(()->{
                 Bitmap plot=((BitmapDrawable)h.image.getDrawable()).getBitmap();
                 assertEquals(768,plot.getWidth());assertEquals(360,plot.getHeight());
                 boolean peak=false;
@@ -88,6 +91,9 @@ public class Outputs157Test {
             i.runOnMainSync(()->{
                 a.onActivityResult(a.PICK,0,null);
                 a.onActivityResult(a.PICK,-1,data);
+            });
+            lab.waitFor("image analysis complete",()->a.box.getChildCount()>0);
+            i.runOnMainSync(()->{
                 assertTrue(a.box.getChildCount()>0&&a.box.getChildCount()<=8);
                 Bitmap red=Bitmap.createBitmap(10,10,Bitmap.Config.ARGB_8888);red.eraseColor(Color.RED);
                 a.analyze(red);assertEquals(1,a.box.getChildCount());

@@ -26,6 +26,13 @@ public class FolderOrganizerActivity extends BaseActivity {
                 .setOnClickListener(v -> StorageVolumePicker.choose(this, TREE));
     }
 
+    private int revision;
+    private java.util.concurrent.Future<?> job;
+    private void publish(int token,String message){
+        runOnUiThread(()->{
+            if(token==revision&&!isFinishing()&&!isDestroyed())out.setText(message);
+        });
+    }
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request != TREE || result != RESULT_OK || data == null || data.getData() == null) return;
@@ -37,10 +44,12 @@ public class FolderOrganizerActivity extends BaseActivity {
         } catch (Exception ignored) {}
 
         out.setText(R.string.scanning_storage);
-        executor.execute(() -> analyze(tree));
+        int token=++revision;
+        if(job!=null)job.cancel(true);
+        job=executor.submit(() -> analyze(tree,token));
     }
 
-    private void analyze(Uri tree) {
+    private void analyze(Uri tree,int token) {
         LinkedHashMap<String, Integer> counts = new LinkedHashMap<>();
         counts.put("Documents", 0);
         counts.put("Images", 0);
@@ -59,15 +68,14 @@ public class FolderOrganizerActivity extends BaseActivity {
             for (Map.Entry<String, Integer> entry : counts.entrySet()) {
                 result.append(entry.getKey()).append(": ").append(entry.getValue()).append('\n');
             }
-            runOnUiThread(() -> out.setText(result.toString().trim()));
+            publish(token,result.toString().trim());
         } catch (Exception error) {
-            runOnUiThread(() -> out.setText(
-                    getString(R.string.open_failed)));
+            publish(token,getString(R.string.open_failed));
         }
     }
 
     private void walk(Uri document, Map<String, Integer> counts, int depth) throws Exception {
-        if (depth > 40 || Thread.currentThread().isInterrupted()) return;
+        if (depth > 40 || Thread.currentThread().isInterrupted()) throw new java.io.IOException();
 
         String id = DocumentsContract.getDocumentId(document);
         Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(document, id);
@@ -80,7 +88,7 @@ public class FolderOrganizerActivity extends BaseActivity {
                         DocumentsContract.Document.COLUMN_MIME_TYPE
                 },
                 null, null, null)) {
-            if (cursor == null) return;
+            if (cursor == null) throw new java.io.IOException();
 
             while (cursor.moveToNext() && !Thread.currentThread().isInterrupted()) {
                 String childId = cursor.getString(0);
@@ -107,6 +115,7 @@ public class FolderOrganizerActivity extends BaseActivity {
     }
 
     @Override protected void onDestroy() {
+        ++revision;
         executor.shutdownNow();
         super.onDestroy();
     }
