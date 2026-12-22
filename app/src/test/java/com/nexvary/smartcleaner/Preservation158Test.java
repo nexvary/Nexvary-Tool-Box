@@ -98,4 +98,14 @@ public class Preservation158Test {
         finally{Thread.interrupted();}
         assertEquals(0,dir.getRoot().list().length);
     }
+    @Test public void subtitleIntegrity()throws Exception{
+        String s="2\n00:00:04,000 --> 00:00:05,300\nHello\n\n1\n00:00:02,500 --> 00:00:03,000\nمرحبا";
+        var cues=SrtParser.read(new ByteArrayInputStream(s.getBytes("UTF-8")));
+        assertEquals(2,cues.size());assertEquals(2500,cues.get(0).start);assertEquals("مرحبا",cues.get(0).text);
+        assertEquals(5300,cues.get(1).end);assertEquals("Hello",cues.get(1).text);
+        for(byte[] bad:new byte[][]{new byte[0],{(byte)255},"00:00:62,200 --> 00:00:01,000\nx".getBytes("UTF-8"),new byte[4194305]}){
+            try{SrtParser.read(new ByteArrayInputStream(bad));fail();}
+            catch(IOException expected){}
+        }
+    }
 }

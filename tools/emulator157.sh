@@ -38,6 +38,13 @@ adb install -r app/build/outputs/apk/internal/debug/*.apk
 adb install -r app/build/outputs/apk/androidTest/internal/debug/*.apk
 pkg=com.nexvary.smartcleaner.internal
 base=com.nexvary.smartcleaner
+if [[ ${2:-} == 2h ]];then
+  timeout 7800 adb shell am instrument -w -r -e soak158 2h -e class "$base.Duration158Test" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/soak"
+  grep -Eq '^OK \(1 test\)' "$RUNNER_TEMP/soak"
+  grep -q '^INSTRUMENTATION_STATUS_CODE: 0' "$RUNNER_TEMP/soak"
+  adb exec-out run-as "$pkg" cat files/duration158.tsv
+  exit 0
+fi
 failures=0
 # Exercise each independent group even if an earlier one failed. The job fails on
 # any assertion, crash, timeout, skipped test or missing result.
@@ -61,6 +68,7 @@ if [[ $api =~ ^(29|31|35|36)$ ]];then
   exercise analyzer 1 "$base.Analyzer157Test"
   exercise pdf158 3 "$base.Pdf158Test"
   exercise cards158 4 "$base.Journeys158Test"
+  exercise metadata158 1 "$base.Exif158Test"
   if [[ $api == 35 || $api == 36 ]]; then exercise batch158 1 "$base.Batch158Test"; fi
   exercise rotation 1 "$base.RotationTest"
   exercise journeys 14 "$base.AcceptanceTest,$base.Control157Test,$base.JourneyTest"

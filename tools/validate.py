@@ -86,7 +86,7 @@ WIDGET_ALLOWED={
  'SeekBar': {'getProgress','setMax','setOnSeekBarChangeListener','setProgress'},
  'Spinner': {'setAdapter','setOnItemSelectedListener','setOnTouchListener','setSelection'},
  'ListView': {'setAdapter','setOnItemLongClickListener'},
- 'VideoView': {'getCurrentPosition','setMediaController','setOnPreparedListener','setVideoURI','start'},
+ 'VideoView': {'pause','isPlaying','stopPlayback','getCurrentPosition','setMediaController','setOnPreparedListener','setVideoURI','start'},
 }
 for jf in java_files:
     src=jf.read_text()
