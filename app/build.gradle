@@ -39,13 +39,13 @@ android {
 
 
 dependencies {
-    compileOnly "androidx.annotation:annotation:1.8.1"
-    implementation "androidx.exifinterface:exifinterface:1.4.1"
+    compileOnly "androidx.annotation:annotation:1.11.0"
+    implementation "androidx.exifinterface:exifinterface:1.4.2"
     implementation 'com.google.zxing:core:3.5.3'
     implementation("com.tom-roush:pdfbox-android:2.0.27.0") {
         // No CMS or PKIX operations. Reject protected and signed PDFs before editing.
         exclude group: "org.bouncycastle", module: "bcpkix-jdk15to18"
     }
     testImplementation "junit:junit:4.13.2"
-    androidTestImplementation "androidx.test:runner:1.6.2"
+    androidTestImplementation "androidx.test:runner:1.7.0"
 }
