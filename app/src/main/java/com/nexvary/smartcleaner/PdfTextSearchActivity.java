@@ -82,23 +82,25 @@ public class PdfTextSearchActivity extends BaseActivity {
         started=true;
         final PdfSession current=session;
         final int id=generation;
+        out.setOnLongClickListener(null);
         out.setText(R.string.working);
         task=worker.submit(()->{
             PdfSession.Metrics m=new PdfSession.Metrics();
             try{
-                String result=current.run(this,needle,s->publish(id,s,null),m);
-                publish(id,result,m);
+                String result=current.run(this,needle,s->publish(id,s,null,false),m);
+                publish(id,result,m,false);
             }catch(Exception|OutOfMemoryError e){
-                publish(id,Issue158.describe(this,R.string.pdf_text_search,"TB-PDF",e),null);
+                publish(id,Issue158.describe(this,R.string.pdf_text_search,"TB-PDF",e),null,true);
             }
         });
     }
 
-    private void publish(int id,String text,PdfSession.Metrics m){
+    private void publish(int id,String text,PdfSession.Metrics m,boolean error){
         main.post(()->{
             if(id!=generation||isDestroyed()||isFinishing()||!SessionGuard.unlocked)return;
             metrics=m;
             out.setText(text);
+            if(error)Issue158.attach(out,text);
         });
     }
 

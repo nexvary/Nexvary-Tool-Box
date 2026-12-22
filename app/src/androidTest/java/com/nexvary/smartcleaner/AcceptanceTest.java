@@ -30,7 +30,7 @@ public class AcceptanceTest {
                 stream.write(i==2?"{\"fav\":[],\"test\":true}".getBytes("UTF-8"):i==1?Arrays.copyOf(original,12):original);
             }
             lab.test.runOnMainSync(()->a.onActivityResult(code,Activity.RESULT_OK,new Intent().setData(Uri.fromFile(f))));
-            String expected=code==5?a.getString(R.string.legacy_note)+" · 2":a.getString(R.string.open_failed);
+            String expected=code==5?a.getString(R.string.legacy_note)+" · 2":Issue158.report(a,new IOException());
             lab.waitFor("preview or rejection",()->a.status.getText().toString().equals(expected));
             assertEquals(saved,a.prefs.getAll());
         }

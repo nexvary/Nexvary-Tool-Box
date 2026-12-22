@@ -519,7 +519,7 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
     <string name="no_visible_apps157">No apps with a visible launcher were found.</string>
     <string name="visible_scope158">Only apps visible to Android for this scan are included. A low score cannot guarantee safety.</string>
     <string name="problem158">%1$s · %2$s
-Processing failed. %3$s</string>
+Processing failed. %3$s Long-press to copy this diagnostic.</string>
     <string name="grant158">Access denied. Select the file again.</string>
     <string name="memory158">Insufficient memory. Try a smaller file.</string>
     <string name="space158">Storage full. Free some space and retry.</string>
@@ -529,4 +529,5 @@ Processing failed. %3$s</string>
     <string name="page158">Page %1$d</string>
     <string name="limit158"> • First 100 previews</string>
     <string name="no_layer158">No readable text layer. Scanned pages require OCR, which is unavailable here.</string>
+    <string name="version158">TB-VAULT · Unrecognized or unsupported vault format. Keep the original and check its version.</string>
 </resources>

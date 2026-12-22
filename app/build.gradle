@@ -39,7 +39,7 @@ android {
 
 
 dependencies {
-    compileOnly "androidx.annotation:annotation:1.11.0"
+    implementation "androidx.annotation:annotation:1.11.0"
     implementation "androidx.exifinterface:exifinterface:1.4.2"
     implementation 'com.google.zxing:core:3.5.3'
     implementation("com.tom-roush:pdfbox-android:2.0.27.0") {

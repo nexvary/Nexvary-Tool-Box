@@ -519,7 +519,7 @@
     <string name="no_visible_apps157">لم تظهر تطبيقات يمكن تشغيلها ضمن نطاق الرؤية المتاح.</string>
     <string name="visible_scope158">يشمل الفحص التطبيقات التي يتيحها النظام فقط. لا تضمن النتيجة سلامة الجهاز.</string>
     <string name="problem158">%1$s · %2$s
-تعذرت المعالجة. %3$s</string>
+تعذرت المعالجة. %3$s اضغط مطولًا لنسخ التشخيص.</string>
     <string name="grant158">رُفض الإذن. اختر الملف مجددًا.</string>
     <string name="memory158">الذاكرة غير كافية. جرّب ملفًا أصغر.</string>
     <string name="space158">التخزين ممتلئ. وفّر مساحة وأعد المحاولة.</string>
@@ -529,4 +529,5 @@
     <string name="page158">صفحة %1$d</string>
     <string name="limit158"> • أول 100 معاينة</string>
     <string name="no_layer158">لا توجد طبقة نص مقروءة. تحتاج الصفحات المصوّرة إلى تعرّف ضوئي غير متاح هنا.</string>
+    <string name="version158">TB-VAULT · تنسيق الخزنة غير معروف أو غير مدعوم. احتفظ بالأصل وتحقق من الإصدار.</string>
 </resources>

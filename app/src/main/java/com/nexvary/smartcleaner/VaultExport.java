@@ -44,6 +44,7 @@ final class VaultExport {
                     safe=UUID.randomUUID().toString().substring(0,8)+"-"+safe;break;
                 }
             }
+            if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
             if(DocumentsContract.renameDocument(cr,stage,safe)==null)throw new IOException();
         }catch(Exception e){
             try{DocumentsContract.deleteDocument(cr,stage);}catch(Exception ignored){}

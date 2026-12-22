@@ -13,6 +13,17 @@ final class VaultFormat {
         if(n==null||n.isEmpty()||n.equals(".")||n.equals(".."))return "file";
         return n.replaceAll("[/\\\\\\p{Cntrl}\\u202a-\\u202e\\u2066-\\u2069]","_");
     }
+    static boolean hasPreviousData(File root,File external)throws IOException{
+        for(File d:new File[]{new File(root,"vault"),new File(root,"media_vault"),new File(external,"Secure Archives")}){
+            if(java.nio.file.Files.notExists(d.toPath()))continue;
+            if(java.nio.file.Files.isSymbolicLink(d.toPath()))throw new IOException();
+            String[] children=d.list();
+            if(children==null)throw new IOException();
+            for(String n:children)if(n.endsWith(".nvy")||n.endsWith(".nva"))return true;
+        }
+        return false;
+    }
+    static final class UnsupportedFormat extends IOException {}
     private final SecretKey key;
     VaultFormat(SecretKey key){this.key=key;}
     private byte[] aad(UUID id,int index){
@@ -36,6 +47,7 @@ final class VaultFormat {
                 }
                 write(out,id,i,buf,0);
             }
+            if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
             java.nio.file.Files.move(tmp.toPath(),dest.toPath());
         }finally{tmp.delete();}
     }
@@ -54,12 +66,12 @@ final class VaultFormat {
         try(DataInputStream in=new DataInputStream(new BufferedInputStream(new FileInputStream(f)))){
             int first=in.readInt();
             if(first!=MAGIC){
-                if(first!=12)throw new IOException();
+                if(first!=12)throw new UnsupportedFormat();
                 if(out!=null){
                     byte[] iv=new byte[first];in.readFully(iv);
                     Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.DECRYPT_MODE,key,new GCMParameterSpec(128,iv));
                     byte[] buf=new byte[BLOCK];int n;
-                    while((n=in.read(buf))!=-1){byte[] b=c.update(buf,0,n);if(b!=null)out.write(b);}
+                    while((n=in.read(buf))!=-1){if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();byte[] b=c.update(buf,0,n);if(b!=null)out.write(b);}
                     out.write(c.doFinal());
                 }
                 return new String[]{"legacy-"+safe(f.getName().replaceFirst("[.]nvy$","")),"application/octet-stream"};

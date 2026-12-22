@@ -22,7 +22,7 @@ public class SecureArchiveActivity extends BaseActivity{
         }
         File dir=new File(getExternalFilesDir(null),"Secure Archives");dir.mkdirs();
         File out=new File(dir,UUID.randomUUID()+".nva");
-        try(InputStream input=new FileInputStream(zip)){VaultCrypto.encrypt(input,out);}
+        try(InputStream input=new FileInputStream(zip)){VaultCrypto.writer(this).save(input,out,"payload.zip","application/zip");}
         return getString(R.string.saved_to,out.getAbsolutePath());
     }finally{zip.delete();}
  });
