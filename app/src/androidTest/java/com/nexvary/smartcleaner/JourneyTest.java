@@ -46,8 +46,12 @@ public class JourneyTest {
         SessionGuard.unlocked=true;
         return type.cast(test.startActivitySync(new Intent(c,type).setData(u).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
     }
+    long waitBudget(){
+        android.os.Bundle args=androidx.test.platform.app.InstrumentationRegistry.getArguments();
+        return ("yes".equals(args.getString("upgrade"))||"8h".equals(args.getString("soak159")))?300000L:30000L;
+    }
     void waitFor(String name,BooleanSupplier b){
-        for(int i=0;i<150;i++){
+        for(int i=0;i<waitBudget()/200;i++){
             boolean[] ok={false};test.runOnMainSync(()->ok[0]=b.getAsBoolean());
             if(ok[0])return;SystemClock.sleep(200);
         }
@@ -55,7 +59,7 @@ public class JourneyTest {
     }
     <A extends Activity>A follow(Class<A> type,Runnable trigger){
         Instrumentation.ActivityMonitor m=test.addMonitor(type.getName(),null,false);
-        try{test.runOnMainSync(trigger);A a=type.cast(test.waitForMonitorWithTimeout(m,30000));assertNotNull(type.getName(),a);test.waitForIdleSync();return a;}
+        try{test.runOnMainSync(trigger);A a=type.cast(test.waitForMonitorWithTimeout(m,waitBudget()));assertNotNull(type.getName(),a);test.waitForIdleSync();return a;}
         finally{test.removeMonitor(m);}
     }
     void close(Activity a){

@@ -67,4 +67,43 @@ public class Folders159Test {
             h.lab.waitFor("delta",()->t.getText().toString().startsWith("Documents: "+(n+2)+"\n"));
         }finally{h.lab.close(a);}
     }
+    android.widget.TextView row(android.widget.LinearLayout list,String name){
+        for(int n=0;n<list.getChildCount();n++){
+            android.view.View child=list.getChildAt(n);
+            if(child instanceof TextView&&((TextView)child).getText().toString().contains(name))return (TextView)child;
+        }
+        return null;
+    }
+    @Test public void copyBothWays()throws Exception{
+        String name=add("copy",key.getBytes("UTF-8"));
+        DualPaneFileManagerActivity a=h.flow.card(DualPaneFileManagerActivity.class,"dual_pane_file_manager");
+        try{
+            for(int id:new int[]{R.id.copyLeftToRight,R.id.copyRightToLeft}){
+                h.click(a,id);assertEquals(a.getString(R.string.select_file),a.status.getText().toString());
+            }
+            pick(a,R.id.pickLeftFolder,null);pick(a,R.id.pickRightFolder,null);
+            assertNull(a.leftTree);assertNull(a.rightTree);
+            pick(a,R.id.pickLeftFolder,g.tree);pick(a,R.id.pickRightFolder,g.tree);
+            for(boolean left:new boolean[]{true,false}){
+                android.widget.LinearLayout list=left?a.leftList:a.rightList;
+                h.lab.waitFor("source row",()->row(list,name)!=null);
+                h.i.runOnMainSync(()->row(list,name).performClick());
+                String src=originals.values().iterator().next();
+                int count=originals.size();
+                h.click(a,left?R.id.copyLeftToRight:R.id.copyRightToLeft);
+                h.lab.waitFor("copy",()->a.getString(R.string.copy_complete,name).contentEquals(a.status.getText()));
+                Uri children=DocumentsContract.buildChildDocumentsUriUsingTree(g.tree,"root");
+                try(android.database.Cursor rows=cr.query(children,new String[]{DocumentsContract.Document.COLUMN_DOCUMENT_ID},null,null,null)){
+                    while(rows.moveToNext()){
+                        String id=rows.getString(0);
+                        if(id.endsWith("-"+name)){
+                            Uri dest=DocumentsContract.buildDocumentUriUsingTree(g.tree,id);
+                            originals.put(dest,src);assertEquals(src,FileTypeUtils.sha256(h.c,dest));
+                        }
+                    }
+                }
+                assertEquals(count+1,originals.size());
+            }
+        }finally{h.lab.close(a);}
+    }
 }

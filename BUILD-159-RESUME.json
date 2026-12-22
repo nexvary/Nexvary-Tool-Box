@@ -1,1 +1,1 @@
-{"previous":"714f667932220857d2b866bf96ea649b6e4eb4c8","stage":"Android batch 2","verified":["27 unit tests","lint","signed APK"],"pending":["5 upgrades","8h","OPPO","Android retest","qualification"],"next":"Check CI and authenticated export before credit"}
+{"previous":"da6051856dcf1af9880f68078266cfcde50714c1","stage":"Android batch 3","verified":["27 unit tests","lint","signed APK","100 entries 158 direct and 155 chain pre-reboot"],"pending":["reboot and authenticated operations","3 direct migrations","8h","OPPO","CI","qualification"]}

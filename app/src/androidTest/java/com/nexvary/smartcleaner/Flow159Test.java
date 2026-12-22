@@ -25,6 +25,18 @@ public class Flow159Test {
     void click(Activity page,int id){
         i.runOnMainSync(()->assertTrue(page.findViewById(id).performClick()));
     }
+    private void chooseOther(Activity page){
+        for(int n=0;n<100;n++){
+            SystemClock.sleep(150);
+            AccessibilityNodeInfo root=i.getUiAutomation().getRootInActiveWindow();
+            if(root==null||!c.getPackageName().contentEquals(root.getPackageName()))continue;
+            for(AccessibilityNodeInfo node:root.findAccessibilityNodeInfosByText(page.getString(R.string.choose_other_folder))){
+                while(node!=null&&!node.isClickable())node=node.getParent();
+                if(node!=null&&node.performAction(AccessibilityNodeInfo.ACTION_CLICK))return;
+            }
+        }
+        fail("volume selection");
+    }
     void select(Activity page,int id,Uri uri,String action){
         AtomicInteger requests=new AtomicInteger();
         Instrumentation.ActivityMonitor m=new Instrumentation.ActivityMonitor(){
@@ -34,7 +46,15 @@ public class Flow159Test {
             }
         };
         i.addMonitor(m);
-        try{click(page,id);i.waitForIdleSync();assertEquals(1,requests.get());}
+        try{
+            click(page,id);i.waitForIdleSync();
+            if(requests.get()==0&&(id==R.id.pickFolderOrganizer||id==R.id.pickFolderDuplicates)){
+                chooseOther(page);
+                lab.waitFor("tree intent",()->requests.get()==1);
+                i.waitForIdleSync();
+            }
+            assertEquals(1,requests.get());
+        }
         finally{i.removeMonitor(m);}
     }
     void select(Activity page,int id,Uri u){select(page,id,u,Intent.ACTION_OPEN_DOCUMENT);}
@@ -153,6 +173,8 @@ public class Flow159Test {
         try{
             lab.waitFor("vault focus",a::hasWindowFocus);
             assertTrue((a.getWindow().getAttributes().flags&WindowManager.LayoutParams.FLAG_SECURE)!=0);
+            if("yes".equals(androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("upgrade")))
+                lab.waitFor("upgraded rows",()->a.list.getChildCount()>=100);
             int before=a.list.getChildCount();
             select(a,R.id.vaultImport,null);
             assertEquals(before,a.list.getChildCount());
