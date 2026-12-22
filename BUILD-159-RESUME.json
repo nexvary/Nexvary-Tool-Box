@@ -1,1 +1,1 @@
-{"previous":"829d4cef5d4d3537b96e17ca673213fb9f128277","stage":"functional batch 1","next":"validate Android outcomes and upgrades","unverified":["field","8h","full regression"]}
+{"previous":"714f667932220857d2b866bf96ea649b6e4eb4c8","stage":"Android batch 2","verified":["27 unit tests","lint","signed APK"],"pending":["5 upgrades","8h","OPPO","Android retest","qualification"],"next":"Check CI and authenticated export before credit"}

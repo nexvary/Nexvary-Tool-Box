@@ -1,0 +1,46 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate SHA-256 digest: c400dbbfbe2fa8aaea05c048e069d0827409fff8e82720c69ca2bb9b98e0a69c
+Signer #1 certificate SHA-1 digest: 64bbb05412750742d3ad75fbb4def6dd7d14328a
+Signer #1 certificate MD5 digest: 4502bd9811d3a06cd079ed1248d62acd
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: e3f1d4743cc29be08583017d4f798be5267d0e6719e1374022e5cee889d647d3
+Signer #1 public key SHA-1 digest: 65dea41a7a5b5accad4756e60911514009c1567c
+Signer #1 public key MD5 digest: cca77ebeaa89de776b9693f14f9938e6
+Signer #1 certificate SHA-256 digest: c400dbbfbe2fa8aaea05c048e069d0827409fff8e82720c69ca2bb9b98e0a69c
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate SHA-256 digest: c400dbbfbe2fa8aaea05c048e069d0827409fff8e82720c69ca2bb9b98e0a69c
+Signer #1 certificate SHA-1 digest: 64bbb05412750742d3ad75fbb4def6dd7d14328a
+Signer #1 certificate MD5 digest: 4502bd9811d3a06cd079ed1248d62acd
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: e3f1d4743cc29be08583017d4f798be5267d0e6719e1374022e5cee889d647d3
+Signer #1 public key SHA-1 digest: 65dea41a7a5b5accad4756e60911514009c1567c
+Signer #1 public key MD5 digest: cca77ebeaa89de776b9693f14f9938e6
+Signer #1 certificate SHA-256 digest: c400dbbfbe2fa8aaea05c048e069d0827409fff8e82720c69ca2bb9b98e0a69c
+package: name='com.nexvary.smartcleaner.internal' versionCode='159' versionName='13.0.0-internal' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+package: com.nexvary.smartcleaner.internal
+uses-permission: name='android.permission.READ_MEDIA_IMAGES'
+uses-permission: name='android.permission.READ_MEDIA_VIDEO'
+uses-permission: name='android.permission.READ_MEDIA_AUDIO'
+uses-permission: name='android.permission.READ_MEDIA_VISUAL_USER_SELECTED'
+uses-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='32'
+uses-permission: name='android.permission.PACKAGE_USAGE_STATS'
+No errors detected in compressed data of app/build/outputs/apk/internal/debug/app-internal-debug.apk.
+5598a7496a871e734ec5c219c4a2d9ae8e24a2173f4ea2082073083f1bef4517  app/build/outputs/apk/internal/debug/app-internal-debug.apk
+units failures errors skipped [27, 0, 0, 0]
+lint 0

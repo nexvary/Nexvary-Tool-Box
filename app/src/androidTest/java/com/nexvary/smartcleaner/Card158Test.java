@@ -58,7 +58,9 @@ public class Card158Test {
             default:return samples.get("pdf");
         }
     }
-    @Test public void everyCard()throws Exception{
+    @Test public void everyCard()throws Exception{ exercise(false); }
+    @Test public void viaSearch()throws Exception{ exercise(true); }
+    void exercise(boolean search)throws Exception{
         Set<String> opened=new HashSet<>();
         for(ToolRegistry.Tool t:ToolRegistry.ALL){
             SessionGuard.unlocked=true;
@@ -78,7 +80,12 @@ public class Card158Test {
             i.addMonitor(picker);
             try{
                 Activity page=lab.follow(destination(t),()->{
-                    hub.select(t.tab);
+                    if(search){
+                        EditText query=hub.findViewById(R.id.toolSearch);
+                        query.setText(t.en);
+                        assertNotNull(t.id,hub.findViewById(R.id.toolResults).findViewWithTag(t.id));
+                        query.setText(t.ar);
+                    }else hub.select(t.tab);
                     View v=hub.findViewById(R.id.toolResults).findViewWithTag(t.id);
                     assertNotNull(t.id,v);assertTrue(t.id,v.performClick());
                 });
@@ -91,7 +98,7 @@ public class Card158Test {
                 });
                 lab.waitFor(t.id+" destroyed",page::isDestroyed);
                 assertTrue(opened.add(t.id));
-                Bundle b=new Bundle();b.putString("card158",t.id+" "+page.getClass().getSimpleName());i.sendStatus(2,b);
+                Bundle b=new Bundle();b.putString(search?"search159":"card158",t.id+" "+page.getClass().getSimpleName());i.sendStatus(2,b);
             }finally{i.removeMonitor(picker);}
         }
         assertEquals(71,opened.size());

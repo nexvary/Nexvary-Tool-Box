@@ -29,7 +29,7 @@ public final class TestDocuments157 extends DocumentsProvider {
         for(String col:c.getColumnNames()){
             switch(col){
                 case Document.COLUMN_DOCUMENT_ID:case Document.COLUMN_DISPLAY_NAME:row.add(id);break;
-                case Document.COLUMN_SIZE:row.add(f.length());break;
+                case Document.COLUMN_SIZE:row.add(id.startsWith("unknown159-")?null:Long.valueOf(f.length()));break;
                 case Document.COLUMN_FLAGS:row.add(0);break;
                 case Document.COLUMN_MIME_TYPE:row.add(f.isDirectory()?Document.MIME_TYPE_DIR:"application/octet-stream");break;
                 default:row.add(null);

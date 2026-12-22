@@ -68,6 +68,8 @@ if [[ $api =~ ^(29|31|35|36)$ ]];then
   exercise analyzer 1 "$base.Analyzer157Test"
   exercise pdf158 4 "$base.Pdf158Test"
   exercise integrated159 5 "$base.Flow159Test"
+  exercise pixels159 4 "$base.Pixels159Test"
+  exercise folders159 2 "$base.Folders159Test"
   exercise cards158 4 "$base.Journeys158Test"
   exercise metadata158 1 "$base.Exif158Test"
   exercise editors158 9 "$base.Editor158Test"
@@ -103,7 +105,7 @@ if [[ $api =~ ^(29|31|35|36)$ ]];then
 fi
 if [[ $api == 35 || $api == 36 ]];then
   for permission in READ_MEDIA_IMAGES READ_MEDIA_VIDEO READ_MEDIA_AUDIO; do adb shell pm grant "$pkg" "android.permission.$permission"; done
-  exercise allcards158 1 "$base.Card158Test"
+  exercise allcards158 2 "$base.Card158Test"
   exercise rotations158 1 "$base.RepeatRotation158Test"
   adb push tools/profile158.sh /data/local/tmp/profile158.sh
   timeout 600 adb shell sh /data/local/tmp/profile158.sh |tee "$RUNNER_TEMP/launch158"

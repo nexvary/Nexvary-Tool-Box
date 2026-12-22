@@ -117,7 +117,7 @@ public class Journeys158Test {
             assertTrue(s.contains(p.getString(R.string.page158,1))&&s.contains(p.getString(R.string.page158,8)));
             p.query.setText("absent158");p.findViewById(R.id.runPdfSearch).performClick();
         });
-        lab.waitFor("no hits",()->p.metrics!=null&&p.metrics.cached&&p.metrics.count==0);
+        lab.waitFor("no hits",()->p.metrics!=null&&p.metrics.count==0&&p.getString(R.string.matches_found,0).contentEquals(p.out.getText()));
         assertEquals(before,FileTypeUtils.sha256(lab.c,file));
         lab.close(p);
     }

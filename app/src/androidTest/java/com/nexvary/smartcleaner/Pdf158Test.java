@@ -51,6 +51,9 @@ public class Pdf158Test {
         assertEquals(lab.c.getString(R.string.no_layer158),check(new PdfSession(lab.fixture("scan158.pdf")),"text",1,0,false));
     }
     @Test public void mixedAndSuperseded()throws Exception{
+        for(int sample=0;sample<10;sample++) mixedSample();
+    }
+    private void mixedSample()throws Exception{
         JourneyTest j=new JourneyTest();
         Uri uri=lab.fixture("mixed157.pdf");
         PdfTextSearchActivity p=j.open(PdfTextSearchActivity.class,null);

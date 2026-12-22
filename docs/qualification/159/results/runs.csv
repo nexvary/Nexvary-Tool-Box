@@ -1,0 +1,11 @@
+﻿Run,Source,Job,Result,Android passes,Android failures,Android skipped,Link
+51066922970,d4f2a577c11b404e9da85d869ab9d421b87dc8db,release-gate,success,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51066922970/job/157677289962
+51066922970,d4f2a577c11b404e9da85d869ab9d421b87dc8db,compatibility (32),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51066922970/job/157677290990
+51066922970,d4f2a577c11b404e9da85d869ab9d421b87dc8db,compatibility (35),failure,87,1,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51066922970/job/157677291269
+51066922970,d4f2a577c11b404e9da85d869ab9d421b87dc8db,compatibility (36),failure,87,1,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51066922970/job/157677291327
+51066922970,d4f2a577c11b404e9da85d869ab9d421b87dc8db,compatibility (29),failure,84,1,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51066922970/job/157677291365
+51066922970,d4f2a577c11b404e9da85d869ab9d421b87dc8db,compatibility (31),failure,84,1,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51066922970/job/157677291528
+51066922970,d4f2a577c11b404e9da85d869ab9d421b87dc8db,compatibility (30),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51066922970/job/157677291573
+51066922970,d4f2a577c11b404e9da85d869ab9d421b87dc8db,compatibility (34),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51066922970/job/157677291575
+51066922970,d4f2a577c11b404e9da85d869ab9d421b87dc8db,compatibility (33),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51066922970/job/157677291614
+51066922970,d4f2a577c11b404e9da85d869ab9d421b87dc8db,endurance158,skipped,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51066922970/job/157677294251
