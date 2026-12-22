@@ -60,6 +60,8 @@ adb exec-out run-as "$pkg" cat files/operations.tsv
 if [[ $api =~ ^(29|31|35|36)$ ]];then
   exercise analyzer 1 "$base.Analyzer157Test"
   exercise pdf158 3 "$base.Pdf158Test"
+  exercise cards158 4 "$base.Journeys158Test"
+  if [[ $api == 35 || $api == 36 ]]; then exercise batch158 1 "$base.Batch158Test"; fi
   exercise rotation 1 "$base.RotationTest"
   exercise journeys 14 "$base.AcceptanceTest,$base.Control157Test,$base.JourneyTest"
   exercise inventory 8 "$base.Large157Test,$base.MatrixTest#measure,$base.ScreenTest#routes,$base.Inventory157Test,$base.StorageGrantTest"

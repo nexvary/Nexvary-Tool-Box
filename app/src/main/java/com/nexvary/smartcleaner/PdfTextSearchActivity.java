@@ -27,7 +27,6 @@ public class PdfTextSearchActivity extends BaseActivity {
         query=findViewById(R.id.pdfSearchQuery);
         out=findViewById(R.id.pdfSearchResult);
         out.setSaveEnabled(false);
-        query.setSaveEnabled(false);
         out.setAccessibilityLiveRegion(android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE);
         findViewById(R.id.pickPdfSearch).setOnClickListener(v->{
             cancel();
