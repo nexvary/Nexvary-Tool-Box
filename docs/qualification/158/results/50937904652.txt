@@ -1,0 +1,3063 @@
+34 Group engines API 34
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=office
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=office
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=unknown
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=unknown
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=audio
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=audio
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=pages
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=pages
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=photo
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=photo
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=readableMerge
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=readableMerge
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=localizedResources
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+34 INSTRUMENTATION_STATUS: test=localizedResources
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+34 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+34 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+34 INSTRUMENTATION_STATUS: test=mixAndExtract
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+34 INSTRUMENTATION_STATUS: test=mixAndExtract
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+34 INSTRUMENTATION_STATUS: test=archiveAndCache
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+34 INSTRUMENTATION_STATUS: test=archiveAndCache
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+34 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+34 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+34 INSTRUMENTATION_STATUS: test=batch
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+34 INSTRUMENTATION_STATUS: test=batch
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+34 INSTRUMENTATION_STATUS: test=passwordAndSession
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+34 INSTRUMENTATION_STATUS: test=passwordAndSession
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+34 INSTRUMENTATION_STATUS: test=mediaProbe
+34 INSTRUMENTATION_STATUS_CODE: 1
+34 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+34 INSTRUMENTATION_STATUS: test=mediaProbe
+34 INSTRUMENTATION_STATUS_CODE: 0
+34 Time: 2.897
+34 OK (15 tests)
+33 Group engines API 33
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=office
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=office
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=unknown
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=unknown
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=audio
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=audio
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=pages
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=pages
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=photo
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=photo
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=readableMerge
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=readableMerge
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=localizedResources
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+33 INSTRUMENTATION_STATUS: test=localizedResources
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+33 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+33 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+33 INSTRUMENTATION_STATUS: test=mixAndExtract
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+33 INSTRUMENTATION_STATUS: test=mixAndExtract
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+33 INSTRUMENTATION_STATUS: test=archiveAndCache
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+33 INSTRUMENTATION_STATUS: test=archiveAndCache
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+33 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+33 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+33 INSTRUMENTATION_STATUS: test=batch
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+33 INSTRUMENTATION_STATUS: test=batch
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+33 INSTRUMENTATION_STATUS: test=passwordAndSession
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+33 INSTRUMENTATION_STATUS: test=passwordAndSession
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+33 INSTRUMENTATION_STATUS: test=mediaProbe
+33 INSTRUMENTATION_STATUS_CODE: 1
+33 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+33 INSTRUMENTATION_STATUS: test=mediaProbe
+33 INSTRUMENTATION_STATUS_CODE: 0
+33 Time: 2.148
+33 OK (15 tests)
+32 Group engines API 32
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=office
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=office
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=unknown
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=unknown
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=audio
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=audio
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=pages
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=pages
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=photo
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=photo
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=readableMerge
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=readableMerge
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=localizedResources
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+32 INSTRUMENTATION_STATUS: test=localizedResources
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+32 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+32 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+32 INSTRUMENTATION_STATUS: test=mixAndExtract
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+32 INSTRUMENTATION_STATUS: test=mixAndExtract
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+32 INSTRUMENTATION_STATUS: test=archiveAndCache
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+32 INSTRUMENTATION_STATUS: test=archiveAndCache
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+32 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+32 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+32 INSTRUMENTATION_STATUS: test=batch
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+32 INSTRUMENTATION_STATUS: test=batch
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+32 INSTRUMENTATION_STATUS: test=passwordAndSession
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+32 INSTRUMENTATION_STATUS: test=passwordAndSession
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+32 INSTRUMENTATION_STATUS: test=mediaProbe
+32 INSTRUMENTATION_STATUS_CODE: 1
+32 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+32 INSTRUMENTATION_STATUS: test=mediaProbe
+32 INSTRUMENTATION_STATUS_CODE: 0
+32 Time: 2.256
+32 OK (15 tests)
+35 Group engines API 35
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=office
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=office
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=unknown
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=unknown
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=audio
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=audio
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=pages
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=pages
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=photo
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=photo
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=readableMerge
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=readableMerge
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=localizedResources
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+35 INSTRUMENTATION_STATUS: test=localizedResources
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+35 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+35 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+35 INSTRUMENTATION_STATUS: test=mixAndExtract
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+35 INSTRUMENTATION_STATUS: test=mixAndExtract
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+35 INSTRUMENTATION_STATUS: test=archiveAndCache
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+35 INSTRUMENTATION_STATUS: test=archiveAndCache
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+35 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+35 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+35 INSTRUMENTATION_STATUS: test=batch
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+35 INSTRUMENTATION_STATUS: test=batch
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+35 INSTRUMENTATION_STATUS: test=passwordAndSession
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+35 INSTRUMENTATION_STATUS: test=passwordAndSession
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+35 INSTRUMENTATION_STATUS: test=mediaProbe
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+35 INSTRUMENTATION_STATUS: test=mediaProbe
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 Time: 7.557
+35 OK (15 tests)
+35 Group analyzer API 35
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Analyzer157Test
+35 INSTRUMENTATION_STATUS: test=cancelAndReopen
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Analyzer157Test
+35 INSTRUMENTATION_STATUS: test=cancelAndReopen
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 Time: 2.273
+35 OK (1 test)
+35 Group pdf158 API 35
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+35 INSTRUMENTATION_STATUS: test=languagesAndScan
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 1 1 0 83 22 1 104 108
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 session 1 1 0 0 0 0 0 0
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 1 0 0 1 0 0 -1 1
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+35 INSTRUMENTATION_STATUS: test=languagesAndScan
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+35 INSTRUMENTATION_STATUS: test=mixedAndSuperseded
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: timing=MIXED158 first=261 total=263 worker=72 engine=PdfRenderer
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+35 INSTRUMENTATION_STATUS: test=mixedAndSuperseded
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+35 INSTRUMENTATION_STATUS: test=pagePositionsAndRepeat
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 10 2 0 0 3 0 1 3
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 session 10 10 0 0 0 1 0 9
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 session 10 0 0 0 0 0 -1 0
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 32 5 0 1 11 1 2 13
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 session 32 32 0 0 0 1 0 1
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 session 32 0 0 0 0 0 -1 0
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 50 8 0 5 7 1 6 13
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 session 50 50 0 0 0 5 0 5
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 session 50 0 0 0 0 1 -1 1
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 100 15 0 0 9 3 1 12
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 session 100 100 0 0 0 7 0 8
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 session 100 0 0 0 0 0 -1 2
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 250 36 0 0 34 6 1 40
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 session 250 250 0 0 0 10 0 11
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 session 250 0 0 0 0 2 -1 2
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 500 72 0 1 47 13 2 61
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 session 500 500 0 0 0 10 0 14
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: timing=PDF158 session 500 0 0 0 0 7 -1 11
+35 INSTRUMENTATION_STATUS_CODE: 2
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+35 INSTRUMENTATION_STATUS: test=pagePositionsAndRepeat
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 Time: 2.608
+35 OK (3 tests)
+35 Group rotation API 35
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.RotationTest
+35 INSTRUMENTATION_STATUS: test=rotateAndCancel
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.RotationTest
+35 INSTRUMENTATION_STATUS: test=rotateAndCancel
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 Time: 2.499
+35 OK (1 test)
+35 Group journeys API 35
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+35 INSTRUMENTATION_STATUS: test=scanHandoff
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+35 INSTRUMENTATION_STATUS: test=scanHandoff
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+35 INSTRUMENTATION_STATUS: test=apkSignals
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+35 INSTRUMENTATION_STATUS: test=apkSignals
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+35 INSTRUMENTATION_STATUS: test=backupRejectionAndPreview
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+35 INSTRUMENTATION_STATUS: test=backupRejectionAndPreview
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+35 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+35 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+35 INSTRUMENTATION_STATUS: test=readers
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+35 INSTRUMENTATION_STATUS: test=readers
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+35 INSTRUMENTATION_STATUS: test=effects
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+35 INSTRUMENTATION_STATUS: test=effects
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+35 INSTRUMENTATION_STATUS: test=art
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+35 INSTRUMENTATION_STATUS: test=art
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+35 INSTRUMENTATION_STATUS: test=adjustments
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+35 INSTRUMENTATION_STATUS: test=adjustments
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+35 INSTRUMENTATION_STATUS: test=localAnalysis
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+35 INSTRUMENTATION_STATUS: test=localAnalysis
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+35 INSTRUMENTATION_STATUS: test=missingFileAndFirstScan
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+35 INSTRUMENTATION_STATUS: test=missingFileAndFirstScan
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+35 INSTRUMENTATION_STATUS: test=imageCopy
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+35 INSTRUMENTATION_STATUS: test=imageCopy
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+35 INSTRUMENTATION_STATUS: test=media
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+35 INSTRUMENTATION_STATUS: test=media
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+35 INSTRUMENTATION_STATUS: test=filePdfBack
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+35 INSTRUMENTATION_STATUS: test=filePdfBack
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+35 INSTRUMENTATION_STATUS: test=mergeAndVault
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+35 INSTRUMENTATION_STATUS: test=mergeAndVault
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 Time: 42.547
+35 OK (14 tests)
+35 Group inventory API 35
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+35 INSTRUMENTATION_STATUS: test=searchReaders
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+35 INSTRUMENTATION_STATUS: test=searchReaders
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+35 INSTRUMENTATION_STATUS: test=sampledAndOriented
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+35 INSTRUMENTATION_STATUS: test=sampledAndOriented
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+35 INSTRUMENTATION_STATUS: test=mixed
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+35 INSTRUMENTATION_STATUS: test=mixed
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+35 INSTRUMENTATION_STATUS: test=measure
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+35 INSTRUMENTATION_STATUS: test=measure
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+35 INSTRUMENTATION_STATUS: test=routes
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+35 INSTRUMENTATION_STATUS: test=routes
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+35 INSTRUMENTATION_STATUS: test=routeSelectedContent
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+35 INSTRUMENTATION_STATUS: test=routeSelectedContent
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+35 INSTRUMENTATION_STATUS: test=controls
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+35 INSTRUMENTATION_STATUS: test=controls
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.StorageGrantTest
+35 INSTRUMENTATION_STATUS: test=revokedTree
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.StorageGrantTest
+35 INSTRUMENTATION_STATUS: test=revokedTree
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 Time: 25.459
+35 OK (8 tests)
+35 AboutActivity.aboutWebsite	intent android.intent.action.VIEW
+35 AboutActivity.aboutFacebook	intent android.intent.action.VIEW
+35 AboutActivity.aboutEmail	intent android.intent.action.VIEW
+35 AboutActivity.aboutYouTube	intent android.intent.action.VIEW
+35 AboutActivity.aboutX	intent android.intent.action.VIEW
+35 AllInOneHubActivity.options	visible
+35 AllInOneHubActivity.toolSearch	visible
+35 AppsAnalyzerActivity.usageAccessButton	intent android.settings.USAGE_ACCESS_SETTINGS
+35 AudioConvertActivity.remuxM4a	visible
+35 AudioExtractActivity.pickVideoForAudio	intent android.intent.action.OPEN_DOCUMENT
+35 AudioPlayerActivity.audioPlay	visible
+35 AudioPlayerActivity.audioStop	visible
+35 AudioTrimActivity.runTrim	visible
+35 BankingSafetyActivity.openAccessibility	intent android.settings.ACCESSIBILITY_SETTINGS
+35 BankingSafetyActivity.openOverlay	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+35 BankingSafetyActivity.openInstallSources	intent android.settings.MANAGE_UNKNOWN_APP_SOURCES
+35 BankingSafetyActivity.dialEmergency	visible
+35 BarcodeImageReaderActivity.pickBarcodeImage	intent android.intent.action.OPEN_DOCUMENT
+35 BatchImageCompressorActivity.pickBatchImages	intent android.intent.action.OPEN_DOCUMENT
+35 BatchResizeActivity.batchResizePick	intent android.intent.action.OPEN_DOCUMENT
+35 BorderShadowActivity.borderPick	intent android.intent.action.OPEN_DOCUMENT
+35 BorderShadowActivity.borderSize	visible
+35 BorderShadowActivity.shadowSize	visible
+35 BorderShadowActivity.borderApply	visible
+35 BorderShadowActivity.borderSave	visible
+35 ChecksumCompareActivity.pickFileA	intent android.intent.action.OPEN_DOCUMENT
+35 ChecksumCompareActivity.pickFileB	intent android.intent.action.OPEN_DOCUMENT
+35 ClipboardSafetyActivity.inspectClipboard	visible
+35 CollageActivity.collagePick	intent android.intent.action.OPEN_DOCUMENT
+35 CollageActivity.collageSave	visible
+35 ColorBackgroundRemoverActivity.bgPick	intent android.intent.action.OPEN_DOCUMENT
+35 ColorBackgroundRemoverActivity.bgTolerance	visible
+35 ColorBackgroundRemoverActivity.bgRemove	visible
+35 ColorBackgroundRemoverActivity.bgSave	visible
+35 ColorPaletteActivity.palettePick	intent android.intent.action.OPEN_DOCUMENT
+35 DetailsActivity.selectAllButton	visible
+35 DetailsActivity.deleteButton	visible
+35 DigitalSignatureActivity.pickSignFile	intent android.intent.action.OPEN_DOCUMENT
+35 DigitalSignatureActivity.verifySignature	visible
+35 DocumentScannerActivity.captureDocument	visible
+35 DualPaneFileManagerActivity.pickLeftFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+35 DualPaneFileManagerActivity.pickRightFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+35 DualPaneFileManagerActivity.copyLeftToRight	visible
+35 DualPaneFileManagerActivity.copyRightToLeft	visible
+35 DuplicateDocumentFinderActivity.pickFolderDuplicates	activated
+35 EmergencyShieldActivity.saveTrusted	visible
+35 EmergencyShieldActivity.callTrusted	visible
+35 EmergencyShieldActivity.emergencyMode	visible
+35 EpubSearchActivity.pickEpubSearch	intent android.intent.action.OPEN_DOCUMENT
+35 EpubSearchActivity.runEpubSearch	visible
+35 FileVaultActivity.vaultImport	intent android.intent.action.OPEN_DOCUMENT
+35 FolderOrganizerActivity.pickFolderOrganizer	activated
+35 FreeRotateActivity.rotatePick	intent android.intent.action.OPEN_DOCUMENT
+35 FreeRotateActivity.rotateAngle	visible
+35 FreeRotateActivity.rotateApply	visible
+35 FreeRotateActivity.rotateSave	visible
+35 HistogramActivity.histogramPick	intent android.intent.action.OPEN_DOCUMENT
+35 ImageAdjustActivity.adjustPick	intent android.intent.action.OPEN_DOCUMENT
+35 ImageAdjustActivity.adjustBrightness	visible
+35 ImageAdjustActivity.adjustContrast	visible
+35 ImageAdjustActivity.adjustSaturation	visible
+35 ImageAdjustActivity.adjustApply	visible
+35 ImageAdjustActivity.adjustInvert	visible
+35 ImageAdjustActivity.adjustSepia	visible
+35 ImageAdjustActivity.adjustVignette	visible
+35 ImageAdjustActivity.adjustSave	visible
+35 ImagePreviewActivity.editCopy	visible
+35 ImageProActivity.proPick	intent android.intent.action.OPEN_DOCUMENT
+35 ImageProActivity.proResize	visible
+35 ImageProActivity.proCropSquare	visible
+35 ImageProActivity.proCrop43	visible
+35 ImageProActivity.proFlipH	visible
+35 ImageProActivity.proFlipV	visible
+35 ImageProActivity.proBlur	visible
+35 ImageProActivity.proSharpen	visible
+35 ImageProActivity.proText	visible
+35 ImageProActivity.proSave	visible
+35 ImageToPdfActivity.imagePdfPick	intent android.intent.action.OPEN_DOCUMENT
+35 ImageToolsActivity.rotateImage	visible
+35 ImageToolsActivity.grayImage	visible
+35 ImageToolsActivity.saveJpeg	visible
+35 ImageToolsActivity.savePng	visible
+35 ImageToolsActivity.cleanMetadata	visible
+35 LinkScannerActivity.pasteClipboardButton	visible
+35 LinkScannerActivity.addTrustedButton	visible
+35 LinkScannerActivity.checkLinkButton	visible
+35 LocalBackupActivity.createBackup	visible
+35 LocalBackupActivity.restorePrefs	intent android.intent.action.OPEN_DOCUMENT
+35 LocalBackupActivity.legacyPrefs	intent android.intent.action.OPEN_DOCUMENT
+35 LockActivity.lockPrimary	visible
+35 LockActivity.lockForgot	attached-hidden
+35 MainActivity.scanButton	visible
+35 MainActivity.folderScanButton	visible
+35 MediaVaultActivity.importMediaVault	intent android.intent.action.OPEN_DOCUMENT
+35 MemeMakerActivity.memePick	intent android.intent.action.OPEN_DOCUMENT
+35 MemeMakerActivity.memeApply	visible
+35 MemeMakerActivity.memeSave	visible
+35 MetadataEditorActivity.pickMetadataImage	intent android.intent.action.OPEN_DOCUMENT
+35 MetadataEditorActivity.saveMetadataCopy	visible
+35 PasswordGeneratorActivity.passwordLength	visible
+35 PasswordGeneratorActivity.passwordSymbols	visible
+35 PasswordGeneratorActivity.generatePassword	visible
+35 PasswordGeneratorActivity.copyPassword	visible
+35 PdfReaderActivity.pdfPrev	visible
+35 PdfReaderActivity.pdfNext	visible
+35 PdfStampActivity.applyStamp	visible
+35 PdfTextSearchActivity.pickPdfSearch	intent android.intent.action.OPEN_DOCUMENT
+35 PdfTextSearchActivity.runPdfSearch	visible
+35 PdfToImagesActivity.pdfImagesPick	intent android.intent.action.OPEN_DOCUMENT
+35 PdfToolsActivity.exportPdfPage	visible
+35 PdfToolsActivity.mergePdfs	attached-hidden
+35 PixelateActivity.pixelPick	intent android.intent.action.OPEN_DOCUMENT
+35 PixelateActivity.pixelSize	visible
+35 PixelateActivity.pixelApply	visible
+35 PixelateActivity.pixelSave	visible
+35 QrGeneratorActivity.generateQr	visible
+35 QrGeneratorActivity.saveQr	visible
+35 QrPayloadAnalyzerActivity.analyzeQrPayload	visible
+35 SafeOpenActivity.safeOpenIntegrity	visible
+35 SafeOpenActivity.safeOpenContinue	visible
+35 SafeSessionActivity.startSafeSession	visible
+35 SafeSessionActivity.endSafeSession	visible
+35 SafeSessionActivity.safeSessionChecklist	internal com.nexvary.smartcleaner.BankingSafetyActivity
+35 SafetyHubActivity.shareSafetyReport	intent android.intent.action.CHOOSER
+35 ScamMessageActivity.analyzeMessageButton	visible
+35 ScamMessageActivity.clearScamHistory	visible
+35 ScamShieldActivity.bankProtectionButton	visible
+35 ScamShieldActivity.linkScannerButton	internal com.nexvary.smartcleaner.LinkScannerActivity
+35 ScamShieldActivity.scanScamButton	visible
+35 ScamShieldActivity.accessibilitySettings	intent android.settings.ACCESSIBILITY_SETTINGS
+35 ScamShieldActivity.overlaySettings	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+35 SecureArchiveActivity.createSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+35 SecureArchiveActivity.restoreSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+35 SecureShareActivity.shareAfterCheck	intent android.intent.action.CHOOSER
+35 SecurityCenterActivity.scanInstalledAppsButton	visible
+35 SecurityCenterActivity.importHashButton	intent android.intent.action.OPEN_DOCUMENT
+35 SecurityCenterActivity.clearHashButton	visible
+35 SecurityCenterActivity.usageSettingsButton	intent android.settings.USAGE_ACCESS_SETTINGS
+35 SecuritySnapshotActivity.refreshSnapshot	activated
+35 SecuritySnapshotActivity.shareSnapshot	intent android.intent.action.CHOOSER
+35 SmartClipboardActivity.captureClipboard	visible
+35 SmartClipboardActivity.clearClipboardHistory	visible
+35 SubtitleVideoActivity.pickSubtitle	intent android.intent.action.OPEN_DOCUMENT
+35 UniversalConverterActivity.pickConvertFile	intent android.intent.action.OPEN_DOCUMENT
+35 UniversalConverterActivity.convertJpeg	visible
+35 UniversalConverterActivity.convertPng	visible
+35 UniversalConverterActivity.convertWebp	visible
+35 UniversalConverterActivity.convertTextPdf	visible
+35 UniversalFileHubActivity.pickAnyFile	intent android.intent.action.OPEN_DOCUMENT
+35 UniversalFileHubActivity.openSafeFile	visible
+35 UniversalFileHubActivity.favoriteCurrent	visible
+35 VideoFrameActivity.extractFrame	visible
+35 VirusScanActivity.virusScanButton	visible
+35 WatermarkActivity.watermarkPick	intent android.intent.action.OPEN_DOCUMENT
+35 WatermarkActivity.watermarkAlpha	visible
+35 WatermarkActivity.watermarkApply	visible
+35 WatermarkActivity.watermarkSave	visible
+35 ZipManagerActivity.extractZip	visible
+35 BorderShadowActivity.borderApply	activated
+35 BorderShadowActivity.borderSave	activated
+35 FreeRotateActivity.rotateApply	activated
+35 FreeRotateActivity.rotateSave	activated
+35 PixelateActivity.pixelApply	activated
+35 PixelateActivity.pixelSave	activated
+35 ColorBackgroundRemoverActivity.bgRemove	activated
+35 ColorBackgroundRemoverActivity.bgSave	activated
+35 MemeMakerActivity.memeApply	activated
+35 MemeMakerActivity.memeSave	activated
+35 WatermarkActivity.watermarkApply	activated
+35 WatermarkActivity.watermarkSave	activated
+35 CollageActivity.collageSave	activated
+35 ImageProActivity.proResize	activated
+35 ImageProActivity.proCrop43	activated
+35 ImageProActivity.proCropSquare	activated
+35 ImageProActivity.proFlipH	activated
+35 ImageProActivity.proFlipH	activated
+35 ImageProActivity.proFlipV	activated
+35 ImageProActivity.proFlipV	activated
+35 ImageProActivity.proBlur	activated
+35 ImageProActivity.proSharpen	activated
+35 ImageProActivity.proText	activated
+35 ImageProActivity.proSave	activated
+35 ImageAdjustActivity.adjustBrightness	set 60
+35 ImageAdjustActivity.adjustContrast	set 60
+35 ImageAdjustActivity.adjustSaturation	set 60
+35 ImageAdjustActivity.adjustApply	activated
+35 ImageAdjustActivity.adjustInvert	activated
+35 ImageAdjustActivity.adjustSepia	activated
+35 ImageAdjustActivity.adjustVignette	activated
+35 ImageAdjustActivity.adjustSave	activated
+35 LinkScannerActivity.checkLinkButton	activated
+35 LinkScannerActivity.checkLinkButton	activated
+35 ScamMessageActivity.analyzeMessageButton	activated
+35 ScamMessageActivity.clearScamHistory	activated
+35 Group repeat API 35
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+35 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+35 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 Time: 2.349
+35 OK (1 test)
+35 Group outputs API 35
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+35 INSTRUMENTATION_STATUS: test=generatedCards
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+35 INSTRUMENTATION_STATUS: test=generatedCards
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+35 INSTRUMENTATION_STATUS: test=vaultRows
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+35 INSTRUMENTATION_STATUS: test=vaultRows
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+35 INSTRUMENTATION_STATUS: test=paneSelection
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+35 INSTRUMENTATION_STATUS: test=paneSelection
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+35 INSTRUMENTATION_STATUS: test=navigationRows
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+35 INSTRUMENTATION_STATUS: test=navigationRows
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+35 INSTRUMENTATION_STATUS: test=colorMetrics
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+35 INSTRUMENTATION_STATUS: test=colorMetrics
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+35 INSTRUMENTATION_STATUS: test=compareAndInspect
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+35 INSTRUMENTATION_STATUS: test=compareAndInspect
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+35 INSTRUMENTATION_STATUS: test=pageLimitsAndPayload
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+35 INSTRUMENTATION_STATUS: test=pageLimitsAndPayload
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+35 INSTRUMENTATION_STATUS: test=mediaOutput
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+35 INSTRUMENTATION_STATUS: test=mediaOutput
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Menu157Test
+35 INSTRUMENTATION_STATUS: test=clearOnlyHistory
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Menu157Test
+35 INSTRUMENTATION_STATUS: test=clearOnlyHistory
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 Time: 11.264
+35 OK (9 tests)
+35 Group guards API 35
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+35 INSTRUMENTATION_STATUS: test=exitLocks
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+35 INSTRUMENTATION_STATUS: test=exitLocks
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+35 INSTRUMENTATION_STATUS: test=syntheticDelete
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+35 INSTRUMENTATION_STATUS: test=syntheticDelete
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+35 INSTRUMENTATION_STATUS: test=homeBackLocks
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+35 INSTRUMENTATION_STATUS: test=homeBackLocks
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+35 INSTRUMENTATION_STATUS: test=linkRequiresUnlock
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+35 INSTRUMENTATION_STATUS: test=linkRequiresUnlock
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+35 INSTRUMENTATION_STATUS: test=shareRequiresUnlock
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+35 INSTRUMENTATION_STATUS: test=shareRequiresUnlock
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+35 INSTRUMENTATION_STATUS: test=deleteConfirmation
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+35 INSTRUMENTATION_STATUS: test=deleteConfirmation
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 Time: 4.408
+35 OK (6 tests)
+35 Group screens API 35
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+35 INSTRUMENTATION_STATUS: test=imageDestination
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+35 INSTRUMENTATION_STATUS: test=imageDestination
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+35 INSTRUMENTATION_STATUS: test=screens
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+35 INSTRUMENTATION_STATUS: test=screens
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 Time: 5.792
+35 OK (2 tests)
+35 Group extended API 35
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+35 INSTRUMENTATION_STATUS: test=appSettings
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+35 INSTRUMENTATION_STATUS: test=appSettings
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+35 INSTRUMENTATION_STATUS: test=largeDocument
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+35 INSTRUMENTATION_STATUS: test=largeDocument
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+35 INSTRUMENTATION_STATUS: test=qrButton
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+35 INSTRUMENTATION_STATUS: test=qrButton
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+35 INSTRUMENTATION_STATUS: test=sessionTimeout
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+35 INSTRUMENTATION_STATUS: test=sessionTimeout
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 Time: 36.247
+35 OK (4 tests)
+35 Group zoom API 35
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ZoomTest
+35 INSTRUMENTATION_STATUS: test=enlarged
+35 INSTRUMENTATION_STATUS_CODE: 1
+35 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ZoomTest
+35 INSTRUMENTATION_STATUS: test=enlarged
+35 INSTRUMENTATION_STATUS_CODE: 0
+35 Time: 1.25
+35 OK (1 test)
+35 LaunchState: COLD
+35 TotalTime: 1098
+35 WaitTime: 1101
+35 LaunchState: HOT
+35 TotalTime: 701
+35 WaitTime: 705
+35 TOTAL PSS:    44622            TOTAL RSS:   140320       TOTAL SWAP PSS:      232
+35 Total frames rendered: 6
+35 Janky frames: 4 (66.67%)
+29 Group engines API 29
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=office
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=office
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=unknown
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=unknown
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=audio
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=audio
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=pages
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=pages
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=photo
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=photo
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=readableMerge
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=readableMerge
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=localizedResources
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+29 INSTRUMENTATION_STATUS: test=localizedResources
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+29 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+29 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+29 INSTRUMENTATION_STATUS: test=mixAndExtract
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+29 INSTRUMENTATION_STATUS: test=mixAndExtract
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+29 INSTRUMENTATION_STATUS: test=archiveAndCache
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+29 INSTRUMENTATION_STATUS: test=archiveAndCache
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+29 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+29 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+29 INSTRUMENTATION_STATUS: test=batch
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+29 INSTRUMENTATION_STATUS: test=batch
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+29 INSTRUMENTATION_STATUS: test=passwordAndSession
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+29 INSTRUMENTATION_STATUS: test=passwordAndSession
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+29 INSTRUMENTATION_STATUS: test=mediaProbe
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+29 INSTRUMENTATION_STATUS: test=mediaProbe
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 Time: 3.368
+29 OK (15 tests)
+29 Group analyzer API 29
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Analyzer157Test
+29 INSTRUMENTATION_STATUS: test=cancelAndReopen
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Analyzer157Test
+29 INSTRUMENTATION_STATUS: test=cancelAndReopen
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 Time: 1.617
+29 OK (1 test)
+29 Group pdf158 API 29
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+29 INSTRUMENTATION_STATUS: test=languagesAndScan
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 1 1 0 66 252 1 319 319
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 session 1 1 0 0 0 1 1 1
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 1 0 0 6 1 0 -1 7
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+29 INSTRUMENTATION_STATUS: test=languagesAndScan
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+29 INSTRUMENTATION_STATUS: test=mixedAndSuperseded
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: timing=MIXED158 first=217 total=217 worker=68 engine=PDFBox
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+29 INSTRUMENTATION_STATUS: test=mixedAndSuperseded
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+29 INSTRUMENTATION_STATUS: test=pagePositionsAndRepeat
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 10 2 0 10 27 2 16 39
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 session 10 10 0 0 0 2 0 2
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 session 10 0 0 0 0 0 -1 2
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 32 5 0 21 66 3 26 90
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 session 32 32 0 0 0 3 0 4
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 session 32 0 0 0 0 1 -1 2
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 50 8 0 27 107 5 30 139
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 session 50 50 0 0 0 3 0 6
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 session 50 0 0 0 0 1 -1 3
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 100 15 0 35 98 6 37 139
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 session 100 100 0 0 0 5 1 8
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 session 100 0 0 0 0 3 -1 5
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 250 36 0 76 222 8 81 306
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 session 250 250 0 0 0 6 0 13
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 session 250 0 0 0 0 2 -1 9
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 500 72 0 135 402 17 140 554
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 session 500 500 0 0 0 11 1 20
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: timing=PDF158 session 500 0 0 0 0 9 -1 18
+29 INSTRUMENTATION_STATUS_CODE: 2
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+29 INSTRUMENTATION_STATUS: test=pagePositionsAndRepeat
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 Time: 3.343
+29 OK (3 tests)
+29 Group rotation API 29
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.RotationTest
+29 INSTRUMENTATION_STATUS: test=rotateAndCancel
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.RotationTest
+29 INSTRUMENTATION_STATUS: test=rotateAndCancel
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 Time: 1.21
+29 OK (1 test)
+29 Group journeys API 29
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+29 INSTRUMENTATION_STATUS: test=scanHandoff
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+29 INSTRUMENTATION_STATUS: test=scanHandoff
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+29 INSTRUMENTATION_STATUS: test=apkSignals
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+29 INSTRUMENTATION_STATUS: test=apkSignals
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+29 INSTRUMENTATION_STATUS: test=backupRejectionAndPreview
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+29 INSTRUMENTATION_STATUS: test=backupRejectionAndPreview
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+29 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+29 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+29 INSTRUMENTATION_STATUS: test=readers
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+29 INSTRUMENTATION_STATUS: test=readers
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+29 INSTRUMENTATION_STATUS: test=effects
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+29 INSTRUMENTATION_STATUS: test=effects
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+29 INSTRUMENTATION_STATUS: test=art
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+29 INSTRUMENTATION_STATUS: test=art
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+29 INSTRUMENTATION_STATUS: test=adjustments
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+29 INSTRUMENTATION_STATUS: test=adjustments
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+29 INSTRUMENTATION_STATUS: test=localAnalysis
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+29 INSTRUMENTATION_STATUS: test=localAnalysis
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+29 INSTRUMENTATION_STATUS: test=missingFileAndFirstScan
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+29 INSTRUMENTATION_STATUS: test=missingFileAndFirstScan
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+29 INSTRUMENTATION_STATUS: test=imageCopy
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+29 INSTRUMENTATION_STATUS: test=imageCopy
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+29 INSTRUMENTATION_STATUS: test=media
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+29 INSTRUMENTATION_STATUS: test=media
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+29 INSTRUMENTATION_STATUS: test=filePdfBack
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+29 INSTRUMENTATION_STATUS: test=filePdfBack
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+29 INSTRUMENTATION_STATUS: test=mergeAndVault
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+29 INSTRUMENTATION_STATUS: test=mergeAndVault
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 Time: 24.741
+29 OK (14 tests)
+29 Group inventory API 29
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+29 INSTRUMENTATION_STATUS: test=searchReaders
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+29 INSTRUMENTATION_STATUS: test=searchReaders
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+29 INSTRUMENTATION_STATUS: test=sampledAndOriented
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+29 INSTRUMENTATION_STATUS: test=sampledAndOriented
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+29 INSTRUMENTATION_STATUS: test=mixed
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+29 INSTRUMENTATION_STATUS: test=mixed
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+29 INSTRUMENTATION_STATUS: test=measure
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+29 INSTRUMENTATION_STATUS: test=measure
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+29 INSTRUMENTATION_STATUS: test=routes
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+29 INSTRUMENTATION_STATUS: test=routes
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+29 INSTRUMENTATION_STATUS: test=routeSelectedContent
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+29 INSTRUMENTATION_STATUS: test=routeSelectedContent
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+29 INSTRUMENTATION_STATUS: test=controls
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+29 INSTRUMENTATION_STATUS: test=controls
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.StorageGrantTest
+29 INSTRUMENTATION_STATUS: test=revokedTree
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.StorageGrantTest
+29 INSTRUMENTATION_STATUS: test=revokedTree
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 Time: 23.582
+29 OK (8 tests)
+29 AboutActivity.aboutWebsite	intent android.intent.action.VIEW
+29 AboutActivity.aboutFacebook	intent android.intent.action.VIEW
+29 AboutActivity.aboutEmail	intent android.intent.action.VIEW
+29 AboutActivity.aboutYouTube	intent android.intent.action.VIEW
+29 AboutActivity.aboutX	intent android.intent.action.VIEW
+29 AllInOneHubActivity.options	visible
+29 AllInOneHubActivity.toolSearch	visible
+29 AppsAnalyzerActivity.usageAccessButton	intent android.settings.USAGE_ACCESS_SETTINGS
+29 AudioConvertActivity.remuxM4a	visible
+29 AudioExtractActivity.pickVideoForAudio	intent android.intent.action.OPEN_DOCUMENT
+29 AudioPlayerActivity.audioPlay	visible
+29 AudioPlayerActivity.audioStop	visible
+29 AudioTrimActivity.runTrim	visible
+29 BankingSafetyActivity.openAccessibility	intent android.settings.ACCESSIBILITY_SETTINGS
+29 BankingSafetyActivity.openOverlay	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+29 BankingSafetyActivity.openInstallSources	intent android.settings.MANAGE_UNKNOWN_APP_SOURCES
+29 BankingSafetyActivity.dialEmergency	visible
+29 BarcodeImageReaderActivity.pickBarcodeImage	intent android.intent.action.OPEN_DOCUMENT
+29 BatchImageCompressorActivity.pickBatchImages	intent android.intent.action.OPEN_DOCUMENT
+29 BatchResizeActivity.batchResizePick	intent android.intent.action.OPEN_DOCUMENT
+29 BorderShadowActivity.borderPick	intent android.intent.action.OPEN_DOCUMENT
+29 BorderShadowActivity.borderSize	visible
+29 BorderShadowActivity.shadowSize	visible
+29 BorderShadowActivity.borderApply	visible
+29 BorderShadowActivity.borderSave	visible
+29 ChecksumCompareActivity.pickFileA	intent android.intent.action.OPEN_DOCUMENT
+29 ChecksumCompareActivity.pickFileB	intent android.intent.action.OPEN_DOCUMENT
+29 ClipboardSafetyActivity.inspectClipboard	visible
+29 CollageActivity.collagePick	intent android.intent.action.OPEN_DOCUMENT
+29 CollageActivity.collageSave	visible
+29 ColorBackgroundRemoverActivity.bgPick	intent android.intent.action.OPEN_DOCUMENT
+29 ColorBackgroundRemoverActivity.bgTolerance	visible
+29 ColorBackgroundRemoverActivity.bgRemove	visible
+29 ColorBackgroundRemoverActivity.bgSave	visible
+29 ColorPaletteActivity.palettePick	intent android.intent.action.OPEN_DOCUMENT
+29 DetailsActivity.selectAllButton	visible
+29 DetailsActivity.deleteButton	visible
+29 DigitalSignatureActivity.pickSignFile	intent android.intent.action.OPEN_DOCUMENT
+29 DigitalSignatureActivity.verifySignature	visible
+29 DocumentScannerActivity.captureDocument	visible
+29 DualPaneFileManagerActivity.pickLeftFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+29 DualPaneFileManagerActivity.pickRightFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+29 DualPaneFileManagerActivity.copyLeftToRight	visible
+29 DualPaneFileManagerActivity.copyRightToLeft	visible
+29 DuplicateDocumentFinderActivity.pickFolderDuplicates	activated
+29 EmergencyShieldActivity.saveTrusted	visible
+29 EmergencyShieldActivity.callTrusted	visible
+29 EmergencyShieldActivity.emergencyMode	visible
+29 EpubSearchActivity.pickEpubSearch	intent android.intent.action.OPEN_DOCUMENT
+29 EpubSearchActivity.runEpubSearch	visible
+29 FileVaultActivity.vaultImport	intent android.intent.action.OPEN_DOCUMENT
+29 FolderOrganizerActivity.pickFolderOrganizer	activated
+29 FreeRotateActivity.rotatePick	intent android.intent.action.OPEN_DOCUMENT
+29 FreeRotateActivity.rotateAngle	visible
+29 FreeRotateActivity.rotateApply	visible
+29 FreeRotateActivity.rotateSave	visible
+29 HistogramActivity.histogramPick	intent android.intent.action.OPEN_DOCUMENT
+29 ImageAdjustActivity.adjustPick	intent android.intent.action.OPEN_DOCUMENT
+29 ImageAdjustActivity.adjustBrightness	visible
+29 ImageAdjustActivity.adjustContrast	visible
+29 ImageAdjustActivity.adjustSaturation	visible
+29 ImageAdjustActivity.adjustApply	visible
+29 ImageAdjustActivity.adjustInvert	visible
+29 ImageAdjustActivity.adjustSepia	visible
+29 ImageAdjustActivity.adjustVignette	visible
+29 ImageAdjustActivity.adjustSave	visible
+29 ImagePreviewActivity.editCopy	visible
+29 ImageProActivity.proPick	intent android.intent.action.OPEN_DOCUMENT
+29 ImageProActivity.proResize	visible
+29 ImageProActivity.proCropSquare	visible
+29 ImageProActivity.proCrop43	visible
+29 ImageProActivity.proFlipH	visible
+29 ImageProActivity.proFlipV	visible
+29 ImageProActivity.proBlur	visible
+29 ImageProActivity.proSharpen	visible
+29 ImageProActivity.proText	visible
+29 ImageProActivity.proSave	visible
+29 ImageToPdfActivity.imagePdfPick	intent android.intent.action.OPEN_DOCUMENT
+29 ImageToolsActivity.rotateImage	visible
+29 ImageToolsActivity.grayImage	visible
+29 ImageToolsActivity.saveJpeg	visible
+29 ImageToolsActivity.savePng	visible
+29 ImageToolsActivity.cleanMetadata	visible
+29 LinkScannerActivity.pasteClipboardButton	visible
+29 LinkScannerActivity.addTrustedButton	visible
+29 LinkScannerActivity.checkLinkButton	visible
+29 LocalBackupActivity.createBackup	visible
+29 LocalBackupActivity.restorePrefs	intent android.intent.action.OPEN_DOCUMENT
+29 LocalBackupActivity.legacyPrefs	intent android.intent.action.OPEN_DOCUMENT
+29 LockActivity.lockPrimary	visible
+29 LockActivity.lockForgot	attached-hidden
+29 MainActivity.scanButton	visible
+29 MainActivity.folderScanButton	visible
+29 MediaVaultActivity.importMediaVault	intent android.intent.action.OPEN_DOCUMENT
+29 MemeMakerActivity.memePick	intent android.intent.action.OPEN_DOCUMENT
+29 MemeMakerActivity.memeApply	visible
+29 MemeMakerActivity.memeSave	visible
+29 MetadataEditorActivity.pickMetadataImage	intent android.intent.action.OPEN_DOCUMENT
+29 MetadataEditorActivity.saveMetadataCopy	visible
+29 PasswordGeneratorActivity.passwordLength	visible
+29 PasswordGeneratorActivity.passwordSymbols	visible
+29 PasswordGeneratorActivity.generatePassword	visible
+29 PasswordGeneratorActivity.copyPassword	visible
+29 PdfReaderActivity.pdfPrev	visible
+29 PdfReaderActivity.pdfNext	visible
+29 PdfStampActivity.applyStamp	visible
+29 PdfTextSearchActivity.pickPdfSearch	intent android.intent.action.OPEN_DOCUMENT
+29 PdfTextSearchActivity.runPdfSearch	visible
+29 PdfToImagesActivity.pdfImagesPick	intent android.intent.action.OPEN_DOCUMENT
+29 PdfToolsActivity.exportPdfPage	visible
+29 PdfToolsActivity.mergePdfs	attached-hidden
+29 PixelateActivity.pixelPick	intent android.intent.action.OPEN_DOCUMENT
+29 PixelateActivity.pixelSize	visible
+29 PixelateActivity.pixelApply	visible
+29 PixelateActivity.pixelSave	visible
+29 QrGeneratorActivity.generateQr	visible
+29 QrGeneratorActivity.saveQr	visible
+29 QrPayloadAnalyzerActivity.analyzeQrPayload	visible
+29 SafeOpenActivity.safeOpenIntegrity	visible
+29 SafeOpenActivity.safeOpenContinue	visible
+29 SafeSessionActivity.startSafeSession	visible
+29 SafeSessionActivity.endSafeSession	visible
+29 SafeSessionActivity.safeSessionChecklist	internal com.nexvary.smartcleaner.BankingSafetyActivity
+29 SafetyHubActivity.shareSafetyReport	intent android.intent.action.CHOOSER
+29 ScamMessageActivity.analyzeMessageButton	visible
+29 ScamMessageActivity.clearScamHistory	visible
+29 ScamShieldActivity.bankProtectionButton	visible
+29 ScamShieldActivity.linkScannerButton	internal com.nexvary.smartcleaner.LinkScannerActivity
+29 ScamShieldActivity.scanScamButton	visible
+29 ScamShieldActivity.accessibilitySettings	intent android.settings.ACCESSIBILITY_SETTINGS
+29 ScamShieldActivity.overlaySettings	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+29 SecureArchiveActivity.createSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+29 SecureArchiveActivity.restoreSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+29 SecureShareActivity.shareAfterCheck	intent android.intent.action.CHOOSER
+29 SecurityCenterActivity.scanInstalledAppsButton	visible
+29 SecurityCenterActivity.importHashButton	intent android.intent.action.OPEN_DOCUMENT
+29 SecurityCenterActivity.clearHashButton	visible
+29 SecurityCenterActivity.usageSettingsButton	intent android.settings.USAGE_ACCESS_SETTINGS
+29 SecuritySnapshotActivity.refreshSnapshot	activated
+29 SecuritySnapshotActivity.shareSnapshot	intent android.intent.action.CHOOSER
+29 SmartClipboardActivity.captureClipboard	visible
+29 SmartClipboardActivity.clearClipboardHistory	visible
+29 SubtitleVideoActivity.pickSubtitle	intent android.intent.action.OPEN_DOCUMENT
+29 UniversalConverterActivity.pickConvertFile	intent android.intent.action.OPEN_DOCUMENT
+29 UniversalConverterActivity.convertJpeg	visible
+29 UniversalConverterActivity.convertPng	visible
+29 UniversalConverterActivity.convertWebp	visible
+29 UniversalConverterActivity.convertTextPdf	visible
+29 UniversalFileHubActivity.pickAnyFile	intent android.intent.action.OPEN_DOCUMENT
+29 UniversalFileHubActivity.openSafeFile	visible
+29 UniversalFileHubActivity.favoriteCurrent	visible
+29 VideoFrameActivity.extractFrame	visible
+29 VirusScanActivity.virusScanButton	visible
+29 WatermarkActivity.watermarkPick	intent android.intent.action.OPEN_DOCUMENT
+29 WatermarkActivity.watermarkAlpha	visible
+29 WatermarkActivity.watermarkApply	visible
+29 WatermarkActivity.watermarkSave	visible
+29 ZipManagerActivity.extractZip	visible
+29 BorderShadowActivity.borderApply	activated
+29 BorderShadowActivity.borderSave	activated
+29 FreeRotateActivity.rotateApply	activated
+29 FreeRotateActivity.rotateSave	activated
+29 PixelateActivity.pixelApply	activated
+29 PixelateActivity.pixelSave	activated
+29 ColorBackgroundRemoverActivity.bgRemove	activated
+29 ColorBackgroundRemoverActivity.bgSave	activated
+29 MemeMakerActivity.memeApply	activated
+29 MemeMakerActivity.memeSave	activated
+29 WatermarkActivity.watermarkApply	activated
+29 WatermarkActivity.watermarkSave	activated
+29 CollageActivity.collageSave	activated
+29 ImageProActivity.proResize	activated
+29 ImageProActivity.proCrop43	activated
+29 ImageProActivity.proCropSquare	activated
+29 ImageProActivity.proFlipH	activated
+29 ImageProActivity.proFlipH	activated
+29 ImageProActivity.proFlipV	activated
+29 ImageProActivity.proFlipV	activated
+29 ImageProActivity.proBlur	activated
+29 ImageProActivity.proSharpen	activated
+29 ImageProActivity.proText	activated
+29 ImageProActivity.proSave	activated
+29 ImageAdjustActivity.adjustBrightness	set 60
+29 ImageAdjustActivity.adjustContrast	set 60
+29 ImageAdjustActivity.adjustSaturation	set 60
+29 ImageAdjustActivity.adjustApply	activated
+29 ImageAdjustActivity.adjustInvert	activated
+29 ImageAdjustActivity.adjustSepia	activated
+29 ImageAdjustActivity.adjustVignette	activated
+29 ImageAdjustActivity.adjustSave	activated
+29 LinkScannerActivity.checkLinkButton	activated
+29 LinkScannerActivity.checkLinkButton	activated
+29 ScamMessageActivity.analyzeMessageButton	activated
+29 ScamMessageActivity.clearScamHistory	activated
+29 Group repeat API 29
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+29 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+29 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 Time: 1.959
+29 OK (1 test)
+29 Group outputs API 29
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+29 INSTRUMENTATION_STATUS: test=generatedCards
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+29 INSTRUMENTATION_STATUS: test=generatedCards
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+29 INSTRUMENTATION_STATUS: test=vaultRows
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+29 INSTRUMENTATION_STATUS: test=vaultRows
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+29 INSTRUMENTATION_STATUS: test=paneSelection
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+29 INSTRUMENTATION_STATUS: test=paneSelection
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+29 INSTRUMENTATION_STATUS: test=navigationRows
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+29 INSTRUMENTATION_STATUS: test=navigationRows
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+29 INSTRUMENTATION_STATUS: test=colorMetrics
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+29 INSTRUMENTATION_STATUS: test=colorMetrics
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+29 INSTRUMENTATION_STATUS: test=compareAndInspect
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+29 INSTRUMENTATION_STATUS: test=compareAndInspect
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+29 INSTRUMENTATION_STATUS: test=pageLimitsAndPayload
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+29 INSTRUMENTATION_STATUS: test=pageLimitsAndPayload
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+29 INSTRUMENTATION_STATUS: test=mediaOutput
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+29 INSTRUMENTATION_STATUS: test=mediaOutput
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Menu157Test
+29 INSTRUMENTATION_STATUS: test=clearOnlyHistory
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Menu157Test
+29 INSTRUMENTATION_STATUS: test=clearOnlyHistory
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 Time: 11.481
+29 OK (9 tests)
+29 Group guards API 29
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+29 INSTRUMENTATION_STATUS: test=exitLocks
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+29 INSTRUMENTATION_STATUS: test=exitLocks
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+29 INSTRUMENTATION_STATUS: test=syntheticDelete
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+29 INSTRUMENTATION_STATUS: test=syntheticDelete
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+29 INSTRUMENTATION_STATUS: test=homeBackLocks
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+29 INSTRUMENTATION_STATUS: test=homeBackLocks
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+29 INSTRUMENTATION_STATUS: test=linkRequiresUnlock
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+29 INSTRUMENTATION_STATUS: test=linkRequiresUnlock
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+29 INSTRUMENTATION_STATUS: test=shareRequiresUnlock
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+29 INSTRUMENTATION_STATUS: test=shareRequiresUnlock
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+29 INSTRUMENTATION_STATUS: test=deleteConfirmation
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+29 INSTRUMENTATION_STATUS: test=deleteConfirmation
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 Time: 4.577
+29 OK (6 tests)
+29 Group screens API 29
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+29 INSTRUMENTATION_STATUS: test=imageDestination
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+29 INSTRUMENTATION_STATUS: test=imageDestination
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+29 INSTRUMENTATION_STATUS: test=screens
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+29 INSTRUMENTATION_STATUS: test=screens
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 Time: 6.427
+29 OK (2 tests)
+29 Group extended API 29
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+29 INSTRUMENTATION_STATUS: test=appSettings
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+29 INSTRUMENTATION_STATUS: test=appSettings
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+29 INSTRUMENTATION_STATUS: test=largeDocument
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+29 INSTRUMENTATION_STATUS: test=largeDocument
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+29 INSTRUMENTATION_STATUS: test=qrButton
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+29 INSTRUMENTATION_STATUS: test=qrButton
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+29 INSTRUMENTATION_STATUS: test=sessionTimeout
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+29 INSTRUMENTATION_STATUS: test=sessionTimeout
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 Time: 36.373
+29 OK (4 tests)
+29 Group zoom API 29
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ZoomTest
+29 INSTRUMENTATION_STATUS: test=enlarged
+29 INSTRUMENTATION_STATUS_CODE: 1
+29 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ZoomTest
+29 INSTRUMENTATION_STATUS: test=enlarged
+29 INSTRUMENTATION_STATUS_CODE: 0
+29 Time: 0.895
+29 OK (1 test)
+29 LaunchState: COLD
+29 TotalTime: 861
+29 WaitTime: 864
+29 LaunchState: HOT
+29 TotalTime: 54
+29 WaitTime: 58
+29 Total frames rendered: 5
+29 Janky frames: 4 (80.00%)
+30 Group engines API 30
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=office
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=office
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=unknown
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=unknown
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=audio
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=audio
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=pages
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=pages
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=photo
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=photo
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=readableMerge
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=readableMerge
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=localizedResources
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+30 INSTRUMENTATION_STATUS: test=localizedResources
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+30 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+30 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+30 INSTRUMENTATION_STATUS: test=mixAndExtract
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+30 INSTRUMENTATION_STATUS: test=mixAndExtract
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+30 INSTRUMENTATION_STATUS: test=archiveAndCache
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+30 INSTRUMENTATION_STATUS: test=archiveAndCache
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+30 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+30 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+30 INSTRUMENTATION_STATUS: test=batch
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+30 INSTRUMENTATION_STATUS: test=batch
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+30 INSTRUMENTATION_STATUS: test=passwordAndSession
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+30 INSTRUMENTATION_STATUS: test=passwordAndSession
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+30 INSTRUMENTATION_STATUS: test=mediaProbe
+30 INSTRUMENTATION_STATUS_CODE: 1
+30 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+30 INSTRUMENTATION_STATUS: test=mediaProbe
+30 INSTRUMENTATION_STATUS_CODE: 0
+30 Time: 2.222
+30 OK (15 tests)
+31 Group engines API 31
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=office
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=office
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=unknown
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=unknown
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=audio
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=audio
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=pages
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=pages
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=photo
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=photo
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=readableMerge
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=readableMerge
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=localizedResources
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+31 INSTRUMENTATION_STATUS: test=localizedResources
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+31 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+31 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+31 INSTRUMENTATION_STATUS: test=mixAndExtract
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+31 INSTRUMENTATION_STATUS: test=mixAndExtract
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+31 INSTRUMENTATION_STATUS: test=archiveAndCache
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+31 INSTRUMENTATION_STATUS: test=archiveAndCache
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+31 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+31 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+31 INSTRUMENTATION_STATUS: test=batch
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+31 INSTRUMENTATION_STATUS: test=batch
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+31 INSTRUMENTATION_STATUS: test=passwordAndSession
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+31 INSTRUMENTATION_STATUS: test=passwordAndSession
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+31 INSTRUMENTATION_STATUS: test=mediaProbe
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+31 INSTRUMENTATION_STATUS: test=mediaProbe
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 Time: 2.411
+31 OK (15 tests)
+31 Group analyzer API 31
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Analyzer157Test
+31 INSTRUMENTATION_STATUS: test=cancelAndReopen
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Analyzer157Test
+31 INSTRUMENTATION_STATUS: test=cancelAndReopen
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 Time: 1.364
+31 OK (1 test)
+31 Group pdf158 API 31
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+31 INSTRUMENTATION_STATUS: test=languagesAndScan
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 1 1 0 36 147 0 183 184
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 session 1 1 0 0 0 0 0 0
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 1 0 0 3 1 0 -1 4
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+31 INSTRUMENTATION_STATUS: test=languagesAndScan
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+31 INSTRUMENTATION_STATUS: test=mixedAndSuperseded
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: timing=MIXED158 first=220 total=220 worker=61 engine=PDFBox
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+31 INSTRUMENTATION_STATUS: test=mixedAndSuperseded
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+31 INSTRUMENTATION_STATUS: test=pagePositionsAndRepeat
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 10 2 0 5 11 1 9 18
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 session 10 10 0 0 0 1 1 1
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 session 10 0 0 0 0 0 -1 1
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 32 5 0 13 21 2 16 36
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 session 32 32 0 0 0 2 0 2
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 session 32 0 0 0 0 0 -1 0
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 50 8 0 18 26 2 20 46
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 session 50 50 0 0 0 1 0 2
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 session 50 0 0 0 0 0 -1 1
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 100 15 0 31 37 3 33 71
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 session 100 100 0 0 0 3 0 3
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 session 100 0 0 0 0 0 -1 0
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 250 36 0 66 83 2 68 152
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 session 250 250 0 0 0 3 0 3
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 session 250 0 0 0 0 0 -1 2
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 PDFBox 500 72 0 108 127 8 110 243
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 session 500 500 0 0 0 3 0 4
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: timing=PDF158 session 500 0 0 0 0 2 -1 2
+31 INSTRUMENTATION_STATUS_CODE: 2
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+31 INSTRUMENTATION_STATUS: test=pagePositionsAndRepeat
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 Time: 2.223
+31 OK (3 tests)
+31 Group rotation API 31
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.RotationTest
+31 INSTRUMENTATION_STATUS: test=rotateAndCancel
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.RotationTest
+31 INSTRUMENTATION_STATUS: test=rotateAndCancel
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 Time: 1.239
+31 OK (1 test)
+31 Group journeys API 31
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+31 INSTRUMENTATION_STATUS: test=scanHandoff
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+31 INSTRUMENTATION_STATUS: test=scanHandoff
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+31 INSTRUMENTATION_STATUS: test=apkSignals
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+31 INSTRUMENTATION_STATUS: test=apkSignals
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+31 INSTRUMENTATION_STATUS: test=backupRejectionAndPreview
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+31 INSTRUMENTATION_STATUS: test=backupRejectionAndPreview
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+31 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+31 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+31 INSTRUMENTATION_STATUS: test=readers
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+31 INSTRUMENTATION_STATUS: test=readers
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+31 INSTRUMENTATION_STATUS: test=effects
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+31 INSTRUMENTATION_STATUS: test=effects
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+31 INSTRUMENTATION_STATUS: test=art
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+31 INSTRUMENTATION_STATUS: test=art
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+31 INSTRUMENTATION_STATUS: test=adjustments
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+31 INSTRUMENTATION_STATUS: test=adjustments
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+31 INSTRUMENTATION_STATUS: test=localAnalysis
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+31 INSTRUMENTATION_STATUS: test=localAnalysis
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+31 INSTRUMENTATION_STATUS: test=missingFileAndFirstScan
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+31 INSTRUMENTATION_STATUS: test=missingFileAndFirstScan
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+31 INSTRUMENTATION_STATUS: test=imageCopy
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+31 INSTRUMENTATION_STATUS: test=imageCopy
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+31 INSTRUMENTATION_STATUS: test=media
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+31 INSTRUMENTATION_STATUS: test=media
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+31 INSTRUMENTATION_STATUS: test=filePdfBack
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+31 INSTRUMENTATION_STATUS: test=filePdfBack
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+31 INSTRUMENTATION_STATUS: test=mergeAndVault
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+31 INSTRUMENTATION_STATUS: test=mergeAndVault
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 Time: 19.396
+31 OK (14 tests)
+31 Group inventory API 31
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+31 INSTRUMENTATION_STATUS: test=searchReaders
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+31 INSTRUMENTATION_STATUS: test=searchReaders
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+31 INSTRUMENTATION_STATUS: test=sampledAndOriented
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+31 INSTRUMENTATION_STATUS: test=sampledAndOriented
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+31 INSTRUMENTATION_STATUS: test=mixed
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+31 INSTRUMENTATION_STATUS: test=mixed
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+31 INSTRUMENTATION_STATUS: test=measure
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+31 INSTRUMENTATION_STATUS: test=measure
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+31 INSTRUMENTATION_STATUS: test=routes
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+31 INSTRUMENTATION_STATUS: test=routes
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+31 INSTRUMENTATION_STATUS: test=routeSelectedContent
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+31 INSTRUMENTATION_STATUS: test=routeSelectedContent
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+31 INSTRUMENTATION_STATUS: test=controls
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+31 INSTRUMENTATION_STATUS: test=controls
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.StorageGrantTest
+31 INSTRUMENTATION_STATUS: test=revokedTree
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.StorageGrantTest
+31 INSTRUMENTATION_STATUS: test=revokedTree
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 Time: 18.903
+31 OK (8 tests)
+31 AboutActivity.aboutWebsite	intent android.intent.action.VIEW
+31 AboutActivity.aboutFacebook	intent android.intent.action.VIEW
+31 AboutActivity.aboutEmail	intent android.intent.action.VIEW
+31 AboutActivity.aboutYouTube	intent android.intent.action.VIEW
+31 AboutActivity.aboutX	intent android.intent.action.VIEW
+31 AllInOneHubActivity.options	visible
+31 AllInOneHubActivity.toolSearch	visible
+31 AppsAnalyzerActivity.usageAccessButton	intent android.settings.USAGE_ACCESS_SETTINGS
+31 AudioConvertActivity.remuxM4a	visible
+31 AudioExtractActivity.pickVideoForAudio	intent android.intent.action.OPEN_DOCUMENT
+31 AudioPlayerActivity.audioPlay	visible
+31 AudioPlayerActivity.audioStop	visible
+31 AudioTrimActivity.runTrim	visible
+31 BankingSafetyActivity.openAccessibility	intent android.settings.ACCESSIBILITY_SETTINGS
+31 BankingSafetyActivity.openOverlay	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+31 BankingSafetyActivity.openInstallSources	intent android.settings.MANAGE_UNKNOWN_APP_SOURCES
+31 BankingSafetyActivity.dialEmergency	visible
+31 BarcodeImageReaderActivity.pickBarcodeImage	intent android.intent.action.OPEN_DOCUMENT
+31 BatchImageCompressorActivity.pickBatchImages	intent android.intent.action.OPEN_DOCUMENT
+31 BatchResizeActivity.batchResizePick	intent android.intent.action.OPEN_DOCUMENT
+31 BorderShadowActivity.borderPick	intent android.intent.action.OPEN_DOCUMENT
+31 BorderShadowActivity.borderSize	visible
+31 BorderShadowActivity.shadowSize	visible
+31 BorderShadowActivity.borderApply	visible
+31 BorderShadowActivity.borderSave	visible
+31 ChecksumCompareActivity.pickFileA	intent android.intent.action.OPEN_DOCUMENT
+31 ChecksumCompareActivity.pickFileB	intent android.intent.action.OPEN_DOCUMENT
+31 ClipboardSafetyActivity.inspectClipboard	visible
+31 CollageActivity.collagePick	intent android.intent.action.OPEN_DOCUMENT
+31 CollageActivity.collageSave	visible
+31 ColorBackgroundRemoverActivity.bgPick	intent android.intent.action.OPEN_DOCUMENT
+31 ColorBackgroundRemoverActivity.bgTolerance	visible
+31 ColorBackgroundRemoverActivity.bgRemove	visible
+31 ColorBackgroundRemoverActivity.bgSave	visible
+31 ColorPaletteActivity.palettePick	intent android.intent.action.OPEN_DOCUMENT
+31 DetailsActivity.selectAllButton	visible
+31 DetailsActivity.deleteButton	visible
+31 DigitalSignatureActivity.pickSignFile	intent android.intent.action.OPEN_DOCUMENT
+31 DigitalSignatureActivity.verifySignature	visible
+31 DocumentScannerActivity.captureDocument	visible
+31 DualPaneFileManagerActivity.pickLeftFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+31 DualPaneFileManagerActivity.pickRightFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+31 DualPaneFileManagerActivity.copyLeftToRight	visible
+31 DualPaneFileManagerActivity.copyRightToLeft	visible
+31 DuplicateDocumentFinderActivity.pickFolderDuplicates	activated
+31 EmergencyShieldActivity.saveTrusted	visible
+31 EmergencyShieldActivity.callTrusted	visible
+31 EmergencyShieldActivity.emergencyMode	visible
+31 EpubSearchActivity.pickEpubSearch	intent android.intent.action.OPEN_DOCUMENT
+31 EpubSearchActivity.runEpubSearch	visible
+31 FileVaultActivity.vaultImport	intent android.intent.action.OPEN_DOCUMENT
+31 FolderOrganizerActivity.pickFolderOrganizer	activated
+31 FreeRotateActivity.rotatePick	intent android.intent.action.OPEN_DOCUMENT
+31 FreeRotateActivity.rotateAngle	visible
+31 FreeRotateActivity.rotateApply	visible
+31 FreeRotateActivity.rotateSave	visible
+31 HistogramActivity.histogramPick	intent android.intent.action.OPEN_DOCUMENT
+31 ImageAdjustActivity.adjustPick	intent android.intent.action.OPEN_DOCUMENT
+31 ImageAdjustActivity.adjustBrightness	visible
+31 ImageAdjustActivity.adjustContrast	visible
+31 ImageAdjustActivity.adjustSaturation	visible
+31 ImageAdjustActivity.adjustApply	visible
+31 ImageAdjustActivity.adjustInvert	visible
+31 ImageAdjustActivity.adjustSepia	visible
+31 ImageAdjustActivity.adjustVignette	visible
+31 ImageAdjustActivity.adjustSave	visible
+31 ImagePreviewActivity.editCopy	visible
+31 ImageProActivity.proPick	intent android.intent.action.OPEN_DOCUMENT
+31 ImageProActivity.proResize	visible
+31 ImageProActivity.proCropSquare	visible
+31 ImageProActivity.proCrop43	visible
+31 ImageProActivity.proFlipH	visible
+31 ImageProActivity.proFlipV	visible
+31 ImageProActivity.proBlur	visible
+31 ImageProActivity.proSharpen	visible
+31 ImageProActivity.proText	visible
+31 ImageProActivity.proSave	visible
+31 ImageToPdfActivity.imagePdfPick	intent android.intent.action.OPEN_DOCUMENT
+31 ImageToolsActivity.rotateImage	visible
+31 ImageToolsActivity.grayImage	visible
+31 ImageToolsActivity.saveJpeg	visible
+31 ImageToolsActivity.savePng	visible
+31 ImageToolsActivity.cleanMetadata	visible
+31 LinkScannerActivity.pasteClipboardButton	visible
+31 LinkScannerActivity.addTrustedButton	visible
+31 LinkScannerActivity.checkLinkButton	visible
+31 LocalBackupActivity.createBackup	visible
+31 LocalBackupActivity.restorePrefs	intent android.intent.action.OPEN_DOCUMENT
+31 LocalBackupActivity.legacyPrefs	intent android.intent.action.OPEN_DOCUMENT
+31 LockActivity.lockPrimary	visible
+31 LockActivity.lockForgot	attached-hidden
+31 MainActivity.scanButton	visible
+31 MainActivity.folderScanButton	visible
+31 MediaVaultActivity.importMediaVault	intent android.intent.action.OPEN_DOCUMENT
+31 MemeMakerActivity.memePick	intent android.intent.action.OPEN_DOCUMENT
+31 MemeMakerActivity.memeApply	visible
+31 MemeMakerActivity.memeSave	visible
+31 MetadataEditorActivity.pickMetadataImage	intent android.intent.action.OPEN_DOCUMENT
+31 MetadataEditorActivity.saveMetadataCopy	visible
+31 PasswordGeneratorActivity.passwordLength	visible
+31 PasswordGeneratorActivity.passwordSymbols	visible
+31 PasswordGeneratorActivity.generatePassword	visible
+31 PasswordGeneratorActivity.copyPassword	visible
+31 PdfReaderActivity.pdfPrev	visible
+31 PdfReaderActivity.pdfNext	visible
+31 PdfStampActivity.applyStamp	visible
+31 PdfTextSearchActivity.pickPdfSearch	intent android.intent.action.OPEN_DOCUMENT
+31 PdfTextSearchActivity.runPdfSearch	visible
+31 PdfToImagesActivity.pdfImagesPick	intent android.intent.action.OPEN_DOCUMENT
+31 PdfToolsActivity.exportPdfPage	visible
+31 PdfToolsActivity.mergePdfs	attached-hidden
+31 PixelateActivity.pixelPick	intent android.intent.action.OPEN_DOCUMENT
+31 PixelateActivity.pixelSize	visible
+31 PixelateActivity.pixelApply	visible
+31 PixelateActivity.pixelSave	visible
+31 QrGeneratorActivity.generateQr	visible
+31 QrGeneratorActivity.saveQr	visible
+31 QrPayloadAnalyzerActivity.analyzeQrPayload	visible
+31 SafeOpenActivity.safeOpenIntegrity	visible
+31 SafeOpenActivity.safeOpenContinue	visible
+31 SafeSessionActivity.startSafeSession	visible
+31 SafeSessionActivity.endSafeSession	visible
+31 SafeSessionActivity.safeSessionChecklist	internal com.nexvary.smartcleaner.BankingSafetyActivity
+31 SafetyHubActivity.shareSafetyReport	intent android.intent.action.CHOOSER
+31 ScamMessageActivity.analyzeMessageButton	visible
+31 ScamMessageActivity.clearScamHistory	visible
+31 ScamShieldActivity.bankProtectionButton	visible
+31 ScamShieldActivity.linkScannerButton	internal com.nexvary.smartcleaner.LinkScannerActivity
+31 ScamShieldActivity.scanScamButton	visible
+31 ScamShieldActivity.accessibilitySettings	intent android.settings.ACCESSIBILITY_SETTINGS
+31 ScamShieldActivity.overlaySettings	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+31 SecureArchiveActivity.createSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+31 SecureArchiveActivity.restoreSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+31 SecureShareActivity.shareAfterCheck	intent android.intent.action.CHOOSER
+31 SecurityCenterActivity.scanInstalledAppsButton	visible
+31 SecurityCenterActivity.importHashButton	intent android.intent.action.OPEN_DOCUMENT
+31 SecurityCenterActivity.clearHashButton	visible
+31 SecurityCenterActivity.usageSettingsButton	intent android.settings.USAGE_ACCESS_SETTINGS
+31 SecuritySnapshotActivity.refreshSnapshot	activated
+31 SecuritySnapshotActivity.shareSnapshot	intent android.intent.action.CHOOSER
+31 SmartClipboardActivity.captureClipboard	visible
+31 SmartClipboardActivity.clearClipboardHistory	visible
+31 SubtitleVideoActivity.pickSubtitle	intent android.intent.action.OPEN_DOCUMENT
+31 UniversalConverterActivity.pickConvertFile	intent android.intent.action.OPEN_DOCUMENT
+31 UniversalConverterActivity.convertJpeg	visible
+31 UniversalConverterActivity.convertPng	visible
+31 UniversalConverterActivity.convertWebp	visible
+31 UniversalConverterActivity.convertTextPdf	visible
+31 UniversalFileHubActivity.pickAnyFile	intent android.intent.action.OPEN_DOCUMENT
+31 UniversalFileHubActivity.openSafeFile	visible
+31 UniversalFileHubActivity.favoriteCurrent	visible
+31 VideoFrameActivity.extractFrame	visible
+31 VirusScanActivity.virusScanButton	visible
+31 WatermarkActivity.watermarkPick	intent android.intent.action.OPEN_DOCUMENT
+31 WatermarkActivity.watermarkAlpha	visible
+31 WatermarkActivity.watermarkApply	visible
+31 WatermarkActivity.watermarkSave	visible
+31 ZipManagerActivity.extractZip	visible
+31 BorderShadowActivity.borderApply	activated
+31 BorderShadowActivity.borderSave	activated
+31 FreeRotateActivity.rotateApply	activated
+31 FreeRotateActivity.rotateSave	activated
+31 PixelateActivity.pixelApply	activated
+31 PixelateActivity.pixelSave	activated
+31 ColorBackgroundRemoverActivity.bgRemove	activated
+31 ColorBackgroundRemoverActivity.bgSave	activated
+31 MemeMakerActivity.memeApply	activated
+31 MemeMakerActivity.memeSave	activated
+31 WatermarkActivity.watermarkApply	activated
+31 WatermarkActivity.watermarkSave	activated
+31 CollageActivity.collageSave	activated
+31 ImageProActivity.proResize	activated
+31 ImageProActivity.proCrop43	activated
+31 ImageProActivity.proCropSquare	activated
+31 ImageProActivity.proFlipH	activated
+31 ImageProActivity.proFlipH	activated
+31 ImageProActivity.proFlipV	activated
+31 ImageProActivity.proFlipV	activated
+31 ImageProActivity.proBlur	activated
+31 ImageProActivity.proSharpen	activated
+31 ImageProActivity.proText	activated
+31 ImageProActivity.proSave	activated
+31 ImageAdjustActivity.adjustBrightness	set 60
+31 ImageAdjustActivity.adjustContrast	set 60
+31 ImageAdjustActivity.adjustSaturation	set 60
+31 ImageAdjustActivity.adjustApply	activated
+31 ImageAdjustActivity.adjustInvert	activated
+31 ImageAdjustActivity.adjustSepia	activated
+31 ImageAdjustActivity.adjustVignette	activated
+31 ImageAdjustActivity.adjustSave	activated
+31 LinkScannerActivity.checkLinkButton	activated
+31 LinkScannerActivity.checkLinkButton	activated
+31 ScamMessageActivity.analyzeMessageButton	activated
+31 ScamMessageActivity.clearScamHistory	activated
+31 Group repeat API 31
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+31 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+31 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 Time: 1.637
+31 OK (1 test)
+31 Group outputs API 31
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+31 INSTRUMENTATION_STATUS: test=generatedCards
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+31 INSTRUMENTATION_STATUS: test=generatedCards
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+31 INSTRUMENTATION_STATUS: test=vaultRows
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+31 INSTRUMENTATION_STATUS: test=vaultRows
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+31 INSTRUMENTATION_STATUS: test=paneSelection
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+31 INSTRUMENTATION_STATUS: test=paneSelection
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+31 INSTRUMENTATION_STATUS: test=navigationRows
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+31 INSTRUMENTATION_STATUS: test=navigationRows
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+31 INSTRUMENTATION_STATUS: test=colorMetrics
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+31 INSTRUMENTATION_STATUS: test=colorMetrics
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+31 INSTRUMENTATION_STATUS: test=compareAndInspect
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+31 INSTRUMENTATION_STATUS: test=compareAndInspect
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+31 INSTRUMENTATION_STATUS: test=pageLimitsAndPayload
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+31 INSTRUMENTATION_STATUS: test=pageLimitsAndPayload
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+31 INSTRUMENTATION_STATUS: test=mediaOutput
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+31 INSTRUMENTATION_STATUS: test=mediaOutput
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Menu157Test
+31 INSTRUMENTATION_STATUS: test=clearOnlyHistory
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Menu157Test
+31 INSTRUMENTATION_STATUS: test=clearOnlyHistory
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 Time: 9.053
+31 OK (9 tests)
+31 Group guards API 31
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+31 INSTRUMENTATION_STATUS: test=exitLocks
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+31 INSTRUMENTATION_STATUS: test=exitLocks
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+31 INSTRUMENTATION_STATUS: test=syntheticDelete
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+31 INSTRUMENTATION_STATUS: test=syntheticDelete
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+31 INSTRUMENTATION_STATUS: test=homeBackLocks
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+31 INSTRUMENTATION_STATUS: test=homeBackLocks
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+31 INSTRUMENTATION_STATUS: test=linkRequiresUnlock
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+31 INSTRUMENTATION_STATUS: test=linkRequiresUnlock
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+31 INSTRUMENTATION_STATUS: test=shareRequiresUnlock
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+31 INSTRUMENTATION_STATUS: test=shareRequiresUnlock
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+31 INSTRUMENTATION_STATUS: test=deleteConfirmation
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+31 INSTRUMENTATION_STATUS: test=deleteConfirmation
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 Time: 3.166
+31 OK (6 tests)
+31 Group screens API 31
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+31 INSTRUMENTATION_STATUS: test=imageDestination
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+31 INSTRUMENTATION_STATUS: test=imageDestination
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+31 INSTRUMENTATION_STATUS: test=screens
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+31 INSTRUMENTATION_STATUS: test=screens
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 Time: 4.512
+31 OK (2 tests)
+31 Group extended API 31
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+31 INSTRUMENTATION_STATUS: test=appSettings
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+31 INSTRUMENTATION_STATUS: test=appSettings
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+31 INSTRUMENTATION_STATUS: test=largeDocument
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+31 INSTRUMENTATION_STATUS: test=largeDocument
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+31 INSTRUMENTATION_STATUS: test=qrButton
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+31 INSTRUMENTATION_STATUS: test=qrButton
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+31 INSTRUMENTATION_STATUS: test=sessionTimeout
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+31 INSTRUMENTATION_STATUS: test=sessionTimeout
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 Time: 35.561
+31 OK (4 tests)
+31 Group zoom API 31
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ZoomTest
+31 INSTRUMENTATION_STATUS: test=enlarged
+31 INSTRUMENTATION_STATUS_CODE: 1
+31 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ZoomTest
+31 INSTRUMENTATION_STATUS: test=enlarged
+31 INSTRUMENTATION_STATUS_CODE: 0
+31 Time: 0.688
+31 OK (1 test)
+31 LaunchState: COLD
+31 TotalTime: 829
+31 WaitTime: 835
+31 LaunchState: HOT
+31 TotalTime: 44
+31 WaitTime: 45
+31 TOTAL PSS:    40195            TOTAL RSS:   142256      TOTAL SWAP (KB):        0
+31 Total frames rendered: 8
+31 Janky frames: 5 (62.50%)
+36 Group engines API 36
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=office
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=office
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=unknown
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=unknown
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=keyStoreRoundTrip
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=audio
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=audio
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=pages
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=pages
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=photo
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=photo
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=readableMerge
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=readableMerge
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=localizedResources
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.DeviceTest
+36 INSTRUMENTATION_STATUS: test=localizedResources
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+36 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+36 INSTRUMENTATION_STATUS: test=duplicateAndSimilar
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+36 INSTRUMENTATION_STATUS: test=mixAndExtract
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+36 INSTRUMENTATION_STATUS: test=mixAndExtract
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+36 INSTRUMENTATION_STATUS: test=archiveAndCache
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+36 INSTRUMENTATION_STATUS: test=archiveAndCache
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+36 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+36 INSTRUMENTATION_STATUS: test=signaturesAndRisk
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+36 INSTRUMENTATION_STATUS: test=batch
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+36 INSTRUMENTATION_STATUS: test=batch
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+36 INSTRUMENTATION_STATUS: test=passwordAndSession
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+36 INSTRUMENTATION_STATUS: test=passwordAndSession
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+36 INSTRUMENTATION_STATUS: test=mediaProbe
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Integrity157Test
+36 INSTRUMENTATION_STATUS: test=mediaProbe
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 Time: 10.547
+36 OK (15 tests)
+36 Group analyzer API 36
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Analyzer157Test
+36 INSTRUMENTATION_STATUS: test=cancelAndReopen
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Analyzer157Test
+36 INSTRUMENTATION_STATUS: test=cancelAndReopen
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 Time: 2.849
+36 OK (1 test)
+36 Group pdf158 API 36
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+36 INSTRUMENTATION_STATUS: test=languagesAndScan
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 1 1 0 244 24 1 267 271
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 session 1 1 0 0 0 1 1 1
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 1 0 0 0 0 0 -1 0
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+36 INSTRUMENTATION_STATUS: test=languagesAndScan
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+36 INSTRUMENTATION_STATUS: test=mixedAndSuperseded
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: timing=MIXED158 first=241 total=241 worker=4 engine=PdfRenderer
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+36 INSTRUMENTATION_STATUS: test=mixedAndSuperseded
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+36 INSTRUMENTATION_STATUS: test=pagePositionsAndRepeat
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 10 2 0 1 1 0 2 2
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 session 10 10 0 0 0 15 0 15
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 session 10 0 0 0 0 0 -1 0
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 32 5 0 11 23 11 23 45
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 session 32 32 0 0 0 1 0 9
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 session 32 0 0 0 0 6 -1 9
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 50 8 0 10 58 6 17 75
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 session 50 50 0 0 0 6 0 6
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 session 50 0 0 0 0 0 -1 0
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 100 15 0 0 36 1 4 37
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 session 100 100 0 0 0 26 1 28
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 session 100 0 0 0 0 6 -1 14
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 250 36 3 2 151 3 10 159
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 session 250 250 0 0 0 27 0 35
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 session 250 0 0 0 0 2 -1 36
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 PdfRenderer 500 72 0 0 139 78 1 217
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 session 500 500 0 0 0 14 0 21
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: timing=PDF158 session 500 0 0 0 0 2 -1 30
+36 INSTRUMENTATION_STATUS_CODE: 2
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Pdf158Test
+36 INSTRUMENTATION_STATUS: test=pagePositionsAndRepeat
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 Time: 3.704
+36 OK (3 tests)
+36 Group rotation API 36
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.RotationTest
+36 INSTRUMENTATION_STATUS: test=rotateAndCancel
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.RotationTest
+36 INSTRUMENTATION_STATUS: test=rotateAndCancel
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 Time: 2.536
+36 OK (1 test)
+36 Group journeys API 36
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+36 INSTRUMENTATION_STATUS: test=scanHandoff
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+36 INSTRUMENTATION_STATUS: test=scanHandoff
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+36 INSTRUMENTATION_STATUS: test=apkSignals
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+36 INSTRUMENTATION_STATUS: test=apkSignals
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+36 INSTRUMENTATION_STATUS: test=backupRejectionAndPreview
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+36 INSTRUMENTATION_STATUS: test=backupRejectionAndPreview
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+36 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+36 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+36 INSTRUMENTATION_STATUS: test=readers
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+36 INSTRUMENTATION_STATUS: test=readers
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+36 INSTRUMENTATION_STATUS: test=effects
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+36 INSTRUMENTATION_STATUS: test=effects
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+36 INSTRUMENTATION_STATUS: test=art
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+36 INSTRUMENTATION_STATUS: test=art
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+36 INSTRUMENTATION_STATUS: test=adjustments
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+36 INSTRUMENTATION_STATUS: test=adjustments
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+36 INSTRUMENTATION_STATUS: test=localAnalysis
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Control157Test
+36 INSTRUMENTATION_STATUS: test=localAnalysis
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+36 INSTRUMENTATION_STATUS: test=missingFileAndFirstScan
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+36 INSTRUMENTATION_STATUS: test=missingFileAndFirstScan
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+36 INSTRUMENTATION_STATUS: test=imageCopy
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+36 INSTRUMENTATION_STATUS: test=imageCopy
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+36 INSTRUMENTATION_STATUS: test=media
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+36 INSTRUMENTATION_STATUS: test=media
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+36 INSTRUMENTATION_STATUS: test=filePdfBack
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+36 INSTRUMENTATION_STATUS: test=filePdfBack
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+36 INSTRUMENTATION_STATUS: test=mergeAndVault
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.JourneyTest
+36 INSTRUMENTATION_STATUS: test=mergeAndVault
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 Time: 33.121
+36 OK (14 tests)
+36 Group inventory API 36
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+36 INSTRUMENTATION_STATUS: test=searchReaders
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+36 INSTRUMENTATION_STATUS: test=searchReaders
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+36 INSTRUMENTATION_STATUS: test=sampledAndOriented
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+36 INSTRUMENTATION_STATUS: test=sampledAndOriented
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+36 INSTRUMENTATION_STATUS: test=mixed
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Large157Test
+36 INSTRUMENTATION_STATUS: test=mixed
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+36 INSTRUMENTATION_STATUS: test=measure
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+36 INSTRUMENTATION_STATUS: test=measure
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+36 INSTRUMENTATION_STATUS: test=routes
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+36 INSTRUMENTATION_STATUS: test=routes
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+36 INSTRUMENTATION_STATUS: test=routeSelectedContent
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+36 INSTRUMENTATION_STATUS: test=routeSelectedContent
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+36 INSTRUMENTATION_STATUS: test=controls
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Inventory157Test
+36 INSTRUMENTATION_STATUS: test=controls
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.StorageGrantTest
+36 INSTRUMENTATION_STATUS: test=revokedTree
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.StorageGrantTest
+36 INSTRUMENTATION_STATUS: test=revokedTree
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 Time: 35.518
+36 OK (8 tests)
+36 AboutActivity.aboutWebsite	intent android.intent.action.VIEW
+36 AboutActivity.aboutFacebook	intent android.intent.action.VIEW
+36 AboutActivity.aboutEmail	intent android.intent.action.VIEW
+36 AboutActivity.aboutYouTube	intent android.intent.action.VIEW
+36 AboutActivity.aboutX	intent android.intent.action.VIEW
+36 AllInOneHubActivity.options	visible
+36 AllInOneHubActivity.toolSearch	visible
+36 AppsAnalyzerActivity.usageAccessButton	intent android.settings.USAGE_ACCESS_SETTINGS
+36 AudioConvertActivity.remuxM4a	visible
+36 AudioExtractActivity.pickVideoForAudio	intent android.intent.action.OPEN_DOCUMENT
+36 AudioPlayerActivity.audioPlay	visible
+36 AudioPlayerActivity.audioStop	visible
+36 AudioTrimActivity.runTrim	visible
+36 BankingSafetyActivity.openAccessibility	intent android.settings.ACCESSIBILITY_SETTINGS
+36 BankingSafetyActivity.openOverlay	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+36 BankingSafetyActivity.openInstallSources	intent android.settings.MANAGE_UNKNOWN_APP_SOURCES
+36 BankingSafetyActivity.dialEmergency	visible
+36 BarcodeImageReaderActivity.pickBarcodeImage	intent android.intent.action.OPEN_DOCUMENT
+36 BatchImageCompressorActivity.pickBatchImages	intent android.intent.action.OPEN_DOCUMENT
+36 BatchResizeActivity.batchResizePick	intent android.intent.action.OPEN_DOCUMENT
+36 BorderShadowActivity.borderPick	intent android.intent.action.OPEN_DOCUMENT
+36 BorderShadowActivity.borderSize	visible
+36 BorderShadowActivity.shadowSize	visible
+36 BorderShadowActivity.borderApply	visible
+36 BorderShadowActivity.borderSave	visible
+36 ChecksumCompareActivity.pickFileA	intent android.intent.action.OPEN_DOCUMENT
+36 ChecksumCompareActivity.pickFileB	intent android.intent.action.OPEN_DOCUMENT
+36 ClipboardSafetyActivity.inspectClipboard	visible
+36 CollageActivity.collagePick	intent android.intent.action.OPEN_DOCUMENT
+36 CollageActivity.collageSave	visible
+36 ColorBackgroundRemoverActivity.bgPick	intent android.intent.action.OPEN_DOCUMENT
+36 ColorBackgroundRemoverActivity.bgTolerance	visible
+36 ColorBackgroundRemoverActivity.bgRemove	visible
+36 ColorBackgroundRemoverActivity.bgSave	visible
+36 ColorPaletteActivity.palettePick	intent android.intent.action.OPEN_DOCUMENT
+36 DetailsActivity.selectAllButton	visible
+36 DetailsActivity.deleteButton	visible
+36 DigitalSignatureActivity.pickSignFile	intent android.intent.action.OPEN_DOCUMENT
+36 DigitalSignatureActivity.verifySignature	visible
+36 DocumentScannerActivity.captureDocument	visible
+36 DualPaneFileManagerActivity.pickLeftFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+36 DualPaneFileManagerActivity.pickRightFolder	intent android.intent.action.OPEN_DOCUMENT_TREE
+36 DualPaneFileManagerActivity.copyLeftToRight	visible
+36 DualPaneFileManagerActivity.copyRightToLeft	visible
+36 DuplicateDocumentFinderActivity.pickFolderDuplicates	activated
+36 EmergencyShieldActivity.saveTrusted	visible
+36 EmergencyShieldActivity.callTrusted	visible
+36 EmergencyShieldActivity.emergencyMode	visible
+36 EpubSearchActivity.pickEpubSearch	intent android.intent.action.OPEN_DOCUMENT
+36 EpubSearchActivity.runEpubSearch	visible
+36 FileVaultActivity.vaultImport	intent android.intent.action.OPEN_DOCUMENT
+36 FolderOrganizerActivity.pickFolderOrganizer	activated
+36 FreeRotateActivity.rotatePick	intent android.intent.action.OPEN_DOCUMENT
+36 FreeRotateActivity.rotateAngle	visible
+36 FreeRotateActivity.rotateApply	visible
+36 FreeRotateActivity.rotateSave	visible
+36 HistogramActivity.histogramPick	intent android.intent.action.OPEN_DOCUMENT
+36 ImageAdjustActivity.adjustPick	intent android.intent.action.OPEN_DOCUMENT
+36 ImageAdjustActivity.adjustBrightness	visible
+36 ImageAdjustActivity.adjustContrast	visible
+36 ImageAdjustActivity.adjustSaturation	visible
+36 ImageAdjustActivity.adjustApply	visible
+36 ImageAdjustActivity.adjustInvert	visible
+36 ImageAdjustActivity.adjustSepia	visible
+36 ImageAdjustActivity.adjustVignette	visible
+36 ImageAdjustActivity.adjustSave	visible
+36 ImagePreviewActivity.editCopy	visible
+36 ImageProActivity.proPick	intent android.intent.action.OPEN_DOCUMENT
+36 ImageProActivity.proResize	visible
+36 ImageProActivity.proCropSquare	visible
+36 ImageProActivity.proCrop43	visible
+36 ImageProActivity.proFlipH	visible
+36 ImageProActivity.proFlipV	visible
+36 ImageProActivity.proBlur	visible
+36 ImageProActivity.proSharpen	visible
+36 ImageProActivity.proText	visible
+36 ImageProActivity.proSave	visible
+36 ImageToPdfActivity.imagePdfPick	intent android.intent.action.OPEN_DOCUMENT
+36 ImageToolsActivity.rotateImage	visible
+36 ImageToolsActivity.grayImage	visible
+36 ImageToolsActivity.saveJpeg	visible
+36 ImageToolsActivity.savePng	visible
+36 ImageToolsActivity.cleanMetadata	visible
+36 LinkScannerActivity.pasteClipboardButton	visible
+36 LinkScannerActivity.addTrustedButton	visible
+36 LinkScannerActivity.checkLinkButton	visible
+36 LocalBackupActivity.createBackup	visible
+36 LocalBackupActivity.restorePrefs	intent android.intent.action.OPEN_DOCUMENT
+36 LocalBackupActivity.legacyPrefs	intent android.intent.action.OPEN_DOCUMENT
+36 LockActivity.lockPrimary	visible
+36 LockActivity.lockForgot	attached-hidden
+36 MainActivity.scanButton	visible
+36 MainActivity.folderScanButton	visible
+36 MediaVaultActivity.importMediaVault	intent android.intent.action.OPEN_DOCUMENT
+36 MemeMakerActivity.memePick	intent android.intent.action.OPEN_DOCUMENT
+36 MemeMakerActivity.memeApply	visible
+36 MemeMakerActivity.memeSave	visible
+36 MetadataEditorActivity.pickMetadataImage	intent android.intent.action.OPEN_DOCUMENT
+36 MetadataEditorActivity.saveMetadataCopy	visible
+36 PasswordGeneratorActivity.passwordLength	visible
+36 PasswordGeneratorActivity.passwordSymbols	visible
+36 PasswordGeneratorActivity.generatePassword	visible
+36 PasswordGeneratorActivity.copyPassword	visible
+36 PdfReaderActivity.pdfPrev	visible
+36 PdfReaderActivity.pdfNext	visible
+36 PdfStampActivity.applyStamp	visible
+36 PdfTextSearchActivity.pickPdfSearch	intent android.intent.action.OPEN_DOCUMENT
+36 PdfTextSearchActivity.runPdfSearch	visible
+36 PdfToImagesActivity.pdfImagesPick	intent android.intent.action.OPEN_DOCUMENT
+36 PdfToolsActivity.exportPdfPage	visible
+36 PdfToolsActivity.mergePdfs	attached-hidden
+36 PixelateActivity.pixelPick	intent android.intent.action.OPEN_DOCUMENT
+36 PixelateActivity.pixelSize	visible
+36 PixelateActivity.pixelApply	visible
+36 PixelateActivity.pixelSave	visible
+36 QrGeneratorActivity.generateQr	visible
+36 QrGeneratorActivity.saveQr	visible
+36 QrPayloadAnalyzerActivity.analyzeQrPayload	visible
+36 SafeOpenActivity.safeOpenIntegrity	visible
+36 SafeOpenActivity.safeOpenContinue	visible
+36 SafeSessionActivity.startSafeSession	visible
+36 SafeSessionActivity.endSafeSession	visible
+36 SafeSessionActivity.safeSessionChecklist	internal com.nexvary.smartcleaner.BankingSafetyActivity
+36 SafetyHubActivity.shareSafetyReport	intent android.intent.action.CHOOSER
+36 ScamMessageActivity.analyzeMessageButton	visible
+36 ScamMessageActivity.clearScamHistory	visible
+36 ScamShieldActivity.bankProtectionButton	visible
+36 ScamShieldActivity.linkScannerButton	internal com.nexvary.smartcleaner.LinkScannerActivity
+36 ScamShieldActivity.scanScamButton	visible
+36 ScamShieldActivity.accessibilitySettings	intent android.settings.ACCESSIBILITY_SETTINGS
+36 ScamShieldActivity.overlaySettings	intent android.settings.action.MANAGE_OVERLAY_PERMISSION
+36 SecureArchiveActivity.createSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+36 SecureArchiveActivity.restoreSecureArchive	intent android.intent.action.OPEN_DOCUMENT
+36 SecureShareActivity.shareAfterCheck	intent android.intent.action.CHOOSER
+36 SecurityCenterActivity.scanInstalledAppsButton	visible
+36 SecurityCenterActivity.importHashButton	intent android.intent.action.OPEN_DOCUMENT
+36 SecurityCenterActivity.clearHashButton	visible
+36 SecurityCenterActivity.usageSettingsButton	intent android.settings.USAGE_ACCESS_SETTINGS
+36 SecuritySnapshotActivity.refreshSnapshot	activated
+36 SecuritySnapshotActivity.shareSnapshot	intent android.intent.action.CHOOSER
+36 SmartClipboardActivity.captureClipboard	visible
+36 SmartClipboardActivity.clearClipboardHistory	visible
+36 SubtitleVideoActivity.pickSubtitle	intent android.intent.action.OPEN_DOCUMENT
+36 UniversalConverterActivity.pickConvertFile	intent android.intent.action.OPEN_DOCUMENT
+36 UniversalConverterActivity.convertJpeg	visible
+36 UniversalConverterActivity.convertPng	visible
+36 UniversalConverterActivity.convertWebp	visible
+36 UniversalConverterActivity.convertTextPdf	visible
+36 UniversalFileHubActivity.pickAnyFile	intent android.intent.action.OPEN_DOCUMENT
+36 UniversalFileHubActivity.openSafeFile	visible
+36 UniversalFileHubActivity.favoriteCurrent	visible
+36 VideoFrameActivity.extractFrame	visible
+36 VirusScanActivity.virusScanButton	visible
+36 WatermarkActivity.watermarkPick	intent android.intent.action.OPEN_DOCUMENT
+36 WatermarkActivity.watermarkAlpha	visible
+36 WatermarkActivity.watermarkApply	visible
+36 WatermarkActivity.watermarkSave	visible
+36 ZipManagerActivity.extractZip	visible
+36 BorderShadowActivity.borderApply	activated
+36 BorderShadowActivity.borderSave	activated
+36 FreeRotateActivity.rotateApply	activated
+36 FreeRotateActivity.rotateSave	activated
+36 PixelateActivity.pixelApply	activated
+36 PixelateActivity.pixelSave	activated
+36 ColorBackgroundRemoverActivity.bgRemove	activated
+36 ColorBackgroundRemoverActivity.bgSave	activated
+36 MemeMakerActivity.memeApply	activated
+36 MemeMakerActivity.memeSave	activated
+36 WatermarkActivity.watermarkApply	activated
+36 WatermarkActivity.watermarkSave	activated
+36 CollageActivity.collageSave	activated
+36 ImageProActivity.proResize	activated
+36 ImageProActivity.proCrop43	activated
+36 ImageProActivity.proCropSquare	activated
+36 ImageProActivity.proFlipH	activated
+36 ImageProActivity.proFlipH	activated
+36 ImageProActivity.proFlipV	activated
+36 ImageProActivity.proFlipV	activated
+36 ImageProActivity.proBlur	activated
+36 ImageProActivity.proSharpen	activated
+36 ImageProActivity.proText	activated
+36 ImageProActivity.proSave	activated
+36 ImageAdjustActivity.adjustBrightness	set 60
+36 ImageAdjustActivity.adjustContrast	set 60
+36 ImageAdjustActivity.adjustSaturation	set 60
+36 ImageAdjustActivity.adjustApply	activated
+36 ImageAdjustActivity.adjustInvert	activated
+36 ImageAdjustActivity.adjustSepia	activated
+36 ImageAdjustActivity.adjustVignette	activated
+36 ImageAdjustActivity.adjustSave	activated
+36 LinkScannerActivity.checkLinkButton	activated
+36 LinkScannerActivity.checkLinkButton	activated
+36 ScamMessageActivity.analyzeMessageButton	activated
+36 ScamMessageActivity.clearScamHistory	activated
+36 Group repeat API 36
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+36 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.AcceptanceTest
+36 INSTRUMENTATION_STATUS: test=settingsFileRoundTrip
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 Time: 1.905
+36 OK (1 test)
+36 Group outputs API 36
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+36 INSTRUMENTATION_STATUS: test=generatedCards
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+36 INSTRUMENTATION_STATUS: test=generatedCards
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+36 INSTRUMENTATION_STATUS: test=vaultRows
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+36 INSTRUMENTATION_STATUS: test=vaultRows
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+36 INSTRUMENTATION_STATUS: test=paneSelection
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+36 INSTRUMENTATION_STATUS: test=paneSelection
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+36 INSTRUMENTATION_STATUS: test=navigationRows
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Dynamic157Test
+36 INSTRUMENTATION_STATUS: test=navigationRows
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+36 INSTRUMENTATION_STATUS: test=colorMetrics
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+36 INSTRUMENTATION_STATUS: test=colorMetrics
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+36 INSTRUMENTATION_STATUS: test=compareAndInspect
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+36 INSTRUMENTATION_STATUS: test=compareAndInspect
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+36 INSTRUMENTATION_STATUS: test=pageLimitsAndPayload
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+36 INSTRUMENTATION_STATUS: test=pageLimitsAndPayload
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+36 INSTRUMENTATION_STATUS: test=mediaOutput
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Outputs157Test
+36 INSTRUMENTATION_STATUS: test=mediaOutput
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Menu157Test
+36 INSTRUMENTATION_STATUS: test=clearOnlyHistory
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.Menu157Test
+36 INSTRUMENTATION_STATUS: test=clearOnlyHistory
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 Time: 10.222
+36 OK (9 tests)
+36 Group guards API 36
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+36 INSTRUMENTATION_STATUS: test=exitLocks
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+36 INSTRUMENTATION_STATUS: test=exitLocks
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+36 INSTRUMENTATION_STATUS: test=syntheticDelete
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+36 INSTRUMENTATION_STATUS: test=syntheticDelete
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+36 INSTRUMENTATION_STATUS: test=homeBackLocks
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+36 INSTRUMENTATION_STATUS: test=homeBackLocks
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+36 INSTRUMENTATION_STATUS: test=linkRequiresUnlock
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+36 INSTRUMENTATION_STATUS: test=linkRequiresUnlock
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+36 INSTRUMENTATION_STATUS: test=shareRequiresUnlock
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.GuardTest
+36 INSTRUMENTATION_STATUS: test=shareRequiresUnlock
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+36 INSTRUMENTATION_STATUS: test=deleteConfirmation
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.MatrixTest
+36 INSTRUMENTATION_STATUS: test=deleteConfirmation
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 Time: 3.842
+36 OK (6 tests)
+36 Group screens API 36
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+36 INSTRUMENTATION_STATUS: test=imageDestination
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+36 INSTRUMENTATION_STATUS: test=imageDestination
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+36 INSTRUMENTATION_STATUS: test=screens
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ScreenTest
+36 INSTRUMENTATION_STATUS: test=screens
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 Time: 5.173
+36 OK (2 tests)
+36 Group extended API 36
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+36 INSTRUMENTATION_STATUS: test=appSettings
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+36 INSTRUMENTATION_STATUS: test=appSettings
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+36 INSTRUMENTATION_STATUS: test=largeDocument
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+36 INSTRUMENTATION_STATUS: test=largeDocument
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+36 INSTRUMENTATION_STATUS: test=qrButton
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+36 INSTRUMENTATION_STATUS: test=qrButton
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+36 INSTRUMENTATION_STATUS: test=sessionTimeout
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ExtendedTest
+36 INSTRUMENTATION_STATUS: test=sessionTimeout
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 Time: 36.194
+36 OK (4 tests)
+36 Group zoom API 36
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ZoomTest
+36 INSTRUMENTATION_STATUS: test=enlarged
+36 INSTRUMENTATION_STATUS_CODE: 1
+36 INSTRUMENTATION_STATUS: class=com.nexvary.smartcleaner.ZoomTest
+36 INSTRUMENTATION_STATUS: test=enlarged
+36 INSTRUMENTATION_STATUS_CODE: 0
+36 Time: 1.023
+36 OK (1 test)
+36 LaunchState: COLD
+36 TotalTime: 884
+36 WaitTime: 898
+36 LaunchState: HOT
+36 TotalTime: 48
+36 WaitTime: 53
+36 TOTAL PSS:    51673            TOTAL RSS:   148644       TOTAL SWAP PSS:      235
+36 Total frames rendered: 10
+36 Janky frames: 5 (50.00%)

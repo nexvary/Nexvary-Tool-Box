@@ -116,9 +116,13 @@ public class Control157Test {
         ClipData pair=ClipData.newRawUri("pair",u);pair.addItem(new ClipData.Item(u));
         i.runOnMainSync(()->{
             Intent clip=new Intent();clip.setClipData(pair);collage.onActivityResult(collage.PICK,-1,clip);
+        });
+        lab.waitFor("collage ready",()->collage.result!=null&&!collage.status.getText().toString().equals(collage.getString(R.string.working)));
+        i.runOnMainSync(()->{
             assertEquals(1400,collage.result.getWidth());click(collage,R.id.collageSave);
-            assertTrue(collage.status.getText().toString().contains(".jpg"));
-        });lab.close(collage);
+        });
+        lab.waitFor("collage saved",()->collage.status.getText().toString().contains(".jpg"));
+        lab.close(collage);
         assertEquals(sha,FileTypeUtils.sha256(c,u));
     }
     @Test public void localAnalysis(){

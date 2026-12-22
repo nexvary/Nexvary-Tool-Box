@@ -6,6 +6,7 @@ import java.nio.file.Files;
 final class ArchiveIO {
  static final long LIMIT=512L*1024*1024;
  static long copy(InputStream in,OutputStream out,long limit)throws IOException{
+    if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
     byte[] buf=new byte[32768];long total=0;int n;
     while((n=in.read(buf))!=-1){
         if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
@@ -39,6 +40,9 @@ final class ArchiveIO {
                 for(String part:parts)if(part.isEmpty()||part.equals("..")||part.equals("."))throw new IOException();
                 ZipEntry record=index.getEntry(name);
                 if(record==null||!record.getName().equals(name)||record.getSize()>left)throw new IOException();
+                // Refuse extreme expansion in addition to the archive-wide byte budget.
+                if(record.getSize()<0||record.getCompressedSize()<0||
+                    (record.getSize()>(8L<<20)&&record.getCompressedSize()<record.getSize()/1000))throw new IOException();
                 File file=new File(tmp,name);
                 if(!file.getCanonicalPath().startsWith(tmp.getCanonicalPath()+File.separator))throw new IOException();
                 if(e.isDirectory()){

@@ -1,0 +1,258 @@
+﻿ID,Kind,Screen,Method,Observation,Level,Status
+universal_file_hub,tool,UniversalFileHubActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+dual_pane_file_manager,tool,DualPaneFileManagerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+main,tool,MainActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+folder_organizer,tool,FolderOrganizerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+duplicate_document_finder,tool,DuplicateDocumentFinderActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+zip_manager,tool,ZipManagerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+local_backup,tool,LocalBackupActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+image_preview,tool,ImagePreviewActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+video_player,tool,VideoPlayerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+audio_player,tool,AudioPlayerPickerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+media_info,tool,MediaInfoPickerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+subtitle_video,tool,SubtitleVideoPickerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+color_palette,tool,ColorPaletteActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+histogram,tool,HistogramActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+image,tool,ImagePickerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+image_pro,tool,ImageProActivity,Editor158Test.crop,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L3,PARTIAL
+image_adjust,tool,ImageAdjustActivity,Editor158Test.adjust,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L3,PARTIAL
+free_rotate,tool,FreeRotateActivity,Editor158Test.rotate,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L3,PARTIAL
+pixelate,tool,PixelateActivity,Editor158Test.mosaic,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L3,PARTIAL
+border_shadow,tool,BorderShadowActivity,Editor158Test.border,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L3,PARTIAL
+color_background_remover,tool,ColorBackgroundRemoverActivity,Editor158Test.alpha,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L3,PARTIAL
+collage,tool,CollageActivity,Editor158Test.collage,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L3,PARTIAL
+meme_maker,tool,MemeMakerActivity,Editor158Test.meme,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L3,PARTIAL
+watermark,tool,WatermarkActivity,Editor158Test.watermark,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L3,PARTIAL
+batch_image_compressor,tool,BatchImageCompressorActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+batch_resize,tool,BatchResizeActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+metadata_editor,tool,MetadataEditorActivity,Exif158Test.savedCopy,قراءة وسوم النسخة وبصمة الأصل,L3,PARTIAL
+audio_trim,tool,AudioTrimPickerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+audio_convert,tool,AudioConvertPickerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+audio_extract,tool,AudioExtractActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+video_frame,tool,VideoFramePickerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+pdf_tools,tool,PdfToolsPickerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+pdf_merge,tool,PdfToolsActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+pdf_stamp,tool,PdfStampPickerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+image_to_pdf,tool,ImageToPdfActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+pdf_to_images,tool,PdfToImagesActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+universal_converter,tool,UniversalConverterActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+pdf_reader,tool,PdfReaderActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+office_reader,tool,OfficeReaderActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+pdf_text_search,tool,PdfTextSearchActivity,Journeys158Test.pdfFromCard,أرقام الصفحات وبصمة الأصل,L3,PARTIAL
+epub,tool,EpubPickerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+text_reader,tool,TextReaderActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+epub_search,tool,EpubSearchActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+document_scanner,tool,DocumentScannerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+barcode_image_reader,tool,BarcodeImageReaderActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+qr_generator,tool,QrGeneratorActivity,Journeys158Test.qrPublishedAndDecoded,فك ترميز الصورة ومطابقة النص,L3,PARTIAL
+file_vault,tool,FileVaultActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+media_vault,tool,MediaVaultActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+secure_archive,tool,SecureArchiveActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+app_file_shredder,tool,AppFileShredderActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+safe_open,tool,SafeOpenActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+file_integrity,tool,FileIntegrityActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+secure_share,tool,SecureShareActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+checksum_compare,tool,ChecksumCompareActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+digital_signature,tool,DigitalSignatureActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+virus_scan,tool,VirusScanActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+apps_analyzer,tool,AppsAnalyzerActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+security_center,tool,SecurityCenterActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+security_snapshot,tool,SecuritySnapshotActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+scam_shield,tool,ScamShieldActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+link_scanner,tool,LinkScannerActivity,Journeys158Test.linkAndPayload,تحليل نص ورابط محلي,L3,PARTIAL
+scam_message,tool,ScamMessageActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+qr_payload_analyzer,tool,QrPayloadAnalyzerActivity,Journeys158Test.linkAndPayload,تحليل نص ورابط محلي,L3,PARTIAL
+scam_academy,tool,ScamAcademyActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+safety_hub,tool,SafetyHubActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+emergency_shield,tool,EmergencyShieldActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+banking_safety,tool,BankingSafetyActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+safe_session,tool,SafeSessionActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+password_generator,tool,PasswordGeneratorActivity,Journeys158Test.passwordOptions,حدود الطول ومجموعات المحارف,L3,PARTIAL
+smart_clipboard,tool,SmartClipboardActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+clipboard_safety,tool,ClipboardSafetyActivity,Card158Test.everyCard,فتح الوجهة من البطاقة بمدخل اصطناعي عند الحاجة,L1,PARTIAL
+AboutActivity.aboutWebsite,control,AboutActivity,Inventory157Test.controls,intent android.intent.action.VIEW,L2,PARTIAL
+AboutActivity.aboutFacebook,control,AboutActivity,Inventory157Test.controls,intent android.intent.action.VIEW,L2,PARTIAL
+AboutActivity.aboutEmail,control,AboutActivity,Inventory157Test.controls,intent android.intent.action.VIEW,L2,PARTIAL
+AboutActivity.aboutYouTube,control,AboutActivity,Inventory157Test.controls,intent android.intent.action.VIEW,L2,PARTIAL
+AboutActivity.aboutX,control,AboutActivity,Inventory157Test.controls,intent android.intent.action.VIEW,L2,PARTIAL
+AllInOneHubActivity.options,control,AllInOneHubActivity,Inventory157Test.controls,visible,L2,PARTIAL
+AllInOneHubActivity.toolSearch,control,AllInOneHubActivity,Inventory157Test.controls,visible,L2,PARTIAL
+AllInOneHubActivity.b.dynamic.1,dynamic,AllInOneHubActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+AllInOneHubActivity.b.dynamic.2,dynamic,AllInOneHubActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+AllInOneHubActivity.recent.dynamic.1,dynamic,AllInOneHubActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+AllInOneHubActivity.b.dynamic.3,dynamic,AllInOneHubActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+AppsAnalyzerActivity.usageAccessButton,control,AppsAnalyzerActivity,Inventory157Test.controls,intent android.settings.USAGE_ACCESS_SETTINGS,L2,PARTIAL
+AudioConvertActivity.remuxM4a,control,AudioConvertActivity,Inventory157Test.controls,visible,L2,PARTIAL
+AudioExtractActivity.pickVideoForAudio,control,AudioExtractActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+AudioPlayerActivity.audioPlay,control,AudioPlayerActivity,Inventory157Test.controls,visible,L2,PARTIAL
+AudioPlayerActivity.audioStop,control,AudioPlayerActivity,Inventory157Test.controls,visible,L2,PARTIAL
+AudioTrimActivity.runTrim,control,AudioTrimActivity,Inventory157Test.controls,visible,L2,PARTIAL
+BankingSafetyActivity.openAccessibility,control,BankingSafetyActivity,Inventory157Test.controls,intent android.settings.ACCESSIBILITY_SETTINGS,L2,PARTIAL
+BankingSafetyActivity.openOverlay,control,BankingSafetyActivity,Inventory157Test.controls,intent android.settings.action.MANAGE_OVERLAY_PERMISSION,L2,PARTIAL
+BankingSafetyActivity.openInstallSources,control,BankingSafetyActivity,Inventory157Test.controls,intent android.settings.MANAGE_UNKNOWN_APP_SOURCES,L2,PARTIAL
+BankingSafetyActivity.dialEmergency,control,BankingSafetyActivity,Inventory157Test.controls,visible,L2,PARTIAL
+BarcodeImageReaderActivity.pickBarcodeImage,control,BarcodeImageReaderActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+BatchImageCompressorActivity.pickBatchImages,control,BatchImageCompressorActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+BatchResizeActivity.batchResizePick,control,BatchResizeActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+BorderShadowActivity.borderPick,control,BorderShadowActivity,Editor158Test.border,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+BorderShadowActivity.borderSize,control,BorderShadowActivity,Inventory157Test.controls,visible,L2,PARTIAL
+BorderShadowActivity.shadowSize,control,BorderShadowActivity,Inventory157Test.controls,visible,L2,PARTIAL
+BorderShadowActivity.borderApply,control,BorderShadowActivity,Inventory157Test.controls,activated,L2,PARTIAL
+BorderShadowActivity.borderSave,control,BorderShadowActivity,Editor158Test.border,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+ChecksumCompareActivity.pickFileA,control,ChecksumCompareActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+ChecksumCompareActivity.pickFileB,control,ChecksumCompareActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+ClipboardSafetyActivity.inspectClipboard,control,ClipboardSafetyActivity,Inventory157Test.controls,visible,L2,PARTIAL
+CollageActivity.collagePick,control,CollageActivity,Editor158Test.collage,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+CollageActivity.collageSave,control,CollageActivity,Editor158Test.collage,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+ColorBackgroundRemoverActivity.bgPick,control,ColorBackgroundRemoverActivity,Editor158Test.alpha,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+ColorBackgroundRemoverActivity.bgTolerance,control,ColorBackgroundRemoverActivity,Inventory157Test.controls,visible,L2,PARTIAL
+ColorBackgroundRemoverActivity.bgRemove,control,ColorBackgroundRemoverActivity,Inventory157Test.controls,activated,L2,PARTIAL
+ColorBackgroundRemoverActivity.bgSave,control,ColorBackgroundRemoverActivity,Editor158Test.alpha,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+ColorPaletteActivity.palettePick,control,ColorPaletteActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+DetailsActivity.selectAllButton,control,DetailsActivity,Inventory157Test.controls,visible,L2,PARTIAL
+DetailsActivity.deleteButton,control,DetailsActivity,Inventory157Test.controls,visible,L2,PARTIAL
+DigitalSignatureActivity.pickSignFile,control,DigitalSignatureActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+DigitalSignatureActivity.verifySignature,control,DigitalSignatureActivity,Inventory157Test.controls,visible,L2,PARTIAL
+DocumentScannerActivity.captureDocument,control,DocumentScannerActivity,Inventory157Test.controls,visible,L2,PARTIAL
+DualPaneFileManagerActivity.pickLeftFolder,control,DualPaneFileManagerActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT_TREE,L2,PARTIAL
+DualPaneFileManagerActivity.pickRightFolder,control,DualPaneFileManagerActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT_TREE,L2,PARTIAL
+DualPaneFileManagerActivity.copyLeftToRight,control,DualPaneFileManagerActivity,Inventory157Test.controls,visible,L2,PARTIAL
+DualPaneFileManagerActivity.copyRightToLeft,control,DualPaneFileManagerActivity,Inventory157Test.controls,visible,L2,PARTIAL
+DualPaneFileManagerActivity.t.dynamic.1,dynamic,DualPaneFileManagerActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+DuplicateDocumentFinderActivity.pickFolderDuplicates,control,DuplicateDocumentFinderActivity,Inventory157Test.controls,activated,L2,PARTIAL
+EmergencyShieldActivity.saveTrusted,control,EmergencyShieldActivity,Inventory157Test.controls,visible,L2,PARTIAL
+EmergencyShieldActivity.callTrusted,control,EmergencyShieldActivity,Inventory157Test.controls,visible,L2,PARTIAL
+EmergencyShieldActivity.emergencyMode,control,EmergencyShieldActivity,Inventory157Test.controls,visible,L2,PARTIAL
+EpubSearchActivity.pickEpubSearch,control,EpubSearchActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+EpubSearchActivity.runEpubSearch,control,EpubSearchActivity,Inventory157Test.controls,visible,L2,PARTIAL
+FileVaultActivity.vaultImport,control,FileVaultActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+FileVaultActivity.t.dynamic.1,dynamic,FileVaultActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+FolderOrganizerActivity.pickFolderOrganizer,control,FolderOrganizerActivity,Inventory157Test.controls,activated,L2,PARTIAL
+FreeRotateActivity.rotatePick,control,FreeRotateActivity,Editor158Test.rotate,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+FreeRotateActivity.rotateAngle,control,FreeRotateActivity,Inventory157Test.controls,visible,L2,PARTIAL
+FreeRotateActivity.rotateApply,control,FreeRotateActivity,Inventory157Test.controls,activated,L2,PARTIAL
+FreeRotateActivity.rotateSave,control,FreeRotateActivity,Editor158Test.rotate,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+HistogramActivity.histogramPick,control,HistogramActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+ImageAdjustActivity.adjustPick,control,ImageAdjustActivity,Editor158Test.adjust,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+ImageAdjustActivity.adjustBrightness,control,ImageAdjustActivity,Inventory157Test.controls,set 60,L2,PARTIAL
+ImageAdjustActivity.adjustContrast,control,ImageAdjustActivity,Inventory157Test.controls,set 60,L2,PARTIAL
+ImageAdjustActivity.adjustSaturation,control,ImageAdjustActivity,Inventory157Test.controls,set 60,L2,PARTIAL
+ImageAdjustActivity.adjustApply,control,ImageAdjustActivity,Inventory157Test.controls,activated,L2,PARTIAL
+ImageAdjustActivity.adjustInvert,control,ImageAdjustActivity,Inventory157Test.controls,activated,L2,PARTIAL
+ImageAdjustActivity.adjustSepia,control,ImageAdjustActivity,Inventory157Test.controls,activated,L2,PARTIAL
+ImageAdjustActivity.adjustVignette,control,ImageAdjustActivity,Inventory157Test.controls,activated,L2,PARTIAL
+ImageAdjustActivity.adjustSave,control,ImageAdjustActivity,Editor158Test.adjust,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+ImagePreviewActivity.editCopy,control,ImagePreviewActivity,Inventory157Test.controls,visible,L2,PARTIAL
+ImageProActivity.proPick,control,ImageProActivity,Editor158Test.crop,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+ImageProActivity.proResize,control,ImageProActivity,Inventory157Test.controls,activated,L2,PARTIAL
+ImageProActivity.proCropSquare,control,ImageProActivity,Control157Test.adjustments,أبعاد وقيم بكسلات,L4,PASS
+ImageProActivity.proCrop43,control,ImageProActivity,Control157Test.adjustments,أبعاد وقيم بكسلات,L4,PASS
+ImageProActivity.proFlipH,control,ImageProActivity,Control157Test.adjustments,أبعاد وقيم بكسلات,L4,PASS
+ImageProActivity.proFlipV,control,ImageProActivity,Control157Test.adjustments,أبعاد وقيم بكسلات,L4,PASS
+ImageProActivity.proBlur,control,ImageProActivity,Inventory157Test.controls,activated,L2,PARTIAL
+ImageProActivity.proSharpen,control,ImageProActivity,Inventory157Test.controls,activated,L2,PARTIAL
+ImageProActivity.proText,control,ImageProActivity,Inventory157Test.controls,activated,L2,PARTIAL
+ImageProActivity.proSave,control,ImageProActivity,Editor158Test.crop,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+ImageToPdfActivity.imagePdfPick,control,ImageToPdfActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+ImageToolsActivity.rotateImage,control,ImageToolsActivity,Inventory157Test.controls,visible,L2,PARTIAL
+ImageToolsActivity.grayImage,control,ImageToolsActivity,Inventory157Test.controls,visible,L2,PARTIAL
+ImageToolsActivity.saveJpeg,control,ImageToolsActivity,Inventory157Test.controls,visible,L2,PARTIAL
+ImageToolsActivity.savePng,control,ImageToolsActivity,Inventory157Test.controls,visible,L2,PARTIAL
+ImageToolsActivity.cleanMetadata,control,ImageToolsActivity,Inventory157Test.controls,visible,L2,PARTIAL
+LinkScannerActivity.pasteClipboardButton,control,LinkScannerActivity,Inventory157Test.controls,visible,L2,PARTIAL
+LinkScannerActivity.addTrustedButton,control,LinkScannerActivity,Inventory157Test.controls,visible,L2,PARTIAL
+LinkScannerActivity.checkLinkButton,control,LinkScannerActivity,Journeys158Test.linkAndPayload,تحليل نص ورابط محلي,L4,PASS
+LocalBackupActivity.createBackup,control,LocalBackupActivity,Inventory157Test.controls,visible,L2,PARTIAL
+LocalBackupActivity.restorePrefs,control,LocalBackupActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+LocalBackupActivity.legacyPrefs,control,LocalBackupActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+LockActivity.lockPrimary,control,LockActivity,Inventory157Test.controls,visible,L2,PARTIAL
+LockActivity.lockForgot,control,LockActivity,Inventory157Test.controls,attached-hidden,L2,PARTIAL
+MainActivity.scanButton,control,MainActivity,Inventory157Test.controls,visible,L2,PARTIAL
+MainActivity.folderScanButton,control,MainActivity,Inventory157Test.controls,visible,L2,PARTIAL
+MainActivity.card.dynamic.1,dynamic,MainActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+MediaVaultActivity.importMediaVault,control,MediaVaultActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+MediaVaultActivity.t.dynamic.1,dynamic,MediaVaultActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+MemeMakerActivity.memePick,control,MemeMakerActivity,Editor158Test.meme,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+MemeMakerActivity.memeApply,control,MemeMakerActivity,Inventory157Test.controls,activated,L2,PARTIAL
+MemeMakerActivity.memeSave,control,MemeMakerActivity,Editor158Test.meme,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+MetadataEditorActivity.pickMetadataImage,control,MetadataEditorActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+MetadataEditorActivity.saveMetadataCopy,control,MetadataEditorActivity,Exif158Test.savedCopy,قراءة وسوم النسخة وبصمة الأصل,L4,PASS
+PasswordGeneratorActivity.passwordLength,control,PasswordGeneratorActivity,Journeys158Test.passwordOptions,حدود الطول ومجموعات المحارف,L4,PASS
+PasswordGeneratorActivity.passwordSymbols,control,PasswordGeneratorActivity,Journeys158Test.passwordOptions,حدود الطول ومجموعات المحارف,L4,PASS
+PasswordGeneratorActivity.generatePassword,control,PasswordGeneratorActivity,Journeys158Test.passwordOptions,حدود الطول ومجموعات المحارف,L4,PASS
+PasswordGeneratorActivity.copyPassword,control,PasswordGeneratorActivity,Inventory157Test.controls,visible,L2,PARTIAL
+PdfReaderActivity.pdfPrev,control,PdfReaderActivity,Outputs157Test.pageLimitsAndPayload,حدود التنقل بين الصفحات,L4,PASS
+PdfReaderActivity.pdfNext,control,PdfReaderActivity,Outputs157Test.pageLimitsAndPayload,حدود التنقل بين الصفحات,L4,PASS
+PdfStampActivity.applyStamp,control,PdfStampActivity,Inventory157Test.controls,visible,L2,PARTIAL
+PdfTextSearchActivity.pickPdfSearch,control,PdfTextSearchActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+PdfTextSearchActivity.runPdfSearch,control,PdfTextSearchActivity,Journeys158Test.pdfFromCard,أرقام الصفحات وبصمة الأصل,L4,PASS
+PdfToImagesActivity.pdfImagesPick,control,PdfToImagesActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+PdfToolsActivity.exportPdfPage,control,PdfToolsActivity,Inventory157Test.controls,visible,L2,PARTIAL
+PdfToolsActivity.mergePdfs,control,PdfToolsActivity,Inventory157Test.controls,attached-hidden,L2,PARTIAL
+PixelateActivity.pixelPick,control,PixelateActivity,Editor158Test.mosaic,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+PixelateActivity.pixelSize,control,PixelateActivity,Inventory157Test.controls,visible,L2,PARTIAL
+PixelateActivity.pixelApply,control,PixelateActivity,Inventory157Test.controls,activated,L2,PARTIAL
+PixelateActivity.pixelSave,control,PixelateActivity,Editor158Test.mosaic,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+QrGeneratorActivity.generateQr,control,QrGeneratorActivity,Journeys158Test.qrPublishedAndDecoded,فك ترميز الصورة ومطابقة النص,L4,PASS
+QrGeneratorActivity.saveQr,control,QrGeneratorActivity,Journeys158Test.qrPublishedAndDecoded,فك ترميز الصورة ومطابقة النص,L4,PASS
+QrPayloadAnalyzerActivity.analyzeQrPayload,control,QrPayloadAnalyzerActivity,Journeys158Test.linkAndPayload,تحليل نص ورابط محلي,L4,PASS
+SafeOpenActivity.safeOpenIntegrity,control,SafeOpenActivity,Inventory157Test.controls,visible,L2,PARTIAL
+SafeOpenActivity.safeOpenContinue,control,SafeOpenActivity,Inventory157Test.controls,visible,L2,PARTIAL
+SafeSessionActivity.startSafeSession,control,SafeSessionActivity,Inventory157Test.controls,visible,L2,PARTIAL
+SafeSessionActivity.endSafeSession,control,SafeSessionActivity,Inventory157Test.controls,visible,L2,PARTIAL
+SafeSessionActivity.safeSessionChecklist,control,SafeSessionActivity,Inventory157Test.controls,internal com.nexvary.smartcleaner.BankingSafetyActivity,L2,PARTIAL
+SafetyHubActivity.shareSafetyReport,control,SafetyHubActivity,Inventory157Test.controls,intent android.intent.action.CHOOSER,L2,PARTIAL
+ScamMessageActivity.analyzeMessageButton,control,ScamMessageActivity,Inventory157Test.controls,activated,L2,PARTIAL
+ScamMessageActivity.clearScamHistory,control,ScamMessageActivity,Inventory157Test.controls,activated,L2,PARTIAL
+ScamShieldActivity.bankProtectionButton,control,ScamShieldActivity,Inventory157Test.controls,visible,L2,PARTIAL
+ScamShieldActivity.linkScannerButton,control,ScamShieldActivity,Inventory157Test.controls,internal com.nexvary.smartcleaner.LinkScannerActivity,L2,PARTIAL
+ScamShieldActivity.scanScamButton,control,ScamShieldActivity,Inventory157Test.controls,visible,L2,PARTIAL
+ScamShieldActivity.accessibilitySettings,control,ScamShieldActivity,Inventory157Test.controls,intent android.settings.ACCESSIBILITY_SETTINGS,L2,PARTIAL
+ScamShieldActivity.overlaySettings,control,ScamShieldActivity,Inventory157Test.controls,intent android.settings.action.MANAGE_OVERLAY_PERMISSION,L2,PARTIAL
+ScamShieldActivity.t.dynamic.1,dynamic,ScamShieldActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+SecureArchiveActivity.createSecureArchive,control,SecureArchiveActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+SecureArchiveActivity.restoreSecureArchive,control,SecureArchiveActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+SecureShareActivity.shareAfterCheck,control,SecureShareActivity,Inventory157Test.controls,intent android.intent.action.CHOOSER,L2,PARTIAL
+SecurityCenterActivity.scanInstalledAppsButton,control,SecurityCenterActivity,Inventory157Test.controls,visible,L2,PARTIAL
+SecurityCenterActivity.importHashButton,control,SecurityCenterActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+SecurityCenterActivity.clearHashButton,control,SecurityCenterActivity,Inventory157Test.controls,visible,L2,PARTIAL
+SecurityCenterActivity.usageSettingsButton,control,SecurityCenterActivity,Inventory157Test.controls,intent android.settings.USAGE_ACCESS_SETTINGS,L2,PARTIAL
+SecurityCenterActivity.card.dynamic.1,dynamic,SecurityCenterActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+SecuritySnapshotActivity.refreshSnapshot,control,SecuritySnapshotActivity,Inventory157Test.controls,activated,L2,PARTIAL
+SecuritySnapshotActivity.shareSnapshot,control,SecuritySnapshotActivity,Inventory157Test.controls,intent android.intent.action.CHOOSER,L2,PARTIAL
+SmartClipboardActivity.captureClipboard,control,SmartClipboardActivity,Inventory157Test.controls,visible,L2,PARTIAL
+SmartClipboardActivity.clearClipboardHistory,control,SmartClipboardActivity,Inventory157Test.controls,visible,L2,PARTIAL
+SubtitleVideoActivity.pickSubtitle,control,SubtitleVideoActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+UniversalConverterActivity.pickConvertFile,control,UniversalConverterActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+UniversalConverterActivity.convertJpeg,control,UniversalConverterActivity,Inventory157Test.controls,visible,L2,PARTIAL
+UniversalConverterActivity.convertPng,control,UniversalConverterActivity,Inventory157Test.controls,visible,L2,PARTIAL
+UniversalConverterActivity.convertWebp,control,UniversalConverterActivity,Inventory157Test.controls,visible,L2,PARTIAL
+UniversalConverterActivity.convertTextPdf,control,UniversalConverterActivity,Inventory157Test.controls,visible,L2,PARTIAL
+UniversalFileHubActivity.pickAnyFile,control,UniversalFileHubActivity,Inventory157Test.controls,intent android.intent.action.OPEN_DOCUMENT,L2,PARTIAL
+UniversalFileHubActivity.openSafeFile,control,UniversalFileHubActivity,Inventory157Test.controls,visible,L2,PARTIAL
+UniversalFileHubActivity.favoriteCurrent,control,UniversalFileHubActivity,Inventory157Test.controls,visible,L2,PARTIAL
+UniversalFileHubActivity.t.dynamic.1,dynamic,UniversalFileHubActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+VideoFrameActivity.extractFrame,control,VideoFrameActivity,Inventory157Test.controls,visible,L2,PARTIAL
+VirusScanActivity.virusScanButton,control,VirusScanActivity,Inventory157Test.controls,visible,L2,PARTIAL
+WatermarkActivity.watermarkPick,control,WatermarkActivity,Editor158Test.watermark,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+WatermarkActivity.watermarkAlpha,control,WatermarkActivity,Inventory157Test.controls,visible,L2,PARTIAL
+WatermarkActivity.watermarkApply,control,WatermarkActivity,Inventory157Test.controls,activated,L2,PARTIAL
+WatermarkActivity.watermarkSave,control,WatermarkActivity,Editor158Test.watermark,اختيار ثم إعادة فتح PNG وفحص الأبعاد والبكسلات والأصل,L4,PASS
+ZipManagerActivity.extractZip,control,ZipManagerActivity,Inventory157Test.controls,visible,L2,PARTIAL
+router.PdfReader,context,PdfReaderActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+router.EpubReader,context,EpubReaderActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+router.OfficeReader,context,OfficeReaderActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+router.TextReader,context,TextReaderActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+router.ZipManager,context,ZipManagerActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+router.VideoPlayer,context,VideoPlayerActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+router.AudioPlayer,context,AudioPlayerActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+router.ImagePreview,context,ImagePreviewActivity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+file.recent,context,UniversalFileHub,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+file.favorite,context,UniversalFileHub,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+settings.clear,context,file_hub,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+settings.frequency,context,file_hub,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+settings.locale,context,AllInOneHub,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+settings.about,context,About,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+settings.exit,context,finishAffinity,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+share.link,context,LinkScanner,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL
+share.message,context,ScamMessage,Dynamic157Test / Menu157Test,تحقق جزئي على مستوى مجموعة عناصر الواجهة,L1,PARTIAL

@@ -11,8 +11,17 @@ final class ImageBatch {
     Bitmap b=ImageDecoder.decodeBitmap(ImageDecoder.createSource(ctx.getContentResolver(),uri),(decoder,info,src)->{
         decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
         int w=info.getSize().getWidth(),h=info.getSize().getHeight();
-        double scale=width>0?(double)width/w:Math.min(1,Math.sqrt(8000000d/w/h));
-        int tw=Math.max(1,(int)Math.round(w*scale)),th=Math.max(1,(int)Math.round(h*scale));
+        int tw,th;
+        if(width>0){
+            // Round exactly even for half-pixel ratios such as 61.5.
+            long height=((long)h*width+w/2L)/w;
+            if(height>16000)throw new IllegalArgumentException();
+            tw=width;th=(int)Math.max(1L,height);
+        }else{
+            double scale=Math.min(1,Math.sqrt(8000000d/w/h));
+            tw=Math.max(1,(int)Math.round(w*scale));
+            th=Math.max(1,(int)Math.round(h*scale));
+        }
         if((long)tw*th>12000000||Math.max(tw,th)>16000)throw new IllegalArgumentException();
         decoder.setTargetSize(tw,th);
     });

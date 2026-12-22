@@ -27,6 +27,14 @@ public final class VaultCrypto {
             .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build());
         return g.generateKey();
     }
+    /** Never initialize a replacement key while ciphertext from an earlier session exists. */
+    static synchronized VaultFormat writer(android.content.Context context)throws Exception {
+        if(keys().containsAlias(ALIAS))return reader();
+        File root=context.getFilesDir(),external=context.getExternalFilesDir(null);
+        if(root==null||external==null||VaultFormat.hasPreviousData(root,external))
+            throw new UnrecoverableKeyException();
+        return store();
+    }
     static VaultFormat store()throws Exception{return new VaultFormat(key(ALIAS));}
     static VaultFormat reader()throws Exception{return new VaultFormat(existing(ALIAS));}
     static void encrypt(InputStream in,File out)throws Exception{store().save(in,out,"payload.zip","application/zip");}

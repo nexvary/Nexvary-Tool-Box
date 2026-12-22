@@ -22,21 +22,23 @@ public class MediaVaultActivity extends BaseActivity{
     if(d.getClipData()!=null)for(int i=0;i<d.getClipData().getItemCount();i++)us.add(d.getClipData().getItemAt(i).getUri());
     else if(d.getData()!=null)us.add(d.getData());
     work(status,()->{
-        int count=0;
+        int count=0;String reason="";
         for(Uri u:us){
             if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
             try(InputStream in=getContentResolver().openInputStream(u)){
-                VaultCrypto.store().save(in,new File(dir(),UUID.randomUUID()+".nvy"),FileTypeUtils.displayName(this,u),getContentResolver().getType(u));count++;
-            }catch(Exception ignored){}
+                VaultCrypto.writer(this).save(in,new File(dir(),UUID.randomUUID()+".nvy"),FileTypeUtils.displayName(this,u),getContentResolver().getType(u));count++;
+            }catch(InterruptedIOException stopped){throw stopped;}
+            catch(Exception failure){reason="\n"+Issue158.describe(this,R.string.export_copy,"TB-VAULT",failure);}
         }
         runOnUiThread(this::render);
-        return getString(R.string.file_count,count,us.size());
+        return getString(R.string.file_count,count,us.size())+reason;
     });
  }
  void render(){
     list.removeAllViews();
     File[] files=dir().listFiles((d,n)->n.endsWith(".nvy"));
-    if(files==null||files.length==0){TextView t=new TextView(this);t.setText(R.string.vault_empty);list.addView(t);return;}
+    if(files==null){status.setText(R.string.open_failed);return;}
+    if(files.length==0){TextView t=new TextView(this);t.setText(R.string.vault_empty);list.addView(t);return;}
     Arrays.sort(files,(a,b)->Long.compare(b.lastModified(),a.lastModified()));
     for(File f:files){
         Button t=new Button(this);t.setText(R.string.working);list.addView(t);
@@ -47,7 +49,7 @@ public class MediaVaultActivity extends BaseActivity{
                     t.setText(getString(R.string.pair157,meta[0],f.getName().substring(0,Math.min(6,f.getName().length()))));
                     t.setOnClickListener(v->new AlertDialog.Builder(this).setTitle(meta[0]).setPositiveButton(R.string.export_copy,(a,b)->export(f,meta)).setNeutralButton(R.string.preview_image,(a,b)->show(f)).setNegativeButton(android.R.string.cancel,null).show());
                 });
-            }catch(Exception e){runOnUiThread(()->t.setText(R.string.open_failed));}
+            }catch(Exception e){runOnUiThread(()->t.setText(e instanceof VaultFormat.UnsupportedFormat?R.string.version158:R.string.open_failed));}
         });
     }
  }

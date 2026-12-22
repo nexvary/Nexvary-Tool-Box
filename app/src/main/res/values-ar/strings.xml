@@ -312,7 +312,6 @@
     <string name="pdf_text_search">بحث نص PDF الخفيف</string>
     <string name="select_pdf">اختيار PDF</string>
     <string name="pdf_search_note">بحث محلي تقريبي داخل تدفقات النص الشائعة في PDF. ملفات PDF المصورة أو ذات ترميزات الخطوط المعقدة قد لا تكون قابلة للبحث.</string>
-    <string name="pdf_search_limited_none">لم يتم العثور على نتيجة قابلة للبحث. قد يكون PDF عبارة عن صور أو يستخدم ترميزًا غير مدعوم.</string>
 
 
 
@@ -518,4 +517,18 @@
 <string name="link_unknown">غير معروف · لا تثبت الفحوص المحلية أمان الرابط</string>
 <string name="settings_menu">الإعدادات والخروج</string>
     <string name="no_visible_apps157">لم تظهر تطبيقات يمكن تشغيلها ضمن نطاق الرؤية المتاح.</string>
+    <string name="visible_scope158">يشمل الفحص التطبيقات التي يتيحها النظام فقط. لا تضمن النتيجة سلامة الجهاز.</string>
+    <string name="problem158">%1$s · %2$s
+تعذرت المعالجة. %3$s اضغط مطولًا لنسخ التشخيص.</string>
+    <string name="grant158">رُفض الإذن. اختر الملف مجددًا.</string>
+    <string name="memory158">الذاكرة غير كافية. جرّب ملفًا أصغر.</string>
+    <string name="space158">التخزين ممتلئ. وفّر مساحة وأعد المحاولة.</string>
+    <string name="reselect158">تحقق من الملف واختره مجددًا ثم أعد المحاولة.</string>
+    <string name="ready_pdf158">تم اختيار الملف. أدخل عبارة البحث واضغط بحث.</string>
+    <string name="required_pdf158">اختر ملف PDF وأدخل عبارة البحث.</string>
+    <string name="page158">صفحة %1$d</string>
+    <string name="limit158"> • أول 100 معاينة</string>
+    <string name="no_layer158">لا توجد طبقة نص مقروءة. تحتاج الصفحات المصوّرة إلى تعرّف ضوئي غير متاح هنا.</string>
+    <string name="version158">TB-VAULT · تنسيق الخزنة غير معروف أو غير مدعوم. احتفظ بالأصل وتحقق من الإصدار.</string>
+    <string name="collage_limit158">اختر أربع صور على الأكثر.</string>
 </resources>

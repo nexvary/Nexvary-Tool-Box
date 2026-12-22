@@ -116,6 +116,7 @@ public class JourneyTest {
             try(PrintWriter out=new PrintWriter(srt)){out.println("1\n00:00:00,000 --> 00:00:01,900\nمرحبا");}
             SubtitleVideoActivity player=open(SubtitleVideoActivity.class,video);
             test.runOnMainSync(()->player.onActivityResult(8101,Activity.RESULT_OK,new Intent().setData(Uri.fromFile(srt))));
+            waitFor("subtitle loaded asynchronously",()->!player.cues.isEmpty());
             assertEquals(1,player.cues.size());assertEquals("مرحبا",player.cues.get(0).text);close(player);
             AudioExtractActivity a=open(AudioExtractActivity.class,null);
             test.runOnMainSync(()->a.onActivityResult(9701,Activity.RESULT_OK,new Intent().setData(video)));

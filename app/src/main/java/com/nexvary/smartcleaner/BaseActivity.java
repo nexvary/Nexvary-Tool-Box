@@ -35,12 +35,14 @@ public class BaseActivity extends Activity{
  private boolean busy;
  protected void work(TextView status, java.util.concurrent.Callable<String> job){
     if(busy)return;
+    status.setOnLongClickListener(null);
     busy=true; status.setAccessibilityLiveRegion(android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE); status.setText(R.string.working);
     jobs.execute(()->{
-        String result;
-        try{result=job.call();}catch(Exception ex){result=getString(R.string.open_failed);}
-        String message=result;
-        runOnUiThread(()->{busy=false;if(!isDestroyed()&&message!=null)status.setText(message);});
+        String result;boolean failed=false;
+        try{result=job.call();}catch(VaultFormat.UnsupportedFormat version){failed=true;result=getString(R.string.version158);}
+        catch(Exception|OutOfMemoryError ex){failed=true;result=Issue158.report(this,ex);}
+        String message=result;boolean diagnostic=failed;
+        runOnUiThread(()->{busy=false;if(!isDestroyed()&&message!=null){status.setText(message);if(diagnostic)Issue158.attach(status,message);}});
     });
  }
  @Override protected void onDestroy(){jobs.shutdownNow();super.onDestroy();}

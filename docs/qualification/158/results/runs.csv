@@ -1,0 +1,68 @@
+﻿Run,Source,Job,Result,Android passes,Android failures,Android skipped,Link
+50937426462,32faf2f97a424651dcbef69c798c055c8845b80d,release-gate,failure,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937426462/job/157244742680
+50937426462,32faf2f97a424651dcbef69c798c055c8845b80d,compatibility (30),failure,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937426462/job/157244743059
+50937426462,32faf2f97a424651dcbef69c798c055c8845b80d,compatibility (33),failure,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937426462/job/157244743155
+50937426462,32faf2f97a424651dcbef69c798c055c8845b80d,compatibility (34),failure,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937426462/job/157244743196
+50937426462,32faf2f97a424651dcbef69c798c055c8845b80d,compatibility (32),failure,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937426462/job/157244743214
+50937426462,32faf2f97a424651dcbef69c798c055c8845b80d,compatibility (35),failure,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937426462/job/157244743296
+50937426462,32faf2f97a424651dcbef69c798c055c8845b80d,compatibility (31),failure,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937426462/job/157244743399
+50937426462,32faf2f97a424651dcbef69c798c055c8845b80d,compatibility (29),failure,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937426462/job/157244743437
+50937426462,32faf2f97a424651dcbef69c798c055c8845b80d,compatibility (36),failure,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937426462/job/157244743443
+50937904652,605a1113d6a8d8b7d08ef666f403aa8665287fc4,release-gate,failure,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937904652/job/157246354628
+50937904652,605a1113d6a8d8b7d08ef666f403aa8665287fc4,compatibility (34),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937904652/job/157246354799
+50937904652,605a1113d6a8d8b7d08ef666f403aa8665287fc4,compatibility (33),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937904652/job/157246354928
+50937904652,605a1113d6a8d8b7d08ef666f403aa8665287fc4,compatibility (32),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937904652/job/157246354942
+50937904652,605a1113d6a8d8b7d08ef666f403aa8665287fc4,compatibility (35),success,65,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937904652/job/157246354949
+50937904652,605a1113d6a8d8b7d08ef666f403aa8665287fc4,compatibility (29),success,65,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937904652/job/157246355008
+50937904652,605a1113d6a8d8b7d08ef666f403aa8665287fc4,compatibility (30),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937904652/job/157246355138
+50937904652,605a1113d6a8d8b7d08ef666f403aa8665287fc4,compatibility (31),success,65,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937904652/job/157246355161
+50937904652,605a1113d6a8d8b7d08ef666f403aa8665287fc4,compatibility (36),success,65,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50937904652/job/157246355555
+50938394414,30d6fe9c61dfcaf1204f436f94013574d9dea212,compatibility (32),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938394414/job/157248000403
+50938394414,30d6fe9c61dfcaf1204f436f94013574d9dea212,compatibility (30),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938394414/job/157248000794
+50938394414,30d6fe9c61dfcaf1204f436f94013574d9dea212,compatibility (36),failure,67,3,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938394414/job/157248000797
+50938394414,30d6fe9c61dfcaf1204f436f94013574d9dea212,release-gate,success,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938394414/job/157248000805
+50938394414,30d6fe9c61dfcaf1204f436f94013574d9dea212,compatibility (31),success,69,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938394414/job/157248000879
+50938394414,30d6fe9c61dfcaf1204f436f94013574d9dea212,compatibility (29),success,69,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938394414/job/157248000922
+50938394414,30d6fe9c61dfcaf1204f436f94013574d9dea212,compatibility (35),failure,69,1,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938394414/job/157248001087
+50938394414,30d6fe9c61dfcaf1204f436f94013574d9dea212,compatibility (34),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938394414/job/157248001198
+50938394414,30d6fe9c61dfcaf1204f436f94013574d9dea212,compatibility (33),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938394414/job/157248001469
+50938975612,d376a47b81f881a8c9af75eedf36a54ce57f656c,endurance158,success,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938975612/job/157249999157
+50938975612,d376a47b81f881a8c9af75eedf36a54ce57f656c,compatibility (33),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938975612/job/157249999488
+50938975612,d376a47b81f881a8c9af75eedf36a54ce57f656c,compatibility (36),failure,69,2,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938975612/job/157249999574
+50938975612,d376a47b81f881a8c9af75eedf36a54ce57f656c,compatibility (32),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938975612/job/157249999646
+50938975612,d376a47b81f881a8c9af75eedf36a54ce57f656c,compatibility (30),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938975612/job/157249999706
+50938975612,d376a47b81f881a8c9af75eedf36a54ce57f656c,compatibility (34),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938975612/job/157249999722
+50938975612,d376a47b81f881a8c9af75eedf36a54ce57f656c,release-gate,success,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938975612/job/157249999744
+50938975612,d376a47b81f881a8c9af75eedf36a54ce57f656c,compatibility (35),failure,69,2,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938975612/job/157249999791
+50938975612,d376a47b81f881a8c9af75eedf36a54ce57f656c,compatibility (29),failure,69,1,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938975612/job/157249999813
+50938975612,d376a47b81f881a8c9af75eedf36a54ce57f656c,compatibility (31),failure,69,1,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50938975612/job/157249999827
+50939562286,e7a8c7587b5924b992119ba954455a185c2bca6d,release-gate,success,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50939562286/job/157251969101
+50939562286,e7a8c7587b5924b992119ba954455a185c2bca6d,compatibility (34),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50939562286/job/157251969374
+50939562286,e7a8c7587b5924b992119ba954455a185c2bca6d,compatibility (32),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50939562286/job/157251969424
+50939562286,e7a8c7587b5924b992119ba954455a185c2bca6d,compatibility (36),failure,79,1,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50939562286/job/157251969458
+50939562286,e7a8c7587b5924b992119ba954455a185c2bca6d,compatibility (35),failure,79,1,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50939562286/job/157251969499
+50939562286,e7a8c7587b5924b992119ba954455a185c2bca6d,compatibility (33),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50939562286/job/157251969504
+50939562286,e7a8c7587b5924b992119ba954455a185c2bca6d,compatibility (31),failure,78,1,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50939562286/job/157251969563
+50939562286,e7a8c7587b5924b992119ba954455a185c2bca6d,compatibility (30),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50939562286/job/157251969576
+50939562286,e7a8c7587b5924b992119ba954455a185c2bca6d,compatibility (29),failure,78,1,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50939562286/job/157251969645
+50939562286,e7a8c7587b5924b992119ba954455a185c2bca6d,endurance158,skipped,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/50939562286/job/157251970863
+51055366901,33ed4439f5ed6dfc8f8162ef485558d6ad652776,release-gate,success,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055366901/job/157637694130
+51055366901,33ed4439f5ed6dfc8f8162ef485558d6ad652776,compatibility (30),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055366901/job/157637694750
+51055366901,33ed4439f5ed6dfc8f8162ef485558d6ad652776,compatibility (29),success,79,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055366901/job/157637694764
+51055366901,33ed4439f5ed6dfc8f8162ef485558d6ad652776,compatibility (36),success,80,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055366901/job/157637694873
+51055366901,33ed4439f5ed6dfc8f8162ef485558d6ad652776,compatibility (35),success,80,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055366901/job/157637694935
+51055366901,33ed4439f5ed6dfc8f8162ef485558d6ad652776,compatibility (33),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055366901/job/157637694953
+51055366901,33ed4439f5ed6dfc8f8162ef485558d6ad652776,compatibility (34),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055366901/job/157637695048
+51055366901,33ed4439f5ed6dfc8f8162ef485558d6ad652776,compatibility (32),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055366901/job/157637695062
+51055366901,33ed4439f5ed6dfc8f8162ef485558d6ad652776,compatibility (31),success,79,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055366901/job/157637695209
+51055366901,33ed4439f5ed6dfc8f8162ef485558d6ad652776,endurance158,skipped,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055366901/job/157637696952
+51055710044,2d702cad58376f043888fc31305fef28d35124a7,release-gate,success,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055710044/job/157638876015
+51055710044,2d702cad58376f043888fc31305fef28d35124a7,compatibility (30),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055710044/job/157638876487
+51055710044,2d702cad58376f043888fc31305fef28d35124a7,compatibility (32),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055710044/job/157638876503
+51055710044,2d702cad58376f043888fc31305fef28d35124a7,compatibility (29),success,79,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055710044/job/157638876532
+51055710044,2d702cad58376f043888fc31305fef28d35124a7,compatibility (33),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055710044/job/157638876538
+51055710044,2d702cad58376f043888fc31305fef28d35124a7,compatibility (31),success,79,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055710044/job/157638876692
+51055710044,2d702cad58376f043888fc31305fef28d35124a7,compatibility (34),success,15,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055710044/job/157638876721
+51055710044,2d702cad58376f043888fc31305fef28d35124a7,compatibility (36),failure,81,1,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055710044/job/157638876895
+51055710044,2d702cad58376f043888fc31305fef28d35124a7,compatibility (35),success,82,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055710044/job/157638877117
+51055710044,2d702cad58376f043888fc31305fef28d35124a7,endurance158,skipped,0,0,0,https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51055710044/job/157638879975
