@@ -32,7 +32,7 @@ final class Issue158 {
         String name=activity.getClass().getSimpleName();
         String category=name.contains("Backup")?"TB-VERIFY":name.contains("Vault")?"TB-VAULT":name.contains("Archive")||name.contains("Zip")?"TB-ARCHIVE":
             name.contains("Pdf")?"TB-PDF":name.contains("Audio")?"TB-AUDIO":name.contains("Video")?"TB-VIDEO":
-            name.contains("Image")||name.contains("Metadata")||name.contains("Resize")?"TB-IMAGE":name.contains("Integrity")?"TB-VERIFY":
+            name.contains("Image")||name.contains("Collage")||name.contains("Metadata")||name.contains("Resize")?"TB-IMAGE":name.contains("Integrity")?"TB-VERIFY":
             name.contains("Epub")||name.contains("Office")?"TB-DOCUMENT":error instanceof IOException?"TB-IO":"TB-UNKNOWN";
         String title=activity.getString(R.string.app_name);
         for(ToolRegistry.Tool tool:ToolRegistry.ALL)if(tool.target==activity.getClass()){

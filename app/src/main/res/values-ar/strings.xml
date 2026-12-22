@@ -530,4 +530,5 @@
     <string name="limit158"> • أول 100 معاينة</string>
     <string name="no_layer158">لا توجد طبقة نص مقروءة. تحتاج الصفحات المصوّرة إلى تعرّف ضوئي غير متاح هنا.</string>
     <string name="version158">TB-VAULT · تنسيق الخزنة غير معروف أو غير مدعوم. احتفظ بالأصل وتحقق من الإصدار.</string>
+    <string name="collage_limit158">اختر أربع صور على الأكثر.</string>
 </resources>
