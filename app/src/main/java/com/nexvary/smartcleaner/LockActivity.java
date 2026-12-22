@@ -18,6 +18,50 @@ public class LockActivity extends Activity{
  @Override protected void attachBaseContext(android.content.Context base){
     super.attachBaseContext(UiPolish.localized(base));
  }
+    private final java.util.concurrent.ExecutorService verifier=java.util.concurrent.Executors.newSingleThreadExecutor();
+    private int attempt;
+    private boolean resumed;
+    @Override protected void onResume(){
+        super.onResume();
+        resumed=true;
+    }
+    @Override protected void onPause(){
+        resumed=false;
+        attempt++;
+        if(!primary.isEnabled())status.setText("");
+        primary.setEnabled(true);
+        forgot.setEnabled(true);
+        pin.setText("");
+        confirm.setText("");
+        super.onPause();
+    }
+    @Override protected void onDestroy(){
+        verifier.shutdownNow();
+        super.onDestroy();
+    }
+    private void verify(String value, boolean recovery){
+        if(!primary.isEnabled()||!resumed)return;
+        int current=++attempt;
+        primary.setEnabled(false);
+        forgot.setEnabled(false);
+        status.setText(R.string.working);
+        verifier.execute(()->{
+            boolean valid=recovery?PasscodeStore.verifyRecovery(this,value):PasscodeStore.verifyPin(this,value);
+            runOnUiThread(()->{
+                if(!resumed||current!=attempt||isDestroyed()||isFinishing())return;
+                primary.setEnabled(true);
+                forgot.setEnabled(true);
+                status.setText("");
+                pin.setText("");
+                if(!valid)status.setText(recovery?R.string.recovery_wrong:R.string.wrong_pin);
+                else if(recovery)showNewPinDialog();
+                else{
+                    SessionGuard.unlocked=true;
+                    openHome();
+                }
+            });
+        });
+    }
     private EditText pin;
     private EditText confirm;
     private TextView title;
@@ -39,6 +83,8 @@ public class LockActivity extends Activity{
     private void bindViews() {
         pin = findViewById(R.id.lockPin);
         confirm = findViewById(R.id.lockConfirm);
+        pin.setSaveEnabled(false);
+        confirm.setSaveEnabled(false);
         title = findViewById(R.id.lockTitle);
         subtitle = findViewById(R.id.lockSubtitle);
         status = findViewById(R.id.lockStatus);
@@ -73,12 +119,7 @@ public class LockActivity extends Activity{
         }
 
         if (PasscodeStore.configured(this)) {
-            if (PasscodeStore.verifyPin(this, value)) {
-                SessionGuard.unlocked = true;
-                openHome();
-            } else {
-                status.setText(R.string.wrong_pin);
-            }
+            verify(value,false);
             return;
         }
 
@@ -120,6 +161,8 @@ public class LockActivity extends Activity{
         final EditText recovery = new EditText(this);
         recovery.setHint(R.string.recovery_code_hint);
         recovery.setSingleLine(true);
+        recovery.setSaveEnabled(false);
+        recovery.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);
         recovery.setTextColor(getColor(R.color.white));
         recovery.setHintTextColor(0xFF8FA2B7);
         recovery.setPadding(24, 12, 24, 12);
@@ -131,11 +174,8 @@ public class LockActivity extends Activity{
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.verify, new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface dialog, int which) {
-                        if (PasscodeStore.verifyRecovery(LockActivity.this, recovery.getText().toString())) {
-                            showNewPinDialog();
-                        } else {
-                            status.setText(R.string.recovery_wrong);
-                        }
+                        verify(recovery.getText().toString(),true);
+                        recovery.setText("");
                     }
                 })
                 .show();
