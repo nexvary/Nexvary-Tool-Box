@@ -40,6 +40,8 @@ jobs:
 
       - name: Resource hashes, inventory, routes and sensitive file checks
         run: python3 tools/qualify157.py
+      - name: Check Build 158 evidence
+        run: python3 tools/qualify158.py
 
       - name: Android clean build
         run: bash tools/ci-build157.sh --stacktrace clean assembleInternalDebug assembleInternalDebugAndroidTest -I tools/sbom158.gradle :app:sbom158
