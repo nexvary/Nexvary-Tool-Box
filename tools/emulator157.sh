@@ -100,4 +100,13 @@ if [[ $api =~ ^(29|31|35|36)$ ]];then
   adb shell dumpsys meminfo "$pkg" | grep TOTAL
   adb shell dumpsys gfxinfo "$pkg" | grep -Ei 'frames rendered|janky frames'
 fi
+if [[ $api == 35 || $api == 36 ]];then
+  for permission in READ_MEDIA_IMAGES READ_MEDIA_VIDEO READ_MEDIA_AUDIO; do adb shell pm grant "$pkg" "android.permission.$permission"; done
+  exercise allcards158 1 "$base.Card158Test"
+  exercise rotations158 1 "$base.RepeatRotation158Test"
+  adb push tools/profile158.sh /data/local/tmp/profile158.sh
+  timeout 600 adb shell sh /data/local/tmp/profile158.sh |tee "$RUNNER_TEMP/launch158"
+  test "$(grep -c '^LAUNCH158 ' "$RUNNER_TEMP/launch158")" -eq 160
+  grep -q '^APP_EVENTS158 0' "$RUNNER_TEMP/launch158"
+fi
 exit "$failures"
