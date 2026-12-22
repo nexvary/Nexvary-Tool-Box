@@ -45,9 +45,20 @@ final class VaultExport {
                 }
             }
             if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
-            if(DocumentsContract.renameDocument(cr,stage,safe)==null)throw new IOException();
+            Uri published=DocumentsContract.renameDocument(cr,stage,safe);
+            if(published==null)throw new IOException();
+            // Some providers implement rename as a second copy. Reopen the returned URI.
+            stage=null;
+            try(InputStream raw=cr.openInputStream(published)){
+                if(raw==null)throw new IOException();
+                md.reset();
+                try(DigestInputStream data=new DigestInputStream(raw,md)){
+                    if(ArchiveIO.copy(data,null,tmp.length())!=tmp.length()
+                            ||!MessageDigest.isEqual(md.digest(),expected))throw new IOException();
+                }
+            }
         }catch(Exception e){
-            try{DocumentsContract.deleteDocument(cr,stage);}catch(Exception ignored){}
+            try{if(stage!=null)DocumentsContract.deleteDocument(cr,stage);}catch(Exception ignored){}
             throw e;
         }
  }

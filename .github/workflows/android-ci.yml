@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main ]
   pull_request:
-    branches: [ main, feature/toolbox-13-navigation ]
+    branches: [ main, feature/toolbox-13-navigation, feature/toolbox-13-build-158 ]
   workflow_dispatch:
 
 permissions:
@@ -53,7 +53,7 @@ jobs:
           tools="$ANDROID_HOME/build-tools/35.0.0"
           "$tools/apksigner" verify "$apk"
           "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/identity"
-          grep -F "package: name='com.nexvary.smartcleaner.internal' versionCode='158' versionName='13.0.0-internal'" "$RUNNER_TEMP/identity"
+          grep -F "package: name='com.nexvary.smartcleaner.internal' versionCode='159' versionName='13.0.0-internal'" "$RUNNER_TEMP/identity"
           unzip -tq "$apk"
           test -s app/build/reports/NEXVARY-Tool-Box-158-SBOM.json
 
