@@ -518,4 +518,5 @@
 <string name="link_unknown">غير معروف · لا تثبت الفحوص المحلية أمان الرابط</string>
 <string name="settings_menu">الإعدادات والخروج</string>
     <string name="no_visible_apps157">لم تظهر تطبيقات يمكن تشغيلها ضمن نطاق الرؤية المتاح.</string>
+    <string name="visible_scope158">يشمل الفحص التطبيقات التي يتيحها النظام فقط. لا تضمن النتيجة سلامة الجهاز.</string>
 </resources>

@@ -80,7 +80,7 @@ public class LocalBackupActivity extends BaseActivity {
             else if(k.equals("ui_language"))edit.putString(k,(String)map.get(k));
             else edit.putBoolean(k,(Boolean)map.get(k));
         }
-        if(!edit.commit()){rollback.commit();throw new IOException();}
+        if(!edit.commit()){rollback.apply();throw new IOException();}
         return getString(android.R.string.ok);
     });
  }

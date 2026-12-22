@@ -5,7 +5,7 @@ app/src/main/res/drawable-xxxhdpi/ic_batch_emerald.png,KDE Oxygen 6.1.0+dfsg-2/1
 app/src/main/res/drawable-xxxhdpi/ic_bg_emerald.png,KDE Oxygen 6.1.0+dfsg-2/128x128/categories/preferences-desktop-wallpaper.png,LGPL-3.0-or-later,dfd5ee226700401d0ea35f753e19ceec3a2861456de9ac41c6c1ea76abc0fa0d
 app/src/main/res/drawable-xxxhdpi/ic_border_silver.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/transform-crop-and-resize.png,LGPL-3.0-or-later,2a94dd817f7ae7a3d8fcdbab8e69b0829636d249a0d1088c5f75ac62be7583ab
 app/src/main/res/drawable-xxxhdpi/ic_clean_green.png,KDE Oxygen 6.1.0+dfsg-2/128x128/devices/drive-harddisk.png,LGPL-3.0-or-later,1700fbc7256e6041f2b76fbf833a00a70438931499e24cc701af3391bfb86d84
-app/src/main/res/drawable-xxxhdpi/ic_collage_purple.png,KDE Oxygen 6.1.0+dfsg-2/128x128/places/folder-images.png,LGPL-3.0-or-later,88ccf3fb225301c875f0eca07fa4968a77aca95ff3af1fe1263164347c95c978
+app/src/main/res/drawable/ic_collage_purple.xml,Alias of ic_camera,LGPL-3.0-or-later,dbd510b0d0f953b9b5a0254d2c59e6fac21eb1062569b0bde8e1b7e04125e683
 app/src/main/res/drawable-xxxhdpi/ic_convert_blue.png,KDE Oxygen 6.1.0+dfsg-2/128x128/categories/applications-engineering.png,LGPL-3.0-or-later,9c125e3e9a3b6f6c480ccfcd2f4ffb4d74c644c279b0b36a5d7243a0554b7ad7
 app/src/main/res/drawable-xxxhdpi/ic_docs_gold.png,KDE Oxygen 6.1.0+dfsg-2/128x128/places/folder-documents.png,LGPL-3.0-or-later,394cc648066fc1fdb8df3cb7e66fab34c844d203361e6f4587e368bb484c344b
 app/src/main/res/drawable-xxxhdpi/ic_edit_blue.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/document-edit.png,LGPL-3.0-or-later,af75dd9b22a973d4f46c8af26627c29237c1cb337f8d890ab5b1e2cc4a5dedf1
@@ -16,7 +16,7 @@ app/src/main/res/drawable-xxxhdpi/ic_images_emerald.png,KDE Oxygen 6.1.0+dfsg-2/
 app/src/main/res/drawable-xxxhdpi/ic_lock_emerald.png,KDE Oxygen 6.1.0+dfsg-2/128x128/status/dialog-password.png,LGPL-3.0-or-later,a696a68cdb4b5493b20ceb667e59e58060ac02d1c4daba5ee45985fe19e78b0f
 app/src/main/res/drawable-xxxhdpi/ic_meme_gold.png,KDE Oxygen 6.1.0+dfsg-2/128x128/mimetypes/image-png.png,LGPL-3.0-or-later,024f489301c3519d45187dde599061730ff8f9ba181e4a327a74be62482d0ed5
 app/src/main/res/drawable-xxxhdpi/ic_metadata_silver.png,KDE Oxygen 6.1.0+dfsg-2/128x128/apps/system-file-manager.png,LGPL-3.0-or-later,5c0191bfbc03216ae7a040ba61aab7f173d327633cbeff56592204e8c216b862
-app/src/main/res/drawable-xxxhdpi/ic_mosaic_purple.png,KDE Oxygen 6.1.0+dfsg-2/128x128/mimetypes/image-x-generic.png,LGPL-3.0-or-later,024f489301c3519d45187dde599061730ff8f9ba181e4a327a74be62482d0ed5
+app/src/main/res/drawable/ic_mosaic_purple.xml,Alias of ic_meme_gold,LGPL-3.0-or-later,3f8330606ca040ab17b5daed527c5e65225c7595501ff1218c199b28fc091d46
 app/src/main/res/drawable-xxxhdpi/ic_open_file_silver.png,KDE Oxygen 6.1.0+dfsg-2/128x128/places/folder-yellow.png,LGPL-3.0-or-later,13543317eb9575f9362a828de3b6b0db565af9d503a9473d41a977de488797ae
 app/src/main/res/drawable-xxxhdpi/ic_palette_gold.png,KDE Oxygen 6.1.0+dfsg-2/128x128/categories/applications-graphics.png,LGPL-3.0-or-later,bc69eba0f2b9a33fe6c222911710c38e20aef6ecb6b737148b1149ac498c0f73
 app/src/main/res/drawable-xxxhdpi/ic_pdf_orange.png,KDE Oxygen 6.1.0+dfsg-2/128x128/mimetypes/application-pdf.png,LGPL-3.0-or-later,208b904ce538bffcf01f3bbe64761c55edc07064e2afef60ad4b22cd76a0f703

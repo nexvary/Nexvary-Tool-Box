@@ -518,4 +518,5 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
 <string name="link_unknown">Unknown · local checks cannot establish safety</string>
 <string name="settings_menu">Settings and exit</string>
     <string name="no_visible_apps157">No apps with a visible launcher were found.</string>
+    <string name="visible_scope158">Only apps visible to Android for this scan are included. A low score cannot guarantee safety.</string>
 </resources>

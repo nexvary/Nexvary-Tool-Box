@@ -3,6 +3,7 @@ plugins { id 'com.android.application' }
 android {
     namespace 'com.nexvary.smartcleaner'
     compileSdk 35
+    bundle { language { enableSplit = false } }
 
     defaultConfig {
         applicationId 'com.nexvary.smartcleaner'
@@ -19,7 +20,7 @@ android {
         internal {
             dimension "channel"
             applicationIdSuffix ".internal"
-            versionCode 157
+            versionCode 158
             versionName "13.0.0-internal"
         }
     }
@@ -38,6 +39,8 @@ android {
 
 
 dependencies {
+    compileOnly "androidx.annotation:annotation:1.8.1"
+    implementation "androidx.exifinterface:exifinterface:1.4.1"
     implementation 'com.google.zxing:core:3.5.3'
     implementation("com.tom-roush:pdfbox-android:2.0.27.0") {
         // No CMS or PKIX operations. Reject protected and signed PDFs before editing.

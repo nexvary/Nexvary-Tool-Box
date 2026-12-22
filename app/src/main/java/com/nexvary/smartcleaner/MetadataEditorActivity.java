@@ -1,5 +1,5 @@
 package com.nexvary.smartcleaner;
-import android.app.*;import android.os.*;import android.content.*;import android.net.*;import android.media.ExifInterface;import android.widget.*;import java.io.*;
+import android.app.*;import android.os.*;import android.content.*;import android.net.*;import androidx.exifinterface.media.ExifInterface;import android.widget.*;import java.io.*;
 public class MetadataEditorActivity extends BaseActivity{
  static final int PICK=9801;Uri uri;EditText desc,artist,copyright;TextView out;
  @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_metadata_editor);desc=findViewById(R.id.metaDescription);artist=findViewById(R.id.metaArtist);copyright=findViewById(R.id.metaCopyright);out=findViewById(R.id.metaStatus);findViewById(R.id.pickMetadataImage).setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("image/jpeg");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);});findViewById(R.id.saveMetadataCopy).setOnClickListener(v->save());}

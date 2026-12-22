@@ -10,7 +10,7 @@ public final class UiPolish {
     String code=base.getSharedPreferences("file_hub",0).getString("ui_language","");
     if(!code.equals("ar")&&!code.equals("en"))return base;
     Configuration cfg=new Configuration(base.getResources().getConfiguration());
-    cfg.setLocale(new java.util.Locale(code));return base.createConfigurationContext(cfg);
+    cfg.setLocales(android.os.LocaleList.forLanguageTags(code));return base.createConfigurationContext(cfg);
  }
  static int dp(View v,int n){return Math.round(n*v.getResources().getDisplayMetrics().density);}
  static boolean arabic(View v){return "ar".equals(v.getResources().getConfiguration().getLocales().get(0).getLanguage());}

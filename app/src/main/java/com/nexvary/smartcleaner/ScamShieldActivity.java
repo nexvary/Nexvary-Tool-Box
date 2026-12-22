@@ -44,8 +44,8 @@ public class ScamShieldActivity extends BaseActivity {
                 startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
         findViewById(R.id.bankProtectionButton).setOnClickListener(v -> showBankProtectionInfo());
         findViewById(R.id.linkScannerButton).setOnClickListener(v -> startActivity(new Intent(this, LinkScannerActivity.class)));
-        scan();
     }
+    @Override protected void onAuthorized(){scan();}
 
     private void showBankProtectionInfo() {
         new AlertDialog.Builder(this)
@@ -54,11 +54,26 @@ public class ScamShieldActivity extends BaseActivity {
                 .setPositiveButton(R.string.ok,null).show();
     }
 
+    private boolean scanning;
     private void scan() {
+        if(scanning)return;
+        scanning=true;
+        appsContainer.removeAllViews();
+        scoreText.setText(R.string.working);
+        findingsText.setText(R.string.visible_scope158);
+        new Thread(()->{
+            try{inspectVisible();}
+            catch(RuntimeException unavailable){
+                runOnUiThread(()->{if(!isDestroyed())scoreText.setText(R.string.open_failed);});
+            }finally{runOnUiThread(()->scanning=false);}
+        },"visible-inspection").start();
+    }
+    // Deliberately inspect only packages visible to this caller. No QUERY_ALL_PACKAGES.
+    @android.annotation.SuppressLint("QueryPermissionsNeeded")
+    private void inspectVisible() {
         int risk=0;
         List<String> findings=new ArrayList<>();
-        appsContainer.removeAllViews();
-
+        findings.add(getString(R.string.visible_scope158));
         String enabled = Settings.Secure.getString(getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
         if (!TextUtils.isEmpty(enabled)) {
             findings.add(getString(R.string.accessibility_active));
@@ -66,12 +81,11 @@ public class ScamShieldActivity extends BaseActivity {
         }
 
         PackageManager pm=getPackageManager();
-        List<PackageInfo> packages;
-        try { packages=pm.getInstalledPackages(PackageManager.GET_PERMISSIONS); }
-        catch(Exception e){ packages=new ArrayList<>(); }
+        List<PackageInfo> packages=pm.getInstalledPackages(PackageManager.GET_PERMISSIONS);
 
         int suspiciousApps=0;
         for(PackageInfo pi: packages){
+            if(isDestroyed())return;
             if(pi.packageName.equals(getPackageName())) continue;
             ApplicationInfo ai=pi.applicationInfo;
             if(ai==null || (ai.flags & ApplicationInfo.FLAG_SYSTEM)!=0) continue;
@@ -92,16 +106,19 @@ public class ScamShieldActivity extends BaseActivity {
             if(appRisk>=24){
                 suspiciousApps++;
                 risk += Math.min(12, appRisk/4);
-                addAppRow(pm.getApplicationLabel(ai).toString(), pi.packageName, appRisk, reasons);
+                String label=pm.getApplicationLabel(ai).toString();
+                int points=appRisk;
+                runOnUiThread(()->{if(!isDestroyed())addAppRow(label,pi.packageName,points,reasons);});
             }
         }
         if(suspiciousApps>0) findings.add(getString(R.string.suspicious_apps_found, suspiciousApps));
         else findings.add(getString(R.string.no_high_scam_indicators));
 
-        risk=Math.min(100,risk);
-        scoreText.setText(getString(R.string.scam_score, 100-risk));
+        int value=Math.min(100,risk);
+        runOnUiThread(()->{if(isDestroyed())return;
+        scoreText.setText(getString(R.string.scam_score, 100-value));
         findingsText.setText(join(findings));
-        bankStatusText.setText(R.string.bank_no_access_short);
+        bankStatusText.setText(R.string.bank_no_access_short);});
     }
 
     private void addAppRow(String label,String pkg,int score,List<String> reasons){
