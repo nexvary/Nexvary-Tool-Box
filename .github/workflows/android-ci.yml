@@ -44,7 +44,7 @@ jobs:
         run: python3 tools/qualify158.py
 
       - name: Android clean build
-        run: bash tools/ci-build157.sh --stacktrace clean assembleInternalDebug assembleInternalDebugAndroidTest -I tools/sbom158.gradle :app:sbom158
+        run: bash tools/ci-build157.sh --stacktrace clean assembleInternalDebug assembleInternalDebugAndroidTest -I tools/sbom159.gradle :app:sbom159
 
       - name: Verify runner package and signature structure
         run: |
@@ -55,7 +55,7 @@ jobs:
           "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/identity"
           grep -F "package: name='com.nexvary.smartcleaner.internal' versionCode='159' versionName='13.0.0-internal'" "$RUNNER_TEMP/identity"
           unzip -tq "$apk"
-          test -s app/build/reports/NEXVARY-Tool-Box-158-SBOM.json
+          test -s app/build/reports/NEXVARY-Tool-Box-159-SBOM.json
 
       - name: Android lint
         run: ./gradlew --no-daemon --stacktrace lintInternalDebug
