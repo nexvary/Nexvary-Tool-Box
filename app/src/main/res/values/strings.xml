@@ -130,12 +130,12 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
 <string name="qr_desc">Paste the text or URL decoded from a QR code and inspect it before opening.</string>
 <string name="enter_qr_payload">Paste QR content or URL</string>
 <string name="analyze_qr">ANALYZE QR CONTENT</string>
-<string name="safe_session">Safe Banking Session</string>
-<string name="safe_session_desc">A manual reminder mode that keeps a visible local state while you follow the banking safety checklist. It does not access the bank app.</string>
-<string name="start_safe_session">START SAFE SESSION</string>
+<string name="safe_session">Banking risk review</string>
+<string name="safe_session_desc">A local checklist and independent timer. It cannot isolate a bank app, detect every scam or stop transactions. Review the indicators below before you begin.</string>
+<string name="start_safe_session">Start reminder</string>
 <string name="end_safe_session">END SESSION</string>
-<string name="safe_session_on">SAFE SESSION: ON</string>
-<string name="safe_session_off">SAFE SESSION: OFF</string>
+<string name="safe_session_on">Reminder active</string>
+<string name="safe_session_off">Reminder inactive</string>
 <string name="security_snapshot">Security Snapshot</string>
 <string name="snapshot_privacy">Snapshot reads Android security settings only; it does not read banking-app content.</string>
 <string name="refresh_snapshot">REFRESH SNAPSHOT</string>

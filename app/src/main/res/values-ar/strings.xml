@@ -130,12 +130,12 @@
 <string name="qr_desc">الصق النص أو الرابط المستخرج من QR وافحصه قبل فتحه.</string>
 <string name="enter_qr_payload">الصق محتوى QR أو الرابط</string>
 <string name="analyze_qr">تحليل محتوى QR</string>
-<string name="safe_session">جلسة بنكية آمنة</string>
-<string name="safe_session_desc">وضع تذكير يدوي يحتفظ بحالة محلية أثناء اتباع قائمة الأمان. لا يصل إلى تطبيق البنك.</string>
-<string name="start_safe_session">بدء جلسة آمنة</string>
+<string name="safe_session">مراجعة مخاطر الاستخدام البنكي</string>
+<string name="safe_session_desc">قائمة مراجعة محلية ومؤقت مستقل. لا يعزل التطبيق برنامج البنك ولا يكتشف كل محاولات الاحتيال أو يوقف المعاملات. راجع المؤشرات أدناه قبل البدء.</string>
+<string name="start_safe_session">بدء التذكير</string>
 <string name="end_safe_session">إنهاء الجلسة</string>
-<string name="safe_session_on">الجلسة الآمنة: مفعلة</string>
-<string name="safe_session_off">الجلسة الآمنة: غير مفعلة</string>
+<string name="safe_session_on">التذكير نشط</string>
+<string name="safe_session_off">التذكير غير نشط</string>
 <string name="security_snapshot">لقطة حالة الأمان</string>
 <string name="snapshot_privacy">تقرأ اللقطة إعدادات أمان Android فقط ولا تقرأ محتوى تطبيقات البنوك.</string>
 <string name="refresh_snapshot">تحديث اللقطة</string>
