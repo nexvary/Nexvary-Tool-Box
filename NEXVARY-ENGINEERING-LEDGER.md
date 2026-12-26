@@ -44,3 +44,9 @@ The matrices distinguish partial device evidence from full acceptance. ANDROID-R
 44c28e1 · نجح 400 تنفيذ على 29–34 للبناء 163 و93 تنفيذًا ضمن عينة 164. أضاف 165 ترتيب صفحات PDF وتدويرها واستيراد الصور وتحسين المستندات ونجح 63 اختبار وحدة.
 
 [تقرير البناء](docs/qualification/165/OWNER-REPORT-AR.md)
+
+## البناء 166
+
+c9f0a32 · نجح اختبار الصفحات المحمية وترتيب النسخة على API 34 في 165. أضاف 166 إزاحة توقيت الترجمة ومعاينتها وتصدير نسخة منفصلة. نجح 67 اختبار وحدة.
+
+[تقرير البناء](docs/qualification/166/OWNER-REPORT-AR.md)

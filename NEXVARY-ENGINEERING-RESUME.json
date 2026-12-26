@@ -2,9 +2,9 @@
   "baseline_sha": "177883f5fd2262dbb3f8579aa1852ac6c4802658",
   "branch": "feature/toolbox-13-build-160-complete-upgrade",
   "draft_pr": "https://github.com/nexvary/Nexvary-Tool-Box/pull/4",
-  "current_build": 165,
-  "current_phase": "Page ordering and document image enhancement",
-  "latest_commit": "44c28e1c9f5e34772d0932883b2fd7669acfa357",
+  "current_build": 166,
+  "current_phase": "Subtitle timing and media qualification",
+  "latest_commit": "c9f0a32ea519d3862fc8cc2db6d41dc34ee70b05",
   "commit_scope": "Last application source revision at evidence collection. Resolve the current documentation head with git rev-parse HEAD.",
   "completed_tasks": [
     "Pin Build 159, audit source and retain 71 tool IDs",
@@ -23,7 +23,8 @@
     "163 nested folders, explicit search consent, metadata filters and 54 local JVM tests passed",
     "162 394 Android executions passed on API 29-34. 163 sample of 122 passed, including nested file copy. Inspected updated Arabic volume card, seal and links.",
     "164 image conversion with output verification, progress, pause, retry and 57 local JVM tests passed",
-    "نجح 400 تنفيذ على 29–34 للبناء 163 و93 تنفيذًا ضمن عينة 164. أضاف 165 ترتيب صفحات PDF وتدويرها واستيراد الصور وتحسين المستندات ونجح 63 اختبار وحدة."
+    "نجح 400 تنفيذ على 29–34 للبناء 163 و93 تنفيذًا ضمن عينة 164. أضاف 165 ترتيب صفحات PDF وتدويرها واستيراد الصور وتحسين المستندات ونجح 63 اختبار وحدة.",
+    "نجح اختبار الصفحات المحمية وترتيب النسخة على API 34 في 165. أضاف 166 إزاحة توقيت الترجمة ومعاينتها وتصدير نسخة منفصلة. نجح 67 اختبار وحدة."
   ],
   "pending_tasks": [
     "Verify interruption, removable storage, durable scheduling, process recovery, scope adoption and large-scale benchmarks for 161",
@@ -55,8 +56,10 @@
     "docs/qualification/164",
     "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51976644766",
     "docs/qualification/165",
-    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51977115262"
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51977115262",
+    "docs/qualification/166",
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51977514989"
   ],
-  "next_executable_action": "Inspect Pages165Test, retest vault recovery on 35/36, continue document, media and remaining workstreams.",
+  "next_executable_action": "Review Android jobs and screenshots, compare vault restart tests on 35/36, continue isolated local sharing work.",
   "release_decision": "HOLD — NOT READY FOR PRODUCTION"
 }
