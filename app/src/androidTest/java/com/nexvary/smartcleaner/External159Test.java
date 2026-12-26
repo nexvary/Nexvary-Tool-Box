@@ -57,11 +57,20 @@ public class External159Test {
             h.click(shield,R.id.bankProtectionButton);
             h.lab.waitFor("bank dialog",()->!shield.hasWindowFocus());
             String expected=shield.getString(R.string.bank_no_access_full);
-            h.lab.waitFor("bank dialog accessibility text",()->{
+            // Accessibility queries must not block the application's main looper.
+            long deadline=android.os.SystemClock.elapsedRealtime()+h.lab.waitBudget();
+            boolean found=false;
+            do{
                 android.view.accessibility.AccessibilityNodeInfo root=h.i.getUiAutomation().getRootInActiveWindow();
-                return root!=null && h.c.getPackageName().contentEquals(root.getPackageName()==null?"":root.getPackageName())
-                        && !root.findAccessibilityNodeInfosByText(expected).isEmpty();
-            });
+                if(root!=null && root.getPackageName()!=null
+                        && h.c.getPackageName().contentEquals(root.getPackageName())
+                        && !root.findAccessibilityNodeInfosByText(expected).isEmpty()){
+                    found=true;
+                    break;
+                }
+                android.os.SystemClock.sleep(150);
+            }while(android.os.SystemClock.elapsedRealtime()<deadline);
+            assertTrue("Missing bank protection information in active app dialog",found);
             h.i.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
             h.lab.waitFor("dialog dismissed",shield::hasWindowFocus);
             LinkScannerActivity l=h.lab.follow(LinkScannerActivity.class,()->shield.findViewById(R.id.linkScannerButton).performClick());

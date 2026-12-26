@@ -69,7 +69,7 @@ adb exec-out run-as "$pkg" cat files/operations.tsv
 if [[ $api =~ ^(29|31|35|36)$ ]];then
   exercise analyzer 1 "$base.Analyzer157Test"
   exercise pdf158 4 "$base.Pdf158Test"
-  exercise integrated159 5 "$base.Flow159Test"
+  exercise integrated159 6 "$base.Flow159Test"
   exercise pixels159 4 "$base.Pixels159Test"
   exercise folders159 3 "$base.Folders159Test"
   exercise read159 2 "$base.Read159Test"

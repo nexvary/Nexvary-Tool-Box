@@ -58,6 +58,29 @@ public class Flow159Test {
         finally{i.removeMonitor(m);}
     }
     void select(Activity page,int id,Uri u){select(page,id,u,Intent.ACTION_OPEN_DOCUMENT);}
+    @Test public void retryBudget()throws Exception{
+        assertTrue(c.getPackageName().endsWith(".internal"));
+        Context isolated=new ContextWrapper(c){
+            @Override public SharedPreferences getSharedPreferences(String name,int mode){
+                return super.getSharedPreferences("test159_"+name,mode);
+            }
+        };
+        SharedPreferences state=isolated.getSharedPreferences("lock_attempts159",0);
+        SharedPreferences secrets=isolated.getSharedPreferences("nexvary_lock",0);
+        try{
+            state.edit().clear().commit();
+            String code=PasscodeStore.setup(isolated,"146801");
+            for(int n=0;n<4;n++)assertEquals(-1,PasscodeStore.checkAttempt(isolated,"0000",false));
+            assertEquals(30,PasscodeStore.checkAttempt(isolated,"0000",false));
+            assertTrue(PasscodeStore.checkAttempt(isolated,"146801",false)>0);
+            assertEquals(0,PasscodeStore.checkAttempt(isolated,code,true));
+            assertEquals(0,PasscodeStore.checkAttempt(isolated,"146801",false));
+            assertTrue(state.getAll().isEmpty());
+        }finally{
+            state.edit().clear().commit();
+            secrets.edit().clear().commit();
+        }
+    }
     @Test public void compare()throws Exception{
         ChecksumCompareActivity a=flow.card(ChecksumCompareActivity.class,"checksum_compare");
         Uri first=lab.sample("one.pdf","application/pdf","1.pdf");
