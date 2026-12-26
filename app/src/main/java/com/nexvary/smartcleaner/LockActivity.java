@@ -28,9 +28,11 @@ public class LockActivity extends Activity{
     @Override protected void onPause(){
         resumed=false;
         attempt++;
-        if(!primary.isEnabled())status.setText("");
-        primary.setEnabled(true);
-        forgot.setEnabled(true);
+        if(!primary.isEnabled()){
+            status.setText("");
+            primary.setEnabled(true);
+            forgot.setEnabled(true);
+        }
         if(pin.length()>0)pin.setText("");
         if(confirm.length()>0)confirm.setText("");
         super.onPause();

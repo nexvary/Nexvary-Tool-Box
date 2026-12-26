@@ -154,6 +154,7 @@ for group in "actions159 evidence159 analyzer integrated159 pixels159 folders159
 print("Functional paths",len(seen),"missing",sorted(expected-seen),"extra",sorted(seen-expected))
 if len(expected)!=71 or seen!=expected: sys.exit(1)
 PY
+  exercise interaction159 1 "$base.Interaction159Test"
   exercise rotations158 1 "$base.RepeatRotation158Test"
   adb push tools/profile158.sh /data/local/tmp/profile158.sh
   timeout 600 adb shell sh /data/local/tmp/profile158.sh |tee "$RUNNER_TEMP/launch158"

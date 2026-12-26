@@ -88,7 +88,7 @@ public class AllInOneHubActivity extends BaseActivity {
     void select(int index){
         if(search.length()==0)positions[tab]=scroll.getScrollY();
         if(search.length()!=0||search.hasFocus()){
-            changing=true;search.setText("");search.clearFocus();changing=false;
+            changing=true;if(search.length()!=0)search.setText("");search.clearFocus();changing=false;
             getSystemService(InputMethodManager.class).hideSoftInputFromWindow(search.getWindowToken(),0);
         }
         tab=index;render();
@@ -99,14 +99,17 @@ public class AllInOneHubActivity extends BaseActivity {
         h.setTextColor(getColor(R.color.electric_cyan));h.setPaddingRelative(0,dp(14),0,0);
         h.setAccessibilityHeading(true);list.addView(h);
     }
-    // Cache only static, activity-local search results. Dynamic free space stays live.
-    private final android.util.LruCache<String,TextView> results=new android.util.LruCache<>(32);
+    // Keep a bounded, activity-local pool. Never retain paired rows or free-space labels.
+    private final android.util.LruCache<String,TextView> results=new android.util.LruCache<>(48);
     private TextView card(Tool t,boolean result,boolean pair){
-        if(result){
-            TextView existing=results.get(t.id);
+        String cacheKey=result?t.id:pair||"main".equals(t.id)?null:"tab:"+t.id;
+        if(cacheKey!=null){
+            TextView existing=results.get(cacheKey);
             if(existing!=null&&existing.getParent()==null)return existing;
         }
         TextView b=new TextView(this);b.setTag(t.id);b.setFocusable(true);
+        b.setBreakStrategy(Layout.BREAK_STRATEGY_SIMPLE);
+        b.setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NONE);
         b.setText(result?getString(R.string.pair157,t.label(ar),labels[t.tab]):t.label(ar));
         b.setTypeface(ar?getResources().getFont(R.font.amiri_bold):Typeface.DEFAULT_BOLD);
         b.setTextSize(ar?20:16);b.setTextColor(getColor(R.color.white));
@@ -115,7 +118,7 @@ public class AllInOneHubActivity extends BaseActivity {
         Drawable d=icon(t.icon,pair?44:34);b.setCompoundDrawablePadding(dp(pair?6:12));
         b.setCompoundDrawablesRelative(pair?null:d,pair?d:null,null,null);
         b.setOnClickListener(v->launch(t));
-        if(result)results.put(t.id,b);
+        if(cacheKey!=null)results.put(cacheKey,b);
         if(t.id.equals("main")&&!result){
             StatFs fs=new StatFs(Environment.getDataDirectory().getPath());
             String free=android.text.format.Formatter.formatShortFileSize(this,fs.getAvailableBytes());
