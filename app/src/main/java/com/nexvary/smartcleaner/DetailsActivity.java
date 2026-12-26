@@ -153,7 +153,7 @@ public class DetailsActivity extends BaseActivity {
                     }
                     if (!SessionGuard.unlocked || !verifier.eligible(item) || !SessionGuard.unlocked
                             || job.selection.scan != ScanStore.latest) continue;
-                    if (DocumentsContract.isDocumentUri(this,item.uri)) {
+                    if (DocumentsContract.isTreeUri(item.uri)) {
                         if (DocumentsContract.deleteDocument(getContentResolver(),item.uri)
                                 && verifier.absent(item)) job.deleted.add(item);
                     } else if (Build.VERSION.SDK_INT >= 30) {

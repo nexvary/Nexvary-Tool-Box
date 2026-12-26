@@ -66,6 +66,19 @@ exercise() {
     echo "$key" >> "$RUNNER_TEMP/verified159"
   fi
 }
+if [[ $api == 30 ]];then
+  exercise guide160 2 "$base.Guide160Test"
+  mkdir -p "$RUNNER_TEMP/visual160"
+  for locale in ar en; do
+    for mode in 0 1 2 3; do
+      for screen in top links files; do
+        name="contacts160-$locale$mode$screen.png"
+        adb exec-out run-as "$pkg" cat "files/$name" > "$RUNNER_TEMP/visual160/$name"
+        test -s "$RUNNER_TEMP/visual160/$name"
+      done
+    done
+  done
+fi
 exercise outside159 2 "$base.External159Test"
 exercise engines 15 "$base.DeviceTest,$base.Integrity157Test"
 exercise scan160 3 "$base.ScanIdentity160Test"

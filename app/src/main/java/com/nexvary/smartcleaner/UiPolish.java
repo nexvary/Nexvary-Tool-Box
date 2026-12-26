@@ -49,16 +49,27 @@ public final class UiPolish {
         String name=a.getClass().getSimpleName().replace("Activity","");
         if(name.equals("ImageTools"))name="Image";
         String label="NEXVARY";int icon=R.drawable.ic_about_gold;
+        ToolRegistry.Tool guideTopic=null;
         for(ToolRegistry.Tool t:ToolRegistry.ALL){
             String target=t.target.getSimpleName();
             if(target.equals(name+"Activity")||target.equals(name+"PickerActivity")){
-                label=ar?t.sectionAr:t.section;icon=t.icon;break;
+                label=ar?t.sectionAr:t.section;icon=t.icon;guideTopic=t;break;
             }
         }
         TextView caption=new TextView(a);caption.setTag("section-title");
         caption.setText(label);caption.setTextSize(16);caption.setTextColor(a.getColor(R.color.electric_cyan));
         caption.setTypeface(ar?a.getResources().getFont(R.font.kufi):Typeface.DEFAULT_BOLD);
         rail.addView(caption,new LinearLayout.LayoutParams(0,-2,1));
+        if(guideTopic!=null){
+            ToolRegistry.Tool topic=guideTopic;
+            ImageButton help=new ImageButton(a);
+            help.setImageResource(android.R.drawable.ic_menu_help);
+            help.setColorFilter(a.getColor(R.color.electric_cyan));
+            help.setBackgroundResource(R.drawable.nav_idle);
+            help.setContentDescription(a.getString(R.string.guide_help160,topic.label(ar)));
+            help.setOnClickListener(v->ToolGuide.show(a,topic));
+            rail.addView(help,new LinearLayout.LayoutParams(dp(root,48),dp(root,48)));
+        }
         ImageView art=new ImageView(a);art.setImageResource(icon);
         rail.addView(art,new LinearLayout.LayoutParams(dp(root,32),dp(root,32)));
         stack.addView(rail,new LinearLayout.LayoutParams(-1,-2));

@@ -37,6 +37,8 @@ jobs:
 
       - name: UI action and navigation gate
         run: python3 tools/check_ui_actions.py
+      - name: Bilingual offline guide coverage
+        run: python3 tools/guide160.py
 
       - name: Resource hashes, inventory, routes and sensitive file checks
         run: python3 tools/qualify157.py
@@ -89,6 +91,15 @@ jobs:
           java-version: '17'
       - name: Exercise internal build with synthetic fixtures
         run: bash tools/emulator157.sh ${{ matrix.api }}
+
+      - name: Synthetic About and Files screens only
+        if: matrix.api == 30 && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: visual160-api30
+          path: ${{ runner.temp }}/visual160/contacts160-*.png
+          if-no-files-found: error
+          retention-days: 3
 
   endurance158:
     if: github.event_name == 'pull_request' && !github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.body, '[run-soak-158]')

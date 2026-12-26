@@ -80,12 +80,12 @@ for jf in java_files:
 # Strict whitelist for common Android widget calls observed in this project.
 # This does not try to replace android.jar; it catches spelling/API-name mistakes before Android Studio.
 WIDGET_ALLOWED={
- 'EditText': {'addOnLayoutChangeListener','setSaveEnabled','setError','setTypeface','setCompoundDrawablesRelative','setCompoundDrawablePadding','length','clearFocus','getWindowToken','hasFocus','addTextChangedListener','getText','setHint','setHintTextColor','setInputType','setPadding','setSingleLine','setText','setTextColor','setVisibility'},
+ 'EditText': {'setMinHeight','addOnLayoutChangeListener','setSaveEnabled','setError','setTypeface','setCompoundDrawablesRelative','setCompoundDrawablePadding','length','clearFocus','getWindowToken','hasFocus','addTextChangedListener','getText','setHint','setHintTextColor','setInputType','setPadding','setSingleLine','setText','setTextColor','setVisibility'},
  'Button': {'isEnabled','setAllCaps','setTypeface','setTextColor','getResources','setTextSize','setMinHeight','setGravity','setPadding','setCompoundDrawablePadding','setCompoundDrawablesWithIntrinsicBounds','setCompoundDrawablesRelativeWithIntrinsicBounds','setEnabled','setOnClickListener','setText','setVisibility'},
  'ImageView': {'setImageDrawable','setImageBitmap','setImageResource','setContentDescription','setPadding','setBackgroundResource','setOnClickListener'},
  'SeekBar': {'getProgress','setMax','setOnSeekBarChangeListener','setProgress'},
- 'Spinner': {'setAdapter','setOnItemSelectedListener','setOnTouchListener','setSelection'},
- 'ListView': {'setAdapter','setOnItemLongClickListener'},
+ 'Spinner': {'getSelectedItemPosition','setAdapter','setOnItemSelectedListener','setOnTouchListener','setSelection'},
+ 'ListView': {'setOnItemClickListener','setAdapter','setOnItemLongClickListener'},
  'VideoView': {'pause','isPlaying','stopPlayback','getCurrentPosition','setMediaController','setOnPreparedListener','setVideoURI','start'},
 }
 for jf in java_files:

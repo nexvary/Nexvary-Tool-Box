@@ -24,12 +24,15 @@
             android:padding="16dp">
 
             <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="132dp"
+                android:layout_width="160dp"
+                android:layout_height="160dp"
+                android:layout_marginBottom="12dp"
+                android:id="@+id/developerSeal"
+                android:background="@drawable/seal_outline"
                 android:adjustViewBounds="true"
                 android:scaleType="centerInside"
-                android:src="@drawable/nexvary_company_logo"
-                android:contentDescription="@string/nexvary_company_logo"/>
+                android:src="@drawable/nexvary_seal_14"
+                android:contentDescription="@string/seal160"/>
 
             <TextView
                 android:layout_width="match_parent"

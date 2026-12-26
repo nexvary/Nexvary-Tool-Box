@@ -36,7 +36,9 @@ final class CleanupVerifier {
     }
 
     private boolean unchanged(MediaItem item) {
-        boolean doc = DocumentsContract.isDocumentUri(context,item.uri);
+        // Scanned SAF entries come exclusively from buildDocumentUriUsingTree.
+        // Provider discovery via PackageManager can miss a valid tree grant.
+        boolean doc = DocumentsContract.isTreeUri(item.uri);
         if (!doc && !MediaStore.AUTHORITY.equals(item.uri.getAuthority())) return false;
         String id = doc ? DocumentsContract.Document.COLUMN_DOCUMENT_ID : MediaStore.MediaColumns._ID;
         String modified = doc ? DocumentsContract.Document.COLUMN_LAST_MODIFIED : MediaStore.MediaColumns.DATE_MODIFIED;

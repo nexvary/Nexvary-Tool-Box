@@ -17,6 +17,7 @@ public class AboutActivity extends BaseActivity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_about);
+        findViewById(R.id.developerSeal).setClipToOutline(true);
 
         bind(R.id.aboutWebsite, WEBSITE);
         bind(R.id.aboutNetwork, "https://nexvary.net/");

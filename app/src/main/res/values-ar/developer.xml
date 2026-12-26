@@ -3,4 +3,5 @@
     <string name="developer_version">الإصدار ⁦%1$s⁩ · البناء %2$d</string>
     <string name="developer_privacy">سياسة الخصوصية\nيعالج التطبيق ملفاتك محليًا. أنت تختار ما تشاركه أو تحذفه، وتحدد أذونات الجهاز الملفات التي يمكن الوصول إليها. تُفتح الروابط ورسائل البريد في تطبيق خارجي له سياسة خصوصية خاصة به.</string>
     <string name="developer_licenses">تراخيص الجهات الخارجية\nخطّا أميري ونوتو كوفي العربي — SIL OFL 1.1\nأيقونات KDE Oxygen — LGPL 3 أو أحدث\nAndroidX وZXing وPDFBox-Android — Apache 2.0\nمكتبة Bouncy Castle — ترخيص Bouncy Castle</string>
+    <string name="seal160">الختم الرسمي لشركة NEXVARY INC.، وايومنغ، ٢٠٢٦</string>
 </resources>

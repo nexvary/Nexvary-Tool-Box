@@ -299,7 +299,7 @@ public class AllInOneHubActivity extends BaseActivity {
         String[] items={tr("اللغة  ·  English","Language  ·  العربية"),getString(R.string.about_button),
             tr("مسح سجل الاستخدام","Clear history"),tr("قفل وخروج","Lock and exit"),
             tr("الأمان والخصوصية","Security and privacy"),tr("قفل الآن","Lock now"),
-            tr("المظهر","Appearance")};
+            tr("المظهر","Appearance"),tr("حول البرنامج","About application")};
         CheckBox opt=new CheckBox(this);opt.setText(tr("تذكّر الأدوات المتكررة","Remember frequent tools"));
         opt.setChecked(prefs.getBoolean("frequency",false));box.addView(opt);
         opt.setOnCheckedChangeListener((v,on)->{prefs.edit().putBoolean("frequency",on).apply();if(!on)clear(false);render();});
@@ -318,6 +318,7 @@ public class AllInOneHubActivity extends BaseActivity {
                     startActivity(new Intent(this,LockActivity.class));
                 }
                 if(action==6)appearance();
+                if(action==7)ToolGuide.show(this,null);
             });
         }
         UiPolish.styleTree(box);options=dialog;dialog.show();
