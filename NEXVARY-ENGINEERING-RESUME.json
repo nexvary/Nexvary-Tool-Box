@@ -4,7 +4,7 @@
   "draft_pr": "https://github.com/nexvary/Nexvary-Tool-Box/pull/4",
   "current_build": 168,
   "current_phase": "Banking reminder and release hold",
-  "latest_commit": "1f60fbc750b1a9eea31764ba13c89b93cb5b8ee5",
+  "latest_commit": "d465998bd5aa05934bdc3105e8e70847238ad4e0",
   "commit_scope": "Last application source revision at evidence collection. Resolve the current documentation head with git rev-parse HEAD.",
   "completed_tasks": [
     "Pin Build 159, audit source and retain 71 tool IDs",
@@ -27,7 +27,9 @@
     "نجح اختبار الصفحات المحمية وترتيب النسخة على API 34 في 165. أضاف 166 إزاحة توقيت الترجمة ومعاينتها وتصدير نسخة منفصلة. نجح 67 اختبار وحدة.",
     "51975233409 API 35 and 36 passed vault interruption and retry. This run still has earlier crop failures on other APIs.",
     "نجح 684 تنفيذًا في 161 على 29–36. عاد تشغيل 166 المصحح لاجتياز البناء. نجح بناء رفيق Windows على Linux ونقل بيانات اصطناعية بين Java و.NET عبر TLS في 167.",
-    "نجح بناء 168 محليًا و69 اختبار وحدة. تم فصل مدة التذكير عن قفل التطبيق وإضافة مؤشرات النظام ودليل ثنائي اللغة. أعيد تجهيز شهادة جلسة Windows لمزوّد نظام التشغيل."
+    "نجح بناء 168 محليًا و69 اختبار وحدة. تم فصل مدة التذكير عن قفل التطبيق وإضافة مؤشرات النظام ودليل ثنائي اللغة. أعيد تجهيز شهادة جلسة Windows لمزوّد نظام التشغيل.",
+    "Windows run 51979003590 passed WPF build and nine local TLS checks.",
+    "168 portable encrypted settings with user-selected appearance, language and pinned tools, preview and bounded scan suggestion history. 72 JVM tests passed."
   ],
   "pending_tasks": [
     "Verify interruption, removable storage, durable scheduling, process recovery, scope adoption and large-scale benchmarks for 161",
@@ -41,7 +43,8 @@
     "3b0e27d run 51962886079 API 35 and 36 StorageFault159Test.afterInterruption staging cleanup. Repair at 2bd45e9, verify against CI.",
     "2bd45e9 run 51975233409 similar161 crop mismatch observed on API 33/34. Recheck all devices after ee7b02c.",
     "51977902493 setup failed before any Android tests. Restored upload-artifact SHA from Build 165.",
-    "Windows 51978578234 TLS unexpected EOF. Changed Windows certificate key provider and reran loopback on Linux. Check fresh Windows CI."
+    "Windows 51978578234 TLS unexpected EOF. Changed Windows certificate key provider and reran loopback on Linux. Check fresh Windows CI.",
+    "164 API 35 job 160704913464 lost foreground in vaultRows and later UI cases. Preserve the failure and compare later complete runs."
   ],
   "blocked_items": [
     "Owner signing environment unavailable",
@@ -69,8 +72,10 @@
     "docs/qualification/168",
     "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51978578161",
     "docs/qualification/RC1",
-    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51978578234"
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51978578234",
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51979003590",
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51979003433"
   ],
-  "next_executable_action": "Review fresh Windows and Android checks on PR 4, retain failed jobs, refresh evidence and address the open RC1 checklist.",
+  "next_executable_action": "Review final PR 4 run for portable168, reminder168, all API 29–36 results, comparison with 164 UI failures, visual captures and outstanding RC1 items.",
   "release_decision": "HOLD — NOT READY FOR PRODUCTION"
 }

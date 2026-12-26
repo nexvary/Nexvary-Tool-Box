@@ -1,4 +1,4 @@
-Local source 1f60fbc750b1a9eea31764ba13c89b93cb5b8ee5
+Local source d465998bd5aa05934bdc3105e8e70847238ad4e0
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preInternalDebugBuild UP-TO-DATE
 > Task :app:javaPreCompileInternalDebug UP-TO-DATE
@@ -6,12 +6,13 @@ Local source 1f60fbc750b1a9eea31764ba13c89b93cb5b8ee5
 > Task :app:generateInternalDebugResValues UP-TO-DATE
 > Task :app:mapInternalDebugSourceSetPaths
 > Task :app:generateInternalDebugResources
-> Task :app:packageInternalDebugResources
 > Task :app:mergeInternalDebugResources
+> Task :app:packageInternalDebugResources
 > Task :app:createInternalDebugCompatibleScreenManifests UP-TO-DATE
 > Task :app:extractDeepLinksInternalDebug UP-TO-DATE
 > Task :app:processInternalDebugMainManifest UP-TO-DATE
 > Task :app:processInternalDebugManifest UP-TO-DATE
+> Task :app:parseInternalDebugLocalResources
 > Task :app:processInternalDebugManifestForPackage UP-TO-DATE
 > Task :app:preInternalDebugUnitTestBuild UP-TO-DATE
 > Task :app:javaPreCompileInternalDebugUnitTest UP-TO-DATE
@@ -21,9 +22,8 @@ Local source 1f60fbc750b1a9eea31764ba13c89b93cb5b8ee5
 > Task :app:mergeInternalDebugShaders UP-TO-DATE
 > Task :app:compileInternalDebugShaders NO-SOURCE
 > Task :app:generateInternalDebugAssets UP-TO-DATE
-> Task :app:mergeInternalDebugAssets UP-TO-DATE
-> Task :app:compressInternalDebugAssets UP-TO-DATE
-> Task :app:parseInternalDebugLocalResources
+> Task :app:mergeInternalDebugAssets
+> Task :app:compressInternalDebugAssets
 > Task :app:checkInternalDebugDuplicateClasses UP-TO-DATE
 > Task :app:desugarInternalDebugFileDependencies UP-TO-DATE
 > Task :app:mergeExtDexInternalDebug UP-TO-DATE
@@ -117,20 +117,30 @@ Local source 1f60fbc750b1a9eea31764ba13c89b93cb5b8ee5
 > Task :share:lintReportDebug UP-TO-DATE
 > Task :share:lintDebug
 > Task :app:processInternalDebugResources
-> Task :app:compileInternalDebugJavaWithJavac UP-TO-DATE
-> Task :app:bundleInternalDebugClassesToRuntimeJar UP-TO-DATE
-> Task :app:bundleInternalDebugClassesToCompileJar UP-TO-DATE
-> Task :app:compileInternalDebugUnitTestJavaWithJavac UP-TO-DATE
-> Task :app:testInternalDebugUnitTest UP-TO-DATE
-> Task :app:dexBuilderInternalDebug UP-TO-DATE
+
+> Task :app:compileInternalDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:bundleInternalDebugClassesToCompileJar
+> Task :app:bundleInternalDebugClassesToRuntimeJar
+> Task :app:dexBuilderInternalDebug
+> Task :app:compileInternalDebugUnitTestJavaWithJavac
+
+> Task :app:testInternalDebugUnitTest
+
 > Task :app:mergeInternalDebugGlobalSynthetics UP-TO-DATE
-> Task :app:mergeProjectDexInternalDebug UP-TO-DATE
+> Task :app:mergeProjectDexInternalDebug
+
 > Task :app:compileInternalDebugAndroidTestJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
 > Task :app:dexBuilderInternalDebugAndroidTest
 > Task :app:mergeInternalDebugAndroidTestGlobalSynthetics UP-TO-DATE
 > Task :app:generateInternalDebugAndroidTestLintModel
 > Task :app:generateInternalDebugLintReportModel
-> Task :app:generateInternalDebugUnitTestLintModel UP-TO-DATE
+> Task :app:generateInternalDebugUnitTestLintModel
 > Task :app:packageInternalDebug
 > Task :app:createInternalDebugApkListingFileRedirect UP-TO-DATE
 > Task :app:assembleInternalDebug
@@ -138,7 +148,7 @@ Local source 1f60fbc750b1a9eea31764ba13c89b93cb5b8ee5
 > Task :app:packageInternalDebugAndroidTest
 > Task :app:createInternalDebugAndroidTestApkListingFileRedirect UP-TO-DATE
 > Task :app:assembleInternalDebugAndroidTest
-> Task :app:lintAnalyzeInternalDebugUnitTest UP-TO-DATE
+> Task :app:lintAnalyzeInternalDebugUnitTest
 > Task :app:lintAnalyzeInternalDebugAndroidTest
 > Task :app:lintAnalyzeInternalDebug
 
@@ -147,5 +157,5 @@ Wrote HTML report to file:///workspace/repo/app/build/reports/lint-results-inter
 
 > Task :app:lintInternalDebug
 
-BUILD SUCCESSFUL in 3s
-115 actionable tasks: 19 executed, 96 up-to-date
+BUILD SUCCESSFUL in 10s
+115 actionable tasks: 30 executed, 85 up-to-date
