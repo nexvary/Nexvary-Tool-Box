@@ -109,7 +109,7 @@ public class AllInOneHubActivity extends BaseActivity {
         }
         TextView b=new TextView(this);b.setTag(t.id);b.setFocusable(true);
         b.setBreakStrategy(android.graphics.text.LineBreaker.BREAK_STRATEGY_SIMPLE);
-        b.setHyphenationFrequency(android.graphics.text.LineBreaker.HYPHENATION_FREQUENCY_NONE);
+        b.setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NONE);
         b.setText(result?getString(R.string.pair157,t.label(ar),labels[t.tab]):t.label(ar));
         b.setTypeface(ar?getResources().getFont(R.font.amiri_bold):Typeface.DEFAULT_BOLD);
         b.setTextSize(ar?20:16);b.setTextColor(getColor(R.color.white));
