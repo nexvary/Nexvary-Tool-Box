@@ -1,0 +1,12 @@
+Input,Output,Method,Entry,Limits,Verification
+Android decodable still image,JPEG,Decode and re-encode,Batch preview,White alpha background and quality 90,Reopen sampled bitmap and MIME then verify staged and published SHA-256
+Android decodable still image,PNG,Decode and re-encode,Batch preview,Static image only,Reopen sampled bitmap and MIME then verify staged and published SHA-256
+Android decodable still image,WebP,Decode and re-encode,Batch preview,Static image only and quality 90,Reopen sampled bitmap and MIME then verify staged and published SHA-256
+Text,PDF,Document rendering,Universal converter,TextPages layout limits,Separate existing path outside batch verification
+BMP AVIF HEIF,Image input,Device decoder only,ImageDecoder,Device dependent,Not qualified across devices
+Images,BMP AVIF HEIF,Not implemented,No batch encoder,Unavailable,Not tested
+Video,Container change vs transcoding,No new batch support,Existing media tools outside this matrix,Codec dependent,Not qualified
+Audio,MP3 WAV AAC M4A FLAC OGG,No new batch support,Existing audio tools outside this matrix,Codec dependent,Not qualified
+Documents,PDF DOCX TXT HTML,No new batch support,Existing extraction tools outside this matrix,Not interchangeable,Not qualified
+Books,EPUB PDF TXT,No new batch support,Search text is not conversion,Unavailable in batch center,Not tested
+Data,CSV JSON XLSX,No new batch support,None,Unavailable,Not tested

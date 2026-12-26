@@ -2,9 +2,9 @@
   "baseline_sha": "177883f5fd2262dbb3f8579aa1852ac6c4802658",
   "branch": "feature/toolbox-13-build-160-complete-upgrade",
   "draft_pr": "https://github.com/nexvary/Nexvary-Tool-Box/pull/4",
-  "current_build": 163,
-  "current_phase": "Scoped search and dual-pane file management",
-  "latest_commit": "98eab228ff8cb395f4835439b484e1ed360fb552",
+  "current_build": 164,
+  "current_phase": "Verified batch image conversion and emulator qualification",
+  "latest_commit": "337f06e1f37f3f4ded4eb20871b10789c30632ee",
   "commit_scope": "Last application source revision at evidence collection. Resolve the current documentation head with git rev-parse HEAD.",
   "completed_tasks": [
     "Pin Build 159, audit source and retain 71 tool IDs",
@@ -20,7 +20,9 @@
     "161 crop retest succeeded in 118-test sample across API 30, 32, 33 and 34",
     "162 dashboard, favorite tools, quick theme switch, all-volume scan entry and 51 successful local JVM tests",
     "161 API 29-34 passed 394 executions. 162 reviewed four dashboard images and Arabic seal.",
-    "163 nested folders, explicit search consent, metadata filters and 54 local JVM tests passed"
+    "163 nested folders, explicit search consent, metadata filters and 54 local JVM tests passed",
+    "162 394 Android executions passed on API 29-34. 163 sample of 122 passed, including nested file copy. Inspected updated Arabic volume card, seal and links.",
+    "164 image conversion with output verification, progress, pause, retry and 57 local JVM tests passed"
   ],
   "pending_tasks": [
     "Verify interruption, removable storage, durable scheduling, process recovery, scope adoption and large-scale benchmarks for 161",
@@ -48,8 +50,10 @@
     "docs/qualification/162",
     "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51975606242",
     "docs/qualification/163",
-    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51976124932"
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51976124932",
+    "docs/qualification/164",
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51976644766"
   ],
-  "next_executable_action": "Check Android Folder163Test and guide captures on PR 4. Verify 35/36 vault recovery and extended tests. Continue search, recycle bin, transfer and task lifecycle work.",
+  "next_executable_action": "Check PR 4 emulator results including Batch164Test, vault recovery on 35/36 and 28 API 30 captures. Continue missing task lifecycle, file management, conversion and document capabilities.",
   "release_decision": "HOLD — NOT READY FOR PRODUCTION"
 }
