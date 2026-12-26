@@ -76,12 +76,7 @@ identity() {
   if [[ $1 == seed ]]; then cp current.txt before.txt; fi
   cmp before.txt current.txt
 }
-route_test() (
-  set -eu
-  route=$(IFS=-; echo "$*")
-  export ANDROID_AVD_HOME="$work/avd-$route"
-  mkdir "$ANDROID_AVD_HOME"
-  echo no | avdmanager create avd -n upgrade168 -k "$image"
+start_vm() {
   # Hosted runners may reset the device ACL after the last VM exits.
   sudo setfacl -m "u:$(id -un):rw" /dev/kvm
   test -w /dev/kvm
@@ -94,6 +89,20 @@ route_test() (
     if ! kill -0 "$pid" 2>/dev/null; then tail -30 "$route.log"; exit 1; fi
   done
   boot
+}
+stop_vm() {
+  adb shell sync
+  adb emu kill
+  wait "$pid" || true
+  trap - EXIT
+}
+route_test() (
+  set -eu
+  route=$(IFS=-; echo "$*")
+  export ANDROID_AVD_HOME="$work/avd-$route"
+  mkdir "$ANDROID_AVD_HOME"
+  echo no | avdmanager create avd -n upgrade168 -k "$image"
+  start_vm
   adb shell pm list packages > packages
   if grep -q "$pkg" packages; then exit 1; fi
   labPin=$(shuf -i 10000000-99999999 -n1)
@@ -106,18 +115,16 @@ route_test() (
     mode=verify
     if [[ $version == 159 || $version == 168 ]]; then
       before=$(adb shell cat /proc/sys/kernel/random/boot_id)
-      adb reboot
-      sleep 8
-      boot
+      # Cold boot from the same synced data disk. Do not restore a snapshot.
+      stop_vm
+      start_vm
       test "$before" != "$(adb shell cat /proc/sys/kernel/random/boot_id)"
       identity verify
       check afterReboot
     fi
   done
   # Reclaim only the disposable AVD generated in this job's unique directory.
-  adb emu kill
-  wait "$pid" || true
-  trap - EXIT
+  stop_vm
   [[ "$ANDROID_AVD_HOME" == "$work/avd-$route" && -f "$ANDROID_AVD_HOME/upgrade168.ini" ]]
   avdmanager delete avd -n upgrade168
 )
