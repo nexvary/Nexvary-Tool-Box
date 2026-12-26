@@ -87,8 +87,10 @@ public class AllInOneHubActivity extends BaseActivity {
     }
     void select(int index){
         if(search.length()==0)positions[tab]=scroll.getScrollY();
-        changing=true;search.setText("");search.clearFocus();changing=false;
-        getSystemService(InputMethodManager.class).hideSoftInputFromWindow(search.getWindowToken(),0);
+        if(search.length()!=0||search.hasFocus()){
+            changing=true;if(search.length()!=0)search.setText("");search.clearFocus();changing=false;
+            getSystemService(InputMethodManager.class).hideSoftInputFromWindow(search.getWindowToken(),0);
+        }
         tab=index;render();
     }
     private void heading(String text){
@@ -97,8 +99,45 @@ public class AllInOneHubActivity extends BaseActivity {
         h.setTextColor(getColor(R.color.electric_cyan));h.setPaddingRelative(0,dp(14),0,0);
         h.setAccessibilityHeading(true);list.addView(h);
     }
+    // Static sections stay local to this activity and its current density/locale.
+    private final Map<Integer,View[]> sections=new HashMap<>();
+    private boolean showingResults;
+    private TextView spaceLabel;
+    private String available;
+    private boolean readingSpace;
+    private void showSpace(TextView label){
+        spaceLabel=label;
+        if(available!=null)label.setText(available);
+        if(readingSpace)return;
+        readingSpace=true;
+        java.util.concurrent.ForkJoinPool.commonPool().execute(()->{
+            String value=null;
+            try{
+                long bytes=new StatFs(Environment.getDataDirectory().getPath()).getAvailableBytes();
+                value=getString(R.string.free_space_label,ToolRegistry.find("main").label(ar),
+                    android.text.format.Formatter.formatShortFileSize(this,bytes));
+            }catch(IllegalArgumentException ignored){
+                // Leave the ordinary tool label in place if the volume is unavailable.
+            }
+            String result=value;
+            runOnUiThread(()->{
+                readingSpace=false;
+                if(isDestroyed()||isFinishing()||result==null)return;
+                available=result;
+                if(spaceLabel.getParent()==list&&!result.contentEquals(spaceLabel.getText()))spaceLabel.setText(result);
+            });
+        });
+    }
+    private final android.util.LruCache<String,TextView> results=new android.util.LruCache<>(48);
     private TextView card(Tool t,boolean result,boolean pair){
+        String cacheKey=result?t.id:null;
+        if(cacheKey!=null){
+            TextView existing=results.get(cacheKey);
+            if(existing!=null&&existing.getParent()==null)return existing;
+        }
         TextView b=new TextView(this);b.setTag(t.id);b.setFocusable(true);
+        b.setBreakStrategy(android.graphics.text.LineBreaker.BREAK_STRATEGY_SIMPLE);
+        b.setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NONE);
         b.setText(result?getString(R.string.pair157,t.label(ar),labels[t.tab]):t.label(ar));
         b.setTypeface(ar?getResources().getFont(R.font.amiri_bold):Typeface.DEFAULT_BOLD);
         b.setTextSize(ar?20:16);b.setTextColor(getColor(R.color.white));
@@ -107,10 +146,9 @@ public class AllInOneHubActivity extends BaseActivity {
         Drawable d=icon(t.icon,pair?44:34);b.setCompoundDrawablePadding(dp(pair?6:12));
         b.setCompoundDrawablesRelative(pair?null:d,pair?d:null,null,null);
         b.setOnClickListener(v->launch(t));
+        if(cacheKey!=null)results.put(cacheKey,b);
         if(t.id.equals("main")&&!result){
-            StatFs fs=new StatFs(Environment.getDataDirectory().getPath());
-            String free=android.text.format.Formatter.formatShortFileSize(this,fs.getAvailableBytes());
-            b.setText(getString(R.string.free_space_label,t.label(ar),free));
+            showSpace(b);
             b.setBackgroundResource(R.drawable.nav_active);
         }
         return b;
@@ -118,19 +156,76 @@ public class AllInOneHubActivity extends BaseActivity {
     private void append(View v){
         LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(12);list.addView(v,p);
     }
+    private int renderedTab=-1;
     private void render(){
-        title.setText(labels[tab]);list.removeAllViews();
+        if(renderedTab!=tab){
+            title.setText(labels[tab]);
+            updateTabs();
+            renderedTab=tab;
+        }
+        String q=search.getText().toString().trim();
+        if(!q.isEmpty()){
+            if(!showingResults)list.removeAllViews();
+            showingResults=true;
+            reconcileSearch(ToolRegistry.normalize(q).split(" +"));
+            return;
+        }
+        showingResults=false;
+        list.removeAllViews();
+        View[] cached=sections.get(tab);
+        if(cached!=null){
+            for(View child:cached)list.addView(child);
+            restoreScroll();
+            return;
+        }
+        renderCards();
+        // Tab zero contains live frequency, recent and storage data.
+        if(tab!=0){
+            View[] children=new View[list.getChildCount()];
+            for(int i=0;i<children.length;i++)children[i]=list.getChildAt(i);
+            sections.put(tab,children);
+        }
+    }
+    private void reconcileSearch(String[] words){
+        // Both sequences follow registry order. Preserve still-matching views.
+        int index=0;
+        for(Tool t:ALL){
+            View current=list.getChildAt(index);
+            boolean here=current!=null&&t.id.equals(current.getTag());
+            if(!t.matchesWords(words)){
+                if(here)list.removeViewAt(index);
+                continue;
+            }
+            if(!here){
+                LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);
+                p.topMargin=dp(12);
+                list.addView(card(t,true,false),index,p);
+            }
+            index++;
+        }
+        if(list.getChildCount()>index)list.removeViews(index,list.getChildCount()-index);
+        if(index==0)heading(getString(R.string.no_tools));
+        restoreScroll();
+    }
+    private final Runnable restorePosition=()->scroll.scrollTo(0,showingResults?0:positions[tab]);
+    private void restoreScroll(){
+        scroll.removeCallbacks(restorePosition);
+        if(showingResults)scroll.scrollTo(0,0);
+        else scroll.post(restorePosition);
+    }
+    private void updateTabs(){
         for(int i=0;i<5;i++){
+            if(renderedTab!=-1&&i!=tab&&i!=renderedTab)continue;
             TextView b=(TextView)bar.getChildAt(i);b.setSelected(i==tab);
             b.setTextColor(getColor(i==tab?R.color.electric_cyan:R.color.muted));
             b.setBackgroundResource(i==tab?R.drawable.nav_active:R.drawable.nav_idle);
         }
-        String q=search.getText().toString().trim();
+    }
+    private void renderCards(){
         Configuration cfg=getResources().getConfiguration();
         boolean compact=cfg.screenWidthDp<355||cfg.fontScale>1.2f;
         String previous="";LinearLayout row=null;
         for(Tool t:ALL){
-            if(!q.isEmpty()){if(t.matches(q))append(card(t,true,false));continue;}
             if(t.tab!=tab)continue;
             if(!previous.equals(t.section)){
                 if(!previous.isEmpty()||tab!=0)heading(ar?t.sectionAr:t.section);
@@ -146,7 +241,7 @@ public class AllInOneHubActivity extends BaseActivity {
             }else append(card(t,false,false));
         }
         if(list.getChildCount()==0)heading(getString(R.string.no_tools));
-        if(tab==0&&q.isEmpty()){
+        if(tab==0){
             if(prefs.getBoolean("frequency",false)){
                 ArrayList<Tool> frequent=new ArrayList<>();
                 for(Tool t:ALL)if(hits(t)>0&&t.tab!=0)frequent.add(t);
@@ -158,7 +253,7 @@ public class AllInOneHubActivity extends BaseActivity {
             recent.setOnClickListener(v->startActivity(new Intent(this,UniversalFileHubActivity.class)));
             UiPolish.styleTree(recent);append(recent);
         }
-        scroll.post(()->scroll.scrollTo(0,q.isEmpty()?positions[tab]:0));
+        restoreScroll();
     }
     private int hits(Tool t){return prefs.getInt("hits."+t.target.getSimpleName(),0);}
     void launch(Tool t){

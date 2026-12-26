@@ -27,13 +27,14 @@ public class Journeys158Test {
         lab.cleanup();
     }
     <T extends Activity>T card(Class<T> type,String id){
-        return lab.follow(type,()->{
+        T page=lab.follow(type,()->{
             ToolRegistry.Tool t=ToolRegistry.find(id);
             assertNotNull(id,t);
             home.select(t.tab);
             View card=home.findViewById(R.id.toolResults).findViewWithTag(id);
             assertNotNull(id,card);assertTrue(card.performClick());
         });
+        JourneyTest.path(i,id);return page;
     }
     @Test public void linkAndPayload(){
         LinkScannerActivity a=card(LinkScannerActivity.class,"link_scanner");
@@ -117,7 +118,7 @@ public class Journeys158Test {
             assertTrue(s.contains(p.getString(R.string.page158,1))&&s.contains(p.getString(R.string.page158,8)));
             p.query.setText("absent158");p.findViewById(R.id.runPdfSearch).performClick();
         });
-        lab.waitFor("no hits",()->p.metrics!=null&&p.metrics.cached&&p.metrics.count==0);
+        lab.waitFor("no hits",()->p.metrics!=null&&p.metrics.count==0&&p.getString(R.string.matches_found,0).contentEquals(p.out.getText()));
         assertEquals(before,FileTypeUtils.sha256(lab.c,file));
         lab.close(p);
     }

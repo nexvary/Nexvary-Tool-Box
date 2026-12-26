@@ -16,11 +16,11 @@ public class Preservation158Test {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b));
     }
     @Test public void manifestBeforeEncryption()throws Exception{
-        File reports=new File("build/reports/158");
+        File reports=new File("build/reports/159");
         Files.createDirectories(reports.toPath());
         File assets=new File("src/androidTest/assets");
         VaultFormat store=new VaultFormat(KeyGenerator.getInstance("AES").generateKey());
-        for(int n:new int[]{10,100,1000}){
+        for(int n:new int[]{6,10,100,500,1000}){
             File work=dir.newFolder("cases"+n);
             String[] names={"تجربة.txt","test.png","sample.docx","tone.m4a","1.pdf","تجربة.txt"};
             File manifest=new File(reports,"before-"+n+".tsv");

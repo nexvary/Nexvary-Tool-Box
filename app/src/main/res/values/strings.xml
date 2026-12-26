@@ -531,4 +531,6 @@ Processing failed. %3$s Long-press to copy this diagnostic.</string>
     <string name="no_layer158">No readable text layer. Scanned pages require OCR, which is unavailable here.</string>
     <string name="version158">TB-VAULT · Unrecognized or unsupported vault format. Keep the original and check its version.</string>
     <string name="collage_limit158">Select up to four images.</string>
+    <string name="invalid_dimensions159">Use 1–5000 pixels per side and up to 12 megapixels. Try smaller dimensions if memory is low.</string>
+    <string name="retry_seconds159">Try again in %1$d seconds.</string>
 </resources>

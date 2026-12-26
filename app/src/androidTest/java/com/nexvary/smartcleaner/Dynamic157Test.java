@@ -104,6 +104,9 @@ public class Dynamic157Test {
         try{
             i.runOnMainSync(()->{
                 a.leftTree=provider.tree;a.rightTree=provider.tree;a.render();
+            });
+            lab.waitFor("both folder cursors",()->a.leftList.getChildCount()>0&&a.rightList.getChildCount()>0);
+            i.runOnMainSync(()->{
                 for(LinearLayout box:new LinearLayout[]{a.leftList,a.rightList}){
                     for(int j=0;j<box.getChildCount();j++){
                         TextView t=(TextView)box.getChildAt(j);

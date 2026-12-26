@@ -5,6 +5,8 @@ public class PdfToolsActivity extends BaseActivity{
  @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_pdf_tools);status=findViewById(R.id.pdfToolsStatus);page=findViewById(R.id.pdfPageNumber);current=getIntent().getData();findViewById(R.id.exportPdfPage).setOnClickListener(v->exportPage());findViewById(R.id.mergePdfs).setOnClickListener(v->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("application/pdf");i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true);i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK_MERGE);});if(getIntent().getBooleanExtra("merge",false)){
     page.setVisibility(android.view.View.GONE);findViewById(R.id.exportPdfPage).setVisibility(android.view.View.GONE);
     if(b==null)onActivityResult(PICK_MERGE,RESULT_OK,getIntent());
+    // The selected input page count must never overwrite the merge result.
+    return;
  }else findViewById(R.id.mergePdfs).setVisibility(android.view.View.GONE);
  if(current!=null)ex.execute(()->{try{int n=PdfTools.pageCount(this,current);runOnUiThread(()->status.setText(getString(R.string.pdf_pages,n)));}catch(Exception e){}});}
  void exportPage(){if(current==null)return;int idx;try{idx=Math.max(0,Integer.parseInt(page.getText().toString())-1);}catch(Exception e){idx=0;}final int p=idx;ex.execute(()->{try{File d=new File(getExternalFilesDir(null),"PDF Tools");d.mkdirs();File out=new File(d,"page_"+(p+1)+"_"+System.currentTimeMillis()+".pdf");PdfTools.exportPage(this,current,p,out);runOnUiThread(()->status.setText(getString(R.string.saved_to,out.getAbsolutePath())));}catch(Exception e){runOnUiThread(()->status.setText(R.string.open_failed));}});}

@@ -58,7 +58,54 @@ public class Card158Test {
             default:return samples.get("pdf");
         }
     }
-    @Test public void everyCard()throws Exception{
+    @Test public void everyCard()throws Exception{ exercise(false); }
+    @Test public void viaSearch()throws Exception{ exercise(true); }
+    void verifyReader(String id,Activity page,Uri u)throws Exception{
+        switch(id){
+            case "image_preview":
+                lab.waitFor(id,()->page.findViewById(R.id.editCopy).isEnabled()
+                    &&((ImageView)page.findViewById(R.id.photoView)).getDrawable()!=null);
+                break;
+            case "video_player":
+                VideoView video=page.findViewById(R.id.videoView);
+                lab.waitFor(id,()->video.isPlaying()&&video.getCurrentPosition()>0
+                    &&video.getDuration()>0&&video.getHolder().getSurface().isValid());
+                android.media.MediaMetadataRetriever info=new android.media.MediaMetadataRetriever();
+                try{
+                    info.setDataSource(lab.c,u);
+                    assertEquals("160",info.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH));
+                    assertEquals("96",info.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT));
+                }finally{info.release();}
+                break;
+            case "pdf_reader":
+                PdfReaderActivity reader=(PdfReaderActivity)page;
+                lab.waitFor(id,()->reader.page.getDrawable()!=null&&reader.index==0);
+                break;
+            case "pdf_merge":
+                PdfToolsActivity pdf=(PdfToolsActivity)page;
+                java.io.File folder=new java.io.File(lab.c.getExternalFilesDir(null),"PDF Tools");
+                lab.waitFor(id,()->pdf.status.getText().toString().contains("merged_"));
+                java.io.File[] output=folder.listFiles(f->f.getName().startsWith("merged_")
+                    &&pdf.status.getText().toString().contains(f.getAbsolutePath()));
+                assertNotNull(output);assertEquals(1,output.length);
+                assertEquals(2,PdfTools.pageCount(lab.c,Uri.fromFile(output[0])));
+                assertTrue(output[0].delete());
+                break;
+            case "office_reader":
+                lab.waitFor(id,()->((OfficeReaderActivity)page).body.getText().toString().contains("بحث & media"));
+                break;
+            case "epub":
+                lab.waitFor(id,()->((TextView)page.findViewById(R.id.officeBody)).getText().toString().contains("NEXVARY 158"));
+                break;
+            case "text_reader":
+                lab.waitFor(id,()->((TextReaderActivity)page).body.getText().toString().contains("NEXVARY 158 مرحبا"));
+                break;
+            default:return;
+        }
+        assertEquals(u,page.getIntent().getData());
+        JourneyTest.path(i,id);
+    }
+    void exercise(boolean search)throws Exception{
         Set<String> opened=new HashSet<>();
         for(ToolRegistry.Tool t:ToolRegistry.ALL){
             SessionGuard.unlocked=true;
@@ -78,10 +125,16 @@ public class Card158Test {
             i.addMonitor(picker);
             try{
                 Activity page=lab.follow(destination(t),()->{
-                    hub.select(t.tab);
+                    if(search){
+                        EditText query=hub.findViewById(R.id.toolSearch);
+                        query.setText(t.en);
+                        assertNotNull(t.id,hub.findViewById(R.id.toolResults).findViewWithTag(t.id));
+                        query.setText(t.ar);
+                    }else hub.select(t.tab);
                     View v=hub.findViewById(R.id.toolResults).findViewWithTag(t.id);
                     assertNotNull(t.id,v);assertTrue(t.id,v.performClick());
                 });
+                if(!search)verifyReader(t.id,page,u);
                 i.runOnMainSync(()->{
                     assertFalse(t.id,page.isFinishing());
                     assertNotNull(t.id,page.findViewById(android.R.id.content));
@@ -91,7 +144,7 @@ public class Card158Test {
                 });
                 lab.waitFor(t.id+" destroyed",page::isDestroyed);
                 assertTrue(opened.add(t.id));
-                Bundle b=new Bundle();b.putString("card158",t.id+" "+page.getClass().getSimpleName());i.sendStatus(2,b);
+                Bundle b=new Bundle();b.putString(search?"search159":"card158",t.id+" "+page.getClass().getSimpleName());i.sendStatus(2,b);
             }finally{i.removeMonitor(picker);}
         }
         assertEquals(71,opened.size());

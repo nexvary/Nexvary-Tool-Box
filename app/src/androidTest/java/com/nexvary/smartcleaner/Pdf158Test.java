@@ -22,7 +22,7 @@ public class Pdf158Test {
         return result;
     }
     @Test public void pagePositionsAndRepeat()throws Exception{
-        for(int n:new int[]{10,32,50,100,250,500}){
+        for(int n:new int[]{10,25,32,50,100,250,500}){
             PdfSession s=new PdfSession(lab.fixture("pages"+n+".pdf"));
             String out=check(s,"SUNRISE",n,(n+6)/7,false);
             for(int p=1;p<=n;p+=7)assertTrue(out.contains(lab.c.getString(R.string.page158,p)+" · "));
@@ -33,6 +33,16 @@ public class Pdf158Test {
             catch(InterruptedIOException expected){}
         }
     }
+    @Test public void replacementAtSameUri()throws Exception{
+        Uri uri=lab.fixture("pages10.pdf");
+        PdfSession s=new PdfSession(uri);
+        check(s,"sunrise",10,2,false);
+        try(InputStream src=lab.i.getContext().getAssets().open("pages25.pdf");
+            OutputStream dst=new FileOutputStream(new File(uri.getPath()))){ArchiveIO.copy(src,dst,2000000);}
+        check(s,"sunrise",25,4,false);
+        check(s,"sunrise",25,4,true);
+        s.close();
+    }
     @Test public void languagesAndScan()throws Exception{
         PdfSession s=new PdfSession(lab.fixture("bilingual158.pdf"));
         check(s,"NEXVARY",1,1,false);
@@ -41,6 +51,9 @@ public class Pdf158Test {
         assertEquals(lab.c.getString(R.string.no_layer158),check(new PdfSession(lab.fixture("scan158.pdf")),"text",1,0,false));
     }
     @Test public void mixedAndSuperseded()throws Exception{
+        for(int sample=0;sample<10;sample++) mixedSample();
+    }
+    private void mixedSample()throws Exception{
         JourneyTest j=new JourneyTest();
         Uri uri=lab.fixture("mixed157.pdf");
         PdfTextSearchActivity p=j.open(PdfTextSearchActivity.class,null);

@@ -5,7 +5,7 @@ public class BaseActivity extends Activity{
     super.attachBaseContext(UiPolish.localized(base));
  }
  private boolean lockGateShown=false;
- @Override protected void onCreate(Bundle b){super.onCreate(b);if(this instanceof FileVaultActivity||this instanceof MediaVaultActivity||this instanceof SecureArchiveActivity||this instanceof PasswordGeneratorActivity)getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);}
+ @Override protected void onCreate(Bundle b){super.onCreate(b);if(this instanceof FileVaultActivity||this instanceof MediaVaultActivity||this instanceof SecureArchiveActivity||this instanceof PasswordGeneratorActivity||this instanceof SmartClipboardActivity||this instanceof ClipboardSafetyActivity)getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);}
  @Override protected void onResume(){super.onResume();
   if(!SessionGuard.unlocked&&!lockGateShown){
    getWindow().getDecorView().setVisibility(android.view.View.INVISIBLE); lockGateShown=true;

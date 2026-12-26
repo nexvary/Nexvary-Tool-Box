@@ -18,8 +18,32 @@ final class PdfSession {
     final Uri source;
     private volatile List<String> index;
     private volatile boolean closed;
+    private volatile String revision;
+
+    // Avoid consuming a one-shot content stream to probe its version.
+    // No stable provider revision means no cache reuse.
+    private String version(Context c)throws IOException{
+        if("file".equals(source.getScheme())){
+            File file=new File(Objects.requireNonNull(source.getPath()));
+            if(file.length()>8L*1024*1024)return null;
+            try(InputStream in=new FileInputStream(file)){
+                java.security.MessageDigest digest=java.security.MessageDigest.getInstance("SHA-256");
+                byte[] buf=new byte[32768];int n;
+                while((n=in.read(buf))!=-1){check();digest.update(buf,0,n);}
+                return Arrays.toString(digest.digest());
+            }catch(java.security.NoSuchAlgorithmException e){throw new IOException(e);}
+        }
+        if(!"content".equals(source.getScheme()))return null;
+        String stamp=android.provider.DocumentsContract.Document.COLUMN_LAST_MODIFIED;
+        try(android.database.Cursor row=c.getContentResolver().query(source,
+                new String[]{android.provider.OpenableColumns.SIZE,stamp},null,null,null)){
+            if(row==null||!row.moveToFirst()||row.getColumnCount()<2||row.isNull(0)||row.isNull(1)
+                    ||row.getLong(0)<0||row.getLong(1)<=0)return null;
+            return row.getLong(0)+":"+row.getLong(1);
+        }catch(IllegalArgumentException|UnsupportedOperationException unsupported){return null;}
+    }
     PdfSession(Uri uri){source=uri;}
-    synchronized void close(){closed=true;index=null;}
+    synchronized void close(){closed=true;index=null;revision=null;}
     private void check() throws InterruptedIOException {
         if(closed||Thread.currentThread().isInterrupted())throw new InterruptedIOException();
     }
@@ -47,7 +71,7 @@ final class PdfSession {
         void add(String page)throws IOException {
             check();
             if(page.length()>DocumentSearch.MAX_CHARS-length||pages.size()>=10000)throw new IOException();
-            page=java.text.Normalizer.normalize(page,java.text.Normalizer.Form.NFKC);
+            if(!metrics.cached)page=java.text.Normalizer.normalize(page,java.text.Normalizer.Form.NFKC);
             if(page.length()>DocumentSearch.MAX_CHARS-length)throw new IOException();
             length+=page.length();
             pages.add(page);
@@ -73,7 +97,9 @@ final class PdfSession {
     String run(Context c,String query,Preview preview,Metrics m)throws IOException{
         check();
         Scan scan=new Scan(c,query,preview,m);
+        String before=version(c);
         List<String> current=index;
+        if(before==null||!before.equals(revision)){index=null;current=null;}
         m.cached=current!=null;
         if(current!=null){
             for(String s:current)scan.add(s);
@@ -89,7 +115,8 @@ final class PdfSession {
             if(!nativeRead)portable(scan);
             check();
             m.extract=SystemClock.elapsedRealtime()-t-m.open-m.parse-m.lookup;
-            synchronized(this){check();index=scan.pages;}
+            if(before!=null&&!before.equals(version(c)))throw new IOException("Changed PDF");
+            synchronized(this){check();revision=before;index=before==null?null:scan.pages;}
         }
         if(!scan.text)return c.getString(R.string.no_layer158);
         return c.getString(R.string.matches_found,m.count)+(m.count>100?c.getString(R.string.limit158):"")+scan.lines;

@@ -9,9 +9,9 @@ import static org.junit.Assert.*;
 public class Analyzer157Test {
     @Test public void cancelAndReopen(){
         JourneyTest lab=new JourneyTest();lab.setup();
-        AppsAnalyzerActivity first=lab.open(AppsAnalyzerActivity.class,null);
+        AppsAnalyzerActivity first=lab.fromCard(AppsAnalyzerActivity.class,"apps_analyzer",null);
         lab.close(first);
-        AppsAnalyzerActivity a=lab.open(AppsAnalyzerActivity.class,null);
+        AppsAnalyzerActivity a=lab.fromCard(AppsAnalyzerActivity.class,"apps_analyzer",null);
         try{
             Set<String> expected=new HashSet<>();
             for(var info:a.getPackageManager().queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),0)){

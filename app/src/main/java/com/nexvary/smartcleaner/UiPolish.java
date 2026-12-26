@@ -54,6 +54,11 @@ public final class UiPolish {
         stack.addView(rail,new LinearLayout.LayoutParams(-1,-2));
         stack.addView(page,new LinearLayout.LayoutParams(-1,0,1));root.addView(stack);
     }
+    // The lock layout has fixed controls, with no dynamic rows or horizontal groups.
+    if(a instanceof LockActivity){
+        if(arabic(root))styleTree(root);
+        return;
+    }
     if(!(a instanceof AllInOneHubActivity))styleTree(root);
  }
  static void styleTree(View v){
@@ -70,13 +75,15 @@ public final class UiPolish {
         if(button||field)t.setMinHeight(dp(t,50));
         if(button&&!(t instanceof CompoundButton)){
             t.setAllCaps(false);t.setTextColor(t.getContext().getColor(R.color.white));
-            t.setBackgroundResource(R.drawable.bg_button);
+            boolean primary=t.getId()==R.id.lockPrimary||t.getId()==R.id.vaultImport||t.getId()==R.id.createBackup;
+            t.setBackgroundResource(primary?R.drawable.bg_primary:R.drawable.bg_button);
             t.setPaddingRelative(dp(t,16),dp(t,10),dp(t,16),dp(t,10));
             t.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
-            t.setCompoundDrawablePadding(dp(t,12));t.setElevation(dp(t,2));
+            t.setCompoundDrawablePadding(dp(t,12));
+            t.setElevation(t.getId()==R.id.lockPrimary||t.getId()==R.id.lockForgot?0:dp(t,2));
             if(!arabic(t))t.setTextSize(16);
-            if(t.getId()==R.id.lockPrimary||t.getId()==R.id.vaultImport||t.getId()==R.id.createBackup){
-                t.setTextColor(android.graphics.Color.WHITE);t.setBackgroundResource(R.drawable.bg_primary);t.setGravity(Gravity.CENTER);
+            if(primary){
+                t.setTextColor(android.graphics.Color.WHITE);t.setGravity(Gravity.CENTER);
             }
         }
     }

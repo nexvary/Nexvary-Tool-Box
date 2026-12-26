@@ -1,0 +1,12 @@
+{
+  "stage": "159 RC2 validation",
+  "previous": "5882454e306b3e8bc7a6e97abdf8d9bf72399557",
+  "release": "HOLD",
+  "pending": [
+    "CI and action evidence review",
+    "owner-signed rebuild",
+    "5 upgrades including reboot and authenticated workflows",
+    "8h endurance",
+    "50 field scenarios incl. OPPO and TalkBack"
+  ]
+}

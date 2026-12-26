@@ -5,6 +5,8 @@ import java.util.*;
 import javax.crypto.*;
 import javax.crypto.spec.GCMParameterSpec;
 import java.nio.ByteBuffer;
+import java.security.MessageDigest;
+import java.security.DigestOutputStream;
 
 /** Authenticated metadata and ordered chunks. An authenticated empty record terminates each stream. */
 final class VaultFormat {
@@ -30,6 +32,9 @@ final class VaultFormat {
         return ByteBuffer.allocate(24).putInt(MAGIC).putLong(id.getMostSignificantBits()).putLong(id.getLeastSignificantBits()).putInt(index).array();
     }
     void save(InputStream in, File dest,String name,String type)throws Exception{
+        if(!java.nio.file.Files.notExists(dest.toPath(),java.nio.file.LinkOption.NOFOLLOW_LINKS))
+            throw new java.nio.file.FileAlreadyExistsException(dest.getName());
+        MessageDigest inputHash=MessageDigest.getInstance("SHA-256");
         File tmp=File.createTempFile("vault-", ".part",dest.getParentFile());
         try{
             try(DataOutputStream out=new DataOutputStream(new BufferedOutputStream(new FileOutputStream(tmp)))){
@@ -43,10 +48,22 @@ final class VaultFormat {
                 byte[] buf=new byte[BLOCK];int i=1,n;
                 while((n=in.read(buf))!=-1){
                     if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
-                    if(n>0)write(out,id,i++,buf,n);
+                    if(n>0){inputHash.update(buf,0,n);write(out,id,i++,buf,n);}
                 }
                 write(out,id,i,buf,0);
             }
+            if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
+            // Authenticate the entire staged record, including the terminator, before publication.
+            MessageDigest check=MessageDigest.getInstance("SHA-256");
+            String[] restored;
+            try(DigestOutputStream sink=new DigestOutputStream(new OutputStream(){
+                @Override public void write(int value){}
+                @Override public void write(byte[] data,int start,int size){}
+            },check)){
+                restored=load(tmp,sink);
+            }
+            if(!safe(name).equals(restored[0]) || !MessageDigest.isEqual(inputHash.digest(),check.digest()))
+                throw new IOException("Vault verification failed");
             if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
             java.nio.file.Files.move(tmp.toPath(),dest.toPath());
         }finally{tmp.delete();}

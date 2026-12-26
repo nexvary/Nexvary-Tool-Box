@@ -1,0 +1,258 @@
+ID,Required,Scope
+universal_file_hub,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+dual_pane_file_manager,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+main,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+folder_organizer,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+duplicate_document_finder,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+zip_manager,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+local_backup,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+image_preview,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+video_player,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+audio_player,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+media_info,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+subtitle_video,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+color_palette,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+histogram,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+image,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+image_pro,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+image_adjust,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+free_rotate,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+pixelate,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+border_shadow,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+color_background_remover,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+collage,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+meme_maker,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+watermark,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+batch_image_compressor,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+batch_resize,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+metadata_editor,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+audio_trim,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+audio_convert,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+audio_extract,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+video_frame,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+pdf_tools,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+pdf_merge,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+pdf_stamp,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+image_to_pdf,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+pdf_to_images,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+universal_converter,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+pdf_reader,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+office_reader,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+pdf_text_search,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+epub,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+text_reader,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+epub_search,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+document_scanner,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+barcode_image_reader,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+qr_generator,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+file_vault,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+media_vault,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+secure_archive,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+app_file_shredder,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+safe_open,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+file_integrity,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+secure_share,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+checksum_compare,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+digital_signature,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+virus_scan,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+apps_analyzer,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+security_center,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+security_snapshot,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+scam_shield,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+link_scanner,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+scam_message,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+qr_payload_analyzer,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+scam_academy,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+safety_hub,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+emergency_shield,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+banking_safety,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+safe_session,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+password_generator,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+smart_clipboard,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+clipboard_safety,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+AboutActivity.aboutWebsite,External159Test.about,"URI, grants, absence of handler, retry"
+AboutActivity.aboutFacebook,External159Test.about,"URI, grants, absence of handler, retry"
+AboutActivity.aboutEmail,External159Test.about,"URI, grants, absence of handler, retry"
+AboutActivity.aboutYouTube,External159Test.about,"URI, grants, absence of handler, retry"
+AboutActivity.aboutX,External159Test.about,"URI, grants, absence of handler, retry"
+AllInOneHubActivity.options,Menu157Test.clearOnlyHistory,"Open dialog, change preference, dismiss after clear"
+AllInOneHubActivity.toolSearch,Card158Test.viaSearch,"71 Arabic and English matches, destination via Arabic query"
+AllInOneHubActivity.b.dynamic.1,ScreenTest.screens,Five tab clicks and indices in both languages
+AllInOneHubActivity.b.dynamic.2,Card158Test.everyCard,71 card clicks and destinations
+AllInOneHubActivity.recent.dynamic.1,Dynamic157Test.navigationRows,About menu destination and last file hub shortcut
+AllInOneHubActivity.b.dynamic.3,Dynamic157Test.navigationRows,About menu destination and last file hub shortcut
+AppsAnalyzerActivity.usageAccessButton,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+AudioConvertActivity.remuxM4a,Audio159Test.remux,"Invalid input, timestamps and duration"
+AudioExtractActivity.pickVideoForAudio,Evidence159Test.audioPicker,"Cancel and extract one readable audio track, source digest"
+AudioPlayerActivity.audioPlay,Audio159Test.play,"Playback movement, pause and reset"
+AudioPlayerActivity.audioStop,Audio159Test.play,"Playback movement, pause and reset"
+AudioTrimActivity.runTrim,Audio159Test.trim,"Invalid interval, track and duration"
+BankingSafetyActivity.openAccessibility,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+BankingSafetyActivity.openOverlay,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+BankingSafetyActivity.openInstallSources,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+BankingSafetyActivity.dialEmergency,Evidence159Test.contact,"Synthetic contact, guide and intercepted dial"
+BarcodeImageReaderActivity.pickBarcodeImage,Read159Test.barcode,"Cancel, expected symbols and original digest"
+BatchImageCompressorActivity.pickBatchImages,Evidence159Test.batchPickers,"Cancel, decode JPEG and verify resized width and source digest"
+BatchResizeActivity.batchResizePick,Evidence159Test.batchPickers,"Cancel, decode JPEG and verify resized width and source digest"
+BorderShadowActivity.borderPick,Editor158Test.border,Baseline method rerun
+BorderShadowActivity.borderSize,Pixels159Test.bordersAndRotation,"Combined border and shadow geometry, rotation dimensions and pixels"
+BorderShadowActivity.shadowSize,Pixels159Test.bordersAndRotation,"Combined border and shadow geometry, rotation dimensions and pixels"
+BorderShadowActivity.borderApply,Pixels159Test.bordersAndRotation,Pixel and geometry assertions
+BorderShadowActivity.borderSave,Editor158Test.border,Baseline method rerun
+ChecksumCompareActivity.pickFileA,Flow159Test.compare,"Cancel, equal and different files, failed read, digest"
+ChecksumCompareActivity.pickFileB,Flow159Test.compare,"Cancel, equal and different files, failed read, digest"
+ClipboardSafetyActivity.inspectClipboard,Evidence159Test.safetyActions,"Intercepted report, domain boundary and clipboard risk score"
+CollageActivity.collagePick,Editor158Test.collage,Baseline method rerun
+CollageActivity.collageSave,Editor158Test.collage,Baseline method rerun
+ColorBackgroundRemoverActivity.bgPick,Editor158Test.alpha,Baseline method rerun
+ColorBackgroundRemoverActivity.bgTolerance,Evidence159Test.filterControls,"Two tolerances, sharpened center and border, opacity delta"
+ColorBackgroundRemoverActivity.bgRemove,Editor158Test.alpha,Transparent corner and source digest
+ColorBackgroundRemoverActivity.bgSave,Editor158Test.alpha,Baseline method rerun
+ColorPaletteActivity.palettePick,Pixels159Test.plots,Invalid input and histogram bins or palette
+DetailsActivity.selectAllButton,Actions159Test.scopeAndSelection,"Cancel permission, granted synthetic tree, select fixture and cancel deletion, verify digest"
+DetailsActivity.deleteButton,Actions159Test.scopeAndSelection,"Cancel permission, granted synthetic tree, select fixture and cancel deletion, verify digest"
+DigitalSignatureActivity.pickSignFile,Evidence159Test.signedDocument,"Missing source, cancel, generate and verify fixture signature, source digest"
+DigitalSignatureActivity.verifySignature,Evidence159Test.signedDocument,"Missing source, cancel, generate and verify fixture signature, source digest"
+DocumentScannerActivity.captureDocument,Actions159Test.mediaSources,"JPEG frame, EXIF selection and camera cancellation with URI cleanup, no physical capture"
+DualPaneFileManagerActivity.pickLeftFolder,Folders159Test.copyBothWays,"Cancelled pick, conflict, destination and source digest"
+DualPaneFileManagerActivity.pickRightFolder,Folders159Test.copyBothWays,"Cancelled pick, conflict, destination and source digest"
+DualPaneFileManagerActivity.copyLeftToRight,Folders159Test.copyBothWays,"Cancelled pick, conflict, destination and source digest"
+DualPaneFileManagerActivity.copyRightToLeft,Folders159Test.copyBothWays,"Cancelled pick, conflict, destination and source digest"
+DualPaneFileManagerActivity.t.dynamic.1,Dynamic157Test.paneSelection,Selected URI in both panes
+DuplicateDocumentFinderActivity.pickFolderDuplicates,Folders159Test.duplicates,Revocation and expected duplicate names
+EmergencyShieldActivity.saveTrusted,Evidence159Test.contact,"Synthetic contact, guide and intercepted dial"
+EmergencyShieldActivity.callTrusted,Evidence159Test.contact,"Synthetic contact, guide and intercepted dial"
+EmergencyShieldActivity.emergencyMode,Evidence159Test.contact,"Synthetic contact, guide and intercepted dial"
+EpubSearchActivity.pickEpubSearch,Read159Test.book,"Cancel, no source, matched entries"
+EpubSearchActivity.runEpubSearch,Read159Test.book,"Cancel, no source, matched entries"
+FileVaultActivity.vaultImport,Flow159Test.vaultRoundTrip,"Synthetic import, cancellation and matching exported bytes"
+FileVaultActivity.t.dynamic.1,Flow159Test.vaultRoundTrip,"Synthetic import, cancellation and matching exported bytes"
+FolderOrganizerActivity.pickFolderOrganizer,Folders159Test.counts,Revocation and count delta
+FreeRotateActivity.rotatePick,Editor158Test.rotate,Baseline method rerun
+FreeRotateActivity.rotateAngle,Pixels159Test.bordersAndRotation,"Combined border and shadow geometry, rotation dimensions and pixels"
+FreeRotateActivity.rotateApply,Pixels159Test.bordersAndRotation,Pixel and geometry assertions
+FreeRotateActivity.rotateSave,Editor158Test.rotate,Baseline method rerun
+HistogramActivity.histogramPick,Pixels159Test.plots,Invalid input and histogram bins or palette
+ImageAdjustActivity.adjustPick,Editor158Test.adjust,Baseline method rerun
+ImageAdjustActivity.adjustBrightness,Pixels159Test.tonal,Combined settings and expected channels
+ImageAdjustActivity.adjustContrast,Pixels159Test.tonal,Combined settings and expected channels
+ImageAdjustActivity.adjustSaturation,Pixels159Test.tonal,Combined settings and expected channels
+ImageAdjustActivity.adjustApply,Pixels159Test.tonal,Known color channels
+ImageAdjustActivity.adjustInvert,Pixels159Test.tonal,Known color channels
+ImageAdjustActivity.adjustSepia,Pixels159Test.tonal,Known color channels
+ImageAdjustActivity.adjustVignette,Pixels159Test.tonal,Known color channels
+ImageAdjustActivity.adjustSave,Editor158Test.adjust,Baseline method rerun
+ImagePreviewActivity.editCopy,JourneyTest.imageCopy,Editor URI and source preview retained
+ImageProActivity.proPick,Editor158Test.crop,Baseline method rerun
+ImageProActivity.proResize,Pixels159Test.resizeAndText,Invalid sizes and overlay pixel changes
+ImageProActivity.proCropSquare,Control157Test.adjustments,Baseline method rerun
+ImageProActivity.proCrop43,Control157Test.adjustments,Baseline method rerun
+ImageProActivity.proFlipH,Control157Test.adjustments,Baseline method rerun
+ImageProActivity.proFlipV,Control157Test.adjustments,Baseline method rerun
+ImageProActivity.proBlur,Pixels159Test.resizeAndText,Center pixel after blur
+ImageProActivity.proSharpen,Evidence159Test.filterControls,"Two tolerances, sharpened center and border, opacity delta"
+ImageProActivity.proText,Pixels159Test.resizeAndText,Invalid sizes and overlay pixel changes
+ImageProActivity.proSave,Editor158Test.crop,Baseline method rerun
+ImageToPdfActivity.imagePdfPick,Evidence159Test.pdfPickers,"Cancel, PDF page count, selected search URI and decoded page, both source digests"
+ImageToolsActivity.rotateImage,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+ImageToolsActivity.grayImage,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+ImageToolsActivity.saveJpeg,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+ImageToolsActivity.savePng,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+ImageToolsActivity.cleanMetadata,Evidence159Test.images,"JPEG re-encoding and original digest only, EXIF removal requires separate audit"
+LinkScannerActivity.pasteClipboardButton,Flow159Test.sensitiveClipboard,"Sensitive flag, rejection, migration and clearing"
+LinkScannerActivity.addTrustedButton,Evidence159Test.safetyActions,"Intercepted report, domain boundary and clipboard risk score"
+LinkScannerActivity.checkLinkButton,Journeys158Test.linkAndPayload,Baseline method rerun
+LocalBackupActivity.createBackup,Evidence159Test.backupActions,"Preview only, create and decode, cancellation and confirmed restore in synthetic preferences"
+LocalBackupActivity.restorePrefs,Evidence159Test.backupActions,"Preview only, create and decode, cancellation and confirmed restore in synthetic preferences"
+LocalBackupActivity.legacyPrefs,Evidence159Test.backupActions,"Preview only, create and decode, cancellation and confirmed restore in synthetic preferences"
+LockActivity.lockPrimary,Recovery159Test.cancelRecovery,Cancel recovery and verify original synthetic PIN unlock
+LockActivity.lockForgot,Recovery159Test.cancelRecovery,Cancel recovery and verify original synthetic PIN unlock
+MainActivity.scanButton,Actions159Test.scopeAndSelection,"Cancel permission, granted synthetic tree, select fixture and cancel deletion, verify digest"
+MainActivity.folderScanButton,Actions159Test.scopeAndSelection,"Cancel permission, granted synthetic tree, select fixture and cancel deletion, verify digest"
+MainActivity.card.dynamic.1,Dynamic157Test.generatedCards,"Synthetic rows, checked destination"
+MediaVaultActivity.importMediaVault,Evidence159Test.mediaImport,"Cancel, synthetic image import, decrypted name, byte match, source digest"
+MediaVaultActivity.t.dynamic.1,Dynamic157Test.vaultRows,Cancel dialog and verify unchanged synthetic ciphertext
+MemeMakerActivity.memePick,Editor158Test.meme,Baseline method rerun
+MemeMakerActivity.memeApply,Editor158Test.meme,"Changed bitmap and reopened output, no OCR"
+MemeMakerActivity.memeSave,Editor158Test.meme,Baseline method rerun
+MetadataEditorActivity.pickMetadataImage,Actions159Test.mediaSources,"JPEG frame, EXIF selection and camera cancellation with URI cleanup, no physical capture"
+MetadataEditorActivity.saveMetadataCopy,Exif158Test.savedCopy,Baseline method rerun
+PasswordGeneratorActivity.passwordLength,Journeys158Test.passwordOptions,Baseline method rerun
+PasswordGeneratorActivity.passwordSymbols,Journeys158Test.passwordOptions,Baseline method rerun
+PasswordGeneratorActivity.generatePassword,Journeys158Test.passwordOptions,Baseline method rerun
+PasswordGeneratorActivity.copyPassword,Flow159Test.sensitiveClipboard,"Sensitive flag, rejection, migration and clearing"
+PdfReaderActivity.pdfPrev,Outputs157Test.pageLimitsAndPayload,Baseline method rerun
+PdfReaderActivity.pdfNext,Outputs157Test.pageLimitsAndPayload,Baseline method rerun
+PdfStampActivity.applyStamp,Actions159Test.pageOutputs,"Reopen one-page output and check stamped file differs from original, no OCR"
+PdfTextSearchActivity.pickPdfSearch,Evidence159Test.pdfPickers,"Cancel, PDF page count, selected search URI and decoded page, both source digests"
+PdfTextSearchActivity.runPdfSearch,Journeys158Test.pdfFromCard,Baseline method rerun
+PdfToImagesActivity.pdfImagesPick,Evidence159Test.pdfPickers,"Cancel, PDF page count, selected search URI and decoded page, both source digests"
+PdfToolsActivity.exportPdfPage,Actions159Test.pageOutputs,"Reopen one-page output and check stamped file differs from original, no OCR"
+PdfToolsActivity.mergePdfs,Actions159Test.mergePicker,Cancel and merge two synthetic pages using activity result
+PixelateActivity.pixelPick,Editor158Test.mosaic,Baseline method rerun
+PixelateActivity.pixelSize,Editor158Test.mosaic,"Block set to 9, changed bitmap, reopened file, source digest"
+PixelateActivity.pixelApply,Editor158Test.mosaic,"Block set to 9, changed bitmap, reopened file, source digest"
+PixelateActivity.pixelSave,Editor158Test.mosaic,Baseline method rerun
+QrGeneratorActivity.generateQr,Journeys158Test.qrPublishedAndDecoded,Baseline method rerun
+QrGeneratorActivity.saveQr,Journeys158Test.qrPublishedAndDecoded,Baseline method rerun
+QrPayloadAnalyzerActivity.analyzeQrPayload,Journeys158Test.linkAndPayload,Baseline method rerun
+SafeOpenActivity.safeOpenIntegrity,Evidence159Test.routes,"Routing contract only, target and URI"
+SafeOpenActivity.safeOpenContinue,Evidence159Test.routes,"Routing contract only, target and URI"
+SafeSessionActivity.startSafeSession,Flow159Test.session,"State, preference and navigation"
+SafeSessionActivity.endSafeSession,Flow159Test.session,"State, preference and navigation"
+SafeSessionActivity.safeSessionChecklist,Flow159Test.session,"State, preference and navigation"
+SafetyHubActivity.shareSafetyReport,Evidence159Test.safetyActions,"Intercepted report, domain boundary and clipboard risk score"
+ScamMessageActivity.analyzeMessageButton,Flow159Test.messages,"Blank and bilingual input, scores and history"
+ScamMessageActivity.clearScamHistory,Flow159Test.messages,"Blank and bilingual input, scores and history"
+ScamShieldActivity.bankProtectionButton,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+ScamShieldActivity.linkScannerButton,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+ScamShieldActivity.scanScamButton,Actions159Test.localReview,"Own APK and visible package UI results only, no real-world detection claim"
+ScamShieldActivity.accessibilitySettings,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+ScamShieldActivity.overlaySettings,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+ScamShieldActivity.t.dynamic.1,Dynamic157Test.generatedCards,"Synthetic rows, checked destination"
+SecureArchiveActivity.createSecureArchive,Actions159Test.archives,Archive restore and ZIP extraction matching source digest
+SecureArchiveActivity.restoreSecureArchive,Actions159Test.archives,Archive restore and ZIP extraction matching source digest
+SecureShareActivity.shareAfterCheck,Evidence159Test.sharing,"Report, privacy message and read-only share"
+SecurityCenterActivity.scanInstalledAppsButton,Actions159Test.localReview,"Own APK and visible package UI results only, no real-world detection claim"
+SecurityCenterActivity.importHashButton,Evidence159Test.hashImport,"Captured settings intent, import valid and malformed synthetic entries, deduplicate and clear"
+SecurityCenterActivity.clearHashButton,Evidence159Test.hashImport,"Captured settings intent, import valid and malformed synthetic entries, deduplicate and clear"
+SecurityCenterActivity.usageSettingsButton,Evidence159Test.hashImport,"Captured settings intent, import valid and malformed synthetic entries, deduplicate and clear"
+SecurityCenterActivity.card.dynamic.1,Dynamic157Test.generatedCards,"Synthetic rows, checked destination"
+SecuritySnapshotActivity.refreshSnapshot,Evidence159Test.sharing,"Report, privacy message and read-only share"
+SecuritySnapshotActivity.shareSnapshot,Evidence159Test.sharing,"Report, privacy message and read-only share"
+SmartClipboardActivity.captureClipboard,Flow159Test.sensitiveClipboard,"Sensitive flag, rejection, migration and clearing"
+SmartClipboardActivity.clearClipboardHistory,Flow159Test.sensitiveClipboard,"Sensitive flag, rejection, migration and clearing"
+SubtitleVideoActivity.pickSubtitle,Evidence159Test.subtitlePicker,"Cancel and read one Arabic cue, video digest"
+UniversalConverterActivity.pickConvertFile,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+UniversalConverterActivity.convertJpeg,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+UniversalConverterActivity.convertPng,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+UniversalConverterActivity.convertWebp,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+UniversalConverterActivity.convertTextPdf,Actions159Test.pageOutputs,"Reopen one-page output and check stamped file differs from original, no OCR"
+UniversalFileHubActivity.pickAnyFile,Evidence159Test.hubSelection,"Picker contract and cancellation, injected URI, favorites, safe destination"
+UniversalFileHubActivity.openSafeFile,Evidence159Test.hubSelection,"Picker contract and cancellation, injected URI, favorites, safe destination"
+UniversalFileHubActivity.favoriteCurrent,Evidence159Test.hubSelection,"Picker contract and cancellation, injected URI, favorites, safe destination"
+UniversalFileHubActivity.t.dynamic.1,Dynamic157Test.navigationRows,Activity and row URI
+VideoFrameActivity.extractFrame,Actions159Test.mediaSources,"JPEG frame, EXIF selection and camera cancellation with URI cleanup, no physical capture"
+VirusScanActivity.virusScanButton,Actions159Test.localReview,"Own APK and visible package UI results only, no real-world detection claim"
+WatermarkActivity.watermarkPick,Editor158Test.watermark,Baseline method rerun
+WatermarkActivity.watermarkAlpha,Evidence159Test.filterControls,"Two tolerances, sharpened center and border, opacity delta"
+WatermarkActivity.watermarkApply,Editor158Test.watermark,Changed bitmap and reopened output
+WatermarkActivity.watermarkSave,Editor158Test.watermark,Baseline method rerun
+ZipManagerActivity.extractZip,Actions159Test.archives,Archive restore and ZIP extraction matching source digest
+router.PdfReader,Evidence159Test.routes,"Routing contract only, target and URI"
+router.EpubReader,Evidence159Test.routes,"Routing contract only, target and URI"
+router.OfficeReader,Evidence159Test.routes,"Routing contract only, target and URI"
+router.TextReader,Evidence159Test.routes,"Routing contract only, target and URI"
+router.ZipManager,Evidence159Test.routes,"Routing contract only, target and URI"
+router.VideoPlayer,Evidence159Test.routes,"Routing contract only, target and URI"
+router.AudioPlayer,Evidence159Test.routes,"Routing contract only, target and URI"
+router.ImagePreview,Evidence159Test.routes,"Routing contract only, target and URI"
+file.recent,Dynamic157Test.navigationRows,Activity and row URI
+file.favorite,Dynamic157Test.navigationRows,Activity and row URI
+settings.clear,Menu157Test.clearOnlyHistory,Preference toggle and selective clearing
+settings.frequency,Menu157Test.clearOnlyHistory,Preference toggle and selective clearing
+settings.locale,Actions159Test.localeMenu,English to Arabic via menu and activity recreation
+settings.about,Dynamic157Test.navigationRows,Activity and row URI
+settings.exit,GuardTest.exitLocks,Closed activity and locked session
+share.link,GuardTest.linkRequiresUnlock,Locked receiver redirects to lock screen
+share.message,GuardTest.shareRequiresUnlock,Locked receiver redirects to lock screen

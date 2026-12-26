@@ -1,0 +1,6 @@
+﻿Path,API,Identity,Verified stages,After update,After reboot,After lock/import/export,Status,Evidence
+155 → 159,29,—,—,,,,NOT RUN,—
+156 → 159,29,—,—,,,,NOT RUN,—
+157 → 159,29,—,—,,,,NOT RUN,—
+158 → 159,29,userId=10116 / firstInstallTime=2026-12-22 15:20:50,"158,159",100,,,PARTIAL,results/upgrade/5570
+155 → 156 → 157 → 158 → 159,29,userId=10116 / firstInstallTime=2026-12-22 15:17:21,"155,156,157,158,159",100,,,PARTIAL,results/upgrade/5572

@@ -66,7 +66,7 @@ public class AcceptanceTest {
     for(String lang:new String[]{"ar","en"}){
         lab.language(lang);
         Uri picture=lab.sample("camera.png","image/png",null);
-        DocumentScannerActivity scanner=lab.open(DocumentScannerActivity.class,null);
+        DocumentScannerActivity scanner=lab.fromCard(DocumentScannerActivity.class,"document_scanner",null);
         ImageToolsActivity editor=lab.follow(ImageToolsActivity.class,()->{
             scanner.captureUri=picture;
             scanner.onActivityResult(8701,Activity.RESULT_OK,null);

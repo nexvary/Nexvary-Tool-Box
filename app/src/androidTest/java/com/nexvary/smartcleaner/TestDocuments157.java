@@ -9,6 +9,29 @@ import java.io.*;
 /** Isolated test provider. No paths or files from outside the fixture directory. */
 public final class TestDocuments157 extends DocumentsProvider {
     File root;
+    String mode(){return getContext().getSharedPreferences("fault159",0).getString("mode","");}
+    boolean staged(String id){return id.startsWith("nv-")&&id.endsWith(".part");}
+    // Fail only writes to new disposable stages. No device disk is filled.
+    ParcelFileDescriptor full(File f)throws FileNotFoundException{
+        HandlerThread worker=new HandlerThread("fixture-full");worker.start();
+        try{
+            return getContext().getSystemService(android.os.storage.StorageManager.class)
+                .openProxyFileDescriptor(ParcelFileDescriptor.MODE_WRITE_ONLY,new ProxyFileDescriptorCallback(){
+                    @Override public long onGetSize(){return f.length();}
+                    @Override public int onWrite(long offset,int size,byte[] bytes)throws android.system.ErrnoException{
+                        if(offset>=4096){
+                            getContext().getSharedPreferences("fault159",0).edit().putBoolean("observed",true).commit();
+                            throw new android.system.ErrnoException("write",android.system.OsConstants.ENOSPC);
+                        }
+                        int n=Math.min(size,4096-(int)offset);
+                        try(RandomAccessFile data=new RandomAccessFile(f,"rw")){
+                            data.seek(offset);data.write(bytes,0,n);return n;
+                        }catch(IOException e){throw new android.system.ErrnoException("write",android.system.OsConstants.EIO);}
+                    }
+                    @Override public void onRelease(){worker.quitSafely();}
+                },new Handler(worker.getLooper()));
+        }catch(IOException e){worker.quitSafely();throw new FileNotFoundException(e.toString());}
+    }
     public boolean onCreate(){
         root=new File(getContext().getFilesDir(),"fixture157");
         return root.isDirectory()||root.mkdir();
@@ -29,7 +52,7 @@ public final class TestDocuments157 extends DocumentsProvider {
         for(String col:c.getColumnNames()){
             switch(col){
                 case Document.COLUMN_DOCUMENT_ID:case Document.COLUMN_DISPLAY_NAME:row.add(id);break;
-                case Document.COLUMN_SIZE:row.add(f.length());break;
+                case Document.COLUMN_SIZE:row.add(id.startsWith("unknown159-")?null:Long.valueOf(f.length()));break;
                 case Document.COLUMN_FLAGS:row.add(0);break;
                 case Document.COLUMN_MIME_TYPE:row.add(f.isDirectory()?Document.MIME_TYPE_DIR:"application/octet-stream");break;
                 default:row.add(null);
@@ -51,6 +74,7 @@ public final class TestDocuments157 extends DocumentsProvider {
         throw new FileNotFoundException();
     }
     public String renameDocument(String id,String name)throws FileNotFoundException{
+        if(staged(id)&&mode().equals("rename"))throw new FileNotFoundException("offline before publish");
         if(!child(name).exists()&&child(id).renameTo(child(name)))return name;
         throw new FileNotFoundException();
     }
@@ -59,6 +83,13 @@ public final class TestDocuments157 extends DocumentsProvider {
     }
     public ParcelFileDescriptor openDocument(String id,String mode,CancellationSignal signal)throws FileNotFoundException{
         File f=child(id);if(!f.isFile())throw new FileNotFoundException();
+        if(staged(id)){
+            if(mode.contains("w")&&mode().equals("full"))return full(f);
+            if(mode.equals("r")&&mode().equals("short")){
+                try(RandomAccessFile data=new RandomAccessFile(f,"rw")){data.setLength(7);}
+                catch(IOException e){throw new FileNotFoundException(e.toString());}
+            }
+        }
         return ParcelFileDescriptor.open(f,ParcelFileDescriptor.parseMode(mode));
     }
 }

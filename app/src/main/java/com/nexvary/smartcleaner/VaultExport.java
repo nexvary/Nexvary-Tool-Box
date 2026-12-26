@@ -27,6 +27,7 @@ final class VaultExport {
         MessageDigest md=MessageDigest.getInstance("SHA-256");
         Uri stage=DocumentsContract.createDocument(cr,parent,mime,"nv-"+UUID.randomUUID()+".part");
         if(stage==null)throw new IOException();
+        final Uri created=stage;
         try{
             try(InputStream in=new FileInputStream(tmp);OutputStream out=cr.openOutputStream(stage)){
                 if(ArchiveIO.copy(in,out,tmp.length())!=tmp.length())throw new IOException();
@@ -45,9 +46,29 @@ final class VaultExport {
                 }
             }
             if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
-            if(DocumentsContract.renameDocument(cr,stage,safe)==null)throw new IOException();
+            Uri published=DocumentsContract.renameDocument(cr,stage,safe);
+            if(published==null)throw new IOException();
+            // Some providers implement rename as a second copy. Reopen the returned URI.
+            stage=null;
+            try(InputStream raw=cr.openInputStream(published)){
+                if(raw==null)throw new IOException();
+                md.reset();
+                try(DigestInputStream data=new DigestInputStream(raw,md)){
+                    if(ArchiveIO.copy(data,null,tmp.length())!=tmp.length()
+                            ||!MessageDigest.isEqual(md.digest(),expected))throw new IOException();
+                }
+            }catch(Exception verification){
+                // Only remove the new sibling when the provider retained its identity.
+                if(published.equals(created)){
+                    try{
+                        if(!DocumentsContract.deleteDocument(cr,published))
+                            throw new IOException("Provider left unverified output");
+                    }catch(Exception cleanup){verification.addSuppressed(cleanup);}
+                }
+                throw new IOException("Unverified destination; inspect exported copy",verification);
+            }
         }catch(Exception e){
-            try{DocumentsContract.deleteDocument(cr,stage);}catch(Exception ignored){}
+            try{if(stage!=null)DocumentsContract.deleteDocument(cr,stage);}catch(Exception ignored){}
             throw e;
         }
  }

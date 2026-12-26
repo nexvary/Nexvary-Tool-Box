@@ -41,6 +41,13 @@ public class DuplicateDocumentFinderActivity extends BaseActivity {
                 .setOnClickListener(v -> StorageVolumePicker.choose(this, TREE));
     }
 
+    private int revision;
+    private java.util.concurrent.Future<?> job;
+    private void publish(int token,String message){
+        runOnUiThread(()->{
+            if(token==revision&&!isFinishing()&&!isDestroyed())out.setText(message);
+        });
+    }
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request != TREE || result != RESULT_OK || data == null || data.getData() == null) return;
@@ -52,10 +59,12 @@ public class DuplicateDocumentFinderActivity extends BaseActivity {
         } catch (Exception ignored) {}
 
         out.setText(R.string.scanning_storage);
-        executor.execute(() -> scanStorage(tree));
+        int token=++revision;
+        if(job!=null)job.cancel(true);
+        job=executor.submit(() -> scanStorage(tree,token));
     }
 
-    private void scanStorage(Uri tree) {
+    private void scanStorage(Uri tree,int token) {
         try {
             LinkedHashMap<Long, List<Entry>> bySize = new LinkedHashMap<>();
             Uri root = DocumentsContract.buildDocumentUriUsingTree(
@@ -63,17 +72,20 @@ public class DuplicateDocumentFinderActivity extends BaseActivity {
             collect(root, bySize, 0);
 
             LinkedHashMap<String, List<Entry>> duplicates = new LinkedHashMap<>();
-            int candidateFiles = 0;
+            boolean unknown=bySize.containsKey(-1L);
+            java.util.HashSet<Uri> visited=new java.util.HashSet<>();
 
             for (Map.Entry<Long, List<Entry>> group : bySize.entrySet()) {
                 List<Entry> sameSize = group.getValue();
-                if (sameSize.size() < 2) continue;
-                candidateFiles += sameSize.size();
+                if (!unknown && sameSize.size() < 2) continue;
 
                 for (Entry entry : sameSize) {
-                    String hash = hash(entry.uri);
-                    String key = entry.size + ":" + hash;
-                    duplicates.computeIfAbsent(key, k -> new ArrayList<>()).add(entry);
+                    if(!visited.add(entry.uri))continue;
+                    long[] count={0};
+                    String hash=hash(entry.uri,count);
+                    if(entry.size>=0&&entry.size!=count[0])throw new java.io.IOException();
+                    String key=count[0]+":"+hash;
+                    duplicates.computeIfAbsent(key,k->new ArrayList<>()).add(new Entry(entry.uri,entry.name,count[0]));
                 }
             }
 
@@ -105,15 +117,14 @@ public class DuplicateDocumentFinderActivity extends BaseActivity {
                         duplicateGroups, FormatUtils.bytes(reclaimable))
                         + "\n\n" + result;
             }
-            runOnUiThread(() -> out.setText(text));
+            publish(token,text);
         } catch (Exception error) {
-            runOnUiThread(() -> out.setText(
-                    getString(R.string.open_failed)));
+            publish(token,getString(R.string.open_failed));
         }
     }
 
     private void collect(Uri document, Map<Long, List<Entry>> bySize, int depth) throws Exception {
-        if (depth > 40 || Thread.currentThread().isInterrupted()) return;
+        if (depth > 40 || Thread.currentThread().isInterrupted()) throw new java.io.IOException();
 
         String documentId = DocumentsContract.getDocumentId(document);
         Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(document, documentId);
@@ -128,7 +139,7 @@ public class DuplicateDocumentFinderActivity extends BaseActivity {
                 },
                 null, null, null)) {
 
-            if (cursor == null) return;
+            if (cursor == null) throw new java.io.IOException();
 
             while (cursor.moveToNext() && !Thread.currentThread().isInterrupted()) {
                 String childId = cursor.getString(0);
@@ -139,7 +150,8 @@ public class DuplicateDocumentFinderActivity extends BaseActivity {
                 Uri child = DocumentsContract.buildDocumentUriUsingTree(document, childId);
                 if (DocumentsContract.Document.MIME_TYPE_DIR.equals(mime)) {
                     collect(child, bySize, depth + 1);
-                } else if (size > 0) {
+                } else {
+                    if(size<0)size=-1L;
                     bySize.computeIfAbsent(size, k -> new ArrayList<>())
                             .add(new Entry(child, name == null ? "(unnamed)" : name, size));
                 }
@@ -147,7 +159,7 @@ public class DuplicateDocumentFinderActivity extends BaseActivity {
         }
     }
 
-    private String hash(Uri uri) throws Exception {
+    private String hash(Uri uri,long[] count) throws Exception {
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         byte[] buffer = new byte[64 * 1024];
         try (InputStream input = getContentResolver().openInputStream(uri)) {
@@ -155,6 +167,7 @@ public class DuplicateDocumentFinderActivity extends BaseActivity {
             int n;
             while ((n = input.read(buffer)) > 0) {
                 if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
+                count[0]+=n;
                 digest.update(buffer, 0, n);
             }
         }
@@ -165,6 +178,7 @@ public class DuplicateDocumentFinderActivity extends BaseActivity {
     }
 
     @Override protected void onDestroy() {
+        ++revision;
         executor.shutdownNow();
         super.onDestroy();
     }

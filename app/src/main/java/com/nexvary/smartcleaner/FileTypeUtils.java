@@ -34,7 +34,7 @@ public final class FileTypeUtils {
     public static String ext(String n){int i=n.lastIndexOf('.'); return i<0?"":n.substring(i+1).toLowerCase(Locale.ROOT);}
     public static String sha256(Context c,Uri u)throws Exception{
         MessageDigest md=MessageDigest.getInstance("SHA-256"); byte[] b=new byte[8192]; int r;
-        try(InputStream in=c.getContentResolver().openInputStream(u)){while((r=in.read(b))>0)md.update(b,0,r);}
+        try(InputStream in=c.getContentResolver().openInputStream(u)){while((r=in.read(b))!=-1){if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();md.update(b,0,r);}}
         StringBuilder s=new StringBuilder();for(byte x:md.digest())s.append(String.format(Locale.US,"%02x",x));return s.toString();
     }
     public static byte[] head(Context c,Uri u,int max)throws Exception{

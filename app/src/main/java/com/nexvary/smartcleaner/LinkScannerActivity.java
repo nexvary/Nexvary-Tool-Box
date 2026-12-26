@@ -32,6 +32,9 @@ public class LinkScannerActivity extends BaseActivity {
         result.setText(getString(R.string.link_report,level,r.score,r.host==null?"?":r.host,TextUtils.join("\n• ",r.reasons)));
         ScamHistoryStore.add(this,"LINK",r.score,r.host==null?s:r.host);
     }
-    private void pasteClipboard(){ ClipboardManager cm=(ClipboardManager)getSystemService(CLIPBOARD_SERVICE); if(cm!=null&&cm.hasPrimaryClip()){ClipData c=cm.getPrimaryClip(); if(c!=null&&c.getItemCount()>0){CharSequence t=c.getItemAt(0).coerceToText(this);input.setText(t);}}}
+    private void pasteClipboard(){
+        String text=ClipboardInput.read(this);
+        if(text!=null)input.setText(text);else input.setError(getString(R.string.clipboard_empty));
+    }
     private String extractUrl(String s){ for(String p:s.split("\\s+")) if(p.matches("(?i)https?://.*")) return p; return s.trim(); }
 }

@@ -30,5 +30,5 @@ for index in $(seq 1 100);do
         dumpsys meminfo "$pkg"|grep -E 'Native Heap:|Java Heap:|TOTAL PSS:' || echo "Missing memory $index"
     fi
 done
-dumpsys gfxinfo "$pkg"|grep -Ei 'frames rendered|janky frames|percentile' || echo 'No frame snapshot'
+dumpsys gfxinfo "$pkg"|grep -Ei 'frames rendered|janky frames|percentile|Number (Missed|High|Slow|Frame)|HISTOGRAM:' || echo 'No frame snapshot'
 logcat -b events -d|grep -E 'am_anr|am_crash'|grep -c "$pkg" |sed 's/^/APP_EVENTS158 /'

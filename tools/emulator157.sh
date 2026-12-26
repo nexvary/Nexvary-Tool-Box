@@ -2,6 +2,7 @@
 # Standard public hosted runners only. No product keys, uploads or credentials.
 set -euo pipefail
 api=$1
+python3 tools/qualify159.py
 case "$api" in
   29|30|31|32|33|34) target=default ;;
   35|36) target=google_apis ;;
@@ -46,6 +47,7 @@ if [[ ${2:-} == 2h ]];then
   exit 0
 fi
 failures=0
+: > "$RUNNER_TEMP/verified159"
 # Exercise each independent group even if an earlier one failed. The job fails on
 # any assertion, crash, timeout, skipped test or missing result.
 exercise() {
@@ -53,20 +55,55 @@ exercise() {
   echo "Group $key API $api"
   adb shell input keyevent KEYCODE_WAKEUP
   adb shell wm dismiss-keyguard
-  if ! timeout 270 adb shell am instrument -w -r -e class "$classes" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$result" ||
+  if ! timeout 270 adb shell am instrument -w -r -e labGroup "$key" -e class "$classes" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$result" ||
       ! grep -Eq "^OK \($count tests?\)" "$result" ||
       [[ $(grep -c '^INSTRUMENTATION_STATUS_CODE: 0' "$result") -ne $count ]]; then
     echo "::error::Failed $key on API $api"
     failures=$((failures+1))
     adb shell dumpsys window | grep mCurrentFocus || echo 'No window focus'
     adb shell am force-stop "$pkg"
+  else
+    echo "$key" >> "$RUNNER_TEMP/verified159"
   fi
 }
+exercise outside159 2 "$base.External159Test"
 exercise engines 15 "$base.DeviceTest,$base.Integrity157Test"
 adb exec-out run-as "$pkg" cat files/operations.tsv
 if [[ $api =~ ^(29|31|35|36)$ ]];then
+  exercise storage159 1 "$base.StorageFault159Test#publishRetry"
+  # Separate instrumentation and a fresh CI AVD. No physical device can enter this branch.
+  if [[ $api == 35 || $api == 36 ]];then
+    test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
+    test "$(adb emu avd name | head -1 | tr -d '\r')" = lab
+    interrupted="$RUNNER_TEMP/interrupt159"
+    timeout 105 adb shell am instrument -w -r -e interrupt159 yes -e class "$base.StorageFault159Test#stageInterruption" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" >"$interrupted" &
+    writer=$!
+    for n in {1..60}; do
+      if grep -q 'phase159=interruption_ready' "$interrupted";then break;fi
+      if ! kill -0 "$writer" 2>/dev/null;then break;fi
+      sleep 1
+    done
+    if grep -q 'phase159=interruption_ready' "$interrupted" && adb shell run-as "$pkg" ls files/vault | grep -E '^vault-.*[.]part';then
+      adb shell am force-stop "$pkg"
+      wait "$writer" || true
+      sleep 3
+      exercise restart159 1 "$base.StorageFault159Test#afterInterruption"
+    else
+      cat "$interrupted"
+      echo "::error::Missing in-flight staging file"
+      failures=$((failures+1))
+      wait "$writer" || true
+    fi
+  fi
+  exercise actions159 9 "$base.Actions159Test"
+  exercise evidence159 15 "$base.Evidence159Test"
   exercise analyzer 1 "$base.Analyzer157Test"
-  exercise pdf158 3 "$base.Pdf158Test"
+  exercise pdf158 4 "$base.Pdf158Test"
+  exercise integrated159 6 "$base.Flow159Test"
+  exercise pixels159 4 "$base.Pixels159Test"
+  exercise folders159 3 "$base.Folders159Test"
+  exercise read159 2 "$base.Read159Test"
+  exercise audio159 3 "$base.Audio159Test"
   exercise cards158 4 "$base.Journeys158Test"
   exercise metadata158 1 "$base.Exif158Test"
   exercise editors158 9 "$base.Editor158Test"
@@ -102,11 +139,38 @@ if [[ $api =~ ^(29|31|35|36)$ ]];then
 fi
 if [[ $api == 35 || $api == 36 ]];then
   for permission in READ_MEDIA_IMAGES READ_MEDIA_VIDEO READ_MEDIA_AUDIO; do adb shell pm grant "$pkg" "android.permission.$permission"; done
-  exercise allcards158 1 "$base.Card158Test"
+  exercise allcards158 2 "$base.Card158Test"
+  # Count paths only in successful groups. A missing tool or unrelated route fails the job.
+  python3 - "$RUNNER_TEMP" <<'PY' || failures=$((failures+1))
+import re, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+expected = set(re.findall(r'new Tool\("([^"]+)"',Path("app/src/main/java/com/nexvary/smartcleaner/ToolRegistry.java").read_text()))
+seen = set()
+for group in "actions159 evidence159 analyzer integrated159 pixels159 folders159 read159 audio159 cards158 editors158 journeys guards allcards158".split():
+    log = (root/group).read_text()
+    if re.search(r"^OK \(\d+ tests?\)",log,re.M):
+        seen.update(re.findall(r"^INSTRUMENTATION_STATUS: card_path159=(\w+)",log,re.M))
+print("Functional paths",len(seen),"missing",sorted(expected-seen),"extra",sorted(seen-expected))
+if len(expected)!=71 or seen!=expected: sys.exit(1)
+PY
+  exercise interaction159 1 "$base.Interaction159Test"
   exercise rotations158 1 "$base.RepeatRotation158Test"
   adb push tools/profile158.sh /data/local/tmp/profile158.sh
   timeout 600 adb shell sh /data/local/tmp/profile158.sh |tee "$RUNNER_TEMP/launch158"
   test "$(grep -c '^LAUNCH158 ' "$RUNNER_TEMP/launch158")" -eq 160
   grep -q '^APP_EVENTS158 0' "$RUNNER_TEMP/launch158"
+  # Separate instrumentation process, on this disposable emulator before PIN enrollment.
+  timeout 720 adb shell am instrument -w -r -e soak158 ui159 -e class "$base.Duration158Test" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/ui159"
+  grep -q '^OK (1 test)' "$RUNNER_TEMP/ui159"
+  awk '/^INSTRUMENTATION_STATUS: sample158=/{sub(/^.*sample158=/,""); elapsed=$1; returns=$2; vaults=$3}
+       END {print "ENDURANCE159",elapsed,returns,vaults; if(elapsed<600000 || returns<5 || vaults<1)exit 1}' "$RUNNER_TEMP/ui159"
+fi
+# The recovery group enrolls a synthetic PIN. Always run it last on the disposable VM.
+if [[ $api =~ ^(29|31|35|36)$ ]];then
+  exercise recovery159 1 "$base.Recovery159Test"
+fi
+if [[ $api == 35 || $api == 36 ]]; then
+  python3 tools/action_gate159.py "$RUNNER_TEMP" "$api" || failures=$((failures+1))
 fi
 exit "$failures"
