@@ -54,7 +54,7 @@ exercise() {
   echo "Group $key API $api"
   adb shell input keyevent KEYCODE_WAKEUP
   adb shell wm dismiss-keyguard
-  if ! timeout 270 adb shell am instrument -w -r -e class "$classes" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$result" ||
+  if ! timeout 270 adb shell am instrument -w -r -e labGroup "$key" -e class "$classes" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$result" ||
       ! grep -Eq "^OK \($count tests?\)" "$result" ||
       [[ $(grep -c '^INSTRUMENTATION_STATUS_CODE: 0' "$result") -ne $count ]]; then
     echo "::error::Failed $key on API $api"
@@ -67,6 +67,7 @@ exercise outside159 2 "$base.External159Test"
 exercise engines 15 "$base.DeviceTest,$base.Integrity157Test"
 adb exec-out run-as "$pkg" cat files/operations.tsv
 if [[ $api =~ ^(29|31|35|36)$ ]];then
+  exercise actions159 9 "$base.Actions159Test"
   exercise evidence159 15 "$base.Evidence159Test"
   exercise analyzer 1 "$base.Analyzer157Test"
   exercise pdf158 4 "$base.Pdf158Test"
@@ -116,5 +117,9 @@ if [[ $api == 35 || $api == 36 ]];then
   timeout 600 adb shell sh /data/local/tmp/profile158.sh |tee "$RUNNER_TEMP/launch158"
   test "$(grep -c '^LAUNCH158 ' "$RUNNER_TEMP/launch158")" -eq 160
   grep -q '^APP_EVENTS158 0' "$RUNNER_TEMP/launch158"
+fi
+# The recovery group enrolls a synthetic PIN. Always run it last on the disposable VM.
+if [[ $api =~ ^(29|31|35|36)$ ]];then
+  exercise recovery159 1 "$base.Recovery159Test"
 fi
 exit "$failures"

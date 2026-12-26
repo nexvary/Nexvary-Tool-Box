@@ -48,7 +48,7 @@ public class Flow159Test {
         i.addMonitor(m);
         try{
             click(page,id);i.waitForIdleSync();
-            if(requests.get()==0&&(id==R.id.pickFolderOrganizer||id==R.id.pickFolderDuplicates)){
+            if(requests.get()==0&&(id==R.id.pickFolderOrganizer||id==R.id.pickFolderDuplicates||id==R.id.folderScanButton)){
                 chooseOther(page);
                 lab.waitFor("tree intent",()->requests.get()==1);
                 i.waitForIdleSync();
@@ -178,7 +178,9 @@ public class Flow159Test {
             click(link,R.id.pasteClipboardButton);assertNotNull(((EditText)link.findViewById(R.id.linkInput)).getError());
         }finally{lab.close(link);}
     }
-    void dialogPositive(){
+    void dialogPositive(){dialogButton("android:id/button1");}
+    void dialogNegative(){dialogButton("android:id/button2");}
+    private void dialogButton(String resource){
         UiAutomation ui=i.getUiAutomation();
         android.accessibilityservice.AccessibilityServiceInfo info=ui.getServiceInfo();
         info.flags|=android.accessibilityservice.AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;
@@ -187,11 +189,11 @@ public class Flow159Test {
             SystemClock.sleep(150);
             AccessibilityNodeInfo root=ui.getRootInActiveWindow();
             if(root==null||!c.getPackageName().contentEquals(root.getPackageName()))continue;
-            for(AccessibilityNodeInfo node:root.findAccessibilityNodeInfosByViewId("android:id/button1")){
+            for(AccessibilityNodeInfo node:root.findAccessibilityNodeInfosByViewId(resource)){
                 if(node.isVisibleToUser()&&node.isEnabled()&&node.performAction(AccessibilityNodeInfo.ACTION_CLICK))return;
             }
         }
-        fail("export dialog");
+        fail("dialog "+resource);
     }
     @Test public void vaultRoundTrip()throws Exception{
         StorageGrantTest grant=new StorageGrantTest();

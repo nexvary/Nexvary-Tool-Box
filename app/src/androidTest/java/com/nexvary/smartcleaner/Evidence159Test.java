@@ -134,7 +134,7 @@ public class Evidence159Test {
         }finally{j.close(b);}
         assertEquals(sha,FileTypeUtils.sha256(c,u));
     }
-    private File selectedOutput(Activity page,int id,Uri input,String folder,TextView label,String suffix){
+    File selectedOutput(Activity page,int id,Uri input,String folder,TextView label,String suffix){
         File dir=new File(c.getExternalFilesDir(null),folder);
         Set<String> old=new HashSet<>();
         if(dir.list()!=null)Collections.addAll(old,dir.list());
@@ -186,7 +186,7 @@ public class Evidence159Test {
         }finally{j.close(b);}
         assertEquals(sha,FileTypeUtils.sha256(c,u));
     }
-    private void inspectJpeg(File file,int limit){
+    void inspectJpeg(File file,int limit){
         try{
             BitmapFactory.Options options=new BitmapFactory.Options();
             Bitmap image=BitmapFactory.decodeFile(file.getPath(),options);
