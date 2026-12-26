@@ -44,7 +44,8 @@ for p in [*src.glob('*Activity.java'),src/'Dashboard.java']:
 base={r['id'] for r in inventory if r['kind'] in ('control','dynamic')}
 # Preserve the frozen 157 matrix while requiring each new explicit contact.
 expected_live=base|{'AboutActivity.aboutNetwork','MainActivity.options161','MainActivity.pause161','MainActivity.cancel161',
-    'AllInOneHubActivity.dashboard162','AllInOneHubActivity.contrast162','Dashboard.button.dynamic.1'}
+    'AllInOneHubActivity.dashboard162','AllInOneHubActivity.contrast162','Dashboard.button.dynamic.1',
+    'DualPaneFileManagerActivity.action.dynamic.1','DualPaneFileManagerActivity.t.dynamic.2'}
 assert live==expected_live,(live-expected_live,expected_live-live)
 assert 'R.id.aboutNetwork,Intent.ACTION_VIEW,"https://nexvary.net/"' in (
     root/'app/src/androidTest/java/com/nexvary/smartcleaner/External159Test.java').read_text()

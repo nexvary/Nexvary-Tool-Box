@@ -426,6 +426,7 @@ public class MainActivity extends BaseActivity {
     }
 
     @Override protected void onDestroy() {
+        options.cancelSearch();
         if (isFinishing() && watching!=null && watching.control.paused()) watching.control.cancel();
         executor.shutdownNow();
         super.onDestroy();

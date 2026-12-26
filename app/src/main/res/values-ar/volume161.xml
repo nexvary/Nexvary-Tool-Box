@@ -7,7 +7,7 @@
     <string name="volume_unavailable161">وحدة التخزين غير متاحة</string>
     <string name="volume_space161">الإجمالي %1$s\nالمستخدم أو المحجوز %2$s (%3$d%%)\nالمتاح %4$s</string>
     <string name="volume_no_space161">السعة غير متاحة</string>
-    <string name="volume_grants161">أذونات قراءة المجلدات المحفوظة لهذه الوحدة · %1$d</string>
+    <string name="volume_grants161">أذونات المجلدات المحفوظة · %1$d</string>
     <string name="volume_grants_unknown161">أذونات المجلدات المحفوظة غير معروفة</string>
     <string name="volume_no_scan161">لا توجد نتائج مطابقة في آخر فحص</string>
     <string name="volume_latest161">آخر فحص · %1$s</string>

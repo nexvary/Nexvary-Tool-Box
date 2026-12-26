@@ -10,6 +10,11 @@ import java.util.UUID;
 
 /** Never open an existing user document for writing. Stage and verify the new sibling before renaming. */
 final class VaultExport {
+ static String folderId(Uri tree) {
+    if (!DocumentsContract.isTreeUri(tree)) throw new IllegalArgumentException();
+    // A nested tree/document URI must never silently fall back to the granted root.
+    return tree.getPathSegments().size()==2?DocumentsContract.getTreeDocumentId(tree):DocumentsContract.getDocumentId(tree);
+ }
  static void publish(Context ctx,File src,Uri tree,String name)throws Exception{
     File tmp=File.createTempFile("nv-",".part",ctx.getCacheDir());
     try{
@@ -23,7 +28,8 @@ final class VaultExport {
  }
  static void publishFile(Context ctx,File tmp,Uri tree,String name,String mime,byte[] expected)throws Exception{
         ContentResolver cr=ctx.getContentResolver();
-        Uri parent=DocumentsContract.buildDocumentUriUsingTree(tree,DocumentsContract.getTreeDocumentId(tree));
+        String parentId=folderId(tree);
+        Uri parent=DocumentsContract.buildDocumentUriUsingTree(tree,parentId);
         MessageDigest md=MessageDigest.getInstance("SHA-256");
         Uri stage=DocumentsContract.createDocument(cr,parent,mime,"nv-"+UUID.randomUUID()+".part");
         if(stage==null)throw new IOException();
@@ -36,7 +42,7 @@ final class VaultExport {
                 if(ArchiveIO.copy(in,null,tmp.length())!=tmp.length()||!MessageDigest.isEqual(md.digest(),expected))throw new IOException();
             }
             if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
-            Uri children=DocumentsContract.buildChildDocumentsUriUsingTree(tree,DocumentsContract.getTreeDocumentId(tree));
+            Uri children=DocumentsContract.buildChildDocumentsUriUsingTree(tree,parentId);
             String safe=VaultFormat.safe(name);
             if(safe.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>230)throw new IOException();
             try(android.database.Cursor cursor=cr.query(children,new String[]{DocumentsContract.Document.COLUMN_DISPLAY_NAME},null,null,null)){

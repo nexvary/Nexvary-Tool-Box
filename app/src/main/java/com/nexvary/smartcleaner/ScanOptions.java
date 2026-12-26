@@ -33,6 +33,8 @@ final class ScanOptions {
 
     private String[] modes() { return page.getResources().getStringArray(R.array.modes161); }
     String summary() { return page.getString(R.string.options161,modes()[mode()],label(),threshold()); }
+    private SearchPanel panel;
+    void cancelSearch() { if(panel!=null)panel.cancel(); }
     void show() {
         String[] labels=page.getResources().getStringArray(R.array.options_menu161);
         new AlertDialog.Builder(page).setTitle(R.string.analysis161).setItems(labels,(d,index)->{
@@ -44,6 +46,7 @@ final class ScanOptions {
                 case 4: chooseFiles(); break;
                 case 5: filter(); break;
                 case 6: clear(); break;
+                case 7: panel=new SearchPanel(page);panel.show();break;
             }
         }).show();
     }

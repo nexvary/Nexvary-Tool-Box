@@ -144,7 +144,7 @@ final class StorageVolumePanel {
     private static String describe(Context c, StorageManager manager, StorageVolume v,
             Map<String,Integer> grants, Map<String,int[]> types, long timestamp, boolean partial) {
         String key = v.isPrimary() ? "external_primary" : mediaKey(v.getUuid());
-        String name = v.getDescription(c);
+        String name = v.isPrimary() && !v.isRemovable() ? c.getString(R.string.phone_storage) : v.getDescription(c);
         String state = v.getState();
         boolean readOnly = Environment.MEDIA_MOUNTED_READ_ONLY.equals(state);
         boolean mounted = readOnly || Environment.MEDIA_MOUNTED.equals(state);
@@ -196,8 +196,8 @@ final class StorageVolumePanel {
                 long free = stats.getAvailableBytes();
                 int used = percent(total,free);
                 if (used >= 0 && volume.equals(manager.getStorageVolume(root))) {
-                    return c.getString(R.string.volume_space161, FormatUtils.bytes(total),
-                            FormatUtils.bytes(total-free), used, FormatUtils.bytes(free));
+                    return c.getString(R.string.volume_space161, android.text.format.Formatter.formatShortFileSize(c,total),
+                            android.text.format.Formatter.formatShortFileSize(c,total-free), used, android.text.format.Formatter.formatShortFileSize(c,free));
                 }
             }
         } catch (RuntimeException detached) {
