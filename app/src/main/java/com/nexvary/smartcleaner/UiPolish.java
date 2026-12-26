@@ -54,6 +54,11 @@ public final class UiPolish {
         stack.addView(rail,new LinearLayout.LayoutParams(-1,-2));
         stack.addView(page,new LinearLayout.LayoutParams(-1,0,1));root.addView(stack);
     }
+    // The lock layout has fixed controls, with no dynamic rows or horizontal groups.
+    if(a instanceof LockActivity){
+        if(arabic(root))styleTree(root);
+        return;
+    }
     if(!(a instanceof AllInOneHubActivity))styleTree(root);
  }
  static void styleTree(View v){

@@ -47,6 +47,7 @@ if [[ ${2:-} == 2h ]];then
   exit 0
 fi
 failures=0
+: > "$RUNNER_TEMP/verified159"
 # Exercise each independent group even if an earlier one failed. The job fails on
 # any assertion, crash, timeout, skipped test or missing result.
 exercise() {
@@ -61,6 +62,8 @@ exercise() {
     failures=$((failures+1))
     adb shell dumpsys window | grep mCurrentFocus || echo 'No window focus'
     adb shell am force-stop "$pkg"
+  else
+    echo "$key" >> "$RUNNER_TEMP/verified159"
   fi
 }
 exercise outside159 2 "$base.External159Test"
@@ -160,5 +163,8 @@ fi
 # The recovery group enrolls a synthetic PIN. Always run it last on the disposable VM.
 if [[ $api =~ ^(29|31|35|36)$ ]];then
   exercise recovery159 1 "$base.Recovery159Test"
+fi
+if [[ $api == 35 || $api == 36 ]]; then
+  python3 tools/action_gate159.py "$RUNNER_TEMP" "$api" || failures=$((failures+1))
 fi
 exit "$failures"

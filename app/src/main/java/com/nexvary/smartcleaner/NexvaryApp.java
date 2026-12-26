@@ -4,7 +4,11 @@ public class NexvaryApp extends Application implements Application.ActivityLifec
  private static final java.util.regex.Pattern EXTERNAL_STAGE=java.util.regex.Pattern.compile("[.]nv-stage-[0-9]+|(?:mux|image|pdf|qr|vault|text)-[0-9]+[.]part");
  private static final java.util.regex.Pattern PRIVATE_STAGE=java.util.regex.Pattern.compile("payload[.]zip|(?:restore_|in_)[0-9]+[.](?:zip|nva)|(?:vault-|nv-|mux-).+[.]part|nexvary_scan_[0-9]+[.]apk");
  private long stoppedAt;private int started=0;private final Handler h=new Handler(Looper.getMainLooper());private final Runnable lock=()->{if(started==0)SessionGuard.unlocked=false;};
- @Override public void onCreate(){super.onCreate();registerActivityLifecycleCallbacks(this);com.tom_roush.pdfbox.android.PDFBoxResourceLoader.init(this);long cutoff=System.currentTimeMillis()-2000;
+ @Override public void onCreate(){super.onCreate();registerActivityLifecycleCallbacks(this);
+    // Start asynchronous preference reads before attaching the first activity.
+    getSharedPreferences("file_hub",MODE_PRIVATE);
+    getSharedPreferences("nexvary_lock",MODE_PRIVATE);
+    com.tom_roush.pdfbox.android.PDFBoxResourceLoader.init(this);long cutoff=System.currentTimeMillis()-2000;
     new Thread(()->{android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);sweep(cutoff);},"temporary-cleanup").start();
  }
  void sweep(long cutoff){
