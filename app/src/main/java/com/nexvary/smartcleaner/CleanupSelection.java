@@ -8,7 +8,32 @@ import java.util.Set;
 
 /** One screen's state. Never attach selections to the shared scan. */
 final class CleanupSelection {
+    private static volatile CleanupSelection active;
     final ScanResult scan;
+
+    // Only one operation can own destructive access, even if a new scan replaces
+    // the previous one before Android returns from a permission dialog.
+    boolean acquire() {
+        synchronized (CleanupSelection.class) {
+            if (active != null || scan.cleanupActive || scan.readOnly || scan != ScanStore.latest) return false;
+            active = this;
+            scan.cleanupActive = true;
+            return true;
+        }
+    }
+
+    boolean current() { return active == this && scan == ScanStore.latest && !scan.readOnly; }
+
+    void release() {
+        synchronized (CleanupSelection.class) {
+            if (active != this) return;
+            scan.cleanupActive = false;
+            active = null;
+        }
+    }
+
+    static boolean inProgress() { return active != null; }
+
     final Set<MediaItem> checked = new HashSet<>();
     private final Map<MediaItem,String> groups = new HashMap<>();
     private final Map<String,Integer> numbers = new HashMap<>();
@@ -39,7 +64,7 @@ final class CleanupSelection {
     }
 
     boolean available(MediaItem item) {
-        return keeper(item) != item && !scan.survivors.contains(item) && !scan.protectedItems.contains(item);
+        return !scan.readOnly && !scan.unreadable.contains(item) && keeper(item) != item && !scan.survivors.contains(item) && !scan.protectedItems.contains(item);
     }
 
     void select(MediaItem item, boolean value) {

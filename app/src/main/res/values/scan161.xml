@@ -1,0 +1,41 @@
+<resources>
+    <string name="options161">Scan settings · %1$s\n%2$s · Similarity tolerance %3$d</string>
+    <string name="pause161">Pause scan</string>
+    <string name="resume161">Resume scan</string>
+    <string name="cancel161">Cancel scan</string>
+    <string name="cancelled161">Cancelled. Previous results remain unchanged.</string>
+    <string name="cancelling161">Cancelling…</string>
+    <string name="failed161">Unable to update results. Check access and retry.</string>
+    <string name="busy161">Wait for the active operation to finish.</string>
+    <string name="paused161">Paused</string>
+    <string name="progress161">%1$s\nDiscovered %2$d · Compared by size or hash %3$d · %4$d s</string>
+    <string name="hashing161">Checking exact duplicates</string>
+    <string name="visual161">Comparing images</string>
+    <string name="index_error161">Index unavailable. Results use live checks.</string>
+    <string name="reused161">Reused fingerprints · Files %1$d · Images %2$d</string>
+    <string name="all161">All discovered files</string>
+    <string name="all_desc161">Includes protected files and unique items. Check originals before deletion.</string>
+    <string name="analysis161">Scan settings</string>
+    <string name="all_volumes161">All accessible media volumes</string>
+    <string name="external161">All secondary media volumes</string>
+    <string name="mode161">Scan mode</string>
+    <string name="index161">Use a private media index?</string>
+    <string name="index_notice161">Smart mode stores media names, locations, metadata and fingerprints locally until you clear the index. File contents and picked folders are not saved. Each scan checks access again. Only versioned media can reuse fingerprints.</string>
+    <string name="scope161">Media volumes for Scan now</string>
+    <string name="threshold161">Image tolerance · 0 strict to 10 broad</string>
+    <string name="no_folders161">First grant access using the folder scan button.</string>
+    <string name="review_sources161">Select saved folders · Multiple folders are read-only</string>
+    <string name="readonly161">Review only. No deletion for selected files or combined folders.</string>
+    <string name="clear_notice161">Delete the media index and return to full scans? Your files will stay in place.</string>
+    <string name="cleared161">Index cleared</string>
+    <string name="clear_error161">Could not clear the index</string>
+    <string name="filter161">File name, type or folder</string>
+    <string name="filter_title161">Rescan matching results · Read-only</string>
+    <string-array name="modes161">
+        <item>Full</item><item>Quick · First 800 images</item><item>Smart · Reuse unchanged media</item>
+    </string-array>
+    <string-array name="options_menu161">
+        <item>Scan mode</item><item>Media volume</item><item>Image similarity tolerance</item>
+        <item>Scan saved folders</item><item>Scan selected files</item><item>Filter and rescan previous results</item><item>Clear private media index</item>
+    </string-array>
+</resources>

@@ -9,6 +9,10 @@ public class MediaItem {
     public final long modified;
     public final String mime;
     public final String relativePath;
+    public long generation = -1L;
+    public String volumeVersion = "";
+    public String volume = "";
+    int width, height;
 
     public MediaItem(Uri uri, String name, long size, long modified, String mime, String relativePath) {
         this.uri = uri;

@@ -22,6 +22,7 @@ public final class ScanStore {
 
         latest.all.removeIf(item -> {
             if (!uris.contains(FileIdentity.key(item))) return false;
+            latest.parentIds.remove(item);
             latest.verifiedDeletedBytes = ScanResult.addSize(latest.verifiedDeletedBytes,item.size);
             return true;
         });

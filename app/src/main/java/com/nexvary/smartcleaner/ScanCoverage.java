@@ -7,13 +7,16 @@ import java.util.concurrent.TimeUnit;
 /** Snapshot counters. Provider errors do not imply a known count of missing files. */
 public final class ScanCoverage {
     private final long start = System.nanoTime();
+    ScanControl control;
+    volatile long found, processed;
+    volatile int phase;
     private final Set<MediaItem> incomplete = new HashSet<>();
     public long discovered, scanned, permissionDenied, failed, skipped, unknownSize, durationMillis;
     public long excluded, protectedCopies;
     public boolean cancelled;
 
     boolean interrupted() {
-        if (Thread.currentThread().isInterrupted()) cancelled = true;
+        if (control != null ? control.stopped() : Thread.currentThread().isInterrupted()) cancelled = true;
         return cancelled;
     }
 

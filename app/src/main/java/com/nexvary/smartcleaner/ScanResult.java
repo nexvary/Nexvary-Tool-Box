@@ -21,6 +21,11 @@ public class ScanResult {
     public final List<MediaItem> protectedItems = new ArrayList<>();
     public final Map<String, List<MediaItem>> duplicateGroups = new LinkedHashMap<>();
     public final ScanCoverage coverage = new ScanCoverage();
+    public final Map<MediaItem,String> parentIds = new java.util.HashMap<>();
+    public boolean readOnly;
+    final Set<MediaItem> unreadable = new HashSet<>();
+    public int similarityCacheHits, digestCacheHits;
+    public boolean indexFailed;
     public String warning = "";
     // A sole survivor stays protected in other categories until a new scan.
     final Set<MediaItem> survivors = new HashSet<>();
@@ -32,6 +37,7 @@ public class ScanResult {
         if (!seen.add(FileIdentity.key(item))) return false;
         all.add(item);
         coverage.discovered++;
+        coverage.found = coverage.discovered;
         if (item.size < 0) coverage.unknownSize++;
         return true;
     }

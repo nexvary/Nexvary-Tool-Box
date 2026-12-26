@@ -44,6 +44,11 @@ public final class StorageTreeScanner {
 
     ScanResult list(Uri treeUri) {
         ScanResult result = new ScanResult();
+        append(treeUri,result);
+        return result;
+    }
+
+    void append(Uri treeUri, ScanResult result) {
         ArrayDeque<Folder> pending = new ArrayDeque<>();
         Set<String> visited = new HashSet<>();
         try {
@@ -62,7 +67,6 @@ public final class StorageTreeScanner {
                 result.coverage.error(error);
             }
         }
-        return result;
     }
 
     private void readChildren(Uri tree, Folder parent, ArrayDeque<Folder> pending,
@@ -91,7 +95,10 @@ public final class StorageTreeScanner {
                 long modified = cursor.isNull(4) ? 0L : cursor.getLong(4) / 1000L;
                 Uri child = DocumentsContract.buildDocumentUriUsingTree(tree, childId);
                 MediaItem item = new MediaItem(child, safeName, size, modified, mime, path);
-                if (result.index(item)) MediaScanner.classify(item, result);
+                if (result.index(item)) {
+                    result.parentIds.put(item,parent.id);
+                    MediaScanner.classify(item,result);
+                }
             }
         }
     }

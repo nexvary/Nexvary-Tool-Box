@@ -13,7 +13,7 @@ public class NexvaryApp extends Application implements Application.ActivityLifec
     new Thread(()->{android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);sweep(cutoff);},"temporary-cleanup").start();
  }
  void sweep(long cutoff){
-    cleanup(getCacheDir(),cutoff);cleanup(new java.io.File(getCacheDir(),"secure_archive"),cutoff);cleanup(new java.io.File(getFilesDir(),"vault"),cutoff);cleanup(new java.io.File(getFilesDir(),"media_vault"),cutoff);
+    cleanup(getCacheDir(),cutoff);cleanup(new java.io.File(getCacheDir(),"secure_archive"),cutoff);VaultStages.sweep(new java.io.File(getFilesDir(),"vault"),cutoff);VaultStages.sweep(new java.io.File(getFilesDir(),"media_vault"),cutoff);
     // External output directories can also contain imported files. Only the
     // operation that created a stage can prove its ownership there.
  }
