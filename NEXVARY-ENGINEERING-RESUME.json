@@ -2,9 +2,9 @@
   "baseline_sha": "177883f5fd2262dbb3f8579aa1852ac6c4802658",
   "branch": "feature/toolbox-13-build-160-complete-upgrade",
   "draft_pr": "https://github.com/nexvary/Nexvary-Tool-Box/pull/4",
-  "current_build": 161,
-  "current_phase": "Storage safety and qualification",
-  "latest_commit": "ee7b02ca1e97dc6f085d528af865cc24531ab993",
+  "current_build": 162,
+  "current_phase": "Bilingual dashboard and visual qualification",
+  "latest_commit": "33a733774e755eb8a61814ecbc23705822d404de",
   "commit_scope": "Last application source revision at evidence collection. Resolve the current documentation head with git rev-parse HEAD.",
   "completed_tasks": [
     "Pin Build 159, audit source and retain 71 tool IDs",
@@ -16,7 +16,9 @@
     "Inspect updated 160 seal captures in both languages without founder attribution",
     "Add scope selection, resumable in-process scans, interruption prompt, observer, optional metadata index, volume cards, full visual comparison and vault stage recovery",
     "Assemble 161 app and instrumentation packages, verify seal and guides, 50 JVM tests passed, Lint 0 errors 12 warnings",
-    "ee7b02c gradient sampling fix with 51 passing JVM tests"
+    "ee7b02c gradient sampling fix with 51 passing JVM tests",
+    "161 crop retest succeeded in 118-test sample across API 30, 32, 33 and 34",
+    "162 dashboard, favorite tools, quick theme switch, all-volume scan entry and 51 successful local JVM tests"
   ],
   "pending_tasks": [
     "Verify interruption, removable storage, durable scheduling, process recovery, scope adoption and large-scale benchmarks for 161",
@@ -40,8 +42,10 @@
     "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51962099756",
     "docs/qualification/161",
     "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51962886079",
-    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51975233409"
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51975233409",
+    "docs/qualification/162",
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51975606242"
   ],
-  "next_executable_action": "Check PR 4 jobs against their source SHA, retest interruption on 35/36, then verify storage and UI on isolated devices.",
+  "next_executable_action": "Verify 162 API 30 captures and test results across 29–36, including vault interruption and visual variants. Continue outstanding storage, UI and file management work.",
   "release_decision": "HOLD — NOT READY FOR PRODUCTION"
 }
