@@ -1,0 +1,9 @@
+Isolated test only. Not signed by the owner.
+dcfd658ada79ccda6940669b7c3bc75d86462ee6
+package: name='com.nexvary.smartcleaner.internal' versionCode='167' versionName='13.0.0-internal' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: c19332f466c776d941b1717d5cf97ea5c72eaae039ad6954ba676160a86ec011
+5e7d37245242c5911b744d05d0152cccd53974c1c65bb1bf8ffc2d1a2632064d  app-internal-debug.apk
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: c19332f466c776d941b1717d5cf97ea5c72eaae039ad6954ba676160a86ec011
+d3264e7ec4a9ad41b42443dedfdd794b77a9139d2cf90fa711d5a36c9683e35b  share/build/outputs/apk/debug/share-debug.apk
