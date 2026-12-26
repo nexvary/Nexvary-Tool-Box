@@ -187,11 +187,11 @@ public class Actions159Test {
             String sha=FileTypeUtils.sha256(c,u);
             ScanStore.latest=new ScanResult();
             MediaItem item=new MediaItem(u,"selected159.png",10,0,"image/png","");
-            item.selected=false;ScanStore.latest.all.add(item);
+            ScanStore.latest.all.add(item);
             DetailsActivity d=j.open(DetailsActivity.class,null);
             try{
                 j.waitFor("details focus",d::hasWindowFocus);
-                h.click(d,R.id.selectAllButton);assertTrue(item.selected);
+                h.click(d,R.id.selectAllButton);assertTrue(d.isSelected(item));
                 h.click(d,R.id.deleteButton);cancelModal(d);
                 assertEquals(sha,FileTypeUtils.sha256(c,u));
             }finally{j.close(d);}

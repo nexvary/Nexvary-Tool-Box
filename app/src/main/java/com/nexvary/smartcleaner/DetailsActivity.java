@@ -1,129 +1,213 @@
 package com.nexvary.smartcleaner;
 
-import android.app.Activity;
 import android.app.AlertDialog;
-import android.app.RecoverableSecurityException;
 import android.app.PendingIntent;
+import android.app.RecoverableSecurityException;
 import android.content.Intent;
-import android.content.IntentSender;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.provider.DocumentsContract;
-import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 public class DetailsActivity extends BaseActivity {
     private static final int REQ_DELETE = 2201;
     private final ArrayList<MediaItem> items = new ArrayList<>();
     private FileAdapter adapter;
     private TextView infoText;
+    private String type;
+    private State state;
 
-    @Override protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_details);
-        String type = getIntent().getStringExtra("type");
-        String title = getIntent().getStringExtra("title");
-        if (type == null) type = "all";
-        items.addAll(ScanStore.latest.byType(type));
-
-        ((TextView) findViewById(R.id.titleText)).setText(title == null ? getString(R.string.app_name) : title);
-        infoText = findViewById(R.id.infoText);
-        ListView list = findViewById(R.id.listView);
-        adapter = new FileAdapter(this, items); list.setAdapter(adapter);
-        list.setOnItemLongClickListener((parent, view, position, id) -> { MediaItem item = items.get(position); ExclusionStore.toggle(this, item); item.selected = false; adapter.notifyDataSetChanged(); Toast.makeText(this, ExclusionStore.isExcluded(this,item) ? R.string.excluded_on : R.string.excluded_off, Toast.LENGTH_SHORT).show(); return true; });
-        updateInfo();
-
-        ((Button)findViewById(R.id.selectAllButton)).setOnClickListener(v -> { for (MediaItem i : items) i.selected = !ExclusionStore.isExcluded(this, i); adapter.notifyDataSetChanged(); updateInfo(); });
-        ((Button)findViewById(R.id.deleteButton)).setOnClickListener(v -> confirmDelete());
+    // Retain only in memory. Never replay a destructive request after process death.
+    private static final class State {
+        final CleanupSelection selection = new CleanupSelection(ScanStore.latest);
+        final ArrayList<MediaItem> pending = new ArrayList<>();
+        final ArrayList<MediaItem> deleted = new ArrayList<>();
+        int requested;
+        boolean busy;
+        DetailsActivity screen;
     }
 
-
-    private void updateInfo() {
-        if (items.isEmpty()) infoText.setText(R.string.no_items);
-        else {
-            long total = 0; for (MediaItem i : items) total += i.size;
-            infoText.setText(getString(R.string.delete_prompt,items.size(),FormatUtils.bytes(total),getString(R.string.safe_delete)));
+    @Override public Object onRetainNonConfigurationInstance() { return state; }
+    @Override protected void onDestroy() {
+        if (state.screen == this) state.screen = null;
+        // A lost system confirmation must never be resubmitted. Force a rescan
+        // if the user closes the requesting screen during a system operation.
+        if (isFinishing() && state.busy && state.selection.scan == ScanStore.latest) {
+            ScanStore.completed = false;
+            ScanStore.completedAt = 0;
+            ScanStore.latest = new ScanResult();
         }
+        super.onDestroy();
+    }
+
+    @Override protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        setContentView(R.layout.activity_details);
+        type = getIntent().getStringExtra("type");
+        String title = getIntent().getStringExtra("title");
+        state = (State)getLastNonConfigurationInstance();
+        if (state == null) state = new State();
+        state.screen = this;
+        ((TextView)findViewById(R.id.titleText)).setText(title == null ? getString(R.string.app_name) : title);
+        infoText = findViewById(R.id.infoText);
+        ListView list = findViewById(R.id.listView);
+        adapter = new FileAdapter(this,items);
+        list.setAdapter(adapter);
+        findViewById(R.id.selectAllButton).setOnClickListener(v -> {
+            boolean add = state.selection.checked.isEmpty();
+            for (MediaItem item : items) state.selection.select(item,add && canSelect(item));
+            refresh();
+        });
+        findViewById(R.id.deleteButton).setOnClickListener(v -> confirmDelete());
+        refresh();
+    }
+
+    boolean canSelect(MediaItem item) {
+        return !state.busy && state.selection.scan == ScanStore.latest
+                && state.selection.available(item) && !ExclusionStore.isExcluded(this,item);
+    }
+    int groupNumber(MediaItem item) { return state.selection.number(item); }
+    boolean isSelected(MediaItem item) { return state.selection.checked.contains(item); }
+    void select(MediaItem item, boolean value) {
+        if (canSelect(item)) state.selection.select(item,value);
+        updateInfo();
+    }
+    void options(MediaItem item) {
+        if (state.selection.scan.cleanupActive) return;
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this).setTitle(item.name)
+                .setNegativeButton(R.string.cancel,null)
+                .setPositiveButton(ExclusionStore.isExcluded(this,item) ? R.string.unprotect160 : R.string.protect160,
+                    (d,w) -> {
+                        ExclusionStore.toggle(this,item);
+                        Toast.makeText(this,ExclusionStore.isExcluded(this,item) ? R.string.excluded_on : R.string.excluded_off,Toast.LENGTH_SHORT).show();
+                        state.selection.scan.refreshProtection(this);
+                        state.selection.select(item,false);
+                        refresh();
+                    });
+        if (state.selection.keeper(item) != null)
+            dialog.setNeutralButton(R.string.keep160,(d,w) -> { state.selection.keep(item); refresh(); });
+        dialog.show();
+    }
+    private void refresh() {
+        items.clear();
+        items.addAll(state.selection.scan.byType(type));
+        findViewById(R.id.deleteButton).setEnabled(!state.busy);
+        findViewById(R.id.selectAllButton).setEnabled(!state.busy && !"similar".equals(type));
+        adapter.notifyDataSetChanged();
+        updateInfo();
+    }
+    private void updateInfo() {
+        Set<MediaItem> checked = state.selection.checked;
+        ((TextView)findViewById(R.id.selectAllButton)).setText(checked.isEmpty() ? R.string.select_all : R.string.clear160);
+        if (state.busy) infoText.setText(R.string.working);
+        else if (items.isEmpty()) infoText.setText(R.string.no_items);
+        else infoText.setText(getString(R.string.count160,checked.size(),items.size()));
     }
 
     private void confirmDelete() {
         ArrayList<MediaItem> selected = new ArrayList<>();
-        for (MediaItem i : items) if (i.selected && !ExclusionStore.isExcluded(this, i)) selected.add(i);
-        if (selected.isEmpty()) { Toast.makeText(this, R.string.no_items, Toast.LENGTH_SHORT).show(); return; }
-        long bytes = 0; for (MediaItem i : selected) bytes += i.size;
-        final long totalBytes = bytes;
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.delete_selected)
-                .setMessage(getString(R.string.delete_prompt,selected.size(),FormatUtils.bytes(totalBytes),getString(R.string.safe_delete)))
-                .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.delete_selected, (d, w) -> requestSystemDelete(selected))
-                .show();
+        Set<String> kept = new LinkedHashSet<>();
+        StringBuilder locations = new StringBuilder(getString(R.string.safe_delete));
+        for (MediaItem item : items) {
+            if (!isSelected(item) || !canSelect(item)) continue;
+            selected.add(item);
+            locations.append("\n").append(item.uri);
+            MediaItem keeper = state.selection.keeper(item);
+            if (keeper != null) kept.add(keeper.uri.toString());
+        }
+        if (selected.isEmpty()) { Toast.makeText(this,R.string.no_items,Toast.LENGTH_SHORT).show(); return; }
+        for (String uri : kept) locations.append("\n").append(getString(R.string.protected157,uri));
+        new AlertDialog.Builder(this).setTitle(R.string.delete_selected)
+                .setMessage(getString(R.string.delete_prompt,selected.size(),FormatUtils.bytes(ScanResult.bytes(selected)),locations))
+                .setNegativeButton(R.string.cancel,null)
+                .setPositiveButton(R.string.delete_selected,(d,w) -> {
+                    if (state.selection.scan.cleanupActive || state.selection.scan != ScanStore.latest) return;
+                    state.selection.scan.cleanupActive = true;
+                    state.requested = selected.size();
+                    state.busy = true;
+                    refresh();
+                    execute(selected,false);
+                }).show();
     }
 
-    private void requestSystemDelete(ArrayList<MediaItem> selected) {
-        ArrayList<Uri> mediaUris = new ArrayList<>();
-        ArrayList<MediaItem> deleted=new ArrayList<>();
-        ArrayList<MediaItem> media=new ArrayList<>();
-        for(MediaItem item:selected){
-            if(DocumentsContract.isDocumentUri(this,item.uri)){
-                try{
-                    if(DocumentsContract.deleteDocument(getContentResolver(),item.uri))deleted.add(item);
-                }catch(Exception ignored){ /* Leave this row available for retry. */ }
-            }else{
-                media.add(item);
-                mediaUris.add(item.uri);
+    private void execute(List<MediaItem> selected,boolean authorized) {
+        State job = state;
+        new Thread(() -> {
+            CleanupVerifier verifier = new CleanupVerifier(getApplicationContext(),job.selection);
+            ArrayList<Uri> uris = new ArrayList<>();
+            PendingIntent prompt = null;
+            for (MediaItem item : selected) {
+                try {
+                    if (authorized && Build.VERSION.SDK_INT >= 30) {
+                        if (verifier.absent(item)) job.deleted.add(item);
+                        continue;
+                    }
+                    if (!SessionGuard.unlocked || !verifier.eligible(item) || !SessionGuard.unlocked
+                            || job.selection.scan != ScanStore.latest) continue;
+                    if (DocumentsContract.isDocumentUri(this,item.uri)) {
+                        if (DocumentsContract.deleteDocument(getContentResolver(),item.uri)
+                                && verifier.absent(item)) job.deleted.add(item);
+                    } else if (Build.VERSION.SDK_INT >= 30) {
+                        uris.add(item.uri);
+                        job.pending.add(item);
+                    } else if (getContentResolver().delete(item.uri,null,null)>0 && verifier.absent(item)) {
+                        job.deleted.add(item);
+                    }
+                } catch (RecoverableSecurityException e) {
+                    if (!authorized && prompt == null && Build.VERSION.SDK_INT == 29) {
+                        prompt = e.getUserAction().getActionIntent();
+                        job.pending.add(item);
+                    }
+                } catch (Exception unavailable) { /* Keep unverified rows for review. */ }
             }
-        }
-        if(!media.isEmpty()&&Build.VERSION.SDK_INT>=30){
-            try{
-                PendingIntent pi=MediaStore.createDeleteRequest(getContentResolver(),mediaUris);
-                pending.clear();
-                pending.addAll(media);
-                startIntentSenderForResult(pi.getIntentSender(),REQ_DELETE,null,0,0,0);
-            }catch(Exception e){
-                pending.clear();
-                Toast.makeText(this,R.string.could_not_delete_file,Toast.LENGTH_SHORT).show();
+            if (Build.VERSION.SDK_INT >= 30 && !uris.isEmpty()) {
+                try { prompt = MediaStore.createDeleteRequest(getContentResolver(),uris); }
+                catch (RuntimeException denied) { job.pending.clear(); }
             }
-            if(selected.size()!=media.size())refreshDeleted(deleted,selected.size()-media.size());
-            return;
-        }
-        for(MediaItem item:media){
-            try{
-                if(getContentResolver().delete(item.uri,null,null)>0)deleted.add(item);
-            }catch(RecoverableSecurityException e){
-                if(pending.isEmpty()){
-                    try{
-                        pending.add(item);
-                        startIntentSenderForResult(e.getUserAction().getActionIntent().getIntentSender(),REQ_DELETE,null,0,0,0);
-                    }catch(IntentSender.SendIntentException ignored){pending.clear();}
+            PendingIntent request = prompt;
+            runOnUiThread(() -> {
+                DetailsActivity screen = job.screen;
+                if (screen != null && request != null && SessionGuard.unlocked) {
+                    try {
+                        screen.startIntentSenderForResult(request.getIntentSender(),REQ_DELETE,null,0,0,0);
+                        return;
+                    } catch (Exception denied) { /* Report partial outcome below. */ }
                 }
-            }catch(Exception ignored){ /* Failed items remain selected. */ }
-        }
-        if(selected.size()>pending.size())refreshDeleted(deleted,selected.size()-pending.size());
+                finishJob(job);
+            });
+        },"cleanup-verification").start();
     }
 
-    private final ArrayList<MediaItem> pending=new ArrayList<>();
-    @Override protected void onActivityResult(int code,int result,Intent data){
+    @Override protected void onActivityResult(int code,int result,Intent data) {
         super.onActivityResult(code,result,data);
-        if(code!=REQ_DELETE)return;
-        ArrayList<MediaItem> requested=new ArrayList<>(pending);
-        pending.clear();
-        if(result!=RESULT_OK||requested.isEmpty())return;
-        if(Build.VERSION.SDK_INT>=30)refreshDeleted(requested,requested.size());
-        else requestSystemDelete(requested);
+        if (code != REQ_DELETE || state.pending.isEmpty()) return;
+        ArrayList<MediaItem> requested = new ArrayList<>(state.pending);
+        state.pending.clear();
+        if (result == RESULT_OK) execute(requested,true);
+        else finishJob(state);
     }
-    private void refreshDeleted(ArrayList<MediaItem> deleted,int count){
-        ScanStore.removeItems(deleted);
-        items.removeAll(deleted);
-        adapter.notifyDataSetChanged();
-        updateInfo();
-        Toast.makeText(this,getString(R.string.file_count,deleted.size(),count),Toast.LENGTH_SHORT).show();
+
+    private static void finishJob(State job) {
+        job.pending.clear();
+        job.busy = false;
+        job.selection.scan.cleanupActive = false;
+        if (job.selection.scan == ScanStore.latest) ScanStore.removeItems(job.deleted);
+        job.selection.checked.removeAll(job.deleted);
+        DetailsActivity screen = job.screen;
+        if (screen != null) {
+            screen.refresh();
+            Toast.makeText(screen,screen.getString(R.string.result160,job.deleted.size(),job.requested-job.deleted.size()),
+                    Toast.LENGTH_LONG).show();
+        }
+        job.deleted.clear();
     }
 }

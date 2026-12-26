@@ -297,7 +297,9 @@ public class AllInOneHubActivity extends BaseActivity {
         ScrollView scroller=new ScrollView(this);scroller.addView(box);
         AlertDialog dialog=new AlertDialog.Builder(this).setView(scroller).create();
         String[] items={tr("اللغة  ·  English","Language  ·  العربية"),getString(R.string.about_button),
-            tr("مسح سجل الاستخدام","Clear history"),tr("قفل وخروج","Lock and exit")};
+            tr("مسح سجل الاستخدام","Clear history"),tr("قفل وخروج","Lock and exit"),
+            tr("الأمان والخصوصية","Security and privacy"),tr("قفل الآن","Lock now"),
+            tr("المظهر","Appearance")};
         CheckBox opt=new CheckBox(this);opt.setText(tr("تذكّر الأدوات المتكررة","Remember frequent tools"));
         opt.setChecked(prefs.getBoolean("frequency",false));box.addView(opt);
         opt.setOnCheckedChangeListener((v,on)->{prefs.edit().putBoolean("frequency",on).apply();if(!on)clear(false);render();});
@@ -309,9 +311,41 @@ public class AllInOneHubActivity extends BaseActivity {
                 if(action==1)startActivity(new Intent(this,AboutActivity.class));
                 if(action==2){clear(true);render();}
                 if(action==3)exit();
+                if(action==4)security();
+                if(action==5){
+                    SessionGuard.unlocked=false;
+                    getWindow().getDecorView().setVisibility(View.INVISIBLE);
+                    startActivity(new Intent(this,LockActivity.class));
+                }
+                if(action==6)appearance();
             });
         }
         UiPolish.styleTree(box);options=dialog;dialog.show();
+    }
+    private void security(){
+        SharedPreferences lock=getSharedPreferences("nexvary_lock",MODE_PRIVATE);
+        int current=SessionGuard.seconds(lock.getInt(SessionGuard.TIMEOUT,SessionGuard.LEGACY_SECONDS));
+        int[] durations={SessionGuard.LEGACY_SECONDS,300,600,SessionGuard.NEW_SECONDS,7200};
+        String[] labels=ar?new String[]{"٣٠ ثانية","٥ دقائق","١٠ دقائق","٣٠ دقيقة","ساعتان"}
+                :new String[]{"30 seconds","5 minutes","10 minutes","30 minutes","2 hours"};
+        int selected=0;
+        for(int i=0;i<durations.length;i++)if(current==durations[i])selected=i;
+        new AlertDialog.Builder(this)
+                .setTitle(tr("القفل التلقائي بعد مغادرة التطبيق","Auto-lock after leaving the app"))
+                .setSingleChoiceItems(labels,selected,(dialog,index)->{
+                    lock.edit().putInt(SessionGuard.TIMEOUT,durations[index]).apply();
+                    dialog.dismiss();
+                }).setNegativeButton(android.R.string.cancel,null).show();
+    }
+    private void appearance(){
+        String[] labels=ar?new String[]{"حسب النظام","فاتح","داكن","أسود AMOLED"}
+                :new String[]{"Follow system","Light","Dark","AMOLED black"};
+        new AlertDialog.Builder(this).setTitle(tr("المظهر","Appearance"))
+                .setSingleChoiceItems(labels,prefs.getInt("appearance",0),(dialog,index)->{
+                    dialog.dismiss();
+                    prefs.edit().putInt("appearance",index).apply();
+                    recreate();
+                }).setNegativeButton(android.R.string.cancel,null).show();
     }
     void clear(boolean recent){
         SharedPreferences.Editor e=prefs.edit();

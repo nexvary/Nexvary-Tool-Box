@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main ]
   pull_request:
-    branches: [ main, feature/toolbox-13-navigation, feature/toolbox-13-build-158 ]
+    branches: [ main, feature/toolbox-13-navigation, feature/toolbox-13-build-158, feature/toolbox-13-build-159 ]
   workflow_dispatch:
 
 permissions:
@@ -44,7 +44,7 @@ jobs:
         run: python3 tools/qualify158.py
 
       - name: Android clean build
-        run: bash tools/ci-build157.sh --stacktrace clean assembleInternalDebug assembleInternalDebugAndroidTest -I tools/sbom159.gradle :app:sbom159
+        run: bash tools/ci-build157.sh --stacktrace clean assembleInternalDebug assembleInternalDebugAndroidTest -I tools/sbom160.gradle :app:sbom160
 
       - name: Verify runner package and signature structure
         run: |
@@ -53,9 +53,9 @@ jobs:
           tools="$ANDROID_HOME/build-tools/35.0.0"
           "$tools/apksigner" verify "$apk"
           "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/identity"
-          grep -F "package: name='com.nexvary.smartcleaner.internal' versionCode='159' versionName='13.0.0-internal'" "$RUNNER_TEMP/identity"
+          grep -F "package: name='com.nexvary.smartcleaner.internal' versionCode='160' versionName='13.0.0-internal'" "$RUNNER_TEMP/identity"
           unzip -tq "$apk"
-          test -s app/build/reports/NEXVARY-Tool-Box-159-SBOM.json
+          test -s app/build/reports/NEXVARY-Tool-Box-160-SBOM.json
 
       - name: Android lint
         run: ./gradlew --no-daemon --stacktrace lintInternalDebug

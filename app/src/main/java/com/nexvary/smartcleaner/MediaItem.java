@@ -9,7 +9,6 @@ public class MediaItem {
     public final long modified;
     public final String mime;
     public final String relativePath;
-    public boolean selected;
 
     public MediaItem(Uri uri, String name, long size, long modified, String mime, String relativePath) {
         this.uri = uri;

@@ -19,10 +19,18 @@ public class AboutActivity extends BaseActivity {
         setContentView(R.layout.activity_about);
 
         bind(R.id.aboutWebsite, WEBSITE);
+        bind(R.id.aboutNetwork, "https://nexvary.net/");
         bind(R.id.aboutFacebook, FACEBOOK);
         bind(R.id.aboutEmail, EMAIL);
         bind(R.id.aboutYouTube, YOUTUBE);
         bind(R.id.aboutX, X);
+        android.widget.TextView version = findViewById(R.id.aboutVersion);
+        try {
+            android.content.pm.PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            version.setText(getString(R.string.developer_version, info.versionName, info.getLongVersionCode()));
+        } catch (android.content.pm.PackageManager.NameNotFoundException unavailable) {
+            version.setVisibility(View.GONE);
+        }
     }
 
     private void bind(int viewId, String uri) {

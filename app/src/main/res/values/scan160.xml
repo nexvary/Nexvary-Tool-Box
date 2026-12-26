@@ -1,0 +1,9 @@
+<resources>
+    <string name="scan_partial160">Partial results. Some content could not be checked.</string>
+    <string name="scan_cancelled160">Scan cancelled. Results are incomplete.</string>
+    <string name="scan_review160">Review candidates %1$s</string>
+    <string name="scan_coverage160">Checked %1$d of %2$d (%3$d%%) in %4$d ms\nDenied %5$d • Errors %6$d • Skipped %7$d • Unknown sizes %8$d</string>
+    <string name="scan_totals160">Unique files remaining %1$d • Known sizes %2$s\nPotential duplicate savings %3$s\nCopies kept %4$d • Excluded %5$d</string>
+    <string name="scan_report160">%1$s\n%2$s\n%3$s</string>
+    <string name="saved_tree160">Saved folder · %1$s · %2$s</string>
+</resources>

@@ -53,6 +53,7 @@ public final class TestDocuments157 extends DocumentsProvider {
             switch(col){
                 case Document.COLUMN_DOCUMENT_ID:case Document.COLUMN_DISPLAY_NAME:row.add(id);break;
                 case Document.COLUMN_SIZE:row.add(id.startsWith("unknown159-")?null:Long.valueOf(f.length()));break;
+                case Document.COLUMN_LAST_MODIFIED:row.add(id.startsWith("verify160-")?Long.valueOf(1700000000000L):null);break;
                 case Document.COLUMN_FLAGS:row.add(0);break;
                 case Document.COLUMN_MIME_TYPE:row.add(f.isDirectory()?Document.MIME_TYPE_DIR:"application/octet-stream");break;
                 default:row.add(null);

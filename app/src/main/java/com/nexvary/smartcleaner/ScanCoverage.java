@@ -1,0 +1,42 @@
+package com.nexvary.smartcleaner;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+
+/** Snapshot counters. Provider errors do not imply a known count of missing files. */
+public final class ScanCoverage {
+    private final long start = System.nanoTime();
+    private final Set<MediaItem> incomplete = new HashSet<>();
+    public long discovered, scanned, permissionDenied, failed, skipped, unknownSize, durationMillis;
+    public long excluded, protectedCopies;
+    public boolean cancelled;
+
+    boolean interrupted() {
+        if (Thread.currentThread().isInterrupted()) cancelled = true;
+        return cancelled;
+    }
+
+    void error(Exception error) {
+        if (error instanceof SecurityException) permissionDenied++;
+        else failed++;
+    }
+
+    void incomplete(MediaItem item) {
+        if (incomplete.add(item) && scanned > 0) scanned--;
+    }
+
+    void finish() {
+        interrupted();
+        durationMillis = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start);
+        incomplete.clear();
+    }
+
+    public boolean partial() {
+        return cancelled || failed > 0 || permissionDenied > 0 || skipped > 0 || scanned < discovered;
+    }
+
+    public int percent() {
+        return discovered == 0 ? 0 : (int) (100.0 * scanned / discovered);
+    }
+}

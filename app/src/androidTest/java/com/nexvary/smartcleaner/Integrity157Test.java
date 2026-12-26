@@ -65,7 +65,9 @@ public class Integrity157Test {
         assertFalse(r.duplicates.contains(r.all.get(2)));
         SimilarImageFinder.populate(c.getContentResolver(),r);
         assertEquals(2,r.similarImages.size());
-        for(MediaItem item:r.all)assertFalse(item.selected);
+        CleanupSelection first=new CleanupSelection(r), second=new CleanupSelection(r);
+        for(MediaItem item:r.all){assertFalse(first.checked.contains(item));first.select(item,true);assertFalse(second.checked.contains(item));}
+        assertEquals(2,first.checked.size());
     }
     @Test public void batch()throws Exception{
         Uri u=fixture("test.png");String old=FileTypeUtils.sha256(c,u);

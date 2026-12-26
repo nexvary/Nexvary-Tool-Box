@@ -1,15 +1,18 @@
 package com.nexvary.smartcleaner;
 
-import android.content.ContentResolver;
 import android.content.ContentUris;
 import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
 import android.provider.MediaStore;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InterruptedIOException;
 import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -23,120 +26,78 @@ public class MediaScanner {
 
     public ScanResult scan() {
         ScanResult result = new ScanResult();
-
-        if (canReadImages()) {
-            queryCollection(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, result);
-        }
-        if (canReadVideo()) {
-            queryCollection(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, result);
-        }
-        if (canReadAudio()) {
-            queryCollection(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, result);
-        }
-
-        queryGeneralFiles(result);
-        findExactDuplicates(result);
-        SimilarImageFinder.populate(context.getContentResolver(), result);
+        boolean modern = android.os.Build.VERSION.SDK_INT >= 33;
+        boolean selected = android.os.Build.VERSION.SDK_INT >= 34
+                && granted(android.Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED);
+        boolean legacy = !modern && granted(android.Manifest.permission.READ_EXTERNAL_STORAGE);
+        boolean images = legacy || (modern && granted(android.Manifest.permission.READ_MEDIA_IMAGES));
+        boolean video = legacy || (modern && granted(android.Manifest.permission.READ_MEDIA_VIDEO));
+        boolean audio = legacy || (modern && granted(android.Manifest.permission.READ_MEDIA_AUDIO));
+        if (!images) result.coverage.permissionDenied++;
+        if (!video) result.coverage.permissionDenied++;
+        if (!audio) result.coverage.permissionDenied++;
+        if (images || selected) queryCollection(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, result, false);
+        if (video || selected) queryCollection(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, result, false);
+        if (audio) queryCollection(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, result, false);
+        queryCollection(MediaStore.Files.getContentUri("external"), result, true);
+        analyze(result);
         return result;
+    }
+
+    void analyze(ScanResult result) {
+        findExactDuplicates(result);
+        if (!result.coverage.interrupted()) SimilarImageFinder.populate(context.getContentResolver(), result);
+        result.finish(context);
     }
 
     private boolean granted(String permission) {
         return context.checkSelfPermission(permission) == android.content.pm.PackageManager.PERMISSION_GRANTED;
     }
 
-    private boolean hasSelectedVisualAccess() {
-        return android.os.Build.VERSION.SDK_INT >= 34
-                && granted(android.Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED);
-    }
-
-    private boolean canReadImages() {
-        if (android.os.Build.VERSION.SDK_INT >= 33) {
-            return granted(android.Manifest.permission.READ_MEDIA_IMAGES) || hasSelectedVisualAccess();
-        }
-        return granted(android.Manifest.permission.READ_EXTERNAL_STORAGE);
-    }
-
-    private boolean canReadVideo() {
-        if (android.os.Build.VERSION.SDK_INT >= 33) {
-            return granted(android.Manifest.permission.READ_MEDIA_VIDEO) || hasSelectedVisualAccess();
-        }
-        return granted(android.Manifest.permission.READ_EXTERNAL_STORAGE);
-    }
-
-    private boolean canReadAudio() {
-        if (android.os.Build.VERSION.SDK_INT >= 33) {
-            return granted(android.Manifest.permission.READ_MEDIA_AUDIO);
-        }
-        return granted(android.Manifest.permission.READ_EXTERNAL_STORAGE);
-    }
-
-    private void queryCollection(Uri collection, ScanResult result) {
+    private void queryCollection(Uri collection, ScanResult result, boolean general) {
+        if (result.coverage.interrupted()) return;
         String[] projection = {
                 MediaStore.MediaColumns._ID,
                 MediaStore.MediaColumns.DISPLAY_NAME,
                 MediaStore.MediaColumns.SIZE,
                 MediaStore.MediaColumns.DATE_MODIFIED,
                 MediaStore.MediaColumns.MIME_TYPE,
-                MediaStore.MediaColumns.RELATIVE_PATH
+                MediaStore.MediaColumns.RELATIVE_PATH,
+                MediaStore.MediaColumns.VOLUME_NAME
         };
-        try (Cursor c = context.getContentResolver().query(collection, projection, null, null, MediaStore.MediaColumns.DATE_MODIFIED + " DESC")) {
-            if (c == null) return;
+        String selection = general ? MediaStore.MediaColumns.MIME_TYPE + "=? OR "
+                + MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ?" : null;
+        String[] args = general ? new String[]{"application/vnd.android.package-archive", "%Download%"} : null;
+        try (Cursor c = context.getContentResolver().query(collection, projection, selection, args,
+                MediaStore.MediaColumns.DATE_MODIFIED + " DESC")) {
+            if (c == null) throw new IOException();
             int idCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns._ID);
             int nameCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME);
             int sizeCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE);
             int dateCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_MODIFIED);
             int mimeCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.MIME_TYPE);
             int pathCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.RELATIVE_PATH);
-            while (c.moveToNext()) {
-                long id = c.getLong(idCol);
-                Uri uri = ContentUris.withAppendedId(collection, id);
-                MediaItem item = new MediaItem(uri, c.getString(nameCol), c.getLong(sizeCol), c.getLong(dateCol), c.getString(mimeCol), c.getString(pathCol));
-                addClassifications(item, result);
+            int volumeCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.VOLUME_NAME);
+            while (!result.coverage.interrupted() && c.moveToNext()) {
+                String volume = c.getString(volumeCol);
+                if (volume == null || volume.isEmpty() || c.isNull(idCol)) {
+                    result.coverage.skipped++;
+                    continue;
+                }
+                Uri.Builder builder = collection.buildUpon().path(null).appendPath(volume);
+                List<String> segments = collection.getPathSegments();
+                for (int i = 1; i < segments.size(); i++) builder.appendPath(segments.get(i));
+                Uri uri = ContentUris.withAppendedId(builder.build(), c.getLong(idCol));
+                MediaItem item = new MediaItem(uri, c.getString(nameCol), c.isNull(sizeCol) ? -1 : c.getLong(sizeCol),
+                        c.getLong(dateCol), c.getString(mimeCol), c.getString(pathCol));
+                if (result.index(item)) classify(item, result);
             }
-        } catch (SecurityException error) {
-            appendWarning(result, "Media access denied for " + collection);
         } catch (Exception error) {
-            appendWarning(result, "Media query failed: " + error.getClass().getSimpleName());
+            result.coverage.error(error);
         }
     }
 
-    private void queryGeneralFiles(ScanResult result) {
-        Uri collection = MediaStore.Files.getContentUri("external");
-        String[] projection = { MediaStore.Files.FileColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME, MediaStore.MediaColumns.SIZE,
-                MediaStore.MediaColumns.DATE_MODIFIED, MediaStore.MediaColumns.MIME_TYPE, MediaStore.MediaColumns.RELATIVE_PATH };
-        String selection = MediaStore.MediaColumns.MIME_TYPE + "=? OR " + MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ?";
-        String[] args = {"application/vnd.android.package-archive", "%Download%"};
-        try (Cursor c = context.getContentResolver().query(collection, projection, selection, args, MediaStore.MediaColumns.DATE_MODIFIED + " DESC")) {
-            if (c == null) return;
-            int idCol = c.getColumnIndexOrThrow(MediaStore.Files.FileColumns._ID);
-            int nameCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME);
-            int sizeCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE);
-            int dateCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_MODIFIED);
-            int mimeCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.MIME_TYPE);
-            int pathCol = c.getColumnIndexOrThrow(MediaStore.MediaColumns.RELATIVE_PATH);
-            while (c.moveToNext()) {
-                Uri uri = ContentUris.withAppendedId(collection, c.getLong(idCol));
-                MediaItem item = new MediaItem(uri, c.getString(nameCol), c.getLong(sizeCol), c.getLong(dateCol), c.getString(mimeCol), c.getString(pathCol));
-                String key = item.uri.toString();
-                boolean exists = false;
-                for (MediaItem i : result.all) if (i.uri.toString().equals(key)) { exists = true; break; }
-                if (!exists) addClassifications(item, result);
-            }
-        } catch (SecurityException error) {
-            appendWarning(result, "General file index is restricted by Android");
-        } catch (Exception error) {
-            appendWarning(result, "General file query failed: " + error.getClass().getSimpleName());
-        }
-    }
-
-    private void appendWarning(ScanResult result, String message) {
-        if (message == null || message.trim().isEmpty()) return;
-        if (result.warning == null || result.warning.isEmpty()) result.warning = message;
-        else if (!result.warning.contains(message)) result.warning += " • " + message;
-    }
-
-    private void addClassifications(MediaItem item, ScanResult result) {
-        result.all.add(item);
+    static void classify(MediaItem item, ScanResult result) {
         String path = item.relativePath.toLowerCase(Locale.ROOT);
         String name = item.name.toLowerCase(Locale.ROOT);
         long nowSeconds = System.currentTimeMillis() / 1000L;
@@ -148,38 +109,57 @@ public class MediaScanner {
     }
 
     void findExactDuplicates(ScanResult result) {
-        Map<Long, List<MediaItem>> sameSize = new HashMap<>();
+        result.duplicates.clear();
+        result.duplicateGroups.clear();
+        Map<Long, Integer> counts = new HashMap<>();
+        boolean unknown = false;
         for (MediaItem item : result.all) {
-            if (item.size <= 0 || !(item.mime.startsWith("image/") || item.mime.startsWith("video/"))) continue;
-            sameSize.computeIfAbsent(item.size, k -> new ArrayList<>()).add(item);
+            if (item.size < 0) unknown = true;
+            else counts.merge(item.size, 1, Integer::sum);
         }
-        ContentResolver resolver = context.getContentResolver();
-        for (List<MediaItem> group : sameSize.values()) {
+        // Unknown lengths may match any bucket. Never assume an unknown length is zero.
+        Map<String, List<MediaItem>> hashes = new LinkedHashMap<>();
+        byte[] buffer = new byte[64 * 1024];
+        for (MediaItem item : result.all) {
+            if (result.coverage.interrupted()) break;
+            result.coverage.scanned++;
+            try {
+                if (unknown || counts.get(item.size) > 1) {
+                    String hash = sha256(item, buffer);
+                    hashes.computeIfAbsent(hash, k -> new ArrayList<>()).add(item);
+                }
+            } catch (Exception error) {
+                result.coverage.incomplete(item);
+                if (result.coverage.interrupted()) break;
+                result.coverage.error(error);
+            }
+        }
+        for (Map.Entry<String,List<MediaItem>> entry : hashes.entrySet()) {
+            List<MediaItem> group = entry.getValue();
             if (group.size() < 2) continue;
-            Map<String, List<MediaItem>> byHash = new HashMap<>();
-            for (MediaItem item : group) {
-                String hash = sha256(resolver, item.uri);
-                if (hash != null) byHash.computeIfAbsent(hash, k -> new ArrayList<>()).add(item);
-            }
-            for (List<MediaItem> duplicates : byHash.values()) {
-                if (duplicates.size() > 1) result.duplicates.addAll(duplicates);
-            }
+            result.duplicateGroups.put(entry.getKey(), group);
+            result.duplicates.addAll(group);
         }
     }
 
-    private String sha256(ContentResolver resolver, Uri uri) {
-        try (java.io.InputStream in = resolver.openInputStream(uri)) {
-            if (in == null) return null;
+    private String sha256(MediaItem item, byte[] buffer) throws Exception {
+        try (InputStream in = context.getContentResolver().openInputStream(item.uri)) {
+            if (in == null) throw new IOException();
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] buffer = new byte[64 * 1024];
+            long bytes = 0;
             int read;
             while ((read = in.read(buffer)) != -1) {
-                if(Thread.currentThread().isInterrupted())return null;
-                digest.update(buffer,0,read);
+                if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
+                if (read == 0) throw new IOException();
+                bytes = Math.addExact(bytes, read);
+                digest.update(buffer, 0, read);
             }
+            if (item.size >= 0 && bytes != item.size) throw new IOException();
             StringBuilder out = new StringBuilder();
-            for (byte b : digest.digest()) out.append(String.format(Locale.US, "%02x", b));
+            for (byte b : digest.digest()) {
+                out.append(Character.forDigit((b & 255) >>> 4, 16)).append(Character.forDigit(b & 15, 16));
+            }
             return out.toString();
-        } catch (Exception e) { return null; }
+        }
     }
 }

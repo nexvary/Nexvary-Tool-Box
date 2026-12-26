@@ -42,7 +42,11 @@ for p in src.glob('*Activity.java'):
             ids[name]+=1
             live.add(f'{p.stem}.{name}.dynamic.{ids[name]}')
 base={r['id'] for r in inventory if r['kind'] in ('control','dynamic')}
-assert live==base,(live-base,base-live)
+# Preserve the frozen 157 matrix while requiring each new explicit contact.
+expected_live=base|{'AboutActivity.aboutNetwork'}
+assert live==expected_live,(live-expected_live,expected_live-live)
+assert 'R.id.aboutNetwork,Intent.ACTION_VIEW,"https://nexvary.net/"' in (
+    root/'app/src/androidTest/java/com/nexvary/smartcleaner/External159Test.java').read_text()
 for p in subprocess.check_output(['git','ls-files'],cwd=root,text=True).splitlines():
     f=root/p
     if not f.is_file():continue

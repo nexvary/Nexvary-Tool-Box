@@ -1,148 +1,98 @@
 package com.nexvary.smartcleaner;
 
-import android.content.ContentResolver;
 import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
 import android.provider.DocumentsContract;
 
-import java.io.InputStream;
-import java.security.MessageDigest;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.io.IOException;
+import java.util.ArrayDeque;
 import java.util.HashSet;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
 import java.util.Set;
 
 public final class StorageTreeScanner {
-    private static final long LARGE_FILE = 100L * 1024L * 1024L;
-    private static final long OLD_MILLIS = 180L * 24L * 60L * 60L * 1000L;
-
+    private static final String[] PROJECTION = {
+            DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+            DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+            DocumentsContract.Document.COLUMN_MIME_TYPE,
+            DocumentsContract.Document.COLUMN_SIZE,
+            DocumentsContract.Document.COLUMN_LAST_MODIFIED
+    };
     private final Context context;
-    private final ContentResolver resolver;
 
     public StorageTreeScanner(Context context) {
         this.context = context.getApplicationContext();
-        this.resolver = context.getContentResolver();
     }
 
-    public ScanResult scan(Uri treeUri) {
-        ScanResult result = new ScanResult();
-        try {
-            Uri root = DocumentsContract.buildDocumentUriUsingTree(
-                    treeUri, DocumentsContract.getTreeDocumentId(treeUri));
-            walk(root, "", result, 0);
-            findExactDuplicates(result);
-            SimilarImageFinder.populate(resolver, result);
-        } catch (Exception error) {
-            result.warning = error.getClass().getSimpleName()
-                    + (error.getMessage() == null ? "" : ": " + error.getMessage());
+    private static final class Folder {
+        final String id, path;
+        Folder(String id, String path) { this.id = id; this.path = path; }
+    }
+
+    public ScanResult scan(Uri treeUri) { return scan(treeUri,true); }
+
+    ScanResult scan(Uri treeUri, boolean includeSimilarImages) {
+        ScanResult result = list(treeUri);
+        MediaScanner scanner = new MediaScanner(context);
+        if (includeSimilarImages) scanner.analyze(result);
+        else {
+            scanner.findExactDuplicates(result);
+            result.finish(context);
         }
         return result;
     }
 
-    private void walk(Uri document, String path, ScanResult result, int depth) throws Exception {
-        if (depth > 48 || Thread.currentThread().isInterrupted()) return;
+    ScanResult list(Uri treeUri) {
+        ScanResult result = new ScanResult();
+        ArrayDeque<Folder> pending = new ArrayDeque<>();
+        Set<String> visited = new HashSet<>();
+        try {
+            String root = DocumentsContract.getTreeDocumentId(treeUri);
+            visited.add(root);
+            pending.add(new Folder(root, ""));
+        } catch (Exception error) {
+            result.coverage.error(error);
+        }
+        // Close each provider cursor before opening the next. A failed subtree
+        // leaves its siblings in the queue and prevents a complete status.
+        while (!pending.isEmpty() && !result.coverage.interrupted()) {
+            try {
+                readChildren(treeUri, pending.removeLast(), pending, visited, result);
+            } catch (Exception error) {
+                result.coverage.error(error);
+            }
+        }
+        return result;
+    }
 
-        String documentId = DocumentsContract.getDocumentId(document);
-        Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(document, documentId);
-
-        String[] projection = {
-                DocumentsContract.Document.COLUMN_DOCUMENT_ID,
-                DocumentsContract.Document.COLUMN_DISPLAY_NAME,
-                DocumentsContract.Document.COLUMN_MIME_TYPE,
-                DocumentsContract.Document.COLUMN_SIZE,
-                DocumentsContract.Document.COLUMN_LAST_MODIFIED
-        };
-
-        try (Cursor cursor = resolver.query(children, projection, null, null, null)) {
-            if (cursor == null) return;
-            while (cursor.moveToNext() && !Thread.currentThread().isInterrupted()) {
+    private void readChildren(Uri tree, Folder parent, ArrayDeque<Folder> pending,
+                              Set<String> visited, ScanResult result) throws IOException {
+        Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, parent.id);
+        try (Cursor cursor = context.getContentResolver().query(children, PROJECTION, null, null, null)) {
+            if (cursor == null) throw new IOException();
+            if (cursor.getExtras().getBoolean(DocumentsContract.EXTRA_LOADING)) result.coverage.skipped++;
+            if (cursor.getExtras().containsKey(DocumentsContract.EXTRA_ERROR)) result.coverage.failed++;
+            while (!result.coverage.interrupted() && cursor.moveToNext()) {
                 String childId = cursor.getString(0);
                 String name = cursor.getString(1);
                 String mime = cursor.getString(2);
-                long size = cursor.isNull(3) ? 0L : cursor.getLong(3);
-                long lastModifiedMillis = cursor.isNull(4) ? 0L : cursor.getLong(4);
-
-                Uri child = DocumentsContract.buildDocumentUriUsingTree(document, childId);
-                String safeName = name == null ? "Unnamed" : name;
-                String childPath = path.isEmpty() ? safeName : path + "/" + safeName;
-
-                if (DocumentsContract.Document.MIME_TYPE_DIR.equals(mime)) {
-                    walk(child, childPath, result, depth + 1);
+                if (childId == null || childId.isEmpty() || mime == null) {
+                    result.coverage.skipped++;
                     continue;
                 }
-
-                long modifiedSeconds = lastModifiedMillis > 0 ? lastModifiedMillis / 1000L : 0L;
-                MediaItem item = new MediaItem(
-                        child, safeName, size, modifiedSeconds,
-                        mime == null ? "" : mime, childPath);
-
-                result.all.add(item);
-                classify(item, lastModifiedMillis, result);
-            }
-        }
-    }
-
-    private void classify(MediaItem item, long modifiedMillis, ScanResult result) {
-        String path = item.relativePath.toLowerCase(Locale.ROOT);
-        String name = item.name.toLowerCase(Locale.ROOT);
-        String mime = item.mime == null ? "" : item.mime;
-
-        if (item.size >= LARGE_FILE) result.largeFiles.add(item);
-        if (path.contains("screenshot") || name.contains("screenshot") || path.contains("screenshots")) {
-            result.screenshots.add(item);
-        }
-        if (path.contains("/download") || path.startsWith("download") || path.contains("/downloads")) {
-            result.downloads.add(item);
-        }
-        if ("application/vnd.android.package-archive".equals(mime) || name.endsWith(".apk")) {
-            result.apkFiles.add(item);
-        }
-        if (modifiedMillis > 0 && System.currentTimeMillis() - modifiedMillis >= OLD_MILLIS) {
-            result.oldMedia.add(item);
-        }
-    }
-
-    private void findExactDuplicates(ScanResult result) {
-        Map<Long, List<MediaItem>> bySize = new HashMap<>();
-        for (MediaItem item : result.all) {
-            if (item.size > 0) bySize.computeIfAbsent(item.size, k -> new ArrayList<>()).add(item);
-        }
-
-        Set<String> added = new HashSet<>();
-        for (List<MediaItem> sameSize : bySize.values()) {
-            if (sameSize.size() < 2) continue;
-
-            Map<String, List<MediaItem>> byHash = new HashMap<>();
-            for (MediaItem item : sameSize) {
-                String hash = sha256(item.uri);
-                if (hash != null) byHash.computeIfAbsent(hash, k -> new ArrayList<>()).add(item);
-            }
-
-            for (List<MediaItem> sameHash : byHash.values()) {
-                if (sameHash.size() < 2) continue;
-                for (MediaItem item : sameHash) {
-                    if (added.add(item.uri.toString())) result.duplicates.add(item);
+                String safeName = name == null ? "Unnamed" : name;
+                String path = parent.path.isEmpty() ? safeName : parent.path + "/" + safeName;
+                if (DocumentsContract.Document.MIME_TYPE_DIR.equals(mime)) {
+                    if (visited.add(childId)) pending.add(new Folder(childId, path));
+                    else result.coverage.skipped++;
+                    continue;
                 }
+                long size = cursor.isNull(3) ? -1L : cursor.getLong(3);
+                long modified = cursor.isNull(4) ? 0L : cursor.getLong(4) / 1000L;
+                Uri child = DocumentsContract.buildDocumentUriUsingTree(tree, childId);
+                MediaItem item = new MediaItem(child, safeName, size, modified, mime, path);
+                if (result.index(item)) MediaScanner.classify(item, result);
             }
-        }
-    }
-
-    private String sha256(Uri uri) {
-        try (InputStream input = resolver.openInputStream(uri)) {
-            if (input == null) return null;
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] buffer = new byte[64 * 1024];
-            int n;
-            while ((n = input.read(buffer)) > 0) digest.update(buffer, 0, n);
-            StringBuilder out = new StringBuilder();
-            for (byte b : digest.digest()) out.append(String.format(Locale.US, "%02x", b));
-            return out.toString();
-        } catch (Exception ignored) {
-            return null;
         }
     }
 }

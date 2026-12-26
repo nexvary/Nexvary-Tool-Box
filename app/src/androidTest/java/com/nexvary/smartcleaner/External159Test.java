@@ -37,6 +37,7 @@ public class External159Test {
         AboutActivity a=h.lab.open(AboutActivity.class,null);
         try{
             inspect(a,R.id.aboutWebsite,Intent.ACTION_VIEW,"https://nexvary.com/",true);
+            inspect(a,R.id.aboutNetwork,Intent.ACTION_VIEW,"https://nexvary.net/",true);
             inspect(a,R.id.aboutFacebook,Intent.ACTION_VIEW,"https://www.facebook.com/share/14p9krEn5ij/",true);
             inspect(a,R.id.aboutYouTube,Intent.ACTION_VIEW,"https://www.youtube.com/@NexvaryInc",true);
             inspect(a,R.id.aboutX,Intent.ACTION_VIEW,"https://x.com/Nexvary",true);

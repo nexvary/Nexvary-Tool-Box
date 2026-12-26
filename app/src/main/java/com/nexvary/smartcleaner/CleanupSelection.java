@@ -1,0 +1,49 @@
+package com.nexvary.smartcleaner;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/** One screen's state. Never attach selections to the shared scan. */
+final class CleanupSelection {
+    final ScanResult scan;
+    final Set<MediaItem> checked = new HashSet<>();
+    private final Map<MediaItem,String> groups = new HashMap<>();
+    private final Map<String,Integer> numbers = new HashMap<>();
+
+    CleanupSelection(ScanResult scan) {
+        this.scan = scan;
+        for (Map.Entry<String,List<MediaItem>> entry : scan.duplicateGroups.entrySet()) {
+            List<MediaItem> members = entry.getValue();
+            if (members.isEmpty()) continue;
+            numbers.put(entry.getKey(), numbers.size()+1);
+            for (MediaItem member : members) groups.put(member, entry.getKey());
+        }
+    }
+
+    String digest(MediaItem item) { return groups.get(item); }
+    int number(MediaItem item) { return numbers.getOrDefault(groups.get(item),0); }
+    MediaItem keeper(MediaItem item) {
+        List<MediaItem> members = scan.duplicateGroups.get(groups.get(item));
+        return members == null || members.isEmpty() ? null : members.get(0);
+    }
+    void keep(MediaItem item) {
+        String group = groups.get(item);
+        if (group == null) return;
+        List<MediaItem> members = scan.duplicateGroups.get(group);
+        if (members == null || !members.contains(item) || scan.cleanupActive) return;
+        java.util.Collections.swap(members,0,members.indexOf(item));
+        checked.remove(item);
+    }
+
+    boolean available(MediaItem item) {
+        return keeper(item) != item && !scan.survivors.contains(item) && !scan.protectedItems.contains(item);
+    }
+
+    void select(MediaItem item, boolean value) {
+        if (value && available(item)) checked.add(item);
+        else checked.remove(item);
+    }
+}

@@ -8,14 +8,24 @@ import android.widget.*;
 public final class UiPolish {
  static android.content.Context localized(android.content.Context base){
     String code=base.getSharedPreferences("file_hub",0).getString("ui_language","");
-    if(!code.equals("ar")&&!code.equals("en"))return base;
+    int appearance=base.getSharedPreferences("file_hub",0).getInt("appearance",0);
+    boolean language=code.equals("ar")||code.equals("en");
+    if(!language&&appearance==0)return base;
     Configuration cfg=new Configuration(base.getResources().getConfiguration());
-    cfg.setLocales(android.os.LocaleList.forLanguageTags(code));return base.createConfigurationContext(cfg);
+    if(language)cfg.setLocales(android.os.LocaleList.forLanguageTags(code));
+    if(appearance!=0)cfg.uiMode=(cfg.uiMode & ~Configuration.UI_MODE_NIGHT_MASK)
+        | (appearance==1?Configuration.UI_MODE_NIGHT_NO:Configuration.UI_MODE_NIGHT_YES);
+    return base.createConfigurationContext(cfg);
  }
  static int dp(View v,int n){return Math.round(n*v.getResources().getDisplayMetrics().density);}
  static boolean arabic(View v){return "ar".equals(v.getResources().getConfiguration().getLocales().get(0).getLanguage());}
  public static void decorate(Activity a){
     ViewGroup root=a.findViewById(android.R.id.content);
+    if(a.getSharedPreferences("file_hub",0).getInt("appearance",0)==3){
+        a.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.BLACK));
+        a.getWindow().setNavigationBarColor(android.graphics.Color.BLACK);
+        a.getWindow().setStatusBarColor(android.graphics.Color.BLACK);
+    }
     root.setLayoutDirection(a.getResources().getConfiguration().getLayoutDirection());
     root.setOnApplyWindowInsetsListener((v,i)->{
         v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());
@@ -62,7 +72,7 @@ public final class UiPolish {
     if(!(a instanceof AllInOneHubActivity))styleTree(root);
  }
  static void styleTree(View v){
-    if("section-title".equals(v.getTag()))return;
+    if("section-title".equals(v.getTag())||"contact-row".equals(v.getTag()))return;
     if(v instanceof TextView){
         TextView t=(TextView)v;
         boolean button=t instanceof Button,field=t instanceof EditText;

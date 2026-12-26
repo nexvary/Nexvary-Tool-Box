@@ -68,6 +68,7 @@ exercise() {
 }
 exercise outside159 2 "$base.External159Test"
 exercise engines 15 "$base.DeviceTest,$base.Integrity157Test"
+exercise scan160 3 "$base.ScanIdentity160Test"
 adb exec-out run-as "$pkg" cat files/operations.tsv
 if [[ $api =~ ^(29|31|35|36)$ ]];then
   exercise storage159 1 "$base.StorageFault159Test#publishRetry"

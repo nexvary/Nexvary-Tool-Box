@@ -50,7 +50,7 @@ public class MainActivity extends BaseActivity {
         renderScanState();
 
         scanButton.setOnClickListener(v -> ensurePermissionAndScan());
-        folderScanButton.setOnClickListener(v -> StorageVolumePicker.choose(this, REQ_TREE));
+        folderScanButton.setOnClickListener(v -> StorageVolumePicker.choose(this, REQ_TREE, this::startTreeScan));
     }
 
 
@@ -61,7 +61,8 @@ public class MainActivity extends BaseActivity {
         long used = Math.max(0, total - free);
         int percent = total == 0 ? 0 : (int) ((used * 100L) / total);
         storageProgress.setProgress(percent);
-        usedText.setText(getString(R.string.used_format,getString(R.string.used),FormatUtils.bytes(used),percent));
+        usedText.setText(getString(R.string.pair157,getString(R.string.phone_storage),
+                getString(R.string.used_format,getString(R.string.used),FormatUtils.bytes(used),percent)));
         freeText.setText(getString(R.string.pair157,getString(R.string.free),FormatUtils.bytes(free)));
     }
 
@@ -150,14 +151,11 @@ public class MainActivity extends BaseActivity {
         setScanning(true, getString(R.string.scanning_media));
         executor.execute(() -> {
             ScanResult result = new MediaScanner(this).scan();
-            ScanStore.latest = result;
-            ScanStore.completed = true;
-            ScanStore.completedAt = System.currentTimeMillis();
-            ScanStore.accessNote = hasFullMediaPermission()
+            String note = hasFullMediaPermission()
                     ? getString(R.string.full_media_access)
                     : getString(R.string.partial_media_access);
 
-            runOnUiThread(() -> finishScan(result, ScanStore.accessNote));
+            publish(result, note);
         });
     }
 
@@ -165,13 +163,29 @@ public class MainActivity extends BaseActivity {
         setScanning(true, getString(R.string.scanning_storage));
         executor.execute(() -> {
             ScanResult result = new StorageTreeScanner(this).scan(tree);
-            ScanStore.latest = result;
-            ScanStore.completed = true;
-            ScanStore.completedAt = System.currentTimeMillis();
-            ScanStore.accessNote = getString(R.string.folder_scan_access);
+            String note = getString(R.string.folder_scan_access);
 
-            runOnUiThread(() -> finishScan(result, ScanStore.accessNote));
+            publish(result, note);
         });
+    }
+
+    private void publish(ScanResult result, String note) {
+        runOnUiThread(() -> {
+            if (isFinishing() || isDestroyed()) return;
+            ScanStore.latest = result;
+            ScanStore.completed = !result.coverage.partial();
+            ScanStore.completedAt = System.currentTimeMillis();
+            ScanStore.accessNote = note;
+            finishScan(result, note);
+        });
+    }
+
+    @Override protected void onRestart() {
+        super.onRestart();
+        if (scanButton.isEnabled()) {
+            ScanStore.latest.refreshProtection(this);
+            renderScanState();
+        }
     }
 
     private void setScanning(boolean scanning, String message) {
@@ -183,28 +197,33 @@ public class MainActivity extends BaseActivity {
     private void finishScan(ScanResult result, String accessNote) {
         scanButton.setEnabled(true);
         folderScanButton.setEnabled(true);
-        long reviewBytes = totalSize(result.duplicates)
-                + totalSize(result.similarImages)
-                + totalSize(result.screenshots)
-                + totalSize(result.largeFiles)
-                + totalSize(result.apkFiles);
-
-        if (result.all.isEmpty() && result.warning != null && !result.warning.isEmpty()) {
-            statusText.setText(getString(R.string.scan_access_problem, accessNote, result.warning));
+        ScanCoverage c = result.coverage;
+        String heading;
+        if (c.partial()) {
+            heading = c.cancelled ? getString(R.string.scan_cancelled160)
+                    : getString(R.string.scan_access_problem, accessNote, result.warning);
         } else if (result.all.isEmpty()) {
-            statusText.setText(getString(R.string.scan_completed_empty, accessNote));
+            heading = getString(R.string.scan_completed_empty, accessNote);
         } else {
-            statusText.setText(getString(
-                    R.string.scan_complete_summary,
-                    result.all.size(), FormatUtils.bytes(reviewBytes), accessNote));
+            heading = getString(R.string.scan_complete_summary,
+                    result.all.size(), FormatUtils.bytes(result.reviewBytes()), accessNote);
         }
+        String coverage = getString(R.string.scan_coverage160, c.scanned, c.discovered,
+                c.percent(), c.durationMillis, c.permissionDenied, c.failed, c.skipped, c.unknownSize);
+        String totals = getString(R.string.scan_totals160,
+                result.all.size(), FormatUtils.bytes(result.totalBytes()),
+                FormatUtils.bytes(result.reclaimableBytes()), c.protectedCopies, c.excluded);
+        if (result.verifiedDeletedBytes > 0) totals += "\n" + getString(
+                R.string.deleted_bytes160,FormatUtils.bytes(result.verifiedDeletedBytes));
+        if (c.partial()) heading += "\n" + getString(R.string.scan_review160, FormatUtils.bytes(result.reviewBytes()));
+        statusText.setText(getString(R.string.scan_report160, heading, coverage, totals));
 
         renderCategories(result);
         updateStorage();
     }
 
     private void renderScanState() {
-        if (ScanStore.completed) {
+        if (ScanStore.completed || ScanStore.completedAt != 0) {
             finishScan(ScanStore.latest, ScanStore.accessNote);
         } else {
             statusText.setText(R.string.scan_not_started);
@@ -225,9 +244,7 @@ public class MainActivity extends BaseActivity {
     }
 
     private long totalSize(List<MediaItem> list) {
-        long size = 0;
-        for (MediaItem item : list) size += Math.max(0, item.size);
-        return size;
+        return ScanResult.bytes(list);
     }
 
     private void renderCategories(ScanResult result) {
@@ -238,6 +255,8 @@ public class MainActivity extends BaseActivity {
         addCategory("large", R.string.large_files, R.string.large_files_desc, result.largeFiles);
         addCategory("downloads", R.string.downloads, R.string.downloads_desc, result.downloads);
         addCategory("apk", R.string.apk_files, R.string.apk_files_desc, result.apkFiles);
+        if (!result.protectedItems.isEmpty())
+            addCategory("protected",R.string.exclusions160,R.string.protect_hint,result.protectedItems);
         addCategory("old", R.string.old_media, R.string.old_media_desc, result.oldMedia);
     }
 
@@ -289,7 +308,7 @@ public class MainActivity extends BaseActivity {
         card.setOnClickListener(v -> {
             if (items.isEmpty()) {
                 android.widget.Toast.makeText(
-                        this, R.string.no_matching_after_scan,
+                        this, ScanStore.completed ? R.string.no_matching_after_scan : R.string.scan_partial160,
                         android.widget.Toast.LENGTH_SHORT).show();
                 return;
             }

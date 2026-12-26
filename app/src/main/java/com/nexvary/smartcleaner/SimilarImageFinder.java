@@ -20,17 +20,27 @@ public final class SimilarImageFinder {
         List<MediaItem> images = new ArrayList<>();
         for (MediaItem i : result.all) if (i.mime != null && i.mime.startsWith("image/") && i.size > 0) images.add(i);
         // Bound work to protect low-memory devices. Most recent 800 indexed images are enough for the first release.
-        if (images.size() > 800) images = images.subList(0, 800);
+        if (images.size() > 800) {
+            result.coverage.skipped += images.size() - 800;
+            for (int i = 800; i < images.size(); i++) result.coverage.incomplete(images.get(i));
+            images = images.subList(0, 800);
+        }
         Map<Integer, List<Entry>> buckets = new HashMap<>();
         for (MediaItem item : images) {
+            if (result.coverage.interrupted()) return;
             Long hash = aHash(resolver, item);
-            if (hash == null) continue;
+            if (hash == null) {
+                result.coverage.failed++;
+                result.coverage.incomplete(item);
+                continue;
+            }
             int prefix = (int)(hash >>> 52); // coarse bucket before Hamming distance
             buckets.computeIfAbsent(prefix, k -> new ArrayList<>()).add(new Entry(item, hash));
         }
         Set<String> added = new HashSet<>();
         for (List<Entry> group : buckets.values()) {
             for (int a=0; a<group.size(); a++) {
+                if (result.coverage.interrupted()) return;
                 for (int b=a+1; b<group.size(); b++) {
                     Entry x=group.get(a), y=group.get(b);
                     if (Long.bitCount(x.hash ^ y.hash) <= 6) {
