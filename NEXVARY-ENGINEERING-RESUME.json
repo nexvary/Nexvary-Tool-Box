@@ -1,0 +1,37 @@
+{
+  "baseline_sha": "177883f5fd2262dbb3f8579aa1852ac6c4802658",
+  "branch": "feature/toolbox-13-build-160-complete-upgrade",
+  "draft_pr": "https://github.com/nexvary/Nexvary-Tool-Box/pull/4",
+  "current_build": 160,
+  "current_phase": "Verify 160 safety and early storage, help and UI changes",
+  "latest_commit": "9d3d1a231b7e577cb15a08750247ea67bcc26d6f",
+  "commit_scope": "Last application source revision at evidence collection. Resolve the current documentation head with git rev-parse HEAD.",
+  "completed_tasks": [
+    "Pin Build 159, audit source and retain 71 tool IDs",
+    "Implement duplicate grouping, local selection, confirmation and conservative post-delete checks",
+    "Implement iterative SAF traversal, saved tree reuse and partial coverage counters",
+    "Add contact layout, Seal 14 display asset, session settings and 71 bilingual guides",
+    "Build internal and test APKs, verify debug package, run 38 JVM tests, Lint, SBOM and static gates",
+    "At e4aab20 verify scan160 retest on APIs 29, 30, 31, 32, 33 and 34. Review 24 captures. At 9d3d1a2 remove attribution in both languages and inspect compiled resource table."
+  ],
+  "pending_tasks": [
+    "Review API 29-36 integration results, visual captures, provider failures and repeated authorization",
+    "Test 155-159 direct upgrades and chains including 160, reboot, new imports and vault recovery",
+    "Run 8-hour endurance and all 50 field scenarios, including TalkBack and physical removable storage",
+    "Complete workstreams 161 through 168 and RC1 per docs/upgrade160/EXECUTION-PLAN.md"
+  ],
+  "failed_tests": [
+    "63ad675 run 51961584577 scan160 failed positive unchanged-target assertion on API 30, 32, 33 and 34. Changed provider detection at e4aab20. Retain original run."
+  ],
+  "blocked_items": [
+    "Owner signing environment unavailable",
+    "No attached field device or local KVM"
+  ],
+  "evidence_locations": [
+    "docs/upgrade160",
+    "docs/qualification/160",
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51962099756"
+  ],
+  "next_executable_action": "Inspect latest PR #4 checks and visual160-api30 artifact for the 9d3d1a2 resource change. Complete remaining action, provider, upgrade and field qualification.",
+  "release_decision": "HOLD — NOT READY FOR PRODUCTION"
+}

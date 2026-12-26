@@ -1,0 +1,20 @@
+# Engineering ledger
+
+| Revision | Change | Evidence |
+|---|---|---|
+| 177883f | Baseline, draft #3. Preserves all six observed branch tips. | [Audit](docs/upgrade160/BASELINE-AUDIT.md) |
+| 278594c | Fixed inventory snapshot and risks. | [Tools](docs/upgrade160/TOOLS-INVENTORY.csv) |
+| 63ad675 | Internal 160 safety, selection, coverage, grant reuse, layout and session changes. | [First gate](https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51961584577). Local JVM tests passed. Unchanged SAF target incorrectly rejected on emulators. |
+| e4aab20 | Handle known tree URIs directly. Include Seal 14, local guides, static coverage and visual test collection. | [Retest](https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51962099756), [JVM cases](docs/qualification/160/JVM-RESULTS.csv), [owner report](docs/qualification/160/OWNER-REPORT-AR.md) |
+| 9d3d1a2 | Removed the attribution in both locales. Verified compiled resources and rebuilt. | [Debug package identity](docs/qualification/160/ARTIFACT.txt) |
+
+The selected seal is the owner-provided palace design dated 2026. Source PNG SHA-256 is `66e833e777b230adb8b8d802523bd58e9f99c2edea2d0fb18207fdf5dc1d19a3`. Only the 640 × 640 display WebP belongs in this branch. The previous company graphic and launcher remain available. No raw corporate archives, signing keys or APKs belong in Git.
+
+Reproduce the local checks with JDK 17, SDK 35 and build tools 34 and 35.
+
+```sh
+for gate in validate check_ui_actions qualify157 qualify158 qualify159 guide160; do python3 "tools/$gate.py" || exit 1; done
+./gradlew testInternalDebugUnitTest assembleInternalDebug assembleInternalDebugAndroidTest lintInternalDebug -I tools/sbom160.gradle :app:sbom160
+```
+
+The matrices distinguish partial device evidence from full acceptance. ANDROID-RESULTS.csv is a snapshot from e4aab20. The subsequent edit only affects two text resources. A successful card route, JVM case or earlier build cannot independently certify a tool. The provisional release decision remains HOLD. See [resume state](NEXVARY-ENGINEERING-RESUME.json).

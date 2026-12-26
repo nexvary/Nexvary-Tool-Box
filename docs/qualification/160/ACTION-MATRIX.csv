@@ -1,265 +1,265 @@
 ﻿ID,Screen,Kind,AR,EN,Build,Status,Evidence
-universal_file_hub,UniversalFileHubActivity,tool,فتح ملف,Open file,160,NOT RUN,
-dual_pane_file_manager,DualPaneFileManagerActivity,tool,مدير الملفات,File manager,160,NOT RUN,
-main,MainActivity,tool,تحليل المساحة,Analyze storage,160,NOT RUN,
-folder_organizer,FolderOrganizerActivity,tool,عدد الملفات حسب النوع,Count files by type,160,NOT RUN,
-duplicate_document_finder,DuplicateDocumentFinderActivity,tool,باحث المستندات المكررة,Duplicate Document Finder,160,NOT RUN,
-zip_manager,ZipManagerActivity,tool,استعراض ZIP,Explore ZIP,160,NOT RUN,
-local_backup,LocalBackupActivity,tool,نسخ الإعدادات,Settings backup,160,NOT RUN,
+universal_file_hub,UniversalFileHubActivity,tool,فتح ملف,Open file,160,PARTIAL,card_path159
+dual_pane_file_manager,DualPaneFileManagerActivity,tool,مدير الملفات,File manager,160,PARTIAL,card_path159
+main,MainActivity,tool,تحليل المساحة,Analyze storage,160,PARTIAL,card_path159
+folder_organizer,FolderOrganizerActivity,tool,عدد الملفات حسب النوع,Count files by type,160,PARTIAL,card_path159
+duplicate_document_finder,DuplicateDocumentFinderActivity,tool,باحث المستندات المكررة,Duplicate Document Finder,160,PARTIAL,card_path159
+zip_manager,ZipManagerActivity,tool,استعراض ZIP,Explore ZIP,160,PARTIAL,card_path159
+local_backup,LocalBackupActivity,tool,نسخ الإعدادات,Settings backup,160,PARTIAL,card_path159
 image_preview,ImagePreviewActivity,tool,عرض الصور,View photos,160,NOT RUN,
 video_player,VideoPlayerActivity,tool,تشغيل فيديو,Play video,160,NOT RUN,
-audio_player,AudioPlayerPickerActivity,tool,تشغيل الصوت,Play audio,160,NOT RUN,
-media_info,MediaInfoPickerActivity,tool,مركز معلومات الوسائط,Media Info Center,160,NOT RUN,
-subtitle_video,SubtitleVideoPickerActivity,tool,فيديو + ترجمة SRT,Video + SRT Subtitles,160,NOT RUN,
-color_palette,ColorPaletteActivity,tool,استخراج لوحة الألوان,Color Palette Extractor,160,NOT RUN,
-histogram,HistogramActivity,tool,مخطط سطوع الصورة,Brightness Histogram,160,NOT RUN,
-image,ImagePickerActivity,tool,تعديل صورة,Edit photo,160,NOT RUN,
-image_pro,ImageProActivity,tool,محرر الصور الاحترافي,Image Pro Editor,160,NOT RUN,
-image_adjust,ImageAdjustActivity,tool,ضبط الصورة,Image Adjustments,160,NOT RUN,
-free_rotate,FreeRotateActivity,tool,تدوير حر,Free Rotate,160,NOT RUN,
-pixelate,PixelateActivity,tool,بكسلة / موزاييك,Pixelate / Mosaic,160,NOT RUN,
-border_shadow,BorderShadowActivity,tool,إطار وظل,Border & Shadow,160,NOT RUN,
-color_background_remover,ColorBackgroundRemoverActivity,tool,إزالة الخلفية باللون,Color Background Remover,160,NOT RUN,
-collage,CollageActivity,tool,صانع الكولاج,Collage Maker,160,NOT RUN,
-meme_maker,MemeMakerActivity,tool,صانع الميم,Meme Maker,160,NOT RUN,
-watermark,WatermarkActivity,tool,أداة العلامة المائية,Watermark Tool,160,NOT RUN,
-batch_image_compressor,BatchImageCompressorActivity,tool,ضاغط الصور الدفعي,Batch Image Compressor,160,NOT RUN,
-batch_resize,BatchResizeActivity,tool,تغيير مقاس دفعي,Batch Resize,160,NOT RUN,
-metadata_editor,MetadataEditorActivity,tool,محرر بيانات JPEG الوصفية,JPEG Metadata Editor,160,NOT RUN,
-audio_trim,AudioTrimPickerActivity,tool,قص الصوت,Trim Audio,160,NOT RUN,
-audio_convert,AudioConvertPickerActivity,tool,تغليف بصيغة M4A,Repackage as M4A,160,NOT RUN,
-audio_extract,AudioExtractActivity,tool,استخراج صوت الفيديو,Extract audio from video,160,NOT RUN,
-video_frame,VideoFramePickerActivity,tool,استخراج لقطة من الفيديو,Video Frame Extractor,160,NOT RUN,
-pdf_tools,PdfToolsPickerActivity,tool,تصدير صفحة PDF,Export PDF page,160,NOT RUN,
+audio_player,AudioPlayerPickerActivity,tool,تشغيل الصوت,Play audio,160,PARTIAL,card_path159
+media_info,MediaInfoPickerActivity,tool,مركز معلومات الوسائط,Media Info Center,160,PARTIAL,card_path159
+subtitle_video,SubtitleVideoPickerActivity,tool,فيديو + ترجمة SRT,Video + SRT Subtitles,160,PARTIAL,card_path159
+color_palette,ColorPaletteActivity,tool,استخراج لوحة الألوان,Color Palette Extractor,160,PARTIAL,card_path159
+histogram,HistogramActivity,tool,مخطط سطوع الصورة,Brightness Histogram,160,PARTIAL,card_path159
+image,ImagePickerActivity,tool,تعديل صورة,Edit photo,160,PARTIAL,card_path159
+image_pro,ImageProActivity,tool,محرر الصور الاحترافي,Image Pro Editor,160,PARTIAL,card_path159
+image_adjust,ImageAdjustActivity,tool,ضبط الصورة,Image Adjustments,160,PARTIAL,card_path159
+free_rotate,FreeRotateActivity,tool,تدوير حر,Free Rotate,160,PARTIAL,card_path159
+pixelate,PixelateActivity,tool,بكسلة / موزاييك,Pixelate / Mosaic,160,PARTIAL,card_path159
+border_shadow,BorderShadowActivity,tool,إطار وظل,Border & Shadow,160,PARTIAL,card_path159
+color_background_remover,ColorBackgroundRemoverActivity,tool,إزالة الخلفية باللون,Color Background Remover,160,PARTIAL,card_path159
+collage,CollageActivity,tool,صانع الكولاج,Collage Maker,160,PARTIAL,card_path159
+meme_maker,MemeMakerActivity,tool,صانع الميم,Meme Maker,160,PARTIAL,card_path159
+watermark,WatermarkActivity,tool,أداة العلامة المائية,Watermark Tool,160,PARTIAL,card_path159
+batch_image_compressor,BatchImageCompressorActivity,tool,ضاغط الصور الدفعي,Batch Image Compressor,160,PARTIAL,card_path159
+batch_resize,BatchResizeActivity,tool,تغيير مقاس دفعي,Batch Resize,160,PARTIAL,card_path159
+metadata_editor,MetadataEditorActivity,tool,محرر بيانات JPEG الوصفية,JPEG Metadata Editor,160,PARTIAL,card_path159
+audio_trim,AudioTrimPickerActivity,tool,قص الصوت,Trim Audio,160,PARTIAL,card_path159
+audio_convert,AudioConvertPickerActivity,tool,تغليف بصيغة M4A,Repackage as M4A,160,PARTIAL,card_path159
+audio_extract,AudioExtractActivity,tool,استخراج صوت الفيديو,Extract audio from video,160,PARTIAL,card_path159
+video_frame,VideoFramePickerActivity,tool,استخراج لقطة من الفيديو,Video Frame Extractor,160,PARTIAL,card_path159
+pdf_tools,PdfToolsPickerActivity,tool,تصدير صفحة PDF,Export PDF page,160,PARTIAL,card_path159
 pdf_merge,PdfToolsActivity,tool,دمج ملفات PDF,Merge PDFs,160,NOT RUN,
-pdf_stamp,PdfStampPickerActivity,tool,ختم مرئي لملف PDF,PDF Visual Stamp,160,NOT RUN,
-image_to_pdf,ImageToPdfActivity,tool,تحويل الصور إلى PDF,Images to PDF,160,NOT RUN,
-pdf_to_images,PdfToImagesActivity,tool,تحويل PDF إلى صور,PDF to Images,160,NOT RUN,
-universal_converter,UniversalConverterActivity,tool,محول الملفات الشامل,Universal Converter,160,NOT RUN,
+pdf_stamp,PdfStampPickerActivity,tool,ختم مرئي لملف PDF,PDF Visual Stamp,160,PARTIAL,card_path159
+image_to_pdf,ImageToPdfActivity,tool,تحويل الصور إلى PDF,Images to PDF,160,PARTIAL,card_path159
+pdf_to_images,PdfToImagesActivity,tool,تحويل PDF إلى صور,PDF to Images,160,PARTIAL,card_path159
+universal_converter,UniversalConverterActivity,tool,محول الملفات الشامل,Universal Converter,160,PARTIAL,card_path159
 pdf_reader,PdfReaderActivity,tool,قراءة PDF,Read PDF,160,NOT RUN,
 office_reader,OfficeReaderActivity,tool,قراءة أوفيس,Read Office,160,NOT RUN,
-pdf_text_search,PdfTextSearchActivity,tool,بحث نص PDF الخفيف,PDF Text Search (Lite),160,NOT RUN,
+pdf_text_search,PdfTextSearchActivity,tool,بحث نص PDF الخفيف,PDF Text Search (Lite),160,PARTIAL,card_path159
 epub,EpubPickerActivity,tool,قارئ EPUB,EPUB Reader,160,NOT RUN,
 text_reader,TextReaderActivity,tool,قراءة نص,Read text,160,NOT RUN,
-epub_search,EpubSearchActivity,tool,البحث داخل EPUB,EPUB Search,160,NOT RUN,
-document_scanner,DocumentScannerActivity,tool,ماسح المستندات,Document Scanner,160,NOT RUN,
-barcode_image_reader,BarcodeImageReaderActivity,tool,قارئ QR والباركود من صورة,QR / Barcode Image Reader,160,NOT RUN,
-qr_generator,QrGeneratorActivity,tool,مولد QR دون إنترنت,Offline QR Generator,160,NOT RUN,
-file_vault,FileVaultActivity,tool,خزنة الملفات,File vault,160,NOT RUN,
-media_vault,MediaVaultActivity,tool,خزنة الوسائط المشفرة,Encrypted Media Vault,160,NOT RUN,
-secure_archive,SecureArchiveActivity,tool,أرشيف مشفر آمن,Encrypted Secure Archive,160,NOT RUN,
-app_file_shredder,AppFileShredderActivity,tool,حذف ملفات التطبيق,App File Shredder,160,NOT RUN,
-safe_open,SafeOpenActivity,tool,فحص قبل الفتح,Inspect before opening,160,NOT RUN,
-file_integrity,FileIntegrityActivity,tool,سلامة الملف,File integrity,160,NOT RUN,
-secure_share,SecureShareActivity,tool,مشاركة آمنة,Secure sharing,160,NOT RUN,
-checksum_compare,ChecksumCompareActivity,tool,مقارنة البصمة,Checksum Compare,160,NOT RUN,
-digital_signature,DigitalSignatureActivity,tool,توقيع رقمي للملفات,Digital File Signature,160,NOT RUN,
-virus_scan,VirusScanActivity,tool,تقييم مخاطر APK,Review APK risks,160,NOT RUN,
-apps_analyzer,AppsAnalyzerActivity,tool,تحليل التطبيقات,Analyze apps,160,NOT RUN,
-security_center,SecurityCenterActivity,tool,مركز الحماية,Security center,160,NOT RUN,
-security_snapshot,SecuritySnapshotActivity,tool,لقطة حالة الأمان,Security Snapshot,160,NOT RUN,
-scam_shield,ScamShieldActivity,tool,فحص مخاطر الاحتيال بالجهاز,DEVICE SCAM-RISK SCAN,160,NOT RUN,
-link_scanner,LinkScannerActivity,tool,درع الروابط,LINK SHIELD,160,NOT RUN,
-scam_message,ScamMessageActivity,tool,محلل رسائل الاحتيال,Scam Message Analyzer,160,NOT RUN,
-qr_payload_analyzer,QrPayloadAnalyzerActivity,tool,درع روابط QR,QR Link Shield,160,NOT RUN,
-scam_academy,ScamAcademyActivity,tool,أكاديمية أنماط الاحتيال,Scam Pattern Academy,160,NOT RUN,
-safety_hub,SafetyHubActivity,tool,تقرير السلامة,Safety report,160,NOT RUN,
-emergency_shield,EmergencyShieldActivity,tool,درع طوارئ الاحتيال,Emergency Scam Shield,160,NOT RUN,
-banking_safety,BankingSafetyActivity,tool,قائمة أمان الخدمات البنكية,Banking Safety Checklist,160,NOT RUN,
-safe_session,SafeSessionActivity,tool,جلسة بنكية آمنة,Safe Banking Session,160,NOT RUN,
-password_generator,PasswordGeneratorActivity,tool,مولد كلمات المرور,Password Generator,160,NOT RUN,
-smart_clipboard,SmartClipboardActivity,tool,الحافظة الذكية,Smart Clipboard,160,NOT RUN,
-clipboard_safety,ClipboardSafetyActivity,tool,فحص أمان الحافظة,Clipboard Safety Check,160,NOT RUN,
-AboutActivity.aboutWebsite,AboutActivity,control,الموقع,Website,160,NOT RUN,
-AboutActivity.aboutFacebook,AboutActivity,control,فيسبوك,Facebook,160,NOT RUN,
-AboutActivity.aboutEmail,AboutActivity,control,البريد,Email,160,NOT RUN,
-AboutActivity.aboutYouTube,AboutActivity,control,يوتيوب,YouTube,160,NOT RUN,
-AboutActivity.aboutX,AboutActivity,control,منصة إكس,X,160,NOT RUN,
-AllInOneHubActivity.options,AllInOneHubActivity,control,الإعدادات والخروج,Settings and exit,160,NOT RUN,
+epub_search,EpubSearchActivity,tool,البحث داخل EPUB,EPUB Search,160,PARTIAL,card_path159
+document_scanner,DocumentScannerActivity,tool,ماسح المستندات,Document Scanner,160,PARTIAL,card_path159
+barcode_image_reader,BarcodeImageReaderActivity,tool,قارئ QR والباركود من صورة,QR / Barcode Image Reader,160,PARTIAL,card_path159
+qr_generator,QrGeneratorActivity,tool,مولد QR دون إنترنت,Offline QR Generator,160,PARTIAL,card_path159
+file_vault,FileVaultActivity,tool,خزنة الملفات,File vault,160,PARTIAL,card_path159
+media_vault,MediaVaultActivity,tool,خزنة الوسائط المشفرة,Encrypted Media Vault,160,PARTIAL,card_path159
+secure_archive,SecureArchiveActivity,tool,أرشيف مشفر آمن,Encrypted Secure Archive,160,PARTIAL,card_path159
+app_file_shredder,AppFileShredderActivity,tool,حذف ملفات التطبيق,App File Shredder,160,PARTIAL,card_path159
+safe_open,SafeOpenActivity,tool,فحص قبل الفتح,Inspect before opening,160,PARTIAL,card_path159
+file_integrity,FileIntegrityActivity,tool,سلامة الملف,File integrity,160,PARTIAL,card_path159
+secure_share,SecureShareActivity,tool,مشاركة آمنة,Secure sharing,160,PARTIAL,card_path159
+checksum_compare,ChecksumCompareActivity,tool,مقارنة البصمة,Checksum Compare,160,PARTIAL,card_path159
+digital_signature,DigitalSignatureActivity,tool,توقيع رقمي للملفات,Digital File Signature,160,PARTIAL,card_path159
+virus_scan,VirusScanActivity,tool,تقييم مخاطر APK,Review APK risks,160,PARTIAL,card_path159
+apps_analyzer,AppsAnalyzerActivity,tool,تحليل التطبيقات,Analyze apps,160,PARTIAL,card_path159
+security_center,SecurityCenterActivity,tool,مركز الحماية,Security center,160,PARTIAL,card_path159
+security_snapshot,SecuritySnapshotActivity,tool,لقطة حالة الأمان,Security Snapshot,160,PARTIAL,card_path159
+scam_shield,ScamShieldActivity,tool,فحص مخاطر الاحتيال بالجهاز,DEVICE SCAM-RISK SCAN,160,PARTIAL,card_path159
+link_scanner,LinkScannerActivity,tool,درع الروابط,LINK SHIELD,160,PARTIAL,card_path159
+scam_message,ScamMessageActivity,tool,محلل رسائل الاحتيال,Scam Message Analyzer,160,PARTIAL,card_path159
+qr_payload_analyzer,QrPayloadAnalyzerActivity,tool,درع روابط QR,QR Link Shield,160,PARTIAL,card_path159
+scam_academy,ScamAcademyActivity,tool,أكاديمية أنماط الاحتيال,Scam Pattern Academy,160,PARTIAL,card_path159
+safety_hub,SafetyHubActivity,tool,تقرير السلامة,Safety report,160,PARTIAL,card_path159
+emergency_shield,EmergencyShieldActivity,tool,درع طوارئ الاحتيال,Emergency Scam Shield,160,PARTIAL,card_path159
+banking_safety,BankingSafetyActivity,tool,قائمة أمان الخدمات البنكية,Banking Safety Checklist,160,PARTIAL,card_path159
+safe_session,SafeSessionActivity,tool,جلسة بنكية آمنة,Safe Banking Session,160,PARTIAL,card_path159
+password_generator,PasswordGeneratorActivity,tool,مولد كلمات المرور,Password Generator,160,PARTIAL,card_path159
+smart_clipboard,SmartClipboardActivity,tool,الحافظة الذكية,Smart Clipboard,160,PARTIAL,card_path159
+clipboard_safety,ClipboardSafetyActivity,tool,فحص أمان الحافظة,Clipboard Safety Check,160,PARTIAL,card_path159
+AboutActivity.aboutWebsite,AboutActivity,control,الموقع,Website,160,PARTIAL,External159Test.about
+AboutActivity.aboutFacebook,AboutActivity,control,فيسبوك,Facebook,160,PARTIAL,External159Test.about
+AboutActivity.aboutEmail,AboutActivity,control,البريد,Email,160,PARTIAL,External159Test.about
+AboutActivity.aboutYouTube,AboutActivity,control,يوتيوب,YouTube,160,PARTIAL,External159Test.about
+AboutActivity.aboutX,AboutActivity,control,منصة إكس,X,160,PARTIAL,External159Test.about
+AllInOneHubActivity.options,AllInOneHubActivity,control,الإعدادات والخروج,Settings and exit,160,PARTIAL,Menu157Test.clearOnlyHistory
 AllInOneHubActivity.toolSearch,AllInOneHubActivity,control,ابحث عن أداة,Find a tool,160,NOT RUN,
-AllInOneHubActivity.b.dynamic.1,AllInOneHubActivity,dynamic,تبويب,Tab,160,NOT RUN,
+AllInOneHubActivity.b.dynamic.1,AllInOneHubActivity,dynamic,تبويب,Tab,160,PARTIAL,ScreenTest.screens
 AllInOneHubActivity.b.dynamic.2,AllInOneHubActivity,dynamic,بطاقة أداة,Tool card,160,NOT RUN,
-AllInOneHubActivity.recent.dynamic.1,AllInOneHubActivity,dynamic,المفضلة والحديثة,Favorites and recent,160,NOT RUN,
-AllInOneHubActivity.b.dynamic.3,AllInOneHubActivity,dynamic,إجراء قائمة,Menu action,160,NOT RUN,
-AppsAnalyzerActivity.usageAccessButton,AppsAnalyzerActivity,control,منح الوصول لسجل الاستخدام,GRANT USAGE ACCESS,160,NOT RUN,
-AudioConvertActivity.remuxM4a,AudioConvertActivity,control,إعادة تغليف إلى M4A,REMUX TO M4A,160,NOT RUN,
-AudioExtractActivity.pickVideoForAudio,AudioExtractActivity,control,اختيار فيديو,SELECT VIDEO,160,NOT RUN,
-AudioPlayerActivity.audioPlay,AudioPlayerActivity,control,تشغيل / إيقاف مؤقت,PLAY / PAUSE,160,NOT RUN,
-AudioPlayerActivity.audioStop,AudioPlayerActivity,control,إيقاف / إعادة,STOP / RESET,160,NOT RUN,
-AudioTrimActivity.runTrim,AudioTrimActivity,control,قص المقطع,TRIM AUDIO,160,NOT RUN,
-BankingSafetyActivity.openAccessibility,BankingSafetyActivity,control,تسهيلات الاستخدام,ACCESSIBILITY,160,NOT RUN,
-BankingSafetyActivity.openOverlay,BankingSafetyActivity,control,الظهور فوق التطبيقات,OVERLAY,160,NOT RUN,
-BankingSafetyActivity.openInstallSources,BankingSafetyActivity,control,مصادر التطبيقات غير المعروفة,UNKNOWN APP SOURCES,160,NOT RUN,
-BankingSafetyActivity.dialEmergency,BankingSafetyActivity,control,فتح تطبيق الهاتف,OPEN PHONE DIALER,160,NOT RUN,
-BarcodeImageReaderActivity.pickBarcodeImage,BarcodeImageReaderActivity,control,اختيار صورة,SELECT IMAGE,160,NOT RUN,
-BatchImageCompressorActivity.pickBatchImages,BatchImageCompressorActivity,control,اختيار الصور,SELECT IMAGES,160,NOT RUN,
-BatchResizeActivity.batchResizePick,BatchResizeActivity,control,اختيار الصور,SELECT IMAGES,160,NOT RUN,
-BorderShadowActivity.borderPick,BorderShadowActivity,control,اختيار صورة,SELECT IMAGE,160,NOT RUN,
-BorderShadowActivity.borderSize,BorderShadowActivity,control,حجم الإطار,Border size,160,NOT RUN,
-BorderShadowActivity.shadowSize,BorderShadowActivity,control,حجم الظل,Shadow size,160,NOT RUN,
-BorderShadowActivity.borderApply,BorderShadowActivity,control,تطبيق,APPLY,160,NOT RUN,
-BorderShadowActivity.borderSave,BorderShadowActivity,control,حفظ PNG,SAVE PNG,160,NOT RUN,
-ChecksumCompareActivity.pickFileA,ChecksumCompareActivity,control,اختيار الملف A,SELECT FILE A,160,NOT RUN,
-ChecksumCompareActivity.pickFileB,ChecksumCompareActivity,control,اختيار الملف B,SELECT FILE B,160,NOT RUN,
-ClipboardSafetyActivity.inspectClipboard,ClipboardSafetyActivity,control,فحص الحافظة الآن,INSPECT CLIPBOARD NOW,160,NOT RUN,
-CollageActivity.collagePick,CollageActivity,control,اختيار حتى 4 صور,SELECT UP TO 4 IMAGES,160,NOT RUN,
-CollageActivity.collageSave,CollageActivity,control,حفظ JPEG مضغوط,SAVE COMPRESSED JPEG,160,NOT RUN,
-ColorBackgroundRemoverActivity.bgPick,ColorBackgroundRemoverActivity,control,اختيار صورة,SELECT IMAGE,160,NOT RUN,
-ColorBackgroundRemoverActivity.bgTolerance,ColorBackgroundRemoverActivity,control,تفاوت اللون,Tolerance,160,NOT RUN,
-ColorBackgroundRemoverActivity.bgRemove,ColorBackgroundRemoverActivity,control,إزالة لون الخلفية,REMOVE COLOR BACKGROUND,160,NOT RUN,
-ColorBackgroundRemoverActivity.bgSave,ColorBackgroundRemoverActivity,control,حفظ PNG,SAVE PNG,160,NOT RUN,
-ColorPaletteActivity.palettePick,ColorPaletteActivity,control,اختيار صورة,SELECT IMAGE,160,NOT RUN,
-DetailsActivity.selectAllButton,DetailsActivity,control,تحديد الكل,SELECT ALL,160,NOT RUN,
-DetailsActivity.deleteButton,DetailsActivity,control,حذف المحدد,DELETE SELECTED,160,NOT RUN,
-DigitalSignatureActivity.pickSignFile,DigitalSignatureActivity,control,اختيار ملف وتوقيعه,SELECT FILE & SIGN,160,NOT RUN,
-DigitalSignatureActivity.verifySignature,DigitalSignatureActivity,control,التحقق باستخدام .SIG,VERIFY WITH .SIG,160,NOT RUN,
-DocumentScannerActivity.captureDocument,DocumentScannerActivity,control,التقاط مستند,CAPTURE DOCUMENT,160,NOT RUN,
-DualPaneFileManagerActivity.pickLeftFolder,DualPaneFileManagerActivity,control,المجلد الأيسر,LEFT FOLDER,160,NOT RUN,
-DualPaneFileManagerActivity.pickRightFolder,DualPaneFileManagerActivity,control,المجلد الأيمن,RIGHT FOLDER,160,NOT RUN,
-DualPaneFileManagerActivity.copyLeftToRight,DualPaneFileManagerActivity,control,نسخ ← إلى اليمين,COPY →,160,NOT RUN,
-DualPaneFileManagerActivity.copyRightToLeft,DualPaneFileManagerActivity,control,نسخ إلى اليسار →,← COPY,160,NOT RUN,
-DualPaneFileManagerActivity.t.dynamic.1,DualPaneFileManagerActivity,dynamic,اختيار مستند,Select document,160,NOT RUN,
-DuplicateDocumentFinderActivity.pickFolderDuplicates,DuplicateDocumentFinderActivity,control,فحص الهاتف أو بطاقة SD,SCAN PHONE OR SD CARD,160,NOT RUN,
-EmergencyShieldActivity.saveTrusted,EmergencyShieldActivity,control,حفظ محلي,SAVE LOCALLY,160,NOT RUN,
-EmergencyShieldActivity.callTrusted,EmergencyShieldActivity,control,الاتصال بالشخص الموثوق,CALL TRUSTED PERSON,160,NOT RUN,
-EmergencyShieldActivity.emergencyMode,EmergencyShieldActivity,control,أعتقد أنني أتعرض للاحتيال,I MAY BE GETTING SCAMMED,160,NOT RUN,
-EpubSearchActivity.pickEpubSearch,EpubSearchActivity,control,اختيار EPUB,SELECT EPUB,160,NOT RUN,
-EpubSearchActivity.runEpubSearch,EpubSearchActivity,control,بحث,SEARCH,160,NOT RUN,
-FileVaultActivity.vaultImport,FileVaultActivity,control,إضافة ملف إلى الخزنة,IMPORT FILE TO VAULT,160,NOT RUN,
-FileVaultActivity.t.dynamic.1,FileVaultActivity,dynamic,عنصر خزنة الملفات,Vault item,160,NOT RUN,
-FolderOrganizerActivity.pickFolderOrganizer,FolderOrganizerActivity,control,فحص الهاتف أو بطاقة SD,SCAN PHONE OR SD CARD,160,NOT RUN,
-FreeRotateActivity.rotatePick,FreeRotateActivity,control,اختيار صورة,SELECT IMAGE,160,NOT RUN,
-FreeRotateActivity.rotateAngle,FreeRotateActivity,control,زاوية التدوير,Angle,160,NOT RUN,
-FreeRotateActivity.rotateApply,FreeRotateActivity,control,تطبيق التدوير,APPLY ROTATION,160,NOT RUN,
-FreeRotateActivity.rotateSave,FreeRotateActivity,control,حفظ PNG,SAVE PNG,160,NOT RUN,
-HistogramActivity.histogramPick,HistogramActivity,control,اختيار صورة,SELECT IMAGE,160,NOT RUN,
-ImageAdjustActivity.adjustPick,ImageAdjustActivity,control,اختيار صورة,SELECT IMAGE,160,NOT RUN,
-ImageAdjustActivity.adjustBrightness,ImageAdjustActivity,control,السطوع,Brightness,160,NOT RUN,
-ImageAdjustActivity.adjustContrast,ImageAdjustActivity,control,التباين,Contrast,160,NOT RUN,
-ImageAdjustActivity.adjustSaturation,ImageAdjustActivity,control,التشبع,Saturation,160,NOT RUN,
-ImageAdjustActivity.adjustApply,ImageAdjustActivity,control,تطبيق الضبط,APPLY ADJUSTMENTS,160,NOT RUN,
-ImageAdjustActivity.adjustInvert,ImageAdjustActivity,control,عكس الألوان,Invert,160,NOT RUN,
-ImageAdjustActivity.adjustSepia,ImageAdjustActivity,control,سيبيا,Sepia,160,NOT RUN,
-ImageAdjustActivity.adjustVignette,ImageAdjustActivity,control,تعتيم الحواف,Vignette,160,NOT RUN,
-ImageAdjustActivity.adjustSave,ImageAdjustActivity,control,حفظ PNG,SAVE PNG,160,NOT RUN,
-ImagePreviewActivity.editCopy,ImagePreviewActivity,control,محرر الصور,Image Editor,160,NOT RUN,
-ImageProActivity.proPick,ImageProActivity,control,اختيار صورة,SELECT IMAGE,160,NOT RUN,
-ImageProActivity.proResize,ImageProActivity,control,تغيير المقاس,RESIZE,160,NOT RUN,
-ImageProActivity.proCropSquare,ImageProActivity,control,قص مربع,Square crop,160,NOT RUN,
-ImageProActivity.proCrop43,ImageProActivity,control,قص ٤ إلى ٣,4 to 3 crop,160,NOT RUN,
-ImageProActivity.proFlipH,ImageProActivity,control,قلب أفقي,FLIP H,160,NOT RUN,
-ImageProActivity.proFlipV,ImageProActivity,control,قلب رأسي,FLIP V,160,NOT RUN,
-ImageProActivity.proBlur,ImageProActivity,control,تمويه,BLUR,160,NOT RUN,
-ImageProActivity.proSharpen,ImageProActivity,control,زيادة الحدة,SHARPEN,160,NOT RUN,
-ImageProActivity.proText,ImageProActivity,control,إضافة النص,ADD TEXT,160,NOT RUN,
-ImageProActivity.proSave,ImageProActivity,control,حفظ PNG,SAVE PNG,160,NOT RUN,
-ImageToPdfActivity.imagePdfPick,ImageToPdfActivity,control,اختيار الصور,SELECT IMAGES,160,NOT RUN,
-ImageToolsActivity.rotateImage,ImageToolsActivity,control,معاينة الصورة,Image preview,160,NOT RUN,
-ImageToolsActivity.grayImage,ImageToolsActivity,control,أبيض وأسود,GRAYSCALE,160,NOT RUN,
-ImageToolsActivity.saveJpeg,ImageToolsActivity,control,حفظ JPEG مضغوط,SAVE COMPRESSED JPEG,160,NOT RUN,
-ImageToolsActivity.savePng,ImageToolsActivity,control,حفظ PNG,SAVE PNG,160,NOT RUN,
-ImageToolsActivity.cleanMetadata,ImageToolsActivity,control,إنشاء نسخة نظيفة من البيانات الوصفية,CREATE METADATA-CLEAN COPY,160,NOT RUN,
-LinkScannerActivity.pasteClipboardButton,LinkScannerActivity,control,لصق,PASTE,160,NOT RUN,
-LinkScannerActivity.addTrustedButton,LinkScannerActivity,control,وثّق النطاق,TRUST DOMAIN,160,NOT RUN,
-LinkScannerActivity.checkLinkButton,LinkScannerActivity,control,فحص الرابط,CHECK LINK,160,NOT RUN,
-LocalBackupActivity.createBackup,LocalBackupActivity,control,إنشاء نسخة محلية,CREATE LOCAL BACKUP,160,NOT RUN,
-LocalBackupActivity.restorePrefs,LocalBackupActivity,control,معاينة واستعادة,Review and restore,160,NOT RUN,
-LocalBackupActivity.legacyPrefs,LocalBackupActivity,control,فحص JSON القديم,Inspect old JSON,160,NOT RUN,
-LockActivity.lockPrimary,LockActivity,control,قفل التطبيق,App lock,160,NOT RUN,
-LockActivity.lockForgot,LockActivity,control,نسيت الرمز؟ استعادة أوفلاين,Forgot PIN? Offline recovery,160,NOT RUN,
-MainActivity.scanButton,MainActivity,control,ابدأ الفحص,SCAN NOW,160,NOT RUN,
-MainActivity.folderScanButton,MainActivity,control,فحص مجلد أو بطاقة SD,SCAN FOLDER / SD CARD,160,NOT RUN,
-MainActivity.card.dynamic.1,MainActivity,dynamic,تصنيف الوسائط,Media category,160,NOT RUN,
-MediaVaultActivity.importMediaVault,MediaVaultActivity,control,إضافة صور للخزنة,IMPORT IMAGES,160,NOT RUN,
-MediaVaultActivity.t.dynamic.1,MediaVaultActivity,dynamic,عنصر خزنة الوسائط,Media vault item,160,NOT RUN,
-MemeMakerActivity.memePick,MemeMakerActivity,control,اختيار صورة,SELECT IMAGE,160,NOT RUN,
-MemeMakerActivity.memeApply,MemeMakerActivity,control,تطبيق,APPLY,160,NOT RUN,
-MemeMakerActivity.memeSave,MemeMakerActivity,control,حفظ JPEG مضغوط,SAVE COMPRESSED JPEG,160,NOT RUN,
-MetadataEditorActivity.pickMetadataImage,MetadataEditorActivity,control,اختيار JPEG,SELECT JPEG,160,NOT RUN,
-MetadataEditorActivity.saveMetadataCopy,MetadataEditorActivity,control,حفظ نسخة معدلة,SAVE EDITED COPY,160,NOT RUN,
-PasswordGeneratorActivity.passwordLength,PasswordGeneratorActivity,control,طول كلمة المرور,Password length,160,NOT RUN,
-PasswordGeneratorActivity.passwordSymbols,PasswordGeneratorActivity,control,تضمين الرموز,Include symbols,160,NOT RUN,
-PasswordGeneratorActivity.generatePassword,PasswordGeneratorActivity,control,توليد,GENERATE,160,NOT RUN,
-PasswordGeneratorActivity.copyPassword,PasswordGeneratorActivity,control,نسخ,COPY,160,NOT RUN,
-PdfReaderActivity.pdfPrev,PdfReaderActivity,control,السابق,PREVIOUS,160,NOT RUN,
-PdfReaderActivity.pdfNext,PdfReaderActivity,control,التالي,NEXT,160,NOT RUN,
-PdfStampActivity.applyStamp,PdfStampActivity,control,تطبيق الختم المرئي,APPLY VISUAL STAMP,160,NOT RUN,
-PdfTextSearchActivity.pickPdfSearch,PdfTextSearchActivity,control,اختيار PDF,SELECT PDF,160,NOT RUN,
-PdfTextSearchActivity.runPdfSearch,PdfTextSearchActivity,control,بحث,SEARCH,160,NOT RUN,
-PdfToImagesActivity.pdfImagesPick,PdfToImagesActivity,control,اختيار PDF,SELECT PDF,160,NOT RUN,
-PdfToolsActivity.exportPdfPage,PdfToolsActivity,control,تصدير الصفحة,EXPORT PAGE,160,NOT RUN,
-PdfToolsActivity.mergePdfs,PdfToolsActivity,control,دمج ملفات PDF,MERGE PDF FILES,160,NOT RUN,
-PixelateActivity.pixelPick,PixelateActivity,control,اختيار صورة,SELECT IMAGE,160,NOT RUN,
-PixelateActivity.pixelSize,PixelateActivity,control,حجم البكسل,Pixel size,160,NOT RUN,
-PixelateActivity.pixelApply,PixelateActivity,control,تطبيق البكسلة,APPLY PIXELATE,160,NOT RUN,
-PixelateActivity.pixelSave,PixelateActivity,control,حفظ PNG,SAVE PNG,160,NOT RUN,
-QrGeneratorActivity.generateQr,QrGeneratorActivity,control,إنشاء QR,GENERATE QR,160,NOT RUN,
-QrGeneratorActivity.saveQr,QrGeneratorActivity,control,حفظ QR,SAVE QR,160,NOT RUN,
-QrPayloadAnalyzerActivity.analyzeQrPayload,QrPayloadAnalyzerActivity,control,تحليل محتوى QR,ANALYZE QR CONTENT,160,NOT RUN,
-SafeOpenActivity.safeOpenIntegrity,SafeOpenActivity,control,سلامة الملف و SHA-256,File Integrity & SHA-256,160,NOT RUN,
-SafeOpenActivity.safeOpenContinue,SafeOpenActivity,control,فتح الملف,OPEN FILE,160,NOT RUN,
-SafeSessionActivity.startSafeSession,SafeSessionActivity,control,بدء جلسة آمنة,START SAFE SESSION,160,NOT RUN,
-SafeSessionActivity.endSafeSession,SafeSessionActivity,control,إنهاء الجلسة,END SESSION,160,NOT RUN,
-SafeSessionActivity.safeSessionChecklist,SafeSessionActivity,control,قائمة أمان الخدمات البنكية,Banking Safety Checklist,160,NOT RUN,
-SafetyHubActivity.shareSafetyReport,SafetyHubActivity,control,مشاركة تقرير الأمان,SHARE SAFETY REPORT,160,NOT RUN,
-ScamMessageActivity.analyzeMessageButton,ScamMessageActivity,control,تحليل الرسالة,ANALYZE MESSAGE,160,NOT RUN,
-ScamMessageActivity.clearScamHistory,ScamMessageActivity,control,مسح السجل المحلي,CLEAR LOCAL HISTORY,160,NOT RUN,
-ScamShieldActivity.bankProtectionButton,ScamShieldActivity,control,كيف تعمل حماية الخدمات البنكية؟,HOW BANK PROTECTION WORKS,160,NOT RUN,
-ScamShieldActivity.linkScannerButton,ScamShieldActivity,control,درع الروابط,LINK SHIELD,160,NOT RUN,
-ScamShieldActivity.scanScamButton,ScamShieldActivity,control,فحص خطر الاحتيال الآن,SCAN FRAUD RISK NOW,160,NOT RUN,
-ScamShieldActivity.accessibilitySettings,ScamShieldActivity,control,تسهيلات الاستخدام,ACCESSIBILITY,160,NOT RUN,
-ScamShieldActivity.overlaySettings,ScamShieldActivity,control,الظهور فوق التطبيقات,OVERLAY,160,NOT RUN,
-ScamShieldActivity.t.dynamic.1,ScamShieldActivity,dynamic,معلومات التطبيق,App details,160,NOT RUN,
-SecureArchiveActivity.createSecureArchive,SecureArchiveActivity,control,اختيار الملفات وتشفيرها,SELECT FILES & ENCRYPT,160,NOT RUN,
-SecureArchiveActivity.restoreSecureArchive,SecureArchiveActivity,control,استعادة أرشيف NEXVARY,RESTORE NEXVARY ARCHIVE,160,NOT RUN,
-SecureShareActivity.shareAfterCheck,SecureShareActivity,control,مشاركة بعد الفحص,SHARE AFTER CHECK,160,NOT RUN,
-SecurityCenterActivity.scanInstalledAppsButton,SecurityCenterActivity,control,فحص التطبيقات المثبتة,SCAN INSTALLED APPS,160,NOT RUN,
-SecurityCenterActivity.importHashButton,SecurityCenterActivity,control,استيراد البصمات,IMPORT HASHES,160,NOT RUN,
-SecurityCenterActivity.clearHashButton,SecurityCenterActivity,control,مسح,CLEAR,160,NOT RUN,
-SecurityCenterActivity.usageSettingsButton,SecurityCenterActivity,control,فتح إعدادات سجل الاستخدام,OPEN USAGE ACCESS SETTINGS,160,NOT RUN,
-SecurityCenterActivity.card.dynamic.1,SecurityCenterActivity,dynamic,نتيجة فحص تطبيق,Installed app result,160,NOT RUN,
-SecuritySnapshotActivity.refreshSnapshot,SecuritySnapshotActivity,control,تحديث اللقطة,REFRESH SNAPSHOT,160,NOT RUN,
-SecuritySnapshotActivity.shareSnapshot,SecuritySnapshotActivity,control,مشاركة تقرير الأمان,SHARE SAFETY REPORT,160,NOT RUN,
-SmartClipboardActivity.captureClipboard,SmartClipboardActivity,control,حفظ محتوى الحافظة الحالي,CAPTURE CURRENT CLIPBOARD,160,NOT RUN,
-SmartClipboardActivity.clearClipboardHistory,SmartClipboardActivity,control,مسح السجل المحلي,CLEAR LOCAL HISTORY,160,NOT RUN,
-SubtitleVideoActivity.pickSubtitle,SubtitleVideoActivity,control,تحميل SRT,LOAD SRT,160,NOT RUN,
-UniversalConverterActivity.pickConvertFile,UniversalConverterActivity,control,اختيار أي ملف,SELECT ANY FILE,160,NOT RUN,
-UniversalConverterActivity.convertJpeg,UniversalConverterActivity,control,صورة ← JPEG,IMAGE → JPEG,160,NOT RUN,
-UniversalConverterActivity.convertPng,UniversalConverterActivity,control,صورة ← PNG,IMAGE → PNG,160,NOT RUN,
-UniversalConverterActivity.convertWebp,UniversalConverterActivity,control,صورة ← WEBP,IMAGE → WEBP,160,NOT RUN,
-UniversalConverterActivity.convertTextPdf,UniversalConverterActivity,control,نص ← PDF,TEXT → PDF,160,NOT RUN,
-UniversalFileHubActivity.pickAnyFile,UniversalFileHubActivity,control,اختيار أي ملف,SELECT ANY FILE,160,NOT RUN,
-UniversalFileHubActivity.openSafeFile,UniversalFileHubActivity,control,فتح آمن,Safe Open,160,NOT RUN,
-UniversalFileHubActivity.favoriteCurrent,UniversalFileHubActivity,control,المفضلة,FAVORITE,160,NOT RUN,
-UniversalFileHubActivity.t.dynamic.1,UniversalFileHubActivity,dynamic,ملف حديث أو مفضل,Recent or favorite,160,NOT RUN,
-VideoFrameActivity.extractFrame,VideoFrameActivity,control,استخراج اللقطة,EXTRACT FRAME,160,NOT RUN,
-VirusScanActivity.virusScanButton,VirusScanActivity,control,ابدأ فحص الأمان,START SECURITY SCAN,160,NOT RUN,
-WatermarkActivity.watermarkPick,WatermarkActivity,control,اختيار صورة,SELECT IMAGE,160,NOT RUN,
-WatermarkActivity.watermarkAlpha,WatermarkActivity,control,شفافية العلامة,Watermark opacity,160,NOT RUN,
-WatermarkActivity.watermarkApply,WatermarkActivity,control,تطبيق,APPLY,160,NOT RUN,
-WatermarkActivity.watermarkSave,WatermarkActivity,control,حفظ PNG,SAVE PNG,160,NOT RUN,
-ZipManagerActivity.extractZip,ZipManagerActivity,control,فك الضغط بأمان,EXTRACT SAFELY,160,NOT RUN,
-router.PdfReader,PdfReaderActivity,context,قراءة PDF,Read PDF,160,NOT RUN,
-router.EpubReader,EpubReaderActivity,context,قارئ EPUB,EPUB Reader,160,NOT RUN,
-router.OfficeReader,OfficeReaderActivity,context,قراءة أوفيس,Read Office,160,NOT RUN,
-router.TextReader,TextReaderActivity,context,قراءة نص,Read text,160,NOT RUN,
-router.ZipManager,ZipManagerActivity,context,استعراض ZIP,Explore ZIP,160,NOT RUN,
-router.VideoPlayer,VideoPlayerActivity,context,تشغيل فيديو,Play video,160,NOT RUN,
-router.AudioPlayer,AudioPlayerActivity,context,تشغيل الصوت,Play audio,160,NOT RUN,
-router.ImagePreview,ImagePreviewActivity,context,عرض الصور,View photos,160,NOT RUN,
-file.recent,UniversalFileHub,context,الحديثة,Recent,160,NOT RUN,
-file.favorite,UniversalFileHub,context,المفضلة,Favorite,160,NOT RUN,
-settings.clear,file_hub,context,مسح السجل,Clear history,160,NOT RUN,
-settings.frequency,file_hub,context,الأدوات المتكررة,Frequency,160,NOT RUN,
-settings.locale,AllInOneHub,context,اللغة,Language,160,NOT RUN,
-settings.about,About,context,حول,About,160,NOT RUN,
-settings.exit,finishAffinity,context,قفل وخروج,Lock and exit,160,NOT RUN,
-share.link,LinkScanner,context,رابط مشترك,Shared link,160,NOT RUN,
-share.message,ScamMessage,context,رسالة مشتركة,Shared text,160,NOT RUN,
-AboutActivity.aboutNetwork,AboutActivity,control,موقع الشركة الثاني,Second website,160,NOT RUN,
+AllInOneHubActivity.recent.dynamic.1,AllInOneHubActivity,dynamic,المفضلة والحديثة,Favorites and recent,160,PARTIAL,Dynamic157Test.navigationRows
+AllInOneHubActivity.b.dynamic.3,AllInOneHubActivity,dynamic,إجراء قائمة,Menu action,160,PARTIAL,Dynamic157Test.navigationRows
+AppsAnalyzerActivity.usageAccessButton,AppsAnalyzerActivity,control,منح الوصول لسجل الاستخدام,GRANT USAGE ACCESS,160,PARTIAL,External159Test.settings
+AudioConvertActivity.remuxM4a,AudioConvertActivity,control,إعادة تغليف إلى M4A,REMUX TO M4A,160,PARTIAL,Audio159Test.remux
+AudioExtractActivity.pickVideoForAudio,AudioExtractActivity,control,اختيار فيديو,SELECT VIDEO,160,PARTIAL,Evidence159Test.audioPicker
+AudioPlayerActivity.audioPlay,AudioPlayerActivity,control,تشغيل / إيقاف مؤقت,PLAY / PAUSE,160,PARTIAL,Audio159Test.play
+AudioPlayerActivity.audioStop,AudioPlayerActivity,control,إيقاف / إعادة,STOP / RESET,160,PARTIAL,Audio159Test.play
+AudioTrimActivity.runTrim,AudioTrimActivity,control,قص المقطع,TRIM AUDIO,160,PARTIAL,Audio159Test.trim
+BankingSafetyActivity.openAccessibility,BankingSafetyActivity,control,تسهيلات الاستخدام,ACCESSIBILITY,160,PARTIAL,External159Test.settings
+BankingSafetyActivity.openOverlay,BankingSafetyActivity,control,الظهور فوق التطبيقات,OVERLAY,160,PARTIAL,External159Test.settings
+BankingSafetyActivity.openInstallSources,BankingSafetyActivity,control,مصادر التطبيقات غير المعروفة,UNKNOWN APP SOURCES,160,PARTIAL,External159Test.settings
+BankingSafetyActivity.dialEmergency,BankingSafetyActivity,control,فتح تطبيق الهاتف,OPEN PHONE DIALER,160,PARTIAL,Evidence159Test.contact
+BarcodeImageReaderActivity.pickBarcodeImage,BarcodeImageReaderActivity,control,اختيار صورة,SELECT IMAGE,160,PARTIAL,Read159Test.barcode
+BatchImageCompressorActivity.pickBatchImages,BatchImageCompressorActivity,control,اختيار الصور,SELECT IMAGES,160,PARTIAL,Evidence159Test.batchPickers
+BatchResizeActivity.batchResizePick,BatchResizeActivity,control,اختيار الصور,SELECT IMAGES,160,PARTIAL,Evidence159Test.batchPickers
+BorderShadowActivity.borderPick,BorderShadowActivity,control,اختيار صورة,SELECT IMAGE,160,PARTIAL,Editor158Test.border
+BorderShadowActivity.borderSize,BorderShadowActivity,control,حجم الإطار,Border size,160,PARTIAL,Pixels159Test.bordersAndRotation
+BorderShadowActivity.shadowSize,BorderShadowActivity,control,حجم الظل,Shadow size,160,PARTIAL,Pixels159Test.bordersAndRotation
+BorderShadowActivity.borderApply,BorderShadowActivity,control,تطبيق,APPLY,160,PARTIAL,Pixels159Test.bordersAndRotation
+BorderShadowActivity.borderSave,BorderShadowActivity,control,حفظ PNG,SAVE PNG,160,PARTIAL,Editor158Test.border
+ChecksumCompareActivity.pickFileA,ChecksumCompareActivity,control,اختيار الملف A,SELECT FILE A,160,PARTIAL,Flow159Test.compare
+ChecksumCompareActivity.pickFileB,ChecksumCompareActivity,control,اختيار الملف B,SELECT FILE B,160,PARTIAL,Flow159Test.compare
+ClipboardSafetyActivity.inspectClipboard,ClipboardSafetyActivity,control,فحص الحافظة الآن,INSPECT CLIPBOARD NOW,160,PARTIAL,Evidence159Test.safetyActions
+CollageActivity.collagePick,CollageActivity,control,اختيار حتى 4 صور,SELECT UP TO 4 IMAGES,160,PARTIAL,Editor158Test.collage
+CollageActivity.collageSave,CollageActivity,control,حفظ JPEG مضغوط,SAVE COMPRESSED JPEG,160,PARTIAL,Editor158Test.collage
+ColorBackgroundRemoverActivity.bgPick,ColorBackgroundRemoverActivity,control,اختيار صورة,SELECT IMAGE,160,PARTIAL,Editor158Test.alpha
+ColorBackgroundRemoverActivity.bgTolerance,ColorBackgroundRemoverActivity,control,تفاوت اللون,Tolerance,160,PARTIAL,Evidence159Test.filterControls
+ColorBackgroundRemoverActivity.bgRemove,ColorBackgroundRemoverActivity,control,إزالة لون الخلفية,REMOVE COLOR BACKGROUND,160,PARTIAL,Editor158Test.alpha
+ColorBackgroundRemoverActivity.bgSave,ColorBackgroundRemoverActivity,control,حفظ PNG,SAVE PNG,160,PARTIAL,Editor158Test.alpha
+ColorPaletteActivity.palettePick,ColorPaletteActivity,control,اختيار صورة,SELECT IMAGE,160,PARTIAL,Pixels159Test.plots
+DetailsActivity.selectAllButton,DetailsActivity,control,تحديد الكل,SELECT ALL,160,PARTIAL,Actions159Test.scopeAndSelection
+DetailsActivity.deleteButton,DetailsActivity,control,حذف المحدد,DELETE SELECTED,160,PARTIAL,Actions159Test.scopeAndSelection
+DigitalSignatureActivity.pickSignFile,DigitalSignatureActivity,control,اختيار ملف وتوقيعه,SELECT FILE & SIGN,160,PARTIAL,Evidence159Test.signedDocument
+DigitalSignatureActivity.verifySignature,DigitalSignatureActivity,control,التحقق باستخدام .SIG,VERIFY WITH .SIG,160,PARTIAL,Evidence159Test.signedDocument
+DocumentScannerActivity.captureDocument,DocumentScannerActivity,control,التقاط مستند,CAPTURE DOCUMENT,160,PARTIAL,Actions159Test.mediaSources
+DualPaneFileManagerActivity.pickLeftFolder,DualPaneFileManagerActivity,control,المجلد الأيسر,LEFT FOLDER,160,PARTIAL,Folders159Test.copyBothWays
+DualPaneFileManagerActivity.pickRightFolder,DualPaneFileManagerActivity,control,المجلد الأيمن,RIGHT FOLDER,160,PARTIAL,Folders159Test.copyBothWays
+DualPaneFileManagerActivity.copyLeftToRight,DualPaneFileManagerActivity,control,نسخ ← إلى اليمين,COPY →,160,PARTIAL,Folders159Test.copyBothWays
+DualPaneFileManagerActivity.copyRightToLeft,DualPaneFileManagerActivity,control,نسخ إلى اليسار →,← COPY,160,PARTIAL,Folders159Test.copyBothWays
+DualPaneFileManagerActivity.t.dynamic.1,DualPaneFileManagerActivity,dynamic,اختيار مستند,Select document,160,PARTIAL,Dynamic157Test.paneSelection
+DuplicateDocumentFinderActivity.pickFolderDuplicates,DuplicateDocumentFinderActivity,control,فحص الهاتف أو بطاقة SD,SCAN PHONE OR SD CARD,160,PARTIAL,Folders159Test.duplicates
+EmergencyShieldActivity.saveTrusted,EmergencyShieldActivity,control,حفظ محلي,SAVE LOCALLY,160,PARTIAL,Evidence159Test.contact
+EmergencyShieldActivity.callTrusted,EmergencyShieldActivity,control,الاتصال بالشخص الموثوق,CALL TRUSTED PERSON,160,PARTIAL,Evidence159Test.contact
+EmergencyShieldActivity.emergencyMode,EmergencyShieldActivity,control,أعتقد أنني أتعرض للاحتيال,I MAY BE GETTING SCAMMED,160,PARTIAL,Evidence159Test.contact
+EpubSearchActivity.pickEpubSearch,EpubSearchActivity,control,اختيار EPUB,SELECT EPUB,160,PARTIAL,Read159Test.book
+EpubSearchActivity.runEpubSearch,EpubSearchActivity,control,بحث,SEARCH,160,PARTIAL,Read159Test.book
+FileVaultActivity.vaultImport,FileVaultActivity,control,إضافة ملف إلى الخزنة,IMPORT FILE TO VAULT,160,PARTIAL,Flow159Test.vaultRoundTrip
+FileVaultActivity.t.dynamic.1,FileVaultActivity,dynamic,عنصر خزنة الملفات,Vault item,160,PARTIAL,Flow159Test.vaultRoundTrip
+FolderOrganizerActivity.pickFolderOrganizer,FolderOrganizerActivity,control,فحص الهاتف أو بطاقة SD,SCAN PHONE OR SD CARD,160,PARTIAL,Folders159Test.counts
+FreeRotateActivity.rotatePick,FreeRotateActivity,control,اختيار صورة,SELECT IMAGE,160,PARTIAL,Editor158Test.rotate
+FreeRotateActivity.rotateAngle,FreeRotateActivity,control,زاوية التدوير,Angle,160,PARTIAL,Pixels159Test.bordersAndRotation
+FreeRotateActivity.rotateApply,FreeRotateActivity,control,تطبيق التدوير,APPLY ROTATION,160,PARTIAL,Pixels159Test.bordersAndRotation
+FreeRotateActivity.rotateSave,FreeRotateActivity,control,حفظ PNG,SAVE PNG,160,PARTIAL,Editor158Test.rotate
+HistogramActivity.histogramPick,HistogramActivity,control,اختيار صورة,SELECT IMAGE,160,PARTIAL,Pixels159Test.plots
+ImageAdjustActivity.adjustPick,ImageAdjustActivity,control,اختيار صورة,SELECT IMAGE,160,PARTIAL,Editor158Test.adjust
+ImageAdjustActivity.adjustBrightness,ImageAdjustActivity,control,السطوع,Brightness,160,PARTIAL,Pixels159Test.tonal
+ImageAdjustActivity.adjustContrast,ImageAdjustActivity,control,التباين,Contrast,160,PARTIAL,Pixels159Test.tonal
+ImageAdjustActivity.adjustSaturation,ImageAdjustActivity,control,التشبع,Saturation,160,PARTIAL,Pixels159Test.tonal
+ImageAdjustActivity.adjustApply,ImageAdjustActivity,control,تطبيق الضبط,APPLY ADJUSTMENTS,160,PARTIAL,Pixels159Test.tonal
+ImageAdjustActivity.adjustInvert,ImageAdjustActivity,control,عكس الألوان,Invert,160,PARTIAL,Pixels159Test.tonal
+ImageAdjustActivity.adjustSepia,ImageAdjustActivity,control,سيبيا,Sepia,160,PARTIAL,Pixels159Test.tonal
+ImageAdjustActivity.adjustVignette,ImageAdjustActivity,control,تعتيم الحواف,Vignette,160,PARTIAL,Pixels159Test.tonal
+ImageAdjustActivity.adjustSave,ImageAdjustActivity,control,حفظ PNG,SAVE PNG,160,PARTIAL,Editor158Test.adjust
+ImagePreviewActivity.editCopy,ImagePreviewActivity,control,محرر الصور,Image Editor,160,PARTIAL,JourneyTest.imageCopy
+ImageProActivity.proPick,ImageProActivity,control,اختيار صورة,SELECT IMAGE,160,PARTIAL,Editor158Test.crop
+ImageProActivity.proResize,ImageProActivity,control,تغيير المقاس,RESIZE,160,PARTIAL,Pixels159Test.resizeAndText
+ImageProActivity.proCropSquare,ImageProActivity,control,قص مربع,Square crop,160,PARTIAL,Control157Test.adjustments
+ImageProActivity.proCrop43,ImageProActivity,control,قص ٤ إلى ٣,4 to 3 crop,160,PARTIAL,Control157Test.adjustments
+ImageProActivity.proFlipH,ImageProActivity,control,قلب أفقي,FLIP H,160,PARTIAL,Control157Test.adjustments
+ImageProActivity.proFlipV,ImageProActivity,control,قلب رأسي,FLIP V,160,PARTIAL,Control157Test.adjustments
+ImageProActivity.proBlur,ImageProActivity,control,تمويه,BLUR,160,PARTIAL,Pixels159Test.resizeAndText
+ImageProActivity.proSharpen,ImageProActivity,control,زيادة الحدة,SHARPEN,160,PARTIAL,Evidence159Test.filterControls
+ImageProActivity.proText,ImageProActivity,control,إضافة النص,ADD TEXT,160,PARTIAL,Pixels159Test.resizeAndText
+ImageProActivity.proSave,ImageProActivity,control,حفظ PNG,SAVE PNG,160,PARTIAL,Editor158Test.crop
+ImageToPdfActivity.imagePdfPick,ImageToPdfActivity,control,اختيار الصور,SELECT IMAGES,160,PARTIAL,Evidence159Test.pdfPickers
+ImageToolsActivity.rotateImage,ImageToolsActivity,control,معاينة الصورة,Image preview,160,PARTIAL,Evidence159Test.images
+ImageToolsActivity.grayImage,ImageToolsActivity,control,أبيض وأسود,GRAYSCALE,160,PARTIAL,Evidence159Test.images
+ImageToolsActivity.saveJpeg,ImageToolsActivity,control,حفظ JPEG مضغوط,SAVE COMPRESSED JPEG,160,PARTIAL,Evidence159Test.images
+ImageToolsActivity.savePng,ImageToolsActivity,control,حفظ PNG,SAVE PNG,160,PARTIAL,Evidence159Test.images
+ImageToolsActivity.cleanMetadata,ImageToolsActivity,control,إنشاء نسخة نظيفة من البيانات الوصفية,CREATE METADATA-CLEAN COPY,160,PARTIAL,Evidence159Test.images
+LinkScannerActivity.pasteClipboardButton,LinkScannerActivity,control,لصق,PASTE,160,PARTIAL,Flow159Test.sensitiveClipboard
+LinkScannerActivity.addTrustedButton,LinkScannerActivity,control,وثّق النطاق,TRUST DOMAIN,160,PARTIAL,Evidence159Test.safetyActions
+LinkScannerActivity.checkLinkButton,LinkScannerActivity,control,فحص الرابط,CHECK LINK,160,PARTIAL,Journeys158Test.linkAndPayload
+LocalBackupActivity.createBackup,LocalBackupActivity,control,إنشاء نسخة محلية,CREATE LOCAL BACKUP,160,PARTIAL,Evidence159Test.backupActions
+LocalBackupActivity.restorePrefs,LocalBackupActivity,control,معاينة واستعادة,Review and restore,160,PARTIAL,Evidence159Test.backupActions
+LocalBackupActivity.legacyPrefs,LocalBackupActivity,control,فحص JSON القديم,Inspect old JSON,160,PARTIAL,Evidence159Test.backupActions
+LockActivity.lockPrimary,LockActivity,control,قفل التطبيق,App lock,160,PARTIAL,Recovery159Test.cancelRecovery
+LockActivity.lockForgot,LockActivity,control,نسيت الرمز؟ استعادة أوفلاين,Forgot PIN? Offline recovery,160,PARTIAL,Recovery159Test.cancelRecovery
+MainActivity.scanButton,MainActivity,control,ابدأ الفحص,SCAN NOW,160,PARTIAL,Actions159Test.scopeAndSelection
+MainActivity.folderScanButton,MainActivity,control,فحص مجلد أو بطاقة SD,SCAN FOLDER / SD CARD,160,PARTIAL,Actions159Test.scopeAndSelection
+MainActivity.card.dynamic.1,MainActivity,dynamic,تصنيف الوسائط,Media category,160,PARTIAL,Dynamic157Test.generatedCards
+MediaVaultActivity.importMediaVault,MediaVaultActivity,control,إضافة صور للخزنة,IMPORT IMAGES,160,PARTIAL,Evidence159Test.mediaImport
+MediaVaultActivity.t.dynamic.1,MediaVaultActivity,dynamic,عنصر خزنة الوسائط,Media vault item,160,PARTIAL,Dynamic157Test.vaultRows
+MemeMakerActivity.memePick,MemeMakerActivity,control,اختيار صورة,SELECT IMAGE,160,PARTIAL,Editor158Test.meme
+MemeMakerActivity.memeApply,MemeMakerActivity,control,تطبيق,APPLY,160,PARTIAL,Editor158Test.meme
+MemeMakerActivity.memeSave,MemeMakerActivity,control,حفظ JPEG مضغوط,SAVE COMPRESSED JPEG,160,PARTIAL,Editor158Test.meme
+MetadataEditorActivity.pickMetadataImage,MetadataEditorActivity,control,اختيار JPEG,SELECT JPEG,160,PARTIAL,Actions159Test.mediaSources
+MetadataEditorActivity.saveMetadataCopy,MetadataEditorActivity,control,حفظ نسخة معدلة,SAVE EDITED COPY,160,PARTIAL,Exif158Test.savedCopy
+PasswordGeneratorActivity.passwordLength,PasswordGeneratorActivity,control,طول كلمة المرور,Password length,160,PARTIAL,Journeys158Test.passwordOptions
+PasswordGeneratorActivity.passwordSymbols,PasswordGeneratorActivity,control,تضمين الرموز,Include symbols,160,PARTIAL,Journeys158Test.passwordOptions
+PasswordGeneratorActivity.generatePassword,PasswordGeneratorActivity,control,توليد,GENERATE,160,PARTIAL,Journeys158Test.passwordOptions
+PasswordGeneratorActivity.copyPassword,PasswordGeneratorActivity,control,نسخ,COPY,160,PARTIAL,Flow159Test.sensitiveClipboard
+PdfReaderActivity.pdfPrev,PdfReaderActivity,control,السابق,PREVIOUS,160,PARTIAL,Outputs157Test.pageLimitsAndPayload
+PdfReaderActivity.pdfNext,PdfReaderActivity,control,التالي,NEXT,160,PARTIAL,Outputs157Test.pageLimitsAndPayload
+PdfStampActivity.applyStamp,PdfStampActivity,control,تطبيق الختم المرئي,APPLY VISUAL STAMP,160,PARTIAL,Actions159Test.pageOutputs
+PdfTextSearchActivity.pickPdfSearch,PdfTextSearchActivity,control,اختيار PDF,SELECT PDF,160,PARTIAL,Evidence159Test.pdfPickers
+PdfTextSearchActivity.runPdfSearch,PdfTextSearchActivity,control,بحث,SEARCH,160,PARTIAL,Journeys158Test.pdfFromCard
+PdfToImagesActivity.pdfImagesPick,PdfToImagesActivity,control,اختيار PDF,SELECT PDF,160,PARTIAL,Evidence159Test.pdfPickers
+PdfToolsActivity.exportPdfPage,PdfToolsActivity,control,تصدير الصفحة,EXPORT PAGE,160,PARTIAL,Actions159Test.pageOutputs
+PdfToolsActivity.mergePdfs,PdfToolsActivity,control,دمج ملفات PDF,MERGE PDF FILES,160,PARTIAL,Actions159Test.mergePicker
+PixelateActivity.pixelPick,PixelateActivity,control,اختيار صورة,SELECT IMAGE,160,PARTIAL,Editor158Test.mosaic
+PixelateActivity.pixelSize,PixelateActivity,control,حجم البكسل,Pixel size,160,PARTIAL,Editor158Test.mosaic
+PixelateActivity.pixelApply,PixelateActivity,control,تطبيق البكسلة,APPLY PIXELATE,160,PARTIAL,Editor158Test.mosaic
+PixelateActivity.pixelSave,PixelateActivity,control,حفظ PNG,SAVE PNG,160,PARTIAL,Editor158Test.mosaic
+QrGeneratorActivity.generateQr,QrGeneratorActivity,control,إنشاء QR,GENERATE QR,160,PARTIAL,Journeys158Test.qrPublishedAndDecoded
+QrGeneratorActivity.saveQr,QrGeneratorActivity,control,حفظ QR,SAVE QR,160,PARTIAL,Journeys158Test.qrPublishedAndDecoded
+QrPayloadAnalyzerActivity.analyzeQrPayload,QrPayloadAnalyzerActivity,control,تحليل محتوى QR,ANALYZE QR CONTENT,160,PARTIAL,Journeys158Test.linkAndPayload
+SafeOpenActivity.safeOpenIntegrity,SafeOpenActivity,control,سلامة الملف و SHA-256,File Integrity & SHA-256,160,PARTIAL,Evidence159Test.routes
+SafeOpenActivity.safeOpenContinue,SafeOpenActivity,control,فتح الملف,OPEN FILE,160,PARTIAL,Evidence159Test.routes
+SafeSessionActivity.startSafeSession,SafeSessionActivity,control,بدء جلسة آمنة,START SAFE SESSION,160,PARTIAL,Flow159Test.session
+SafeSessionActivity.endSafeSession,SafeSessionActivity,control,إنهاء الجلسة,END SESSION,160,PARTIAL,Flow159Test.session
+SafeSessionActivity.safeSessionChecklist,SafeSessionActivity,control,قائمة أمان الخدمات البنكية,Banking Safety Checklist,160,PARTIAL,Flow159Test.session
+SafetyHubActivity.shareSafetyReport,SafetyHubActivity,control,مشاركة تقرير الأمان,SHARE SAFETY REPORT,160,PARTIAL,Evidence159Test.safetyActions
+ScamMessageActivity.analyzeMessageButton,ScamMessageActivity,control,تحليل الرسالة,ANALYZE MESSAGE,160,PARTIAL,Flow159Test.messages
+ScamMessageActivity.clearScamHistory,ScamMessageActivity,control,مسح السجل المحلي,CLEAR LOCAL HISTORY,160,PARTIAL,Flow159Test.messages
+ScamShieldActivity.bankProtectionButton,ScamShieldActivity,control,كيف تعمل حماية الخدمات البنكية؟,HOW BANK PROTECTION WORKS,160,PARTIAL,External159Test.settings
+ScamShieldActivity.linkScannerButton,ScamShieldActivity,control,درع الروابط,LINK SHIELD,160,PARTIAL,External159Test.settings
+ScamShieldActivity.scanScamButton,ScamShieldActivity,control,فحص خطر الاحتيال الآن,SCAN FRAUD RISK NOW,160,PARTIAL,Actions159Test.localReview
+ScamShieldActivity.accessibilitySettings,ScamShieldActivity,control,تسهيلات الاستخدام,ACCESSIBILITY,160,PARTIAL,External159Test.settings
+ScamShieldActivity.overlaySettings,ScamShieldActivity,control,الظهور فوق التطبيقات,OVERLAY,160,PARTIAL,External159Test.settings
+ScamShieldActivity.t.dynamic.1,ScamShieldActivity,dynamic,معلومات التطبيق,App details,160,PARTIAL,Dynamic157Test.generatedCards
+SecureArchiveActivity.createSecureArchive,SecureArchiveActivity,control,اختيار الملفات وتشفيرها,SELECT FILES & ENCRYPT,160,PARTIAL,Actions159Test.archives
+SecureArchiveActivity.restoreSecureArchive,SecureArchiveActivity,control,استعادة أرشيف NEXVARY,RESTORE NEXVARY ARCHIVE,160,PARTIAL,Actions159Test.archives
+SecureShareActivity.shareAfterCheck,SecureShareActivity,control,مشاركة بعد الفحص,SHARE AFTER CHECK,160,PARTIAL,Evidence159Test.sharing
+SecurityCenterActivity.scanInstalledAppsButton,SecurityCenterActivity,control,فحص التطبيقات المثبتة,SCAN INSTALLED APPS,160,PARTIAL,Actions159Test.localReview
+SecurityCenterActivity.importHashButton,SecurityCenterActivity,control,استيراد البصمات,IMPORT HASHES,160,PARTIAL,Evidence159Test.hashImport
+SecurityCenterActivity.clearHashButton,SecurityCenterActivity,control,مسح,CLEAR,160,PARTIAL,Evidence159Test.hashImport
+SecurityCenterActivity.usageSettingsButton,SecurityCenterActivity,control,فتح إعدادات سجل الاستخدام,OPEN USAGE ACCESS SETTINGS,160,PARTIAL,Evidence159Test.hashImport
+SecurityCenterActivity.card.dynamic.1,SecurityCenterActivity,dynamic,نتيجة فحص تطبيق,Installed app result,160,PARTIAL,Dynamic157Test.generatedCards
+SecuritySnapshotActivity.refreshSnapshot,SecuritySnapshotActivity,control,تحديث اللقطة,REFRESH SNAPSHOT,160,PARTIAL,Evidence159Test.sharing
+SecuritySnapshotActivity.shareSnapshot,SecuritySnapshotActivity,control,مشاركة تقرير الأمان,SHARE SAFETY REPORT,160,PARTIAL,Evidence159Test.sharing
+SmartClipboardActivity.captureClipboard,SmartClipboardActivity,control,حفظ محتوى الحافظة الحالي,CAPTURE CURRENT CLIPBOARD,160,PARTIAL,Flow159Test.sensitiveClipboard
+SmartClipboardActivity.clearClipboardHistory,SmartClipboardActivity,control,مسح السجل المحلي,CLEAR LOCAL HISTORY,160,PARTIAL,Flow159Test.sensitiveClipboard
+SubtitleVideoActivity.pickSubtitle,SubtitleVideoActivity,control,تحميل SRT,LOAD SRT,160,PARTIAL,Evidence159Test.subtitlePicker
+UniversalConverterActivity.pickConvertFile,UniversalConverterActivity,control,اختيار أي ملف,SELECT ANY FILE,160,PARTIAL,Evidence159Test.images
+UniversalConverterActivity.convertJpeg,UniversalConverterActivity,control,صورة ← JPEG,IMAGE → JPEG,160,PARTIAL,Evidence159Test.images
+UniversalConverterActivity.convertPng,UniversalConverterActivity,control,صورة ← PNG,IMAGE → PNG,160,PARTIAL,Evidence159Test.images
+UniversalConverterActivity.convertWebp,UniversalConverterActivity,control,صورة ← WEBP,IMAGE → WEBP,160,PARTIAL,Evidence159Test.images
+UniversalConverterActivity.convertTextPdf,UniversalConverterActivity,control,نص ← PDF,TEXT → PDF,160,PARTIAL,Actions159Test.pageOutputs
+UniversalFileHubActivity.pickAnyFile,UniversalFileHubActivity,control,اختيار أي ملف,SELECT ANY FILE,160,PARTIAL,Evidence159Test.hubSelection
+UniversalFileHubActivity.openSafeFile,UniversalFileHubActivity,control,فتح آمن,Safe Open,160,PARTIAL,Evidence159Test.hubSelection
+UniversalFileHubActivity.favoriteCurrent,UniversalFileHubActivity,control,المفضلة,FAVORITE,160,PARTIAL,Evidence159Test.hubSelection
+UniversalFileHubActivity.t.dynamic.1,UniversalFileHubActivity,dynamic,ملف حديث أو مفضل,Recent or favorite,160,PARTIAL,Dynamic157Test.navigationRows
+VideoFrameActivity.extractFrame,VideoFrameActivity,control,استخراج اللقطة,EXTRACT FRAME,160,PARTIAL,Actions159Test.mediaSources
+VirusScanActivity.virusScanButton,VirusScanActivity,control,ابدأ فحص الأمان,START SECURITY SCAN,160,PARTIAL,Actions159Test.localReview
+WatermarkActivity.watermarkPick,WatermarkActivity,control,اختيار صورة,SELECT IMAGE,160,PARTIAL,Editor158Test.watermark
+WatermarkActivity.watermarkAlpha,WatermarkActivity,control,شفافية العلامة,Watermark opacity,160,PARTIAL,Evidence159Test.filterControls
+WatermarkActivity.watermarkApply,WatermarkActivity,control,تطبيق,APPLY,160,PARTIAL,Editor158Test.watermark
+WatermarkActivity.watermarkSave,WatermarkActivity,control,حفظ PNG,SAVE PNG,160,PARTIAL,Editor158Test.watermark
+ZipManagerActivity.extractZip,ZipManagerActivity,control,فك الضغط بأمان,EXTRACT SAFELY,160,PARTIAL,Actions159Test.archives
+router.PdfReader,PdfReaderActivity,context,قراءة PDF,Read PDF,160,PARTIAL,Evidence159Test.routes
+router.EpubReader,EpubReaderActivity,context,قارئ EPUB,EPUB Reader,160,PARTIAL,Evidence159Test.routes
+router.OfficeReader,OfficeReaderActivity,context,قراءة أوفيس,Read Office,160,PARTIAL,Evidence159Test.routes
+router.TextReader,TextReaderActivity,context,قراءة نص,Read text,160,PARTIAL,Evidence159Test.routes
+router.ZipManager,ZipManagerActivity,context,استعراض ZIP,Explore ZIP,160,PARTIAL,Evidence159Test.routes
+router.VideoPlayer,VideoPlayerActivity,context,تشغيل فيديو,Play video,160,PARTIAL,Evidence159Test.routes
+router.AudioPlayer,AudioPlayerActivity,context,تشغيل الصوت,Play audio,160,PARTIAL,Evidence159Test.routes
+router.ImagePreview,ImagePreviewActivity,context,عرض الصور,View photos,160,PARTIAL,Evidence159Test.routes
+file.recent,UniversalFileHub,context,الحديثة,Recent,160,PARTIAL,Dynamic157Test.navigationRows
+file.favorite,UniversalFileHub,context,المفضلة,Favorite,160,PARTIAL,Dynamic157Test.navigationRows
+settings.clear,file_hub,context,مسح السجل,Clear history,160,PARTIAL,Menu157Test.clearOnlyHistory
+settings.frequency,file_hub,context,الأدوات المتكررة,Frequency,160,PARTIAL,Menu157Test.clearOnlyHistory
+settings.locale,AllInOneHub,context,اللغة,Language,160,PARTIAL,Actions159Test.localeMenu
+settings.about,About,context,حول,About,160,PARTIAL,Dynamic157Test.navigationRows
+settings.exit,finishAffinity,context,قفل وخروج,Lock and exit,160,PARTIAL,GuardTest.exitLocks
+share.link,LinkScanner,context,رابط مشترك,Shared link,160,PARTIAL,GuardTest.linkRequiresUnlock
+share.message,ScamMessage,context,رسالة مشتركة,Shared text,160,PARTIAL,GuardTest.shareRequiresUnlock
+AboutActivity.aboutNetwork,AboutActivity,control,موقع الشركة الثاني,Second website,160,PASS,External159Test.about
 AllInOneHubActivity.security,AllInOneHubActivity,control,مهلة القفل,Auto-lock,160,NOT RUN,
 AllInOneHubActivity.lockNow,AllInOneHubActivity,control,قفل الآن,Lock now,160,NOT RUN,
-AllInOneHubActivity.appearance,AllInOneHubActivity,control,المظهر,Appearance,160,NOT RUN,
-AllInOneHubActivity.guide,AllInOneHubActivity,control,حول البرنامج,About application,160,NOT RUN,
-DetailsActivity.keep,DetailsActivity,control,الاحتفاظ بنسخة,Change keeper,160,NOT RUN,
+AllInOneHubActivity.appearance,AllInOneHubActivity,control,المظهر,Appearance,160,PARTIAL,Guide160Test.bilingualContacts
+AllInOneHubActivity.guide,AllInOneHubActivity,control,حول البرنامج,About application,160,PARTIAL,Guide160Test.packagedGuides
+DetailsActivity.keep,DetailsActivity,control,الاحتفاظ بنسخة,Change keeper,160,PARTIAL,ScanIdentity160Test.changedCopyRejectedEvenWithUnchangedSizeAndTimestamp
 StorageVolumePicker.saved,StorageVolumePicker,control,مجلد محفوظ,Reuse folder,160,NOT RUN,
