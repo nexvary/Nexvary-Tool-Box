@@ -45,7 +45,18 @@ public sealed class Exchange : IAsyncDisposable
         req.CertificateExtensions.Add(new X509BasicConstraintsExtension(false,false,0,true));
         req.CertificateExtensions.Add(new X509KeyUsageExtension(X509KeyUsageFlags.DigitalSignature,true));
         req.CertificateExtensions.Add(new X509EnhancedKeyUsageExtension(new OidCollection{new Oid("1.3.6.1.5.5.7.3.1")},false));
-        certificate=req.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),expires.AddMinutes(25));
+        var issued=req.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1),expires.AddMinutes(25));
+        // Schannel needs an OS-backed key handle. Import only this generated session
+        // identity into the current user's provider, without PersistKeySet.
+        if(OperatingSystem.IsWindows()){
+            using(issued){
+                string passphrase=Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+                byte[] pfx=issued.Export(X509ContentType.Pfx,passphrase);
+                try{
+                    certificate=X509CertificateLoader.LoadPkcs12(pfx,passphrase,X509KeyStorageFlags.UserKeySet);
+                }finally{CryptographicOperations.ZeroMemory(pfx);}
+            }
+        }else certificate=issued;
         var builder=WebApplication.CreateSlimBuilder();
         builder.Logging.ClearProviders();
         builder.WebHost.ConfigureKestrel(k=>{
