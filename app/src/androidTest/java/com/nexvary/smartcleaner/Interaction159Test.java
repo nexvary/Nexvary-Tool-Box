@@ -76,6 +76,18 @@ public class Interaction159Test {
                 measure(lock, "lock", step -> input.setText(values[step % values.length]));
                 assertEquals(0, input.length());
                 assertFalse(PasscodeStore.configured(lab.c));
+                // Same secure window and cadence, but just one small opaque rectangle.
+                // Run after the real sample. Do not include these frames in launch statistics.
+                android.widget.FrameLayout[] surfaceHolder = new android.widget.FrameLayout[1];
+                lab.test.runOnMainSync(() -> {
+                    android.widget.FrameLayout surface=new android.widget.FrameLayout(lock);
+                    surfaceHolder[0]=surface;
+                    surface.addView(new View(lock),new android.widget.FrameLayout.LayoutParams(96,96));
+                    lock.setContentView(surface);
+                });
+                lab.test.waitForIdleSync();
+                measure(lock, "reference", step -> surfaceHolder[0].getChildAt(0).setBackgroundColor(
+                        step%2==0 ? android.graphics.Color.GRAY : android.graphics.Color.BLACK));
             } finally { lab.close(lock); }
             AllInOneHubActivity hub = lab.open(AllInOneHubActivity.class, null);
             try {
