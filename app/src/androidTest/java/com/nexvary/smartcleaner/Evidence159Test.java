@@ -30,7 +30,7 @@ public class Evidence159Test {
     }
     Intent tap(Activity a,int id){return capture(()->assertTrue(a.findViewById(id).performClick()));}
     @Test public void contact(){
-        EmergencyShieldActivity a=j.open(EmergencyShieldActivity.class,null);
+        EmergencyShieldActivity a=j.fromCard(EmergencyShieldActivity.class,"emergency_shield",null);
         String name=TrustedContactStore.name(c),number=TrustedContactStore.phone(c);
         try{
             h.i.runOnMainSync(()->{a.name.setText("Lab");a.phone.setText("000000");});
@@ -40,7 +40,7 @@ public class Evidence159Test {
             assertEquals(Intent.ACTION_DIAL,dial.getAction());assertEquals("tel:000000",dial.getDataString());
             h.click(a,R.id.emergencyMode);assertEquals(a.getString(R.string.emergency_steps),a.guide.getText().toString());
         }finally{TrustedContactStore.save(c,name,number);j.close(a);}
-        BankingSafetyActivity b=j.open(BankingSafetyActivity.class,null);
+        BankingSafetyActivity b=j.fromCard(BankingSafetyActivity.class,"banking_safety",null);
         try{Intent d=tap(b,R.id.dialEmergency);assertEquals(Intent.ACTION_DIAL,d.getAction());assertNull(d.getData());}
         finally{j.close(b);}
     }
@@ -50,7 +50,7 @@ public class Evidence159Test {
         assertNotNull(inner);assertEquals(Intent.ACTION_SEND,inner.getAction());return inner;
     }
     @Test public void sharing()throws Exception{
-        SecuritySnapshotActivity a=j.open(SecuritySnapshotActivity.class,null);
+        SecuritySnapshotActivity a=j.fromCard(SecuritySnapshotActivity.class,"security_snapshot",null);
         try{
             h.i.runOnMainSync(()->a.out.setText(""));
             h.click(a,R.id.refreshSnapshot);assertTrue(a.out.length()>0);
@@ -61,7 +61,7 @@ public class Evidence159Test {
         }finally{j.close(a);}
         Uri u=j.sample("lab159.png","image/png","test.png");
         String sha=FileTypeUtils.sha256(c,u);
-        SecureShareActivity b=j.open(SecureShareActivity.class,u);
+        SecureShareActivity b=j.fromCard(SecureShareActivity.class,"secure_share",u);
         try{
             j.waitFor("verified digest",()->b.out.getText().toString().contains(sha));
             Intent file=send(tap(b,R.id.shareAfterCheck));
@@ -73,7 +73,7 @@ public class Evidence159Test {
     @Test public void routes()throws Exception{
         Uri u=j.sample("lab-router.png","image/png","test.png");
         String sha=FileTypeUtils.sha256(c,u);
-        SafeOpenActivity a=j.open(SafeOpenActivity.class,u);
+        SafeOpenActivity a=j.fromCard(SafeOpenActivity.class,"safe_open",u);
         try{
             j.waitFor("analysis",()->a.findViewById(R.id.safeOpenContinue).isEnabled());
             Intent check=tap(a,R.id.safeOpenIntegrity);
@@ -114,7 +114,7 @@ public class Evidence159Test {
     @Test public void images()throws Exception{
         Uri u=j.sample("lab-image.png","image/png","test.png");
         String sha=FileTypeUtils.sha256(c,u);
-        ImageToolsActivity a=j.open(ImageToolsActivity.class,u);
+        ImageToolsActivity a=j.fromCard(ImageToolsActivity.class,"image",u);
         int w=a.bitmap.getWidth(),height=a.bitmap.getHeight();
         try{
             h.click(a,R.id.rotateImage);assertEquals(height,a.bitmap.getWidth());assertEquals(w,a.bitmap.getHeight());
@@ -124,7 +124,7 @@ public class Evidence159Test {
             output(a,R.id.savePng,a.status,"Edited","image/png",height,w);
             output(a,R.id.cleanMetadata,a.status,"Edited","image/jpeg",height,w);
         }finally{j.close(a);}
-        UniversalConverterActivity b=j.open(UniversalConverterActivity.class,null);
+        UniversalConverterActivity b=j.fromCard(UniversalConverterActivity.class,"universal_converter",null);
         try{
             h.select(b,R.id.pickConvertFile,null);assertNull(b.uri);
             h.select(b,R.id.pickConvertFile,u);assertEquals(u,b.uri);
@@ -156,7 +156,7 @@ public class Evidence159Test {
     @Test public void signedDocument()throws Exception{
         Uri source=j.sample("source159.png","image/png","test.png");
         String sha=FileTypeUtils.sha256(c,source);
-        DigitalSignatureActivity a=j.open(DigitalSignatureActivity.class,null);
+        DigitalSignatureActivity a=j.fromCard(DigitalSignatureActivity.class,"digital_signature",null);
         try{
             h.click(a,R.id.verifySignature);
             assertEquals(a.getString(R.string.select_file_first),a.out.getText().toString());
@@ -173,12 +173,12 @@ public class Evidence159Test {
     @Test public void batchPickers()throws Exception{
         Uri u=j.sample("batch159.png","image/png","test.png");
         String sha=FileTypeUtils.sha256(c,u);
-        BatchImageCompressorActivity a=j.open(BatchImageCompressorActivity.class,null);
+        BatchImageCompressorActivity a=j.fromCard(BatchImageCompressorActivity.class,"batch_image_compressor",null);
         try{
             File f=selectedOutput(a,R.id.pickBatchImages,u,"Batch Compressed",a.status,".jpg");
             inspectJpeg(f,0);
         }finally{j.close(a);}
-        BatchResizeActivity b=j.open(BatchResizeActivity.class,null);
+        BatchResizeActivity b=j.fromCard(BatchResizeActivity.class,"batch_resize",null);
         try{
             h.i.runOnMainSync(()->b.width.setText("32"));
             File f=selectedOutput(b,R.id.batchResizePick,u,"Batch Resize",b.status,".jpg");
@@ -198,7 +198,7 @@ public class Evidence159Test {
     @Test public void pdfPickers()throws Exception{
         Uri u=j.sample("pages159.png","image/png","test.png");
         String sha=FileTypeUtils.sha256(c,u);
-        ImageToPdfActivity a=j.open(ImageToPdfActivity.class,null);
+        ImageToPdfActivity a=j.fromCard(ImageToPdfActivity.class,"image_to_pdf",null);
         File pdf;
         try{pdf=selectedOutput(a,R.id.imagePdfPick,u,"PDF Tools",a.status,".pdf");}
         finally{j.close(a);}
@@ -206,13 +206,13 @@ public class Evidence159Test {
             Uri input=Uri.fromFile(pdf);
             assertEquals(1,PdfTools.pageCount(c,input));
             String hash=FileTypeUtils.sha256(c,input);
-            PdfTextSearchActivity search=j.open(PdfTextSearchActivity.class,null);
+            PdfTextSearchActivity search=j.fromCard(PdfTextSearchActivity.class,"pdf_text_search",null);
             try{
                 h.select(search,R.id.pickPdfSearch,null);assertNull(search.uri);
                 h.select(search,R.id.pickPdfSearch,input);assertEquals(input,search.uri);
                 assertEquals(search.getString(R.string.ready_pdf158),search.out.getText().toString());
             }finally{j.close(search);}
-            PdfToImagesActivity b=j.open(PdfToImagesActivity.class,null);
+            PdfToImagesActivity b=j.fromCard(PdfToImagesActivity.class,"pdf_to_images",null);
             try{
                 File dir=selectedOutput(b,R.id.pdfImagesPick,input,"PDF Images",b.status,"");
                 File page=new File(dir,"page_001.png");
@@ -229,7 +229,7 @@ public class Evidence159Test {
         String sha=FileTypeUtils.sha256(c,video);
         File file=File.createTempFile("caption159",".srt",c.getCacheDir());
         try(PrintWriter w=new PrintWriter(file,"UTF-8")){w.println("1\n00:00:00,000 --> 00:00:01,900\nمرحبا");}
-        SubtitleVideoActivity a=j.open(SubtitleVideoActivity.class,video);
+        SubtitleVideoActivity a=j.fromCard(SubtitleVideoActivity.class,"subtitle_video",video);
         try{
             h.select(a,R.id.pickSubtitle,null);assertTrue(a.cues.isEmpty());
             h.select(a,R.id.pickSubtitle,Uri.fromFile(file));
@@ -241,7 +241,7 @@ public class Evidence159Test {
     @Test public void audioPicker()throws Exception{
         Uri video=j.sample("sound159.mp4","video/mp4","lab.mp4");
         String sha=FileTypeUtils.sha256(c,video);
-        AudioExtractActivity a=j.open(AudioExtractActivity.class,null);
+        AudioExtractActivity a=j.fromCard(AudioExtractActivity.class,"audio_extract",null);
         try{
             File sound=selectedOutput(a,R.id.pickVideoForAudio,video,"Audio Toolbox",a.out,".m4a");
             android.media.MediaExtractor e=new android.media.MediaExtractor();
@@ -258,7 +258,7 @@ public class Evidence159Test {
         String name=UUID.randomUUID()+".png";
         Uri u=j.sample(name,"image/png","test.png");
         String sha=FileTypeUtils.sha256(c,u);
-        MediaVaultActivity a=j.open(MediaVaultActivity.class,null);
+        MediaVaultActivity a=j.fromCard(MediaVaultActivity.class,"media_vault",null);
         try{
             Set<String> before=new HashSet<>(Arrays.asList(Objects.requireNonNull(a.dir().list())));
             h.select(a,R.id.importMediaVault,null);
@@ -289,7 +289,7 @@ public class Evidence159Test {
         Set<String> favorites=FileHubStore.fav(c);
         String history=state.getString("recent",null);
         boolean hadFavorites=state.contains("fav");
-        UniversalFileHubActivity a=j.open(UniversalFileHubActivity.class,null);
+        UniversalFileHubActivity a=j.fromCard(UniversalFileHubActivity.class,"universal_file_hub",null);
         try{
             Intent pick=tap(a,R.id.pickAnyFile);h.i.waitForIdleSync();
             assertNull(a.current);assertEquals(Intent.ACTION_OPEN_DOCUMENT,pick.getAction());
@@ -310,7 +310,7 @@ public class Evidence159Test {
         }
     }
     @Test public void filterControls(){
-        ColorBackgroundRemoverActivity a=j.open(ColorBackgroundRemoverActivity.class,null);
+        ColorBackgroundRemoverActivity a=j.fromCard(ColorBackgroundRemoverActivity.class,"color_background_remover",null);
         try{
             h.i.runOnMainSync(()->{
                 for(int threshold:new int[]{0,20}){
@@ -323,7 +323,7 @@ public class Evidence159Test {
                 }
             });
         }finally{j.close(a);}
-        ImageProActivity b=j.open(ImageProActivity.class,null);
+        ImageProActivity b=j.fromCard(ImageProActivity.class,"image_pro",null);
         try{
             h.i.runOnMainSync(()->{
                 b.bmp=Bitmap.createBitmap(16,16,Bitmap.Config.ARGB_8888);
@@ -333,7 +333,7 @@ public class Evidence159Test {
                 assertEquals(Color.rgb(40,40,40),b.bmp.getPixel(0,0));
             });
         }finally{j.close(b);}
-        WatermarkActivity w=j.open(WatermarkActivity.class,null);
+        WatermarkActivity w=j.fromCard(WatermarkActivity.class,"watermark",null);
         try{
             h.i.runOnMainSync(()->{
                 w.text.setText("LAB");
@@ -349,14 +349,14 @@ public class Evidence159Test {
         }finally{j.close(w);}
     }
     @Test public void safetyActions(){
-        SafetyHubActivity a=j.open(SafetyHubActivity.class,null);
+        SafetyHubActivity a=j.fromCard(SafetyHubActivity.class,"safety_hub",null);
         try{
             Intent report=send(tap(a,R.id.shareSafetyReport));
             assertEquals("text/plain",report.getType());
             assertTrue(report.getStringExtra(Intent.EXTRA_TEXT).startsWith(a.getString(R.string.report_header)));
             assertTrue(report.getStringExtra(Intent.EXTRA_TEXT).contains(a.getString(R.string.bank_no_access_short)));
         }finally{j.close(a);}
-        LinkScannerActivity b=j.open(LinkScannerActivity.class,null);
+        LinkScannerActivity b=j.fromCard(LinkScannerActivity.class,"link_scanner",null);
         SharedPreferences prefs=c.getSharedPreferences("trusted_domains",0);
         boolean existed=prefs.contains("custom");Set<String> old=TrustedDomainStore.get(c);
         try{
@@ -366,7 +366,7 @@ public class Evidence159Test {
             assertTrue(TrustedDomainStore.matches(c,"sub.verify159.invalid"));
             assertFalse(TrustedDomainStore.matches(c,"notverify159.invalid"));
         }finally{prefs.edit().putStringSet("custom",existed?old:null).apply();j.close(b);}
-        ClipboardSafetyActivity d=j.open(ClipboardSafetyActivity.class,null);
+        ClipboardSafetyActivity d=j.fromCard(ClipboardSafetyActivity.class,"clipboard_safety",null);
         ClipboardManager cb=c.getSystemService(ClipboardManager.class);
         try{
             j.waitFor("clipboard focus",d::hasWindowFocus);
@@ -378,7 +378,7 @@ public class Evidence159Test {
         }finally{h.i.runOnMainSync(cb::clearPrimaryClip);j.close(d);}
     }
     @Test public void hashImport()throws Exception{
-        SecurityCenterActivity a=j.open(SecurityCenterActivity.class,null);
+        SecurityCenterActivity a=j.fromCard(SecurityCenterActivity.class,"security_center",null);
         HashDatabase db=new HashDatabase(c);
         SharedPreferences prefs=c.getSharedPreferences("local_hash_db",0);
         boolean existed=prefs.contains("malicious_sha256");Set<String> old=db.all();
@@ -398,7 +398,7 @@ public class Evidence159Test {
         }finally{prefs.edit().putStringSet("malicious_sha256",existed?old:null).apply();j.close(a);assertTrue(file.delete());}
     }
     @Test public void backupActions()throws Exception{
-        LocalBackupActivity a=j.open(LocalBackupActivity.class,null);
+        LocalBackupActivity a=j.fromCard(LocalBackupActivity.class,"local_backup",null);
         File backup=new File(c.getCacheDir(),UUID.randomUUID()+".nvb");
         File legacy=File.createTempFile("preview159",".json",c.getCacheDir());
         boolean had=a.prefs.contains("frequency"),old=a.prefs.getBoolean("frequency",false);

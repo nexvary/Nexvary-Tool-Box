@@ -87,8 +87,10 @@ public class AllInOneHubActivity extends BaseActivity {
     }
     void select(int index){
         if(search.length()==0)positions[tab]=scroll.getScrollY();
-        changing=true;search.setText("");search.clearFocus();changing=false;
-        getSystemService(InputMethodManager.class).hideSoftInputFromWindow(search.getWindowToken(),0);
+        if(search.length()!=0||search.hasFocus()){
+            changing=true;search.setText("");search.clearFocus();changing=false;
+            getSystemService(InputMethodManager.class).hideSoftInputFromWindow(search.getWindowToken(),0);
+        }
         tab=index;render();
     }
     private void heading(String text){
@@ -128,9 +130,10 @@ public class AllInOneHubActivity extends BaseActivity {
         String q=search.getText().toString().trim();
         Configuration cfg=getResources().getConfiguration();
         boolean compact=cfg.screenWidthDp<355||cfg.fontScale>1.2f;
+        String[] words=q.isEmpty()?null:ToolRegistry.normalize(q).split(" +");
         String previous="";LinearLayout row=null;
         for(Tool t:ALL){
-            if(!q.isEmpty()){if(t.matches(q))append(card(t,true,false));continue;}
+            if(words!=null){if(t.matchesWords(words))append(card(t,true,false));continue;}
             if(t.tab!=tab)continue;
             if(!previous.equals(t.section)){
                 if(!previous.isEmpty()||tab!=0)heading(ar?t.sectionAr:t.section);

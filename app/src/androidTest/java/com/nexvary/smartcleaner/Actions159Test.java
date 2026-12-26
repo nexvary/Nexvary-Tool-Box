@@ -36,7 +36,7 @@ public class Actions159Test {
         String name=UUID.randomUUID()+".png";
         Uri u=j.sample(name,"image/png","test.png");
         String sha=FileTypeUtils.sha256(c,u);
-        SecureArchiveActivity a=j.open(SecureArchiveActivity.class,null);
+        SecureArchiveActivity a=j.fromCard(SecureArchiveActivity.class,"secure_archive",null);
         try{
             File encrypted=fixture.selectedOutput(a,R.id.createSecureArchive,u,"Secure Archives",a.status,".nva");
             File dir=fixture.selectedOutput(a,R.id.restoreSecureArchive,Uri.fromFile(encrypted),"Secure Archive Restored",a.status,"");
@@ -50,7 +50,11 @@ public class Actions159Test {
             try(InputStream in=c.getContentResolver().openInputStream(u)){ArchiveIO.copy(in,out,ArchiveIO.LIMIT);}
             out.closeEntry();
         }
-        ZipManagerActivity b=j.open(ZipManagerActivity.class,Uri.fromFile(zip));
+        Uri archive=j.sample("fixture159.zip","application/zip","sample.docx");
+        try(OutputStream stream=c.getContentResolver().openOutputStream(archive,"wt")){
+            java.nio.file.Files.copy(zip.toPath(),stream);
+        }
+        ZipManagerActivity b=j.fromCard(ZipManagerActivity.class,"zip_manager",archive);
         try{
             File dir=produced("Extracted",b.status,"",()->h.click(b,R.id.extractZip));
             File restored=new File(dir,name);
@@ -62,13 +66,13 @@ public class Actions159Test {
     @Test public void pageOutputs()throws Exception{
         Uri u=j.sample("page159.pdf","application/pdf","1.pdf");
         String sha=FileTypeUtils.sha256(c,u);
-        PdfToolsActivity a=j.open(PdfToolsActivity.class,u);
+        PdfToolsActivity a=j.fromCard(PdfToolsActivity.class,"pdf_tools",u);
         try{
             h.i.runOnMainSync(()->a.page.setText("1"));
             File f=produced("PDF Tools",a.status,"page_1_",()->h.click(a,R.id.exportPdfPage));
             assertEquals(1,PdfTools.pageCount(c,Uri.fromFile(f)));assertTrue(f.delete());
         }finally{j.close(a);}
-        PdfStampActivity b=j.open(PdfStampActivity.class,u);
+        PdfStampActivity b=j.fromCard(PdfStampActivity.class,"pdf_stamp",u);
         try{
             h.i.runOnMainSync(()->b.text.setText("LAB159"));
             File f=produced("PDF Tools",b.status,"stamp-",()->h.click(b,R.id.applyStamp));
@@ -78,7 +82,7 @@ public class Actions159Test {
         assertEquals(sha,FileTypeUtils.sha256(c,u));
         File text=File.createTempFile("input159",".txt",c.getCacheDir());
         try(PrintWriter w=new PrintWriter(text)){w.println("Nexvary 159");}
-        UniversalConverterActivity d=j.open(UniversalConverterActivity.class,null);
+        UniversalConverterActivity d=j.fromCard(UniversalConverterActivity.class,"universal_converter",null);
         try{
             h.select(d,R.id.pickConvertFile,Uri.fromFile(text));
             File f=produced("Converted",d.status,"text_",()->{h.click(d,R.id.convertTextPdf);h.dialogPositive();});
@@ -88,7 +92,7 @@ public class Actions159Test {
     @Test public void mediaSources()throws Exception{
         Uri video=j.sample("frame159.mp4","video/mp4","lab.mp4");
         String hash=FileTypeUtils.sha256(c,video);
-        VideoFrameActivity a=j.open(VideoFrameActivity.class,video);
+        VideoFrameActivity a=j.fromCard(VideoFrameActivity.class,"video_frame",video);
         try{
             h.i.runOnMainSync(()->a.sec.setText("0"));
             fixture.inspectJpeg(produced("Frames",a.status,"frame_",()->h.click(a,R.id.extractFrame)),0);
@@ -96,14 +100,14 @@ public class Actions159Test {
         assertEquals(hash,FileTypeUtils.sha256(c,video));
         Uri photo=j.sample("photo159.jpg","image/jpeg","camera4000.jpg");
         String before=FileTypeUtils.sha256(c,photo);
-        MetadataEditorActivity b=j.open(MetadataEditorActivity.class,null);
+        MetadataEditorActivity b=j.fromCard(MetadataEditorActivity.class,"metadata_editor",null);
         try{
             h.select(b,R.id.pickMetadataImage,null);assertNull(b.uri);
             h.select(b,R.id.pickMetadataImage,photo);
             j.waitFor("EXIF",()->photo.equals(b.uri)&&!b.getString(R.string.working).contentEquals(b.out.getText()));
         }finally{j.close(b);}
         assertEquals(before,FileTypeUtils.sha256(c,photo));
-        DocumentScannerActivity d=j.open(DocumentScannerActivity.class,null);
+        DocumentScannerActivity d=j.fromCard(DocumentScannerActivity.class,"document_scanner",null);
         Intent camera=fixture.tap(d,R.id.captureDocument);
         assertEquals(android.provider.MediaStore.ACTION_IMAGE_CAPTURE,camera.getAction());
         Uri output=camera.getParcelableExtra(android.provider.MediaStore.EXTRA_OUTPUT);
@@ -114,21 +118,21 @@ public class Actions159Test {
         }
     }
     @Test public void localReview()throws Exception{
-        VirusScanActivity v=j.open(VirusScanActivity.class,null);
+        VirusScanActivity v=j.fromCard(VirusScanActivity.class,"virus_scan",null);
         try{
             android.widget.LinearLayout results=v.findViewById(R.id.virusResults);
             h.select(v,R.id.virusScanButton,null);assertEquals(0,results.getChildCount());
             h.select(v,R.id.virusScanButton,Uri.fromFile(new File(c.getApplicationInfo().sourceDir)));
             j.waitFor("local APK report",()->results.getChildCount()==1);
         }finally{j.close(v);}
-        SecurityCenterActivity a=j.open(SecurityCenterActivity.class,null);
+        SecurityCenterActivity a=j.fromCard(SecurityCenterActivity.class,"security_center",null);
         try{
             TextView result=a.findViewById(R.id.securitySummary);
             h.click(a,R.id.scanInstalledAppsButton);
             j.waitFor("visible summary",()->a.findViewById(R.id.scanInstalledAppsButton).isEnabled()
                 &&result.length()>0&&!a.getString(R.string.security_scanning_apps).contentEquals(result.getText()));
         }finally{j.close(a);}
-        ScamShieldActivity b=j.open(ScamShieldActivity.class,null);
+        ScamShieldActivity b=j.fromCard(ScamShieldActivity.class,"scam_shield",null);
         try{
             TextView score=b.findViewById(R.id.scamScore);
             j.waitFor("first score",()->score.length()>0&&!b.getString(R.string.working).contentEquals(score.getText()));
@@ -164,7 +168,7 @@ public class Actions159Test {
         ScanResult saved=ScanStore.latest;boolean completed=ScanStore.completed;
         long time=ScanStore.completedAt;String note=ScanStore.accessNote;
         try{
-            MainActivity a=j.open(MainActivity.class,null);
+            MainActivity a=j.fromCard(MainActivity.class,"main",null);
             try{
                 j.waitFor("scan focus",a::hasWindowFocus);
                 h.click(a,R.id.scanButton);
@@ -221,7 +225,7 @@ public class Actions159Test {
     }
     @Test public void informationScreens()throws Exception{
         Uri video=j.sample("info159.mp4","video/mp4","lab.mp4");
-        MediaInfoActivity media=j.open(MediaInfoActivity.class,video);
+        MediaInfoActivity media=j.fromCard(MediaInfoActivity.class,"media_info",video);
         try{
             String s=media.out.getText().toString();
             assertTrue(s.contains("Width: 160"));assertTrue(s.contains("Height: 96"));
@@ -229,12 +233,12 @@ public class Actions159Test {
         }finally{j.close(media);}
         Uri u=j.sample("check159.png","image/png","test.png");
         String sha=FileTypeUtils.sha256(c,u);
-        FileIntegrityActivity check=j.open(FileIntegrityActivity.class,u);
+        FileIntegrityActivity check=j.fromCard(FileIntegrityActivity.class,"file_integrity",u);
         try{
             j.waitFor("digest",()->check.out.getText().toString().contains(sha));
             assertTrue(check.out.getText().toString().contains(check.getString(R.string.extension_consistent)));
         }finally{j.close(check);}
-        ScamAcademyActivity academy=j.open(ScamAcademyActivity.class,null);
+        ScamAcademyActivity academy=j.fromCard(ScamAcademyActivity.class,"scam_academy",null);
         try{
             int index=0;
             for(ScamScenarioEngine.Scenario lesson:ScamScenarioEngine.all()){

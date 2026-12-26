@@ -21,7 +21,7 @@ public class GuardTest {
  @Test public void syntheticDelete()throws Exception{
     File file=File.createTempFile("synthetic-", ".tmp",c.getExternalFilesDir(null));
     byte[] data=new byte[]{3,1,4,1,5};Files.write(file.toPath(),data);
-    AppFileShredderActivity a=(AppFileShredderActivity)test.startActivitySync(new Intent(c,AppFileShredderActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+    AppFileShredderActivity a=new JourneyTest().fromCard(AppFileShredderActivity.class,"app_file_shredder",null);
     try{
         test.runOnMainSync(()->{
             for(int i=0;i<a.list.getChildCount();i++){

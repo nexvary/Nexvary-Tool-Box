@@ -67,6 +67,31 @@ exercise outside159 2 "$base.External159Test"
 exercise engines 15 "$base.DeviceTest,$base.Integrity157Test"
 adb exec-out run-as "$pkg" cat files/operations.tsv
 if [[ $api =~ ^(29|31|35|36)$ ]];then
+  exercise storage159 1 "$base.StorageFault159Test#publishRetry"
+  # Separate instrumentation and a fresh CI AVD. No physical device can enter this branch.
+  if [[ $api == 35 || $api == 36 ]];then
+    test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
+    test "$(adb emu avd name | head -1 | tr -d '\r')" = lab
+    interrupted="$RUNNER_TEMP/interrupt159"
+    timeout 105 adb shell am instrument -w -r -e interrupt159 yes -e class "$base.StorageFault159Test#stageInterruption" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" >"$interrupted" &
+    writer=$!
+    for n in {1..60}; do
+      if grep -q 'phase159=interruption_ready' "$interrupted";then break;fi
+      if ! kill -0 "$writer" 2>/dev/null;then break;fi
+      sleep 1
+    done
+    if grep -q 'phase159=interruption_ready' "$interrupted" && adb shell run-as "$pkg" ls files/vault | grep -E '^vault-.*[.]part';then
+      adb shell am force-stop "$pkg"
+      wait "$writer" || true
+      sleep 3
+      exercise restart159 1 "$base.StorageFault159Test#afterInterruption"
+    else
+      cat "$interrupted"
+      echo "::error::Missing in-flight staging file"
+      failures=$((failures+1))
+      wait "$writer" || true
+    fi
+  fi
   exercise actions159 9 "$base.Actions159Test"
   exercise evidence159 15 "$base.Evidence159Test"
   exercise analyzer 1 "$base.Analyzer157Test"
@@ -112,6 +137,20 @@ fi
 if [[ $api == 35 || $api == 36 ]];then
   for permission in READ_MEDIA_IMAGES READ_MEDIA_VIDEO READ_MEDIA_AUDIO; do adb shell pm grant "$pkg" "android.permission.$permission"; done
   exercise allcards158 2 "$base.Card158Test"
+  # Count paths only in successful groups. A missing tool or unrelated route fails the job.
+  python3 - "$RUNNER_TEMP" <<'PY' || failures=$((failures+1))
+import re, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+expected = set(re.findall(r'new Tool\("([^"]+)"',Path("app/src/main/java/com/nexvary/smartcleaner/ToolRegistry.java").read_text()))
+seen = set()
+for group in "actions159 evidence159 analyzer integrated159 pixels159 folders159 read159 audio159 cards158 editors158 guards allcards158".split():
+    log = (root/group).read_text()
+    if re.search(r"^OK \(\d+ tests?\)",log,re.M):
+        seen.update(re.findall(r"^INSTRUMENTATION_STATUS: card_path159=(\w+)",log,re.M))
+print("Functional paths",len(seen),"missing",sorted(expected-seen),"extra",sorted(seen-expected))
+if len(expected)!=71 or seen!=expected: sys.exit(1)
+PY
   exercise rotations158 1 "$base.RepeatRotation158Test"
   adb push tools/profile158.sh /data/local/tmp/profile158.sh
   timeout 600 adb shell sh /data/local/tmp/profile158.sh |tee "$RUNNER_TEMP/launch158"

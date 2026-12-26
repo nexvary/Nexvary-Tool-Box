@@ -19,12 +19,17 @@ final class ToolRegistry {
         }
         String label(boolean arabic){return arabic?ar:en;}
         boolean matches(String query){
-            for(String word:normalize(query).split(" +")) if(!keys.contains(word))return false;
+            return matchesWords(normalize(query).split(" +"));
+        }
+        boolean matchesWords(String[] words){
+            for(String word:words) if(!keys.contains(word))return false;
             return true;
         }
     }
+    private static final java.util.regex.Pattern ALEF=java.util.regex.Pattern.compile("[أإآ]");
+    private static final java.util.regex.Pattern MARKS=java.util.regex.Pattern.compile("[ً-ْـ]");
     static String normalize(String s){
-        return s.toLowerCase(Locale.ROOT).replaceAll("[أإآ]","ا").replaceAll("[ً-ْـ]","").trim();
+        return MARKS.matcher(ALEF.matcher(s.toLowerCase(Locale.ROOT)).replaceAll("ا")).replaceAll("").trim();
     }
     static Tool find(String id){
         for(Tool t:ALL) if(t.id.equals(id))return t;

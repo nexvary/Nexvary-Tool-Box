@@ -27,13 +27,14 @@ public class Journeys158Test {
         lab.cleanup();
     }
     <T extends Activity>T card(Class<T> type,String id){
-        return lab.follow(type,()->{
+        T page=lab.follow(type,()->{
             ToolRegistry.Tool t=ToolRegistry.find(id);
             assertNotNull(id,t);
             home.select(t.tab);
             View card=home.findViewById(R.id.toolResults).findViewWithTag(id);
             assertNotNull(id,card);assertTrue(card.performClick());
         });
+        JourneyTest.path(i,id);return page;
     }
     @Test public void linkAndPayload(){
         LinkScannerActivity a=card(LinkScannerActivity.class,"link_scanner");

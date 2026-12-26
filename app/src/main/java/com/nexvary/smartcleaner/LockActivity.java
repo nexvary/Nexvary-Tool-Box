@@ -31,8 +31,8 @@ public class LockActivity extends Activity{
         if(!primary.isEnabled())status.setText("");
         primary.setEnabled(true);
         forgot.setEnabled(true);
-        pin.setText("");
-        confirm.setText("");
+        if(pin.length()>0)pin.setText("");
+        if(confirm.length()>0)confirm.setText("");
         super.onPause();
     }
     @Override protected void onDestroy(){
@@ -74,6 +74,7 @@ public class LockActivity extends Activity{
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
         getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_lock);
         UiPolish.decorate(this);

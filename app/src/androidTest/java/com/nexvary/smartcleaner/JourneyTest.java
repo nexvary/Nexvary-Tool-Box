@@ -46,6 +46,34 @@ public class JourneyTest {
         SessionGuard.unlocked=true;
         return type.cast(test.startActivitySync(new Intent(c,type).setData(u).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
     }
+    static void path(Instrumentation test,String id){
+        Bundle event=new Bundle();event.putString("card_path159",id);test.sendStatus(2,event);
+    }
+    /** Enter via the actual dashboard. Intercept only the external document picker. */
+    <A extends Activity>A fromCard(Class<A> type,String id,Uri input){
+        AllInOneHubActivity home=open(AllInOneHubActivity.class,null);
+        ToolRegistry.Tool tool=ToolRegistry.find(id);assertNotNull(id,tool);
+        Instrumentation.ActivityMonitor picker=new Instrumentation.ActivityMonitor(){
+            @Override public Instrumentation.ActivityResult onStartActivity(Intent intent){
+                if(!Intent.ACTION_OPEN_DOCUMENT.equals(intent.getAction()))return null;
+                return input==null?new Instrumentation.ActivityResult(Activity.RESULT_CANCELED,null):
+                    new Instrumentation.ActivityResult(Activity.RESULT_OK,new Intent().setData(input));
+            }
+        };
+        test.addMonitor(picker);
+        try{
+            waitFor(id+" dashboard",home::hasWindowFocus);
+            A page=follow(type,()->{
+                home.select(tool.tab);
+                View card=home.findViewById(R.id.toolResults).findViewWithTag(id);
+                assertNotNull(id,card);assertTrue(id,card.performClick());
+            });
+            if(input!=null)assertEquals(id,input,page.getIntent().getData());
+            waitFor(id+" destination",page::hasWindowFocus);
+            path(test,id);
+            return page;
+        }finally{test.removeMonitor(picker);test.runOnMainSync(home::finish);}
+    }
     long waitBudget(){
         android.os.Bundle args=androidx.test.platform.app.InstrumentationRegistry.getArguments();
         return ("yes".equals(args.getString("upgrade"))||"8h".equals(args.getString("soak159")))?300000L:30000L;
