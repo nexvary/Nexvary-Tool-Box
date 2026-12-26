@@ -2,9 +2,9 @@
   "baseline_sha": "177883f5fd2262dbb3f8579aa1852ac6c4802658",
   "branch": "feature/toolbox-13-build-160-complete-upgrade",
   "draft_pr": "https://github.com/nexvary/Nexvary-Tool-Box/pull/4",
-  "current_build": 167,
-  "current_phase": "Separate Android companion and Windows local transport",
-  "latest_commit": "dcfd658ada79ccda6940669b7c3bc75d86462ee6",
+  "current_build": 168,
+  "current_phase": "Banking reminder and release hold",
+  "latest_commit": "1f60fbc750b1a9eea31764ba13c89b93cb5b8ee5",
   "commit_scope": "Last application source revision at evidence collection. Resolve the current documentation head with git rev-parse HEAD.",
   "completed_tasks": [
     "Pin Build 159, audit source and retain 71 tool IDs",
@@ -26,20 +26,22 @@
     "نجح 400 تنفيذ على 29–34 للبناء 163 و93 تنفيذًا ضمن عينة 164. أضاف 165 ترتيب صفحات PDF وتدويرها واستيراد الصور وتحسين المستندات ونجح 63 اختبار وحدة.",
     "نجح اختبار الصفحات المحمية وترتيب النسخة على API 34 في 165. أضاف 166 إزاحة توقيت الترجمة ومعاينتها وتصدير نسخة منفصلة. نجح 67 اختبار وحدة.",
     "51975233409 API 35 and 36 passed vault interruption and retry. This run still has earlier crop failures on other APIs.",
-    "نجح 684 تنفيذًا في 161 على 29–36. عاد تشغيل 166 المصحح لاجتياز البناء. نجح بناء رفيق Windows على Linux ونقل بيانات اصطناعية بين Java و.NET عبر TLS في 167."
+    "نجح 684 تنفيذًا في 161 على 29–36. عاد تشغيل 166 المصحح لاجتياز البناء. نجح بناء رفيق Windows على Linux ونقل بيانات اصطناعية بين Java و.NET عبر TLS في 167.",
+    "نجح بناء 168 محليًا و69 اختبار وحدة. تم فصل مدة التذكير عن قفل التطبيق وإضافة مؤشرات النظام ودليل ثنائي اللغة. أعيد تجهيز شهادة جلسة Windows لمزوّد نظام التشغيل."
   ],
   "pending_tasks": [
     "Verify interruption, removable storage, durable scheduling, process recovery, scope adoption and large-scale benchmarks for 161",
     "Review API 29-36 integration results, visual captures, provider failures and repeated authorization",
     "Test 155-159 direct upgrades and chains including 160, reboot, new imports and vault recovery",
     "Run 8-hour endurance and all 50 field scenarios, including TalkBack and physical removable storage",
-    "Complete workstreams 161 through 168 and RC1 per docs/upgrade160/EXECUTION-PLAN.md"
+    "Resolve remaining 160–168 and RC1 requirements in docs/qualification/RC1/RELEASE-CHECKLIST.md"
   ],
   "failed_tests": [
     "63ad675 run 51961584577 scan160 failed positive unchanged-target assertion on API 30, 32, 33 and 34. Changed provider detection at e4aab20. Retain original run.",
     "3b0e27d run 51962886079 API 35 and 36 StorageFault159Test.afterInterruption staging cleanup. Repair at 2bd45e9, verify against CI.",
     "2bd45e9 run 51975233409 similar161 crop mismatch observed on API 33/34. Recheck all devices after ee7b02c.",
-    "51977902493 setup failed before any Android tests. Restored upload-artifact SHA from Build 165."
+    "51977902493 setup failed before any Android tests. Restored upload-artifact SHA from Build 165.",
+    "Windows 51978578234 TLS unexpected EOF. Changed Windows certificate key provider and reran loopback on Linux. Check fresh Windows CI."
   ],
   "blocked_items": [
     "Owner signing environment unavailable",
@@ -63,8 +65,12 @@
     "docs/qualification/166",
     "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51977514989",
     "docs/qualification/167",
-    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51978098419"
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51978098419",
+    "docs/qualification/168",
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51978578161",
+    "docs/qualification/RC1",
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51978578234"
   ],
-  "next_executable_action": "Verify Windows CI and Android workflows. Test paired physical devices and complete permissions, privacy and session review.",
+  "next_executable_action": "Review fresh Windows and Android checks on PR 4, retain failed jobs, refresh evidence and address the open RC1 checklist.",
   "release_decision": "HOLD — NOT READY FOR PRODUCTION"
 }
