@@ -71,7 +71,9 @@ if [[ $api == 30 ]];then
   mkdir -p "$RUNNER_TEMP/visual160"
   for locale in ar en; do
     for mode in 0 1 2 3; do
-      for screen in top links files; do
+      screens=(top links files)
+      if [[ $mode == 1 || $mode == 2 ]]; then screens+=(dashboard); fi
+      for screen in "${screens[@]}"; do
         name="contacts160-$locale$mode$screen.png"
         adb exec-out run-as "$pkg" cat "files/$name" > "$RUNNER_TEMP/visual160/$name"
         test -s "$RUNNER_TEMP/visual160/$name"

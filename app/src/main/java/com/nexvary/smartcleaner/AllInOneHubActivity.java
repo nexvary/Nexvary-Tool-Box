@@ -38,6 +38,26 @@ public class AllInOneHubActivity extends BaseActivity {
         title=findViewById(R.id.tabTitle);ar=UiPolish.arabic(title);labels=ar?AR:EN;
         prefs=getSharedPreferences("file_hub",0);
         Configuration display=getResources().getConfiguration();
+        if(display.screenWidthDp<440 || display.fontScale>1.12f) {
+            TextView brand=findViewById(R.id.brandWord);
+            brand.setVisibility(View.GONE);
+            if(display.screenWidthDp>=320 && display.fontScale<=1.12f){
+                brand.setVisibility(View.VISIBLE);
+                brand.setTextSize(10);
+                title.setTextSize(17);
+            }
+        }
+        boolean night=(display.uiMode&Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;
+        findViewById(R.id.dashboard162).setOnClickListener(v->{
+            dashboard=new Dashboard(this);
+            dashboard.show();
+        });
+        findViewById(R.id.contrast162).setContentDescription(getString(night?R.string.light162:R.string.dark162));
+        findViewById(R.id.contrast162).setOnClickListener(v->{
+            if(!SessionGuard.unlocked)return;
+            prefs.edit().putInt("appearance",night?1:2).apply();
+            recreate();
+        });
         if(display.fontScale>1.3f&&display.screenWidthDp<500){
             findViewById(R.id.brandWord).setVisibility(View.GONE);
             title.setTextSize(18);
@@ -289,6 +309,11 @@ public class AllInOneHubActivity extends BaseActivity {
             }
             next.setClipData(clip);next.putExtra("merge",true);}
         try{startActivity(next);}catch(SecurityException e){failed();}
+    }
+    Dashboard dashboard;
+    @Override protected void onStop(){
+        if(dashboard!=null) dashboard.dismiss();
+        super.onStop();
     }
     AlertDialog options;
     void menu(){

@@ -30,6 +30,9 @@ public class Guide160Test {
 
     private void snapshot(Activity page,String name) throws Exception {
         lab.waitFor(name,page::hasWindowFocus);
+        capture(name);
+    }
+    private void capture(String name) throws Exception {
         lab.test.waitForIdleSync();
         android.os.SystemClock.sleep(350);
         Bitmap bitmap=lab.test.getUiAutomation().takeScreenshot();
@@ -73,7 +76,21 @@ public class Guide160Test {
                         snapshot(page,key+"links");
                     } finally { lab.close(page); }
                     AllInOneHubActivity home=lab.open(AllInOneHubActivity.class,null);
-                    try { snapshot(home,language+mode+"files"); }
+                    try {
+                        snapshot(home,language+mode+"files");
+                        if(mode==1 || mode==2) {
+                            lab.test.runOnMainSync(()->{
+                                View toggle=home.findViewById(R.id.contrast162);
+                                assertEquals(home.getString(mode==1?R.string.dark162:R.string.light162),
+                                        toggle.getContentDescription());
+                                assertTrue(home.findViewById(R.id.dashboard162).performClick());
+                                assertTrue(home.dashboard.window().isShowing());
+                            });
+                            lab.waitFor("dashboard",()->home.dashboard.window().getWindow().getDecorView().hasWindowFocus());
+                            capture(language+mode+"dashboard");
+                            lab.test.runOnMainSync(()->home.dashboard.dismiss());
+                        }
+                    }
                     finally { lab.close(home); }
                 }
             }

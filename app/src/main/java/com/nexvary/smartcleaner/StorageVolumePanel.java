@@ -29,7 +29,7 @@ final class StorageVolumePanel {
     private LinearLayout panel;
     private int generation;
 
-    void refresh(MainActivity activity, LinearLayout categories, Executor executor) {
+    void refresh(android.app.Activity activity, android.view.View categories, Executor executor) {
         if (panel == null) {
             panel = new LinearLayout(activity);
             panel.setOrientation(LinearLayout.VERTICAL);
@@ -40,7 +40,7 @@ final class StorageVolumePanel {
         int token = ++generation;
         ScanResult result = ScanStore.latest;
         long timestamp = ScanStore.completedAt;
-        boolean partial = result.coverage.partial();
+        boolean partial = result.coverage.partial() || result.mediaChanged;
         // The cleanup flow removes results on the main thread. Copy only references.
         MediaItem[] snapshot = result.all.toArray(new MediaItem[0]);
         executor.execute(() -> {

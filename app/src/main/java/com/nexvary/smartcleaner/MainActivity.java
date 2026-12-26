@@ -33,10 +33,13 @@ public class MainActivity extends BaseActivity {
     private Button optionsButton, pauseButton, cancelButton;
     private ScanOptions options;
     private ScanJob watching;
+    private boolean fullRequest;
+    private boolean recoveryPrompt;
     private final Runnable tick=this::progress;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        fullRequest=savedInstanceState!=null && savedInstanceState.getBoolean("fullRequest");
         setContentView(R.layout.activity_main);
 
 
@@ -119,7 +122,8 @@ public class MainActivity extends BaseActivity {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.permission_title)
                 .setMessage(R.string.permission_desc)
-                .setNegativeButton(R.string.cancel, null)
+                .setOnCancelListener(d->fullRequest=false)
+                .setNegativeButton(R.string.cancel, (d,i)->fullRequest=false)
                 .setPositiveButton(R.string.grant, (d, w) -> requestMediaPermissions())
                 .show();
     }
@@ -145,6 +149,7 @@ public class MainActivity extends BaseActivity {
             if (hasAnyMediaPermission()) {
                 startMediaScan();
             } else {
+                fullRequest=false;
                 statusText.setText(R.string.media_permission_denied);
                 renderNotScannedCard();
             }
@@ -179,6 +184,11 @@ public class MainActivity extends BaseActivity {
 
     private void startMediaScan() {
         String access=getString(hasFullMediaPermission()?R.string.full_media_access:R.string.partial_media_access);
+        if (fullRequest) {
+            launchScan(access+" · "+getString(R.string.all_volumes161),"",java.util.Collections.emptyList(),false);
+            fullRequest=false;
+            return;
+        }
         launchScan(access+" · "+options.label(),options.volume(),java.util.Collections.emptyList(),false);
     }
 
@@ -192,7 +202,7 @@ public class MainActivity extends BaseActivity {
     }
 
     private void launchScan(String note,String volume,List<Uri> sources,boolean files) {
-        ScanJob job=new ScanJob(this,note,volume,sources,files,options.mode(),options.threshold());
+        ScanJob job=new ScanJob(this,note,volume,sources,files,fullRequest?ScanJob.FULL:options.mode(),options.threshold());
         if (!job.start()) {
             android.widget.Toast.makeText(this,R.string.busy161,android.widget.Toast.LENGTH_SHORT).show();
             return;
@@ -205,7 +215,22 @@ public class MainActivity extends BaseActivity {
         super.onStart();
         if (ScanJob.current()!=null) watching=ScanJob.current();
         if (watching!=null) progress();
-        else if (ScanRecovery.pending(this)) {
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        out.putBoolean("fullRequest",fullRequest);
+        super.onSaveInstanceState(out);
+    }
+
+    @Override protected void onAuthorized() {
+        if (getIntent().getBooleanExtra(Dashboard.FULL_SCAN,false)) {
+            getIntent().removeExtra(Dashboard.FULL_SCAN);
+            if (ScanJob.current()==null) {
+                fullRequest=true;
+                ensurePermissionAndScan();
+            }
+        } else if (!recoveryPrompt && !fullRequest && ScanJob.current()==null && ScanRecovery.pending(this)) {
+            recoveryPrompt=true;
             new AlertDialog.Builder(this).setTitle(R.string.interrupted161)
                     .setMessage(R.string.retry_notice161)
                     .setNegativeButton(android.R.string.cancel,(d,i)->ScanRecovery.clear(this))
