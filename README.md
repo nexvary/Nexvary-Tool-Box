@@ -25,6 +25,19 @@
 
 ---
 
+## Official product videos
+
+<div align="center">
+
+[![Watch in English](https://img.shields.io/badge/Watch-English-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=KsPRsnUF_RI)
+[![Watch in Arabic](https://img.shields.io/badge/Watch-Arabic-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=qlaR3MJ-W_E)
+
+[English video](https://www.youtube.com/watch?v=KsPRsnUF_RI) · [Arabic video](https://www.youtube.com/watch?v=qlaR3MJ-W_E) · [NEXVARY Inc. YouTube channel](https://www.youtube.com/channel/UC8GVl1e8Fls_nAL2n-1lEiw)
+
+</div>
+
+---
+
 ## A workspace for your digital life
 
 **NEXVARY Tool Box** brings practical Android utilities together through a searchable, five-section interface. Discover files, review storage, work with pictures and documents, play media, and access tools designed for managing sensitive local content.
