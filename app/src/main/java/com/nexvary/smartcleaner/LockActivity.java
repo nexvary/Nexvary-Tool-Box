@@ -89,8 +89,14 @@ public class LockActivity extends Activity{
     }
 
     private void sizeField(EditText field) {
-        int content=field.getLineHeight()+field.getCompoundPaddingTop()+field.getCompoundPaddingBottom();
-        field.getLayoutParams().height=Math.max(content,Math.max(field.getMinHeight(),field.getMinimumHeight()));
+        field.addOnLayoutChangeListener(new View.OnLayoutChangeListener(){
+            @Override public void onLayoutChange(View v,int left,int top,int right,int bottom,
+                    int oldLeft,int oldTop,int oldRight,int oldBottom){
+                if(bottom<=top)return;
+                v.removeOnLayoutChangeListener(this);
+                v.getLayoutParams().height=bottom-top;
+            }
+        });
     }
 
     private void bindViews() {
