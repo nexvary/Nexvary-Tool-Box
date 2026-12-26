@@ -144,7 +144,7 @@ from pathlib import Path
 root = Path(sys.argv[1])
 expected = set(re.findall(r'new Tool\("([^"]+)"',Path("app/src/main/java/com/nexvary/smartcleaner/ToolRegistry.java").read_text()))
 seen = set()
-for group in "actions159 evidence159 analyzer integrated159 pixels159 folders159 read159 audio159 cards158 editors158 guards allcards158".split():
+for group in "actions159 evidence159 analyzer integrated159 pixels159 folders159 read159 audio159 cards158 editors158 journeys guards allcards158".split():
     log = (root/group).read_text()
     if re.search(r"^OK \(\d+ tests?\)",log,re.M):
         seen.update(re.findall(r"^INSTRUMENTATION_STATUS: card_path159=(\w+)",log,re.M))

@@ -99,7 +99,13 @@ public class AllInOneHubActivity extends BaseActivity {
         h.setTextColor(getColor(R.color.electric_cyan));h.setPaddingRelative(0,dp(14),0,0);
         h.setAccessibilityHeading(true);list.addView(h);
     }
+    // Cache only static, activity-local search results. Dynamic free space stays live.
+    private final android.util.LruCache<String,TextView> results=new android.util.LruCache<>(32);
     private TextView card(Tool t,boolean result,boolean pair){
+        if(result){
+            TextView existing=results.get(t.id);
+            if(existing!=null&&existing.getParent()==null)return existing;
+        }
         TextView b=new TextView(this);b.setTag(t.id);b.setFocusable(true);
         b.setText(result?getString(R.string.pair157,t.label(ar),labels[t.tab]):t.label(ar));
         b.setTypeface(ar?getResources().getFont(R.font.amiri_bold):Typeface.DEFAULT_BOLD);
@@ -109,6 +115,7 @@ public class AllInOneHubActivity extends BaseActivity {
         Drawable d=icon(t.icon,pair?44:34);b.setCompoundDrawablePadding(dp(pair?6:12));
         b.setCompoundDrawablesRelative(pair?null:d,pair?d:null,null,null);
         b.setOnClickListener(v->launch(t));
+        if(result)results.put(t.id,b);
         if(t.id.equals("main")&&!result){
             StatFs fs=new StatFs(Environment.getDataDirectory().getPath());
             String free=android.text.format.Formatter.formatShortFileSize(this,fs.getAvailableBytes());
@@ -120,13 +127,25 @@ public class AllInOneHubActivity extends BaseActivity {
     private void append(View v){
         LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(12);list.addView(v,p);
     }
+    private int renderedTab=-1;
     private void render(){
-        title.setText(labels[tab]);list.removeAllViews();
+        list.removeAllViews();
+        if(renderedTab!=tab){
+            title.setText(labels[tab]);
+            updateTabs();
+            renderedTab=tab;
+        }
+        renderCards();
+    }
+    private void updateTabs(){
         for(int i=0;i<5;i++){
+            if(renderedTab!=-1&&i!=tab&&i!=renderedTab)continue;
             TextView b=(TextView)bar.getChildAt(i);b.setSelected(i==tab);
             b.setTextColor(getColor(i==tab?R.color.electric_cyan:R.color.muted));
             b.setBackgroundResource(i==tab?R.drawable.nav_active:R.drawable.nav_idle);
         }
+    }
+    private void renderCards(){
         String q=search.getText().toString().trim();
         Configuration cfg=getResources().getConfiguration();
         boolean compact=cfg.screenWidthDp<355||cfg.fontScale>1.2f;
