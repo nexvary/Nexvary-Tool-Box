@@ -20,7 +20,7 @@ public class Recovery159Test {
         String pin=Integer.toString(10000000+new java.security.SecureRandom().nextInt(90000000));
         PasscodeStore.setup(c,pin);
         SessionGuard.unlocked=false;
-        LockActivity a=(LockActivity)h.i.startActivitySync(new Intent(c,LockActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        LockActivity a=(LockActivity)h.i.startActivitySync(new Intent(c,LockActivity.class).setAction(Intent.ACTION_MAIN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         try{
             lab.waitFor("locked",a::hasWindowFocus);
             assertEquals(View.VISIBLE,a.findViewById(R.id.lockForgot).getVisibility());
