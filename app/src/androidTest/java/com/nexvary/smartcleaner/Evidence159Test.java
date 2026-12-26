@@ -309,4 +309,133 @@ public class Evidence159Test {
             j.close(a);
         }
     }
+    @Test public void filterControls(){
+        ColorBackgroundRemoverActivity a=j.open(ColorBackgroundRemoverActivity.class,null);
+        try{
+            h.i.runOnMainSync(()->{
+                for(int threshold:new int[]{0,20}){
+                    a.bmp=Bitmap.createBitmap(8,8,Bitmap.Config.ARGB_8888);
+                    a.bmp.eraseColor(Color.BLACK);a.bmp.setPixel(3,3,Color.rgb(45,0,0));
+                    a.tol.setProgress(threshold);
+                    assertTrue(a.findViewById(R.id.bgRemove).performClick());
+                    assertEquals(0,a.bmp.getPixel(0,0));
+                    assertEquals(threshold==0?255:0,Color.alpha(a.bmp.getPixel(3,3)));
+                }
+            });
+        }finally{j.close(a);}
+        ImageProActivity b=j.open(ImageProActivity.class,null);
+        try{
+            h.i.runOnMainSync(()->{
+                b.bmp=Bitmap.createBitmap(16,16,Bitmap.Config.ARGB_8888);
+                b.bmp.eraseColor(Color.rgb(40,40,40));b.bmp.setPixel(8,8,Color.rgb(60,60,60));
+                assertTrue(b.findViewById(R.id.proSharpen).performClick());
+                assertEquals(Color.rgb(140,140,140),b.bmp.getPixel(8,8));
+                assertEquals(Color.rgb(40,40,40),b.bmp.getPixel(0,0));
+            });
+        }finally{j.close(b);}
+        WatermarkActivity w=j.open(WatermarkActivity.class,null);
+        try{
+            h.i.runOnMainSync(()->{
+                w.text.setText("LAB");
+                int previous=0;
+                for(int alpha:new int[]{20,100}){
+                    w.bmp=Bitmap.createBitmap(240,120,Bitmap.Config.ARGB_8888);w.bmp.eraseColor(Color.BLACK);
+                    w.alpha.setProgress(alpha);assertTrue(w.findViewById(R.id.watermarkApply).performClick());
+                    int max=0;
+                    for(int x=0;x<160;x++)for(int y=0;y<100;y++)max=Math.max(max,Color.red(w.bmp.getPixel(x,y)));
+                    assertTrue(max>previous);assertTrue(max<=alpha+1);previous=max;
+                }
+            });
+        }finally{j.close(w);}
+    }
+    @Test public void safetyActions(){
+        SafetyHubActivity a=j.open(SafetyHubActivity.class,null);
+        try{
+            Intent report=send(tap(a,R.id.shareSafetyReport));
+            assertEquals("text/plain",report.getType());
+            assertTrue(report.getStringExtra(Intent.EXTRA_TEXT).startsWith(a.getString(R.string.report_header)));
+            assertTrue(report.getStringExtra(Intent.EXTRA_TEXT).contains(a.getString(R.string.bank_no_access_short)));
+        }finally{j.close(a);}
+        LinkScannerActivity b=j.open(LinkScannerActivity.class,null);
+        SharedPreferences prefs=c.getSharedPreferences("trusted_domains",0);
+        boolean existed=prefs.contains("custom");Set<String> old=TrustedDomainStore.get(c);
+        try{
+            h.i.runOnMainSync(()->((android.widget.EditText)b.findViewById(R.id.linkInput)).setText("https://Verify159.invalid/test"));
+            h.click(b,R.id.addTrustedButton);
+            assertTrue(TrustedDomainStore.get(c).contains("verify159.invalid"));
+            assertTrue(TrustedDomainStore.matches(c,"sub.verify159.invalid"));
+            assertFalse(TrustedDomainStore.matches(c,"notverify159.invalid"));
+        }finally{prefs.edit().putStringSet("custom",existed?old:null).apply();j.close(b);}
+        ClipboardSafetyActivity d=j.open(ClipboardSafetyActivity.class,null);
+        ClipboardManager cb=c.getSystemService(ClipboardManager.class);
+        try{
+            j.waitFor("clipboard focus",d::hasWindowFocus);
+            h.i.runOnMainSync(cb::clearPrimaryClip);
+            h.click(d,R.id.inspectClipboard);assertEquals(d.getString(R.string.clipboard_empty),d.out.getText().toString());
+            h.i.runOnMainSync(()->cb.setPrimaryClip(ClipData.newPlainText("fixture","urgent bank OTP")));
+            h.click(d,R.id.inspectClipboard);
+            assertTrue(d.out.getText().toString().contains(d.getString(R.string.risk_score,90)));
+        }finally{h.i.runOnMainSync(cb::clearPrimaryClip);j.close(d);}
+    }
+    @Test public void hashImport()throws Exception{
+        SecurityCenterActivity a=j.open(SecurityCenterActivity.class,null);
+        HashDatabase db=new HashDatabase(c);
+        SharedPreferences prefs=c.getSharedPreferences("local_hash_db",0);
+        boolean existed=prefs.contains("malicious_sha256");Set<String> old=db.all();
+        File file=File.createTempFile("hash159",".txt",c.getCacheDir());
+        String value="0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+        try{
+            assertEquals(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS,tap(a,R.id.usageSettingsButton).getAction());
+            try(PrintWriter w=new PrintWriter(file)){w.println(value);w.println("bad");w.println(value);}
+            h.click(a,R.id.clearHashButton);assertEquals(0,db.size());
+            h.select(a,R.id.importHashButton,null);assertEquals(0,db.size());
+            h.select(a,R.id.importHashButton,Uri.fromFile(file));
+            TextView label=a.findViewById(R.id.hashStatus);
+            j.waitFor("hash count",()->a.getString(R.string.hash_db_status,1).contentEquals(label.getText()));
+            assertEquals(Collections.singleton(value),db.all());
+            h.click(a,R.id.clearHashButton);assertEquals(0,db.size());
+            assertEquals(a.getString(R.string.hash_db_status,0),label.getText().toString());
+        }finally{prefs.edit().putStringSet("malicious_sha256",existed?old:null).apply();j.close(a);assertTrue(file.delete());}
+    }
+    @Test public void backupActions()throws Exception{
+        LocalBackupActivity a=j.open(LocalBackupActivity.class,null);
+        File backup=new File(c.getCacheDir(),UUID.randomUUID()+".nvb");
+        File legacy=File.createTempFile("preview159",".json",c.getCacheDir());
+        boolean had=a.prefs.contains("frequency"),old=a.prefs.getBoolean("frequency",false);
+        try{
+            j.waitFor("backup focus",a::hasWindowFocus);
+            a.prefs.edit().putBoolean("frequency",true).apply();
+            try(PrintWriter w=new PrintWriter(legacy)){w.println("{\"frequency\":false}");}
+            h.select(a,R.id.legacyPrefs,null);
+            h.select(a,R.id.legacyPrefs,Uri.fromFile(legacy));
+            j.waitFor("legacy preview",()->(a.getString(R.string.legacy_note)+" · 1").contentEquals(a.status.getText()));
+            assertTrue(a.prefs.getBoolean("frequency",false));
+            Instrumentation.ActivityMonitor picker=new Instrumentation.ActivityMonitor(){
+                @Override public Instrumentation.ActivityResult onStartActivity(Intent intent){
+                    assertEquals(Intent.ACTION_CREATE_DOCUMENT,intent.getAction());
+                    assertEquals("application/octet-stream",intent.getType());
+                    return new Instrumentation.ActivityResult(Activity.RESULT_OK,new Intent().setData(Uri.fromFile(backup)));
+                }
+            };
+            h.i.addMonitor(picker);
+            try{
+                h.click(a,R.id.createBackup);
+                h.dialogPositive();
+                j.waitFor("saved settings",()->a.getString(R.string.export_ok).contentEquals(a.status.getText()));
+            }finally{h.i.removeMonitor(picker);}
+            byte[] encoded=java.nio.file.Files.readAllBytes(backup.toPath());
+            assertEquals(Boolean.TRUE,BackupCodec.decode(encoded,VaultCrypto.existing("NEXVARY_SETTINGS_1")).get("frequency"));
+            a.prefs.edit().putBoolean("frequency",false).apply();
+            h.select(a,R.id.restorePrefs,null);assertFalse(a.prefs.getBoolean("frequency",true));
+            h.select(a,R.id.restorePrefs,Uri.fromFile(backup));
+            j.waitFor("restore preview",()->a.status.getText().toString().contains(a.getString(R.string.replace_prefs)));
+            assertFalse(a.prefs.getBoolean("frequency",true));
+            h.dialogPositive();
+            j.waitFor("confirmed restore",()->a.prefs.getBoolean("frequency",false));
+            assertArrayEquals(encoded,java.nio.file.Files.readAllBytes(backup.toPath()));
+        }finally{
+            if(had)a.prefs.edit().putBoolean("frequency",old).apply();else a.prefs.edit().remove("frequency").apply();
+            j.close(a);legacy.delete();backup.delete();
+        }
+    }
 }

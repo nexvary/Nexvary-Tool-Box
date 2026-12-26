@@ -178,7 +178,7 @@ public class Flow159Test {
             click(link,R.id.pasteClipboardButton);assertNotNull(((EditText)link.findViewById(R.id.linkInput)).getError());
         }finally{lab.close(link);}
     }
-    private void dialogPositive(){
+    void dialogPositive(){
         UiAutomation ui=i.getUiAutomation();
         android.accessibilityservice.AccessibilityServiceInfo info=ui.getServiceInfo();
         info.flags|=android.accessibilityservice.AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;

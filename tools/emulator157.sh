@@ -67,7 +67,7 @@ exercise outside159 2 "$base.External159Test"
 exercise engines 15 "$base.DeviceTest,$base.Integrity157Test"
 adb exec-out run-as "$pkg" cat files/operations.tsv
 if [[ $api =~ ^(29|31|35|36)$ ]];then
-  exercise evidence159 4 "$base.Evidence159Test"
+  exercise evidence159 15 "$base.Evidence159Test"
   exercise analyzer 1 "$base.Analyzer157Test"
   exercise pdf158 4 "$base.Pdf158Test"
   exercise integrated159 6 "$base.Flow159Test"
