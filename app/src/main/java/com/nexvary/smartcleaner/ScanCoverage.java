@@ -10,6 +10,20 @@ public final class ScanCoverage {
     ScanControl control;
     volatile long found, processed;
     volatile int phase;
+    volatile long phaseStart, visualDone, visualTotal;
+
+    long estimateSeconds(long elapsed) {
+        int current=phase;
+        long done=current==1?processed:visualDone;
+        long total=current==1?found:visualTotal;
+        long millis=elapsed-phaseStart;
+        if (current==0 || done<3 || done>=total || millis<1000) return -1;
+        return (long)Math.ceil((double)millis*(total-done)/done/1000);
+    }
+    void beginPhase(int next) {
+        phaseStart=control==null?0:control.elapsedMillis();
+        phase=next;
+    }
     private final Set<MediaItem> incomplete = new HashSet<>();
     public long discovered, scanned, permissionDenied, failed, skipped, unknownSize, durationMillis;
     public long excluded, protectedCopies;

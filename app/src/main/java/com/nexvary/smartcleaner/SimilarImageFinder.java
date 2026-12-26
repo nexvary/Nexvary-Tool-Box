@@ -47,17 +47,22 @@ public final class SimilarImageFinder {
         result.similarImages.clear();
         result.similarityCacheHits = 0;
         int images = 0;
+        long total=0;
+        for (MediaItem candidate:result.all) if (candidate.mime.startsWith("image/")) total++;
+        result.coverage.visualTotal=quick?Math.min(total,QUICK_LIMIT):total;
+        result.coverage.visualDone=0;
         for (int start = 0; start < result.all.size(); start += BATCH) {
             int end = Math.min(result.all.size(), start + BATCH);
             for (int i = start; i < end; i++) {
                 if (result.coverage.interrupted()) return;
                 MediaItem item = result.all.get(i);
                 if (!item.mime.startsWith("image/")) continue;
-                if (quick && ++images > QUICK_LIMIT) {
+                if (quick && images >= QUICK_LIMIT) {
                     result.coverage.skipped++;
                     result.coverage.incomplete(item);
                     continue;
                 }
+                result.coverage.visualDone=images++;
                 String key = incremental && MediaIndex.versioned(item)
                         ? FileIdentity.key(item) + "|" + item.volumeVersion + "|" + item.generation
                         + "|" + item.size + "|" + item.modified : null;
@@ -82,6 +87,7 @@ public final class SimilarImageFinder {
             }
         }
         if (result.coverage.interrupted()) return;
+        result.coverage.visualDone=result.coverage.visualTotal;
         result.similarImages.addAll(matches);
         // Resolution is a review aid, never a recommendation to remove a file.
         result.similarImages.sort((a,b) -> Long.compare((long)b.width * b.height, (long)a.width * a.height));

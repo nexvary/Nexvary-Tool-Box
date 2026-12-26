@@ -205,6 +205,15 @@ public class MainActivity extends BaseActivity {
         super.onStart();
         if (ScanJob.current()!=null) watching=ScanJob.current();
         if (watching!=null) progress();
+        else if (ScanRecovery.pending(this)) {
+            new AlertDialog.Builder(this).setTitle(R.string.interrupted161)
+                    .setMessage(R.string.retry_notice161)
+                    .setNegativeButton(android.R.string.cancel,(d,i)->ScanRecovery.clear(this))
+                    .setPositiveButton(R.string.retry161,(d,i)->{
+                        ScanRecovery.clear(this);
+                        if (ScanJob.current()==null) ensurePermissionAndScan();
+                    }).show();
+        }
     }
 
     @Override protected void onStop() {
@@ -238,6 +247,9 @@ public class MainActivity extends BaseActivity {
         if (job.control.paused()) phase=getString(R.string.paused161);
         if (job.control.cancelled()) phase=getString(R.string.cancelling161);
         String message=getString(R.string.progress161,phase,c.found,c.processed,job.control.elapsedMillis()/1000);
+        long eta=c.estimateSeconds(job.control.elapsedMillis());
+        if (eta>0 && !job.control.paused() && !job.control.cancelled())
+            message+="\n"+getString(R.string.eta161,eta);
         if (!message.contentEquals(statusText.getText())) statusText.setText(message);
         statusText.postDelayed(tick,400);
     }
@@ -275,6 +287,7 @@ public class MainActivity extends BaseActivity {
         if (result.indexFailed) totals+="\n"+getString(R.string.index_error161);
         if (result.digestCacheHits>0 || result.similarityCacheHits>0)
             totals+="\n"+getString(R.string.reused161,result.digestCacheHits,result.similarityCacheHits);
+        if (result.mediaChanged) heading+="\n"+getString(R.string.changed161);
         statusText.setText(getString(R.string.scan_report160, heading, coverage, totals));
 
         renderCategories(result);

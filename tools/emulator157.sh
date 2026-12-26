@@ -82,7 +82,7 @@ fi
 exercise outside159 2 "$base.External159Test"
 exercise engines 15 "$base.DeviceTest,$base.Integrity157Test"
 exercise scan160 3 "$base.ScanIdentity160Test"
-exercise index161 3 "$base.MediaIndex161Test"
+exercise index161 4 "$base.MediaIndex161Test"
 exercise cleanup161 3 "$base.CleanupFlow161Test"
 exercise similar161 2 "$base.SimilarImages161DeviceTest"
 adb exec-out run-as "$pkg" cat files/operations.tsv

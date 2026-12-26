@@ -45,13 +45,14 @@ final class ScanJob {
     boolean start() {
         if (active!=null || ScanStore.latest.cleanupActive) return false;
         active=this;
+        if (sources.isEmpty()) ScanRecovery.begin(context);
         WORKER.execute(this::run);
         return true;
     }
 
     private void run() {
         control.attach();
-        try {
+        try (ScanWatch watch=new ScanWatch(context.getContentResolver(),sources.isEmpty())) {
             MediaScanner scanner=new MediaScanner(context);
             if (sources.isEmpty()) {
                 Set<String> before=MediaStore.getExternalVolumeNames(context);
@@ -68,6 +69,7 @@ final class ScanJob {
                 }
             }
             scanner.analyze(result,threshold,mode==QUICK,mode==SMART && sources.isEmpty());
+            watch.protect(result);
         } catch (RuntimeException unavailable) {
             failed=true;
         } finally {
@@ -90,13 +92,14 @@ final class ScanJob {
     private void finish() {
         if (active!=this) return;
         active=null;
+        if (sources.isEmpty()) ScanRecovery.clear(context);
         result.coverage.control=null;
         if (failed || control.cancelled() || result.coverage.cancelled || ScanStore.latest.cleanupActive) {
             failed=!control.cancelled();
             return;
         }
         ScanStore.latest=result;
-        ScanStore.completed=!result.coverage.partial();
+        ScanStore.completed=!result.coverage.partial() && !result.mediaChanged;
         ScanStore.completedAt=System.currentTimeMillis();
         ScanStore.accessNote=note;
     }

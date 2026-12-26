@@ -55,14 +55,14 @@ public class MediaScanner {
     void analyze(ScanResult result) { analyze(result,6,false,false); }
 
     void analyze(ScanResult result,int threshold,boolean quick,boolean incremental) {
-        result.coverage.phase=1;
+        result.coverage.beginPhase(1);
         try (MediaIndex cache=incremental?new MediaIndex(context):null) {
             if (cache!=null) {
                 try { cache.start(); index=cache; }
                 catch (RuntimeException unavailable) { result.indexFailed=true; }
             }
             findExactDuplicates(result);
-            result.coverage.phase=2;
+            result.coverage.beginPhase(2);
             if (!result.coverage.interrupted())
                 SimilarImageFinder.populate(context.getContentResolver(),result,threshold,quick,incremental);
             result.finish(context);

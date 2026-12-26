@@ -22,7 +22,7 @@ public class ScanResult {
     public final Map<String, List<MediaItem>> duplicateGroups = new LinkedHashMap<>();
     public final ScanCoverage coverage = new ScanCoverage();
     public final Map<MediaItem,String> parentIds = new java.util.HashMap<>();
-    public boolean readOnly;
+    public boolean readOnly, mediaChanged;
     final Set<MediaItem> unreadable = new HashSet<>();
     public int similarityCacheHits, digestCacheHits;
     public boolean indexFailed;

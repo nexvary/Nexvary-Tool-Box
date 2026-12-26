@@ -38,4 +38,9 @@
         <item>Scan mode</item><item>Media volume</item><item>Image similarity tolerance</item>
         <item>Scan saved folders</item><item>Scan selected files</item><item>Filter and rescan previous results</item><item>Clear private media index</item>
     </string-array>
+    <string name="interrupted161">Media scan interrupted</string>
+    <string name="retry_notice161">The last scan did not finish. Restart with the current settings? Access will be checked again. Smart mode can reuse verified checkpoints.</string>
+    <string name="retry161">Restart scan</string>
+    <string name="eta161">About %1$d s left in this step</string>
+    <string name="changed161">Media changed during the scan. Results are read-only. Scan again before deleting.</string>
 </resources>

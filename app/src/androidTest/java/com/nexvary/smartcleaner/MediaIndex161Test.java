@@ -86,4 +86,23 @@ public class MediaIndex161Test {
         assertSame(before,ScanStore.latest);
         assertEquals(0,job.result.all.size());
     }
+
+    @Test public void changedMediaBlocksCleanupAndRecoveryOnlyOffersRescan() {
+        ScanResult scan=new ScanResult();
+        scan.index(item());
+        try (ScanWatch watch=new ScanWatch(context.getContentResolver(),false)) {
+            watch.protect(scan);
+            assertFalse(scan.readOnly);
+            watch.onChange(false);
+            watch.protect(scan);
+            assertTrue(scan.readOnly);
+            assertTrue(scan.mediaChanged);
+            assertFalse(new CleanupSelection(scan).acquire());
+        }
+        try {
+            ScanRecovery.begin(context);
+            assertTrue(ScanRecovery.pending(context));
+        } finally { ScanRecovery.clear(context); }
+        assertFalse(ScanRecovery.pending(context));
+    }
 }

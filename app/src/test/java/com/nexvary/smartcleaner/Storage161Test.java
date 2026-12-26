@@ -49,4 +49,20 @@ public class Storage161Test {
             assertEquals(cancel,stopped[0]);
         }
     }
+
+    @Test public void phaseEstimatesRequireProgressAndExcludeEarlierSteps() {
+        ScanCoverage c=new ScanCoverage();
+        c.found=16;
+        assertEquals(-1,c.estimateSeconds(3000));
+        c.beginPhase(1);
+        c.processed=4;
+        assertEquals(9,c.estimateSeconds(3000));
+        c.beginPhase(2);
+        c.phaseStart=3000;
+        c.visualTotal=8;
+        c.visualDone=4;
+        assertEquals(2,c.estimateSeconds(4500));
+        c.visualDone=8;
+        assertEquals(-1,c.estimateSeconds(4500));
+    }
 }
