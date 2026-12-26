@@ -21,16 +21,26 @@ declare -A refs=(
 )
 bash tools/ci-build157.sh assembleInternalDebug assembleInternalDebugAndroidTest
 cp app/build/outputs/apk/internal/debug/*.apk "$work/168.apk"
-cp app/build/outputs/apk/androidTest/internal/debug/*.apk "$work/test.apk"
+cp app/build/outputs/apk/androidTest/internal/debug/*.apk "$work/test168.apk"
 certificate() { apksigner verify --print-certs "$1" | grep '^Signer #1 certificate SHA-256 digest:'; }
 expected=$(certificate "$work/168.apk")
 echo "Runner debug only $expected"
-test "$(certificate "$work/test.apk")" = "$expected"
+test "$(certificate "$work/test168.apk")" = "$expected"
 for version in 155 156 157 158 159; do
   dir="$work/$version"
   mkdir "$dir"
   git archive "${refs[$version]}" | tar -x -C "$dir"
-  bash tools/ci-build157.sh -p "$dir" :app:assembleInternalDebug
+  # Compile the identical test against each target's own runner and classpath.
+  # Never change src/main or the build configuration of a historical app.
+  testroot=app/src/androidTest
+  harness=java/com/nexvary/smartcleaner/Upgrade159Test.java
+  mv "$dir/$testroot" "$dir/original-tests"
+  mkdir -p "$dir/$testroot/java/com/nexvary/smartcleaner" "$dir/$testroot/assets"
+  cp "$testroot/$harness" "$dir/$testroot/$harness"
+  cp "$testroot"/assets/{1.pdf,2.pdf,test.png,sample.docx} "$dir/$testroot/assets/"
+  bash tools/ci-build157.sh -p "$dir" :app:assembleInternalDebug :app:assembleInternalDebugAndroidTest
+  cp "$dir"/app/build/outputs/apk/androidTest/internal/debug/*.apk "$work/test$version.apk"
+  test "$(certificate "$work/test$version.apk")" = "$expected"
   cp "$dir"/app/build/outputs/apk/internal/debug/*.apk "$work/$version.apk"
   test "$(certificate "$work/$version.apk")" = "$expected"
 done
@@ -90,7 +100,7 @@ route_test() (
   mode=seed
   for version in "$@"; do
     adb install -r "$version.apk"
-    if [[ $mode == seed ]]; then adb install test.apk; fi
+    adb install -r "test$version.apk"
     identity "$mode"
     check "$mode"
     mode=verify
