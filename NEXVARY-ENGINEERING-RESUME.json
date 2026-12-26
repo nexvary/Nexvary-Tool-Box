@@ -3,7 +3,7 @@
   "branch": "feature/toolbox-13-build-160-complete-upgrade",
   "draft_pr": "https://github.com/nexvary/Nexvary-Tool-Box/pull/4",
   "current_build": 168,
-  "current_phase": "Banking reminder and release hold",
+  "current_phase": "Synthetic upgrade and reboot verification, awaiting CI",
   "latest_commit": "d465998bd5aa05934bdc3105e8e70847238ad4e0",
   "commit_scope": "Last application source revision at evidence collection. Resolve the current documentation head with git rev-parse HEAD.",
   "completed_tasks": [
@@ -29,12 +29,13 @@
     "نجح 684 تنفيذًا في 161 على 29–36. عاد تشغيل 166 المصحح لاجتياز البناء. نجح بناء رفيق Windows على Linux ونقل بيانات اصطناعية بين Java و.NET عبر TLS في 167.",
     "نجح بناء 168 محليًا و69 اختبار وحدة. تم فصل مدة التذكير عن قفل التطبيق وإضافة مؤشرات النظام ودليل ثنائي اللغة. أعيد تجهيز شهادة جلسة Windows لمزوّد نظام التشغيل.",
     "Windows run 51979003590 passed WPF build and nine local TLS checks.",
-    "168 portable encrypted settings with user-selected appearance, language and pinned tools, preview and bounded scan suggestion history. 72 JVM tests passed."
+    "168 portable encrypted settings with user-selected appearance, language and pinned tools, preview and bounded scan suggestion history. 72 JVM tests passed.",
+    "Added isolated Build 155–159 to 168 upgrade jobs. Compiled instrumentation locally. Check the upgrade168 job separately."
   ],
   "pending_tasks": [
     "Verify interruption, removable storage, durable scheduling, process recovery, scope adoption and large-scale benchmarks for 161",
     "Review API 29-36 integration results, visual captures, provider failures and repeated authorization",
-    "Test 155-159 direct upgrades and chains including 160, reboot, new imports and vault recovery",
+    "Review upgrade168 route logs, test recovery across upgrades, SAF import/export and approved owner identity separately.",
     "Run 8-hour endurance and all 50 field scenarios, including TalkBack and physical removable storage",
     "Resolve remaining 160–168 and RC1 requirements in docs/qualification/RC1/RELEASE-CHECKLIST.md"
   ],
@@ -76,6 +77,6 @@
     "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51979003590",
     "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51979003433"
   ],
-  "next_executable_action": "Review final PR 4 run for portable168, reminder168, all API 29–36 results, comparison with 164 UI failures, visual captures and outstanding RC1 items.",
+  "next_executable_action": "Review latest Android upgrade168 and compatibility jobs in draft PR 4. Preserve any failure and retest.",
   "release_decision": "HOLD — NOT READY FOR PRODUCTION"
 }

@@ -65,3 +65,6 @@ dcfd658 · نجح 684 تنفيذًا في 161 على 29–36. عاد تشغيل 
 [تقرير البناء](docs/qualification/168/OWNER-REPORT-AR.md)
 
 نجح تشغيل Windows رقم 51979003590. تعثرت اختبارات واجهة في البناء 164 على API 35 بعد فقدان التركيز في vaultRows. أضاف d465998 النسخة المحمولة للإعدادات وقواعد الاقتراحات، ونجح 72 اختبار وحدة. لا يزال الاعتماد معلقًا.
+
+### 168 · Synthetic upgrade gate
+Rebuild pinned 155–159 sources with the ephemeral CI identity and check ten isolated API 29 routes to 168. Compare certificate, first installation, UID, preferences, favorites, PIN and 100 decrypted entries. Check fresh encrypted writes after reboot at 159 and 168. No owner key or owner upgrade. Results must be taken from the upgrade168 job. Retain the incomplete 159 field evidence and historical failures. HOLD.
