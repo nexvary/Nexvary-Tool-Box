@@ -13,8 +13,8 @@ import androidx.test.platform.app.InstrumentationRegistry;
 public class Duration158Test {
     @Test public void endurance()throws Exception{
         String choice=InstrumentationRegistry.getArguments().getString("soak158","");
-        Assume.assumeTrue(choice.equals("2h")||choice.equals("8h")||choice.equals("smoke"));
-        long duration=choice.equals("2h")?7200000L:choice.equals("8h")?28800000L:15000L;
+        Assume.assumeTrue(choice.equals("2h")||choice.equals("8h")||choice.equals("smoke")||choice.equals("ui159"));
+        long duration=choice.equals("2h")?7200000L:choice.equals("8h")?28800000L:choice.equals("ui159")?600000L:15000L;
         JourneyTest j=new JourneyTest();
         j.setup();
         AllInOneHubActivity a=j.open(AllInOneHubActivity.class,null);
@@ -23,7 +23,7 @@ public class Duration158Test {
         long start=SystemClock.elapsedRealtime(),last=start-60000;
         try(PrintWriter w=new PrintWriter(j.c.openFileOutput("duration158.tsv",0))){
             w.println("elapsed_ms\treturns\tvaults\tpss_kib\tjava_bytes\tnative_bytes\tfd_count");
-            while(SystemClock.elapsedRealtime()-start<duration){
+            while(true){
                 ToolRegistry.Tool t=ToolRegistry.find(ids[rounds%ids.length]);
                 final boolean ar=rounds%2==0;
                 Activity next=j.follow(t.target.asSubclass(Activity.class),()->{
@@ -66,6 +66,7 @@ public class Duration158Test {
                     w.println(row);w.flush();
                     Bundle b=new Bundle();b.putString("sample158",row);j.test.sendStatus(2,b);last=now;
                 }
+                if(now-start>=duration)break;
                 SystemClock.sleep(400);
             }
             assertTrue(rounds>0);

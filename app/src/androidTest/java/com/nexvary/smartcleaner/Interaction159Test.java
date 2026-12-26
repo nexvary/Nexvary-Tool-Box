@@ -18,6 +18,11 @@ public class Interaction159Test {
         HandlerThread thread = new HandlerThread("frame-observer");
         thread.start();
         List<Long> durations = new ArrayList<>();
+        int[] stages = {FrameMetrics.UNKNOWN_DELAY_DURATION, FrameMetrics.LAYOUT_MEASURE_DURATION,
+            FrameMetrics.DRAW_DURATION, FrameMetrics.SYNC_DURATION, FrameMetrics.COMMAND_ISSUE_DURATION,
+            FrameMetrics.SWAP_BUFFERS_DURATION, FrameMetrics.GPU_DURATION, FrameMetrics.DEADLINE};
+        List<List<Long>> costs = new ArrayList<>();
+        for (int metric : stages) costs.add(new ArrayList<>());
         int[] counters = new int[2];
         Window.OnFrameMetricsAvailableListener observer = (window, frame, dropped) -> {
             long ns = frame.getMetric(FrameMetrics.TOTAL_DURATION);
@@ -25,6 +30,7 @@ public class Interaction159Test {
             counters[1] += dropped;
             if (deadline > 0 && ns > 0) {
                 durations.add(ns);
+                for (int k=0;k<stages.length;k++) costs.get(k).add(frame.getMetric(stages[k]));
                 if (ns > deadline) counters[0]++;
             }
         };
@@ -50,6 +56,12 @@ public class Interaction159Test {
         Bundle b = new Bundle();
         b.putString("interaction159", name + " " + n + " " + counters[0] + " "
                 + durations.get((int)Math.ceil(n*.95)-1)/1000000.0 + " " + counters[1]);
+        StringBuilder summary=new StringBuilder(name);
+        for(List<Long> series:costs){
+            Collections.sort(series);
+            summary.append(' ').append(series.get((int)Math.ceil(n*.95)-1)/1000000.0);
+        }
+        b.putString("stages159",summary.toString());
         lab.test.sendStatus(2, b);
     }
 

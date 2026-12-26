@@ -82,6 +82,15 @@ public class LockActivity extends Activity{
         UiPolish.decorate(this);
         bindViews();
         renderState();
+        // Password fields are single-line. Preserve their actual theme/font dimensions
+        // without propagating wrap-content measurement on each edit.
+        sizeField(pin);
+        sizeField(confirm);
+    }
+
+    private void sizeField(EditText field) {
+        int content=field.getLineHeight()+field.getCompoundPaddingTop()+field.getCompoundPaddingBottom();
+        field.getLayoutParams().height=Math.max(content,Math.max(field.getMinHeight(),field.getMinimumHeight()));
     }
 
     private void bindViews() {

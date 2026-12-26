@@ -160,6 +160,11 @@ PY
   timeout 600 adb shell sh /data/local/tmp/profile158.sh |tee "$RUNNER_TEMP/launch158"
   test "$(grep -c '^LAUNCH158 ' "$RUNNER_TEMP/launch158")" -eq 160
   grep -q '^APP_EVENTS158 0' "$RUNNER_TEMP/launch158"
+  # Separate instrumentation process, on this disposable emulator before PIN enrollment.
+  timeout 720 adb shell am instrument -w -r -e soak158 ui159 -e class "$base.Duration158Test" "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$RUNNER_TEMP/ui159"
+  grep -q '^OK (1 test)' "$RUNNER_TEMP/ui159"
+  awk '/^INSTRUMENTATION_STATUS: sample158=/{sub(/^.*sample158=/,""); elapsed=$1; returns=$2; vaults=$3}
+       END {print "ENDURANCE159",elapsed,returns,vaults; if(elapsed<600000 || returns<5 || vaults<1)exit 1}' "$RUNNER_TEMP/ui159"
 fi
 # The recovery group enrolls a synthetic PIN. Always run it last on the disposable VM.
 if [[ $api =~ ^(29|31|35|36)$ ]];then
