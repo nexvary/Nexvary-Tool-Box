@@ -2,9 +2,9 @@
   "baseline_sha": "177883f5fd2262dbb3f8579aa1852ac6c4802658",
   "branch": "feature/toolbox-13-build-160-complete-upgrade",
   "draft_pr": "https://github.com/nexvary/Nexvary-Tool-Box/pull/4",
-  "current_build": 162,
-  "current_phase": "Bilingual dashboard and visual qualification",
-  "latest_commit": "33a733774e755eb8a61814ecbc23705822d404de",
+  "current_build": 163,
+  "current_phase": "Scoped search and dual-pane file management",
+  "latest_commit": "98eab228ff8cb395f4835439b484e1ed360fb552",
   "commit_scope": "Last application source revision at evidence collection. Resolve the current documentation head with git rev-parse HEAD.",
   "completed_tasks": [
     "Pin Build 159, audit source and retain 71 tool IDs",
@@ -18,7 +18,9 @@
     "Assemble 161 app and instrumentation packages, verify seal and guides, 50 JVM tests passed, Lint 0 errors 12 warnings",
     "ee7b02c gradient sampling fix with 51 passing JVM tests",
     "161 crop retest succeeded in 118-test sample across API 30, 32, 33 and 34",
-    "162 dashboard, favorite tools, quick theme switch, all-volume scan entry and 51 successful local JVM tests"
+    "162 dashboard, favorite tools, quick theme switch, all-volume scan entry and 51 successful local JVM tests",
+    "161 API 29-34 passed 394 executions. 162 reviewed four dashboard images and Arabic seal.",
+    "163 nested folders, explicit search consent, metadata filters and 54 local JVM tests passed"
   ],
   "pending_tasks": [
     "Verify interruption, removable storage, durable scheduling, process recovery, scope adoption and large-scale benchmarks for 161",
@@ -44,8 +46,10 @@
     "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51962886079",
     "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51975233409",
     "docs/qualification/162",
-    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51975606242"
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51975606242",
+    "docs/qualification/163",
+    "https://github.com/nexvary/Nexvary-Tool-Box/actions/runs/51976124932"
   ],
-  "next_executable_action": "Verify 162 API 30 captures and test results across 29–36, including vault interruption and visual variants. Continue outstanding storage, UI and file management work.",
+  "next_executable_action": "Check Android Folder163Test and guide captures on PR 4. Verify 35/36 vault recovery and extended tests. Continue search, recycle bin, transfer and task lifecycle work.",
   "release_decision": "HOLD — NOT READY FOR PRODUCTION"
 }
