@@ -46,14 +46,15 @@ public class LockActivity extends Activity{
         forgot.setEnabled(false);
         status.setText(R.string.working);
         verifier.execute(()->{
-            boolean valid=recovery?PasscodeStore.verifyRecovery(this,value):PasscodeStore.verifyPin(this,value);
+            int result=PasscodeStore.checkAttempt(this,value,recovery);
             runOnUiThread(()->{
                 if(!resumed||current!=attempt||isDestroyed()||isFinishing())return;
                 primary.setEnabled(true);
                 forgot.setEnabled(true);
                 status.setText("");
                 pin.setText("");
-                if(!valid)status.setText(recovery?R.string.recovery_wrong:R.string.wrong_pin);
+                if(result>0)status.setText(getString(R.string.retry_seconds159,result));
+                else if(result<0)status.setText(recovery?R.string.recovery_wrong:R.string.wrong_pin);
                 else if(recovery)showNewPinDialog();
                 else{
                     SessionGuard.unlocked=true;
@@ -188,6 +189,8 @@ public class LockActivity extends Activity{
 
         final EditText newPin = new EditText(this);
         final EditText confirmPin = new EditText(this);
+        newPin.setSaveEnabled(false);
+        confirmPin.setSaveEnabled(false);
         newPin.setHint(R.string.new_pin);
         confirmPin.setHint(R.string.confirm_pin);
         newPin.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);

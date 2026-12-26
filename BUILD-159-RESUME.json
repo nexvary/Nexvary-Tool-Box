@@ -1,1 +1,12 @@
-{"previous":"da6051856dcf1af9880f68078266cfcde50714c1","stage":"Android batch 3","verified":["27 unit tests","lint","signed APK","100 entries 158 direct and 155 chain pre-reboot"],"pending":["reboot and authenticated operations","3 direct migrations","8h","OPPO","CI","qualification"]}
+{
+  "stage": "159 RC2 validation",
+  "previous": "5882454e306b3e8bc7a6e97abdf8d9bf72399557",
+  "release": "HOLD",
+  "pending": [
+    "CI and action evidence review",
+    "owner-signed rebuild",
+    "5 upgrades including reboot and authenticated workflows",
+    "8h endurance",
+    "50 field scenarios incl. OPPO and TalkBack"
+  ]
+}

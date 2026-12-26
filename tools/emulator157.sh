@@ -2,6 +2,7 @@
 # Standard public hosted runners only. No product keys, uploads or credentials.
 set -euo pipefail
 api=$1
+python3 tools/qualify159.py
 case "$api" in
   29|30|31|32|33|34) target=default ;;
   35|36) target=google_apis ;;
@@ -62,6 +63,7 @@ exercise() {
     adb shell am force-stop "$pkg"
   fi
 }
+exercise outside159 2 "$base.External159Test"
 exercise engines 15 "$base.DeviceTest,$base.Integrity157Test"
 adb exec-out run-as "$pkg" cat files/operations.tsv
 if [[ $api =~ ^(29|31|35|36)$ ]];then
@@ -70,7 +72,6 @@ if [[ $api =~ ^(29|31|35|36)$ ]];then
   exercise integrated159 5 "$base.Flow159Test"
   exercise pixels159 4 "$base.Pixels159Test"
   exercise folders159 3 "$base.Folders159Test"
-  exercise outside159 2 "$base.External159Test"
   exercise read159 2 "$base.Read159Test"
   exercise audio159 3 "$base.Audio159Test"
   exercise cards158 4 "$base.Journeys158Test"

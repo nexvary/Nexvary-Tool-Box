@@ -135,7 +135,15 @@ public class Flow159Test {
             String text="https://example.org/159";
             i.runOnMainSync(()->clipboard.setPrimaryClip(ClipData.newPlainText("test",text)));
             for(int n=0;n<2;n++)click(h,R.id.captureClipboard);
-            assertEquals(text,ClipboardHistoryStore.get(c));assertEquals(1,h.list.getChildCount());
+            assertEquals(text,ClipboardHistoryStore.get(c));
+            android.content.SharedPreferences history=c.getSharedPreferences("clipboard_history",0);
+            assertFalse(history.contains("items"));
+            assertTrue(history.contains("sealed"));
+            assertFalse(history.getAll().toString().contains(text));
+            history.edit().clear().putString("items",text).commit();
+            assertEquals(text,ClipboardHistoryStore.get(c));
+            assertFalse(history.contains("items"));
+            assertEquals(1,h.list.getChildCount());
             click(h,R.id.clearClipboardHistory);assertTrue(ClipboardHistoryStore.get(c).isEmpty());
         }finally{lab.close(h);}
         LinkScannerActivity link=flow.card(LinkScannerActivity.class,"link_scanner");

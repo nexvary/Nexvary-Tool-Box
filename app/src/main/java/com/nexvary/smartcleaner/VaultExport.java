@@ -27,6 +27,7 @@ final class VaultExport {
         MessageDigest md=MessageDigest.getInstance("SHA-256");
         Uri stage=DocumentsContract.createDocument(cr,parent,mime,"nv-"+UUID.randomUUID()+".part");
         if(stage==null)throw new IOException();
+        final Uri created=stage;
         try{
             try(InputStream in=new FileInputStream(tmp);OutputStream out=cr.openOutputStream(stage)){
                 if(ArchiveIO.copy(in,out,tmp.length())!=tmp.length())throw new IOException();
@@ -56,6 +57,15 @@ final class VaultExport {
                     if(ArchiveIO.copy(data,null,tmp.length())!=tmp.length()
                             ||!MessageDigest.isEqual(md.digest(),expected))throw new IOException();
                 }
+            }catch(Exception verification){
+                // Only remove the new sibling when the provider retained its identity.
+                if(published.equals(created)){
+                    try{
+                        if(!DocumentsContract.deleteDocument(cr,published))
+                            throw new IOException("Provider left unverified output");
+                    }catch(Exception cleanup){verification.addSuppressed(cleanup);}
+                }
+                throw new IOException("Unverified destination; inspect exported copy",verification);
             }
         }catch(Exception e){
             try{if(stage!=null)DocumentsContract.deleteDocument(cr,stage);}catch(Exception ignored){}

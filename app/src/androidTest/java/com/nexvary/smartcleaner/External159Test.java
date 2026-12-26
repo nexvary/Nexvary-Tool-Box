@@ -56,9 +56,12 @@ public class External159Test {
             inspect(shield,R.id.overlaySettings,Settings.ACTION_MANAGE_OVERLAY_PERMISSION,null,false);
             h.click(shield,R.id.bankProtectionButton);
             h.lab.waitFor("bank dialog",()->!shield.hasWindowFocus());
-            android.view.accessibility.AccessibilityNodeInfo root=h.i.getUiAutomation().getRootInActiveWindow();
-            assertNotNull(root);
-            assertFalse(root.findAccessibilityNodeInfosByText(shield.getString(R.string.bank_no_access_full)).isEmpty());
+            String expected=shield.getString(R.string.bank_no_access_full);
+            h.lab.waitFor("bank dialog accessibility text",()->{
+                android.view.accessibility.AccessibilityNodeInfo root=h.i.getUiAutomation().getRootInActiveWindow();
+                return root!=null && h.c.getPackageName().contentEquals(root.getPackageName()==null?"":root.getPackageName())
+                        && !root.findAccessibilityNodeInfosByText(expected).isEmpty();
+            });
             h.i.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
             h.lab.waitFor("dialog dismissed",shield::hasWindowFocus);
             LinkScannerActivity l=h.lab.follow(LinkScannerActivity.class,()->shield.findViewById(R.id.linkScannerButton).performClick());
