@@ -1,0 +1,26 @@
+<resources>
+    <string-array name="fields163">
+        <item>يتضمن اسم الملف</item>
+        <item>الامتداد مثل pdf</item>
+        <item>جزء من نوع MIME</item>
+        <item>الوحدة أو المجلد</item>
+        <item>الحد الأدنى بالبايت</item>
+        <item>الحد الأقصى بالبايت (٠ للفارغة)</item>
+        <item>عُدّل خلال آخر عدد من الأيام</item>
+        <item>نص داخل PDF أو EPUB</item>
+    </string-array>
+    <string name="search163">بحث متقدم في آخر فحص</string>
+    <string name="empty163">افحص الوسائط المتاحة أو مجلدًا قبل البحث.</string>
+    <string name="consent163">أوافق على استخراج النص محليًا لهذا البحث فقط. لا يشمل صور الصفحات الممسوحة.</string>
+    <string name="save163">احفظ الفلاتر على هذا الجهاز باستثناء نص المستند</string>
+    <string name="clear163">مسح</string>
+    <string name="bounds163">أدخل حجمًا غير سالب دون تجاوز الحد الأقصى وعدد أيام من ١ إلى ٣٦٥٠٠٠.</string>
+    <string name="found163">المطابق %1$d · غير المدعوم أو المتعذر قراءته %2$d. البحث ضمن آخر فحص. تحل نتائج المراجعة محل القائمة السابقة وتكون للقراءة فقط.</string>
+    <string name="parent163">المجلد الأعلى</string>
+    <string name="create163">إنشاء مجلد</string>
+    <string name="name163">اسم المجلد</string>
+    <string name="selected163">المجلد المحدد · %1$s</string>
+    <string name="invalid163">اختر اسمًا آخر للمجلد.</string>
+    <string name="created163">تم إنشاء المجلد · %1$s</string>
+    <string name="directory163">◂ %1$s</string>
+</resources>

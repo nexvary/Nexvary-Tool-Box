@@ -1,0 +1,7 @@
+<resources>
+    <string-array name="rules168"><item>Review images over 10 MiB for compression</item><item>Review PDFs in Downloads for copying</item><item>Review exact duplicate groups</item></string-array>
+    <string name="rule_title168">Suggestions after a scan</string>
+    <string name="history168">Last five scans</string>
+    <string name="none168">No suggestions</string>
+    <string name="rule_notice168">Each rule checks only the scope you scan. Preview uses the latest list. Only times, counts and partial status are remembered. Nothing is copied, compressed or deleted automatically. Clear all choices to turn off suggestions and erase history.</string>
+</resources>

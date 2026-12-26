@@ -33,6 +33,18 @@
         android:text="@string/ready" android:textColor="@color/silver" android:textSize="14sp"
         android:gravity="center" android:layout_marginTop="17dp"/>
 
+    <Button android:id="@+id/options161" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="48dp"
+        android:text="@string/options161" android:layout_marginTop="6dp"
+        android:visibility="visible"/>
+    <Button android:id="@+id/pause161" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="48dp"
+        android:text="@string/pause161" android:layout_marginTop="6dp"
+        android:visibility="gone"/>
+    <Button android:id="@+id/cancel161" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="48dp"
+        android:text="@string/cancel161" android:layout_marginTop="6dp"
+        android:visibility="gone"/>
     <Button android:id="@+id/scanButton" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="@string/scan_now" android:textStyle="bold" android:textColor="#04111B" android:textSize="16sp"
         android:background="@drawable/bg_button" android:layout_marginTop="10dp"/>

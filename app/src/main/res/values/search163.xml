@@ -1,0 +1,26 @@
+<resources>
+    <string-array name="fields163">
+        <item>File name contains</item>
+        <item>Extension, e.g. pdf</item>
+        <item>MIME type contains</item>
+        <item>Volume or folder contains</item>
+        <item>Minimum bytes</item>
+        <item>Maximum bytes (0 for empty)</item>
+        <item>Modified in the last N days</item>
+        <item>PDF or EPUB text contains</item>
+    </string-array>
+    <string name="search163">Advanced search in last scan</string>
+    <string name="empty163">Scan accessible media or a folder before searching.</string>
+    <string name="consent163">Allow local text extraction for this search only. Scanned images are not read.</string>
+    <string name="save163">Remember these filters on this device, excluding document text</string>
+    <string name="clear163">Reset</string>
+    <string name="bounds163">Use non-negative byte counts, minimum ≤ maximum and 1–365000 days.</string>
+    <string name="found163">Matches %1$d · Unsupported or unreadable %2$d. Limited to the last scan. Reviewing replaces the previous list with read-only results.</string>
+    <string name="parent163">Parent folder</string>
+    <string name="create163">Create folder</string>
+    <string name="name163">Folder name</string>
+    <string name="selected163">Selected folder · %1$s</string>
+    <string name="invalid163">Use a different folder name.</string>
+    <string name="created163">Folder created · %1$s</string>
+    <string name="directory163">▸ %1$s</string>
+</resources>

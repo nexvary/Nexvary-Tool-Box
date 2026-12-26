@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main ]
   pull_request:
-    branches: [ main, feature/toolbox-13-navigation, feature/toolbox-13-build-158 ]
+    branches: [ main, feature/toolbox-13-navigation, feature/toolbox-13-build-158, feature/toolbox-13-build-159 ]
   workflow_dispatch:
 
 permissions:
@@ -37,6 +37,8 @@ jobs:
 
       - name: UI action and navigation gate
         run: python3 tools/check_ui_actions.py
+      - name: Bilingual offline guide coverage
+        run: python3 tools/guide160.py
 
       - name: Resource hashes, inventory, routes and sensitive file checks
         run: python3 tools/qualify157.py
@@ -44,7 +46,7 @@ jobs:
         run: python3 tools/qualify158.py
 
       - name: Android clean build
-        run: bash tools/ci-build157.sh --stacktrace clean assembleInternalDebug assembleInternalDebugAndroidTest -I tools/sbom159.gradle :app:sbom159
+        run: bash tools/ci-build157.sh --stacktrace clean :share:assembleDebug :share:lintDebug assembleInternalDebug assembleInternalDebugAndroidTest -I tools/sbom168.gradle :app:sbom168
 
       - name: Verify runner package and signature structure
         run: |
@@ -53,9 +55,9 @@ jobs:
           tools="$ANDROID_HOME/build-tools/35.0.0"
           "$tools/apksigner" verify "$apk"
           "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/identity"
-          grep -F "package: name='com.nexvary.smartcleaner.internal' versionCode='159' versionName='13.0.0-internal'" "$RUNNER_TEMP/identity"
+          grep -F "package: name='com.nexvary.smartcleaner.internal' versionCode='168' versionName='13.0.0-internal'" "$RUNNER_TEMP/identity"
           unzip -tq "$apk"
-          test -s app/build/reports/NEXVARY-Tool-Box-159-SBOM.json
+          test -s app/build/reports/NEXVARY-Tool-Box-168-SBOM.json
 
       - name: Android lint
         run: ./gradlew --no-daemon --stacktrace lintInternalDebug
@@ -90,6 +92,15 @@ jobs:
       - name: Exercise internal build with synthetic fixtures
         run: bash tools/emulator157.sh ${{ matrix.api }}
 
+      - name: Synthetic About and Files screens only
+        if: matrix.api == 30 && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: visual168-api30
+          path: ${{ runner.temp }}/visual160/contacts160-*.png
+          if-no-files-found: error
+          retention-days: 3
+
   endurance158:
     if: github.event_name == 'pull_request' && !github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.body, '[run-soak-158]')
     runs-on: ubuntu-latest
@@ -104,3 +115,19 @@ jobs:
           java-version: '17'
       - name: Sustained API 35 UI test
         run: bash tools/emulator157.sh 35 2h
+
+  upgrade168:
+    if: github.event_name == 'pull_request' && !github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify synthetic upgrades and reboot on disposable API 29 emulators
+        run: bash tools/upgrade168.sh

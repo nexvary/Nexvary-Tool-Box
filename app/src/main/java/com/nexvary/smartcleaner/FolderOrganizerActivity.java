@@ -1,10 +1,8 @@
 package com.nexvary.smartcleaner;
 
 import android.content.Intent;
-import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
-import android.provider.DocumentsContract;
 import android.widget.TextView;
 
 import java.util.LinkedHashMap;
@@ -23,7 +21,7 @@ public class FolderOrganizerActivity extends BaseActivity {
         setContentView(R.layout.activity_folder_organizer);
         out = findViewById(R.id.organizerResults);
         findViewById(R.id.pickFolderOrganizer)
-                .setOnClickListener(v -> StorageVolumePicker.choose(this, TREE));
+                .setOnClickListener(v -> StorageVolumePicker.choose(this, TREE, this::startTree));
     }
 
     private int revision;
@@ -43,6 +41,10 @@ public class FolderOrganizerActivity extends BaseActivity {
                     tree, Intent.FLAG_GRANT_READ_URI_PERMISSION);
         } catch (Exception ignored) {}
 
+        startTree(tree);
+    }
+
+    private void startTree(Uri tree) {
         out.setText(R.string.scanning_storage);
         int token=++revision;
         if(job!=null)job.cancel(true);
@@ -60,47 +62,11 @@ public class FolderOrganizerActivity extends BaseActivity {
         counts.put("Other", 0);
 
         try {
-            Uri root = DocumentsContract.buildDocumentUriUsingTree(
-                    tree, DocumentsContract.getTreeDocumentId(tree));
-            walk(root, counts, 0);
-
-            StringBuilder result = new StringBuilder();
-            for (Map.Entry<String, Integer> entry : counts.entrySet()) {
-                result.append(entry.getKey()).append(": ").append(entry.getValue()).append('\n');
-            }
-            publish(token,result.toString().trim());
-        } catch (Exception error) {
-            publish(token,getString(R.string.open_failed));
-        }
-    }
-
-    private void walk(Uri document, Map<String, Integer> counts, int depth) throws Exception {
-        if (depth > 40 || Thread.currentThread().isInterrupted()) throw new java.io.IOException();
-
-        String id = DocumentsContract.getDocumentId(document);
-        Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(document, id);
-
-        try (Cursor cursor = getContentResolver().query(
-                children,
-                new String[]{
-                        DocumentsContract.Document.COLUMN_DOCUMENT_ID,
-                        DocumentsContract.Document.COLUMN_DISPLAY_NAME,
-                        DocumentsContract.Document.COLUMN_MIME_TYPE
-                },
-                null, null, null)) {
-            if (cursor == null) throw new java.io.IOException();
-
-            while (cursor.moveToNext() && !Thread.currentThread().isInterrupted()) {
-                String childId = cursor.getString(0);
-                String name = cursor.getString(1);
-                String mime = cursor.getString(2);
-                Uri child = DocumentsContract.buildDocumentUriUsingTree(document, childId);
-
-                if (DocumentsContract.Document.MIME_TYPE_DIR.equals(mime)) {
-                    walk(child, counts, depth + 1);
-                    continue;
-                }
-
+            ScanResult scan = new StorageTreeScanner(this).list(tree);
+            if (scan.coverage.cancelled) return;
+            if (scan.coverage.partial() && scan.all.isEmpty()) throw new java.io.IOException();
+            for (MediaItem item : scan.all) {
+                String name = item.name;
                 String n = name == null ? "" : name.toLowerCase(Locale.ROOT);
                 String key = "Other";
                 if (n.matches(".*\\.(pdf|docx?|xlsx?|pptx?|txt|csv|epub)$")) key = "Documents";
@@ -111,6 +77,14 @@ public class FolderOrganizerActivity extends BaseActivity {
                 else if (n.endsWith(".apk")) key = "Apps";
                 counts.put(key, counts.get(key) + 1);
             }
+            StringBuilder result = new StringBuilder();
+            for (Map.Entry<String, Integer> entry : counts.entrySet()) {
+                result.append(entry.getKey()).append(": ").append(entry.getValue()).append('\n');
+            }
+            if (scan.coverage.partial()) result.append(getString(R.string.scan_partial160));
+            publish(token,result.toString().trim());
+        } catch (Exception error) {
+            publish(token,getString(R.string.open_failed));
         }
     }
 

@@ -1,0 +1,48 @@
+<resources>
+    <string name="options161">إعدادات الفحص · %1$s\n%2$s · هامش التشابه %3$d</string>
+    <string name="pause161">إيقاف الفحص مؤقتًا</string>
+    <string name="resume161">استئناف الفحص</string>
+    <string name="cancel161">إلغاء الفحص</string>
+    <string name="cancelled161">أُلغي الفحص وبقيت النتائج السابقة دون تغيير.</string>
+    <string name="cancelling161">جارٍ الإلغاء…</string>
+    <string name="failed161">تعذّر تحديث النتائج. راجع الأذونات وأعد المحاولة.</string>
+    <string name="busy161">انتظر اكتمال العملية الحالية.</string>
+    <string name="paused161">متوقف مؤقتًا</string>
+    <string name="progress161">%1$s\nالمكتشفة %2$d · المقارنة بالحجم أو البصمة %3$d · %4$d ث</string>
+    <string name="hashing161">التحقق من التطابق التام</string>
+    <string name="visual161">مقارنة الصور</string>
+    <string name="index_error161">تعذّر استخدام الفهرس. تعتمد النتائج على الفحص المباشر.</string>
+    <string name="reused161">البصمات المعاد استخدامها · ملفات %1$d · صور %2$d</string>
+    <string name="all161">جميع الملفات المكتشفة</string>
+    <string name="all_desc161">تشمل الملفات المحمية والفريدة. راجع الأصول قبل الحذف.</string>
+    <string name="analysis161">إعدادات الفحص</string>
+    <string name="all_volumes161">جميع وحدات الوسائط المتاحة</string>
+    <string name="external161">كل وحدات الوسائط الثانوية</string>
+    <string name="mode161">نوع الفحص</string>
+    <string name="index161">استخدام فهرس خاص للوسائط؟</string>
+    <string name="index_notice161">يحفظ الوضع الذكي أسماء الوسائط ومواقعها وبياناتها الوصفية وبصماتها محليًا حتى تمسح الفهرس. لا تُحفظ محتويات الملفات أو المجلدات المختارة في الفهرس. نتحقق من الإذن في كل فحص ونعيد استخدام البصمة فقط إذا أمكن التحقق من إصدار الملف.</string>
+    <string name="scope161">وحدات الوسائط لزر الفحص الآن</string>
+    <string name="threshold161">هامش اختلاف الصور · من ٠ للأدق إلى ١٠ للأوسع</string>
+    <string name="no_folders161">امنح الإذن أولًا من خلال زر فحص المجلد.</string>
+    <string name="review_sources161">اختر المجلدات المحفوظة · فحص عدة مجلدات للقراءة فقط</string>
+    <string name="readonly161">للمراجعة فقط. الحذف غير متاح للملفات المختارة أو المجلدات المجمّعة.</string>
+    <string name="clear_notice161">هل تريد مسح فهرس الوسائط والعودة للفحص الكامل؟ ستبقى ملفاتك في مكانها.</string>
+    <string name="cleared161">مُسح الفهرس</string>
+    <string name="clear_error161">تعذّر مسح الفهرس</string>
+    <string name="filter161">اسم الملف أو نوعه أو مجلده</string>
+    <string name="filter_title161">إعادة فحص النتائج المطابقة · للقراءة فقط</string>
+    <string-array name="modes161">
+        <item>كامل</item><item>سريع · أول ٨٠٠ صورة</item><item>ذكي · إعادة استخدام بصمات الوسائط التي لم تتغير</item>
+    </string-array>
+    <string-array name="options_menu161">
+        <item>نوع الفحص</item><item>وحدة الوسائط</item><item>هامش تشابه الصور</item>
+        <item>فحص مجلدات محفوظة</item><item>فحص ملفات محددة</item><item>تصفية النتائج السابقة وإعادة فحصها</item><item>مسح فهرس الوسائط الخاص</item>
+        <item>@string/search163</item>
+        <item>@string/rule_title168</item>
+    </string-array>
+    <string name="interrupted161">توقّف فحص الوسائط</string>
+    <string name="retry_notice161">لم يكتمل الفحص السابق. هل تريد إعادته بالإعدادات الحالية؟ سيتحقق التطبيق من صلاحيات الوصول مجددًا. يمكن للنمط الذكي إعادة استخدام البصمات التي ما زالت صالحة.</string>
+    <string name="retry161">إعادة الفحص</string>
+    <string name="eta161">المتبقي لهذه الخطوة نحو %1$d ث</string>
+    <string name="changed161">تغيّرت الوسائط أثناء الفحص. النتائج للقراءة فقط. أعد الفحص قبل الحذف.</string>
+</resources>

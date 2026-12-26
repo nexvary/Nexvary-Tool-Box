@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="18dp">
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/document_scanner" android:textColor="@color/electric_cyan" android:textSize="26sp" android:textStyle="bold"/>
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/scanner_desc" android:textColor="@color/muted" android:layout_marginTop="8dp"/>
+<Button android:id="@+id/import165" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/import165" android:background="@drawable/bg_button" android:layout_marginTop="8dp"/>
 <Button android:id="@+id/captureDocument" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/capture_document" android:background="@drawable/bg_button" android:layout_marginTop="14dp"/>
 <TextView android:id="@+id/scannerStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:background="@drawable/bg_panel" android:padding="14dp" android:layout_marginTop="12dp"/>
 </LinearLayout>

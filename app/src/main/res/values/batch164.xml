@@ -1,0 +1,14 @@
+<resources>
+    <string name="batch164">Batch conversion with preview</string>
+    <string name="width164">Choose a width from 1 to 5000 pixels.</string>
+    <string name="format164">Output format</string>
+    <string name="preview164">Images %1$d · Known input size %2$s · Unknown sizes %3$d\nFormat %4$s · Width %5$s\nDestination %6$s\n\nOutputs use unique names. Originals stay in place. Output sizes depend on the content. Allow space for temporary files. JPEG flattens transparency onto white. Leaving this screen or rotating can stop the batch.</string>
+    <string name="auto164">Auto, up to 8 MP</string>
+    <string name="ready164">Selection ready</string>
+    <string name="begin164">Start</string>
+    <string name="progress164">Completed %1$d of %2$d</string>
+    <string name="boundary164">Pause takes effect between files.</string>
+    <string name="boundary_hint164">Pause or cancel after the current file.</string>
+    <string name="retry164">Retry unfinished items</string>
+    <string name="retry_hint164">Check the destination for incomplete or unverified files before retrying. Completed items will be skipped.</string>
+</resources>

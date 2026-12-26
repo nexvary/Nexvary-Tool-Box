@@ -5,5 +5,6 @@
 <Button android:id="@+id/createBackup" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/create_backup" android:background="@drawable/bg_button" android:layout_marginTop="14dp"/>
 <Button android:id="@+id/restorePrefs" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/restore_prefs"/>
 <Button android:id="@+id/legacyPrefs" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/legacy_prefs"/>
+<Button android:id="@+id/portable168" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/portable168" android:background="@drawable/bg_button" android:layout_marginTop="8dp"/>
 <TextView android:id="@+id/backupStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:background="@drawable/bg_panel" android:padding="14dp" android:layout_marginTop="12dp"/>
 </LinearLayout></ScrollView>

@@ -149,6 +149,10 @@ public class LockActivity extends Activity{
 
         try {
             String recoveryCode = PasscodeStore.setup(this, value);
+            // Only first-time enrollment gets the new default. An existing PIN
+            // retains the 30-second policy until the user explicitly changes it.
+            getSharedPreferences("nexvary_lock",MODE_PRIVATE).edit()
+                    .putInt(SessionGuard.TIMEOUT,SessionGuard.NEW_SECONDS).apply();
             showRecoveryCode(recoveryCode);
         } catch (Exception error) {
             status.setText(R.string.lock_error);

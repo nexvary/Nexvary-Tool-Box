@@ -1,0 +1,7 @@
+<resources>
+    <string-array name="rules168"><item>مراجعة صور أكبر من ١٠ ميبيبايت للضغط</item><item>مراجعة ملفات PDF في التنزيلات للنسخ</item><item>مراجعة مجموعات التطابق التام</item></string-array>
+    <string name="rule_title168">اقتراحات بعد الفحص</string>
+    <string name="history168">آخر خمسة فحوص</string>
+    <string name="none168">لا توجد اقتراحات</string>
+    <string name="rule_notice168">تقتصر القواعد على النطاق الذي تفحصه. تعتمد المعاينة على آخر قائمة. تُحفظ الأوقات والأعداد وحالة الفحص الجزئي فقط. لا يجري نسخ أو ضغط أو حذف تلقائي. ألغِ تحديد الكل لإيقاف الاقتراحات ومسح سجلها.</string>
+</resources>

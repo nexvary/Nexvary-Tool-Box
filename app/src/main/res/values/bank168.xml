@@ -1,0 +1,8 @@
+<resources>
+    <string name="duration168">Next reminder duration</string>
+    <string name="minutes168">%1$d min</string>
+    <string name="clock168">Started %1$s · Remaining %2$02d:%3$02d</string>
+    <string name="after168">Reminder ended. Sign out in the official bank app and review transactions. For unexpected activity call the bank using a trusted number. Next reminder %1$d min.</string>
+    <string name="unknown168">Unable to verify</string>
+    <string name="advice168">Check overlay and app installation permissions. Stop screen sharing and remote control. Never give a caller your PIN or one-time code.</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="keep160">Keep this copy</string>
+    <string name="protect160">Protect</string>
+    <string name="unprotect160">Remove protection</string>
+    <string name="count160">Selected %1$d / %2$d</string>
+    <string name="result160">Verified deletions %1$d · Skipped or unverified %2$d</string>
+    <string name="clear160">Clear selection</string>
+    <string name="deleted_bytes160">Verified deleted file sizes %1$s</string>
+    <string name="group160">Duplicate group %1$d · %2$s</string>
+    <string name="exclusions160">Excluded files</string>
+</resources>

@@ -1,0 +1,17 @@
+<resources>
+    <string name="dashboard162">لوحة التحكم</string>
+    <string name="dark162">تفعيل الوضع الداكن</string>
+    <string name="light162">تفعيل الوضع الفاتح</string>
+    <string name="full162">فحص شامل للوسائط المتاحة</string>
+    <string name="last162">آخر فحص · %1$s</string>
+    <string name="counts162">الملفات الكبيرة %1$d · النسخ المتطابقة %2$d</string>
+    <string name="space162">المساحة التقديرية للنسخ الزائدة · %1$s</string>
+    <string name="edit162">اختيار الأدوات المفضلة</string>
+    <string name="pins162">الأدوات المفضلة</string>
+    <string name="recent162">الملفات المفضلة والحديثة</string>
+    <string name="active162">جارٍ الفحص · تم العثور على %1$d</string>
+    <string name="follow162">متابعة الفحص الجاري</string>
+    <string name="review162">للمراجعة فقط</string>
+    <string name="empty162">لم يُحفظ فحص في هذه الجلسة</string>
+    <string name="partial162">نتائج جزئية</string>
+</resources>

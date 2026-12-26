@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.nexvary.share'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.nexvary.share.internal'
+        minSdk 29
+        targetSdk 35
+        versionCode 167
+        versionName '1.0-internal'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies { implementation 'com.google.zxing:core:3.5.3' }

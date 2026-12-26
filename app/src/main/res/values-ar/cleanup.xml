@@ -1,0 +1,11 @@
+<resources>
+    <string name="keep160">احتفظ بهذه النسخة</string>
+    <string name="protect160">حماية</string>
+    <string name="unprotect160">إلغاء الحماية</string>
+    <string name="count160">تم تحديد %1$d من %2$d</string>
+    <string name="result160">تأكد حذف %1$d · تم تخطي %2$d أو تعذّر التحقق منها</string>
+    <string name="clear160">إلغاء التحديد</string>
+    <string name="deleted_bytes160">أحجام الملفات المؤكد حذفها %1$s</string>
+    <string name="group160">مجموعة التطابق %1$d · %2$s</string>
+    <string name="exclusions160">الملفات المستثناة</string>
+</resources>

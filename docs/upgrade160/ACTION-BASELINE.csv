@@ -1,0 +1,258 @@
+﻿ID,Owner (historical),Kind,Screen,AR,EN,159 required tests,159 scope
+universal_file_hub,universal_file_hub,tool,UniversalFileHubActivity,فتح ملف,Open file,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+dual_pane_file_manager,dual_pane_file_manager,tool,DualPaneFileManagerActivity,مدير الملفات,File manager,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+main,main,tool,MainActivity,تحليل المساحة,Analyze storage,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+folder_organizer,folder_organizer,tool,FolderOrganizerActivity,عدد الملفات حسب النوع,Count files by type,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+duplicate_document_finder,duplicate_document_finder,tool,DuplicateDocumentFinderActivity,باحث المستندات المكررة,Duplicate Document Finder,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+zip_manager,zip_manager,tool,ZipManagerActivity,استعراض ZIP,Explore ZIP,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+local_backup,local_backup,tool,LocalBackupActivity,نسخ الإعدادات,Settings backup,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+image_preview,image_preview,tool,ImagePreviewActivity,عرض الصور,View photos,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+video_player,video_player,tool,VideoPlayerActivity,تشغيل فيديو,Play video,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+audio_player,audio_player,tool,AudioPlayerPickerActivity,تشغيل الصوت,Play audio,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+media_info,media_info,tool,MediaInfoPickerActivity,مركز معلومات الوسائط,Media Info Center,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+subtitle_video,subtitle_video,tool,SubtitleVideoPickerActivity,فيديو + ترجمة SRT,Video + SRT Subtitles,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+color_palette,color_palette,tool,ColorPaletteActivity,استخراج لوحة الألوان,Color Palette Extractor,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+histogram,histogram,tool,HistogramActivity,مخطط سطوع الصورة,Brightness Histogram,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+image,image,tool,ImagePickerActivity,تعديل صورة,Edit photo,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+image_pro,image_pro,tool,ImageProActivity,محرر الصور الاحترافي,Image Pro Editor,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+image_adjust,image_adjust,tool,ImageAdjustActivity,ضبط الصورة,Image Adjustments,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+free_rotate,free_rotate,tool,FreeRotateActivity,تدوير حر,Free Rotate,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+pixelate,pixelate,tool,PixelateActivity,بكسلة / موزاييك,Pixelate / Mosaic,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+border_shadow,border_shadow,tool,BorderShadowActivity,إطار وظل,Border & Shadow,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+color_background_remover,color_background_remover,tool,ColorBackgroundRemoverActivity,إزالة الخلفية باللون,Color Background Remover,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+collage,collage,tool,CollageActivity,صانع الكولاج,Collage Maker,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+meme_maker,meme_maker,tool,MemeMakerActivity,صانع الميم,Meme Maker,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+watermark,watermark,tool,WatermarkActivity,أداة العلامة المائية,Watermark Tool,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+batch_image_compressor,batch_image_compressor,tool,BatchImageCompressorActivity,ضاغط الصور الدفعي,Batch Image Compressor,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+batch_resize,batch_resize,tool,BatchResizeActivity,تغيير مقاس دفعي,Batch Resize,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+metadata_editor,metadata_editor,tool,MetadataEditorActivity,محرر بيانات JPEG الوصفية,JPEG Metadata Editor,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+audio_trim,audio_trim,tool,AudioTrimPickerActivity,قص الصوت,Trim Audio,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+audio_convert,audio_convert,tool,AudioConvertPickerActivity,تغليف بصيغة M4A,Repackage as M4A,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+audio_extract,audio_extract,tool,AudioExtractActivity,استخراج صوت الفيديو,Extract audio from video,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+video_frame,video_frame,tool,VideoFramePickerActivity,استخراج لقطة من الفيديو,Video Frame Extractor,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+pdf_tools,pdf_tools,tool,PdfToolsPickerActivity,تصدير صفحة PDF,Export PDF page,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+pdf_merge,pdf_merge,tool,PdfToolsActivity,دمج ملفات PDF,Merge PDFs,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+pdf_stamp,pdf_stamp,tool,PdfStampPickerActivity,ختم مرئي لملف PDF,PDF Visual Stamp,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+image_to_pdf,image_to_pdf,tool,ImageToPdfActivity,تحويل الصور إلى PDF,Images to PDF,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+pdf_to_images,pdf_to_images,tool,PdfToImagesActivity,تحويل PDF إلى صور,PDF to Images,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+universal_converter,universal_converter,tool,UniversalConverterActivity,محول الملفات الشامل,Universal Converter,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+pdf_reader,pdf_reader,tool,PdfReaderActivity,قراءة PDF,Read PDF,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+office_reader,office_reader,tool,OfficeReaderActivity,قراءة أوفيس,Read Office,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+pdf_text_search,pdf_text_search,tool,PdfTextSearchActivity,بحث نص PDF الخفيف,PDF Text Search (Lite),Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+epub,epub,tool,EpubPickerActivity,قارئ EPUB,EPUB Reader,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+text_reader,text_reader,tool,TextReaderActivity,قراءة نص,Read text,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+epub_search,epub_search,tool,EpubSearchActivity,البحث داخل EPUB,EPUB Search,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+document_scanner,document_scanner,tool,DocumentScannerActivity,ماسح المستندات,Document Scanner,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+barcode_image_reader,barcode_image_reader,tool,BarcodeImageReaderActivity,قارئ QR والباركود من صورة,QR / Barcode Image Reader,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+qr_generator,qr_generator,tool,QrGeneratorActivity,مولد QR دون إنترنت,Offline QR Generator,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+file_vault,file_vault,tool,FileVaultActivity,خزنة الملفات,File vault,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+media_vault,media_vault,tool,MediaVaultActivity,خزنة الوسائط المشفرة,Encrypted Media Vault,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+secure_archive,secure_archive,tool,SecureArchiveActivity,أرشيف مشفر آمن,Encrypted Secure Archive,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+app_file_shredder,app_file_shredder,tool,AppFileShredderActivity,حذف ملفات التطبيق,App File Shredder,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+safe_open,safe_open,tool,SafeOpenActivity,فحص قبل الفتح,Inspect before opening,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+file_integrity,file_integrity,tool,FileIntegrityActivity,سلامة الملف,File integrity,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+secure_share,secure_share,tool,SecureShareActivity,مشاركة آمنة,Secure sharing,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+checksum_compare,checksum_compare,tool,ChecksumCompareActivity,مقارنة البصمة,Checksum Compare,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+digital_signature,digital_signature,tool,DigitalSignatureActivity,توقيع رقمي للملفات,Digital File Signature,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+virus_scan,virus_scan,tool,VirusScanActivity,تقييم مخاطر APK,Review APK risks,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+apps_analyzer,apps_analyzer,tool,AppsAnalyzerActivity,تحليل التطبيقات,Analyze apps,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+security_center,security_center,tool,SecurityCenterActivity,مركز الحماية,Security center,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+security_snapshot,security_snapshot,tool,SecuritySnapshotActivity,لقطة حالة الأمان,Security Snapshot,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+scam_shield,scam_shield,tool,ScamShieldActivity,فحص مخاطر الاحتيال بالجهاز,DEVICE SCAM-RISK SCAN,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+link_scanner,link_scanner,tool,LinkScannerActivity,درع الروابط,LINK SHIELD,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+scam_message,scam_message,tool,ScamMessageActivity,محلل رسائل الاحتيال,Scam Message Analyzer,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+qr_payload_analyzer,qr_payload_analyzer,tool,QrPayloadAnalyzerActivity,درع روابط QR,QR Link Shield,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+scam_academy,scam_academy,tool,ScamAcademyActivity,أكاديمية أنماط الاحتيال,Scam Pattern Academy,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+safety_hub,safety_hub,tool,SafetyHubActivity,تقرير السلامة,Safety report,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+emergency_shield,emergency_shield,tool,EmergencyShieldActivity,درع طوارئ الاحتيال,Emergency Scam Shield,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+banking_safety,banking_safety,tool,BankingSafetyActivity,قائمة أمان الخدمات البنكية,Banking Safety Checklist,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+safe_session,safe_session,tool,SafeSessionActivity,جلسة بنكية آمنة,Safe Banking Session,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+password_generator,password_generator,tool,PasswordGeneratorActivity,مولد كلمات المرور,Password Generator,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+smart_clipboard,smart_clipboard,tool,SmartClipboardActivity,الحافظة الذكية,Smart Clipboard,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+clipboard_safety,clipboard_safety,tool,ClipboardSafetyActivity,فحص أمان الحافظة,Clipboard Safety Check,Card158Test.everyCard+Card158Test.viaSearch,"Card, search and functional assertion"
+AboutActivity.aboutWebsite,Shared,control,AboutActivity,الموقع,Website,External159Test.about,"URI, grants, absence of handler, retry"
+AboutActivity.aboutFacebook,Shared,control,AboutActivity,فيسبوك,Facebook,External159Test.about,"URI, grants, absence of handler, retry"
+AboutActivity.aboutEmail,Shared,control,AboutActivity,البريد,Email,External159Test.about,"URI, grants, absence of handler, retry"
+AboutActivity.aboutYouTube,Shared,control,AboutActivity,يوتيوب,YouTube,External159Test.about,"URI, grants, absence of handler, retry"
+AboutActivity.aboutX,Shared,control,AboutActivity,منصة إكس,X,External159Test.about,"URI, grants, absence of handler, retry"
+AllInOneHubActivity.options,Shared,control,AllInOneHubActivity,الإعدادات والخروج,Settings and exit,Menu157Test.clearOnlyHistory,"Open dialog, change preference, dismiss after clear"
+AllInOneHubActivity.toolSearch,Shared,control,AllInOneHubActivity,ابحث عن أداة,Find a tool,Card158Test.viaSearch,"71 Arabic and English matches, destination via Arabic query"
+AllInOneHubActivity.b.dynamic.1,Shared,dynamic,AllInOneHubActivity,تبويب,Tab,ScreenTest.screens,Five tab clicks and indices in both languages
+AllInOneHubActivity.b.dynamic.2,Shared,dynamic,AllInOneHubActivity,بطاقة أداة,Tool card,Card158Test.everyCard,71 card clicks and destinations
+AllInOneHubActivity.recent.dynamic.1,Shared,dynamic,AllInOneHubActivity,المفضلة والحديثة,Favorites and recent,Dynamic157Test.navigationRows,About menu destination and last file hub shortcut
+AllInOneHubActivity.b.dynamic.3,Shared,dynamic,AllInOneHubActivity,إجراء قائمة,Menu action,Dynamic157Test.navigationRows,About menu destination and last file hub shortcut
+AppsAnalyzerActivity.usageAccessButton,apps_analyzer,control,AppsAnalyzerActivity,منح الوصول لسجل الاستخدام,GRANT USAGE ACCESS,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+AudioConvertActivity.remuxM4a,audio_convert,control,AudioConvertActivity,إعادة تغليف إلى M4A,REMUX TO M4A,Audio159Test.remux,"Invalid input, timestamps and duration"
+AudioExtractActivity.pickVideoForAudio,audio_extract,control,AudioExtractActivity,اختيار فيديو,SELECT VIDEO,Evidence159Test.audioPicker,"Cancel and extract one readable audio track, source digest"
+AudioPlayerActivity.audioPlay,audio_player,control,AudioPlayerActivity,تشغيل / إيقاف مؤقت,PLAY / PAUSE,Audio159Test.play,"Playback movement, pause and reset"
+AudioPlayerActivity.audioStop,audio_player,control,AudioPlayerActivity,إيقاف / إعادة,STOP / RESET,Audio159Test.play,"Playback movement, pause and reset"
+AudioTrimActivity.runTrim,audio_trim,control,AudioTrimActivity,قص المقطع,TRIM AUDIO,Audio159Test.trim,"Invalid interval, track and duration"
+BankingSafetyActivity.openAccessibility,banking_safety,control,BankingSafetyActivity,تسهيلات الاستخدام,ACCESSIBILITY,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+BankingSafetyActivity.openOverlay,banking_safety,control,BankingSafetyActivity,الظهور فوق التطبيقات,OVERLAY,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+BankingSafetyActivity.openInstallSources,banking_safety,control,BankingSafetyActivity,مصادر التطبيقات غير المعروفة,UNKNOWN APP SOURCES,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+BankingSafetyActivity.dialEmergency,banking_safety,control,BankingSafetyActivity,فتح تطبيق الهاتف,OPEN PHONE DIALER,Evidence159Test.contact,"Synthetic contact, guide and intercepted dial"
+BarcodeImageReaderActivity.pickBarcodeImage,barcode_image_reader,control,BarcodeImageReaderActivity,اختيار صورة,SELECT IMAGE,Read159Test.barcode,"Cancel, expected symbols and original digest"
+BatchImageCompressorActivity.pickBatchImages,batch_image_compressor,control,BatchImageCompressorActivity,اختيار الصور,SELECT IMAGES,Evidence159Test.batchPickers,"Cancel, decode JPEG and verify resized width and source digest"
+BatchResizeActivity.batchResizePick,batch_resize,control,BatchResizeActivity,اختيار الصور,SELECT IMAGES,Evidence159Test.batchPickers,"Cancel, decode JPEG and verify resized width and source digest"
+BorderShadowActivity.borderPick,border_shadow,control,BorderShadowActivity,اختيار صورة,SELECT IMAGE,Editor158Test.border,Baseline method rerun
+BorderShadowActivity.borderSize,border_shadow,control,BorderShadowActivity,حجم الإطار,Border size,Pixels159Test.bordersAndRotation,"Combined border and shadow geometry, rotation dimensions and pixels"
+BorderShadowActivity.shadowSize,border_shadow,control,BorderShadowActivity,حجم الظل,Shadow size,Pixels159Test.bordersAndRotation,"Combined border and shadow geometry, rotation dimensions and pixels"
+BorderShadowActivity.borderApply,border_shadow,control,BorderShadowActivity,تطبيق,APPLY,Pixels159Test.bordersAndRotation,Pixel and geometry assertions
+BorderShadowActivity.borderSave,border_shadow,control,BorderShadowActivity,حفظ PNG,SAVE PNG,Editor158Test.border,Baseline method rerun
+ChecksumCompareActivity.pickFileA,checksum_compare,control,ChecksumCompareActivity,اختيار الملف A,SELECT FILE A,Flow159Test.compare,"Cancel, equal and different files, failed read, digest"
+ChecksumCompareActivity.pickFileB,checksum_compare,control,ChecksumCompareActivity,اختيار الملف B,SELECT FILE B,Flow159Test.compare,"Cancel, equal and different files, failed read, digest"
+ClipboardSafetyActivity.inspectClipboard,clipboard_safety,control,ClipboardSafetyActivity,فحص الحافظة الآن,INSPECT CLIPBOARD NOW,Evidence159Test.safetyActions,"Intercepted report, domain boundary and clipboard risk score"
+CollageActivity.collagePick,collage,control,CollageActivity,اختيار حتى 4 صور,SELECT UP TO 4 IMAGES,Editor158Test.collage,Baseline method rerun
+CollageActivity.collageSave,collage,control,CollageActivity,حفظ JPEG مضغوط,SAVE COMPRESSED JPEG,Editor158Test.collage,Baseline method rerun
+ColorBackgroundRemoverActivity.bgPick,color_background_remover,control,ColorBackgroundRemoverActivity,اختيار صورة,SELECT IMAGE,Editor158Test.alpha,Baseline method rerun
+ColorBackgroundRemoverActivity.bgTolerance,color_background_remover,control,ColorBackgroundRemoverActivity,تفاوت اللون,Tolerance,Evidence159Test.filterControls,"Two tolerances, sharpened center and border, opacity delta"
+ColorBackgroundRemoverActivity.bgRemove,color_background_remover,control,ColorBackgroundRemoverActivity,إزالة لون الخلفية,REMOVE COLOR BACKGROUND,Editor158Test.alpha,Transparent corner and source digest
+ColorBackgroundRemoverActivity.bgSave,color_background_remover,control,ColorBackgroundRemoverActivity,حفظ PNG,SAVE PNG,Editor158Test.alpha,Baseline method rerun
+ColorPaletteActivity.palettePick,color_palette,control,ColorPaletteActivity,اختيار صورة,SELECT IMAGE,Pixels159Test.plots,Invalid input and histogram bins or palette
+DetailsActivity.selectAllButton,Shared,control,DetailsActivity,تحديد الكل,SELECT ALL,Actions159Test.scopeAndSelection,"Cancel permission, granted synthetic tree, select fixture and cancel deletion, verify digest"
+DetailsActivity.deleteButton,Shared,control,DetailsActivity,حذف المحدد,DELETE SELECTED,Actions159Test.scopeAndSelection,"Cancel permission, granted synthetic tree, select fixture and cancel deletion, verify digest"
+DigitalSignatureActivity.pickSignFile,digital_signature,control,DigitalSignatureActivity,اختيار ملف وتوقيعه,SELECT FILE & SIGN,Evidence159Test.signedDocument,"Missing source, cancel, generate and verify fixture signature, source digest"
+DigitalSignatureActivity.verifySignature,digital_signature,control,DigitalSignatureActivity,التحقق باستخدام .SIG,VERIFY WITH .SIG,Evidence159Test.signedDocument,"Missing source, cancel, generate and verify fixture signature, source digest"
+DocumentScannerActivity.captureDocument,document_scanner,control,DocumentScannerActivity,التقاط مستند,CAPTURE DOCUMENT,Actions159Test.mediaSources,"JPEG frame, EXIF selection and camera cancellation with URI cleanup, no physical capture"
+DualPaneFileManagerActivity.pickLeftFolder,dual_pane_file_manager,control,DualPaneFileManagerActivity,المجلد الأيسر,LEFT FOLDER,Folders159Test.copyBothWays,"Cancelled pick, conflict, destination and source digest"
+DualPaneFileManagerActivity.pickRightFolder,dual_pane_file_manager,control,DualPaneFileManagerActivity,المجلد الأيمن,RIGHT FOLDER,Folders159Test.copyBothWays,"Cancelled pick, conflict, destination and source digest"
+DualPaneFileManagerActivity.copyLeftToRight,dual_pane_file_manager,control,DualPaneFileManagerActivity,نسخ ← إلى اليمين,COPY →,Folders159Test.copyBothWays,"Cancelled pick, conflict, destination and source digest"
+DualPaneFileManagerActivity.copyRightToLeft,dual_pane_file_manager,control,DualPaneFileManagerActivity,نسخ إلى اليسار →,← COPY,Folders159Test.copyBothWays,"Cancelled pick, conflict, destination and source digest"
+DualPaneFileManagerActivity.t.dynamic.1,dual_pane_file_manager,dynamic,DualPaneFileManagerActivity,اختيار مستند,Select document,Dynamic157Test.paneSelection,Selected URI in both panes
+DuplicateDocumentFinderActivity.pickFolderDuplicates,duplicate_document_finder,control,DuplicateDocumentFinderActivity,فحص الهاتف أو بطاقة SD,SCAN PHONE OR SD CARD,Folders159Test.duplicates,Revocation and expected duplicate names
+EmergencyShieldActivity.saveTrusted,emergency_shield,control,EmergencyShieldActivity,حفظ محلي,SAVE LOCALLY,Evidence159Test.contact,"Synthetic contact, guide and intercepted dial"
+EmergencyShieldActivity.callTrusted,emergency_shield,control,EmergencyShieldActivity,الاتصال بالشخص الموثوق,CALL TRUSTED PERSON,Evidence159Test.contact,"Synthetic contact, guide and intercepted dial"
+EmergencyShieldActivity.emergencyMode,emergency_shield,control,EmergencyShieldActivity,أعتقد أنني أتعرض للاحتيال,I MAY BE GETTING SCAMMED,Evidence159Test.contact,"Synthetic contact, guide and intercepted dial"
+EpubSearchActivity.pickEpubSearch,epub_search,control,EpubSearchActivity,اختيار EPUB,SELECT EPUB,Read159Test.book,"Cancel, no source, matched entries"
+EpubSearchActivity.runEpubSearch,epub_search,control,EpubSearchActivity,بحث,SEARCH,Read159Test.book,"Cancel, no source, matched entries"
+FileVaultActivity.vaultImport,file_vault,control,FileVaultActivity,إضافة ملف إلى الخزنة,IMPORT FILE TO VAULT,Flow159Test.vaultRoundTrip,"Synthetic import, cancellation and matching exported bytes"
+FileVaultActivity.t.dynamic.1,file_vault,dynamic,FileVaultActivity,عنصر خزنة الملفات,Vault item,Flow159Test.vaultRoundTrip,"Synthetic import, cancellation and matching exported bytes"
+FolderOrganizerActivity.pickFolderOrganizer,folder_organizer,control,FolderOrganizerActivity,فحص الهاتف أو بطاقة SD,SCAN PHONE OR SD CARD,Folders159Test.counts,Revocation and count delta
+FreeRotateActivity.rotatePick,free_rotate,control,FreeRotateActivity,اختيار صورة,SELECT IMAGE,Editor158Test.rotate,Baseline method rerun
+FreeRotateActivity.rotateAngle,free_rotate,control,FreeRotateActivity,زاوية التدوير,Angle,Pixels159Test.bordersAndRotation,"Combined border and shadow geometry, rotation dimensions and pixels"
+FreeRotateActivity.rotateApply,free_rotate,control,FreeRotateActivity,تطبيق التدوير,APPLY ROTATION,Pixels159Test.bordersAndRotation,Pixel and geometry assertions
+FreeRotateActivity.rotateSave,free_rotate,control,FreeRotateActivity,حفظ PNG,SAVE PNG,Editor158Test.rotate,Baseline method rerun
+HistogramActivity.histogramPick,histogram,control,HistogramActivity,اختيار صورة,SELECT IMAGE,Pixels159Test.plots,Invalid input and histogram bins or palette
+ImageAdjustActivity.adjustPick,image_adjust,control,ImageAdjustActivity,اختيار صورة,SELECT IMAGE,Editor158Test.adjust,Baseline method rerun
+ImageAdjustActivity.adjustBrightness,image_adjust,control,ImageAdjustActivity,السطوع,Brightness,Pixels159Test.tonal,Combined settings and expected channels
+ImageAdjustActivity.adjustContrast,image_adjust,control,ImageAdjustActivity,التباين,Contrast,Pixels159Test.tonal,Combined settings and expected channels
+ImageAdjustActivity.adjustSaturation,image_adjust,control,ImageAdjustActivity,التشبع,Saturation,Pixels159Test.tonal,Combined settings and expected channels
+ImageAdjustActivity.adjustApply,image_adjust,control,ImageAdjustActivity,تطبيق الضبط,APPLY ADJUSTMENTS,Pixels159Test.tonal,Known color channels
+ImageAdjustActivity.adjustInvert,image_adjust,control,ImageAdjustActivity,عكس الألوان,Invert,Pixels159Test.tonal,Known color channels
+ImageAdjustActivity.adjustSepia,image_adjust,control,ImageAdjustActivity,سيبيا,Sepia,Pixels159Test.tonal,Known color channels
+ImageAdjustActivity.adjustVignette,image_adjust,control,ImageAdjustActivity,تعتيم الحواف,Vignette,Pixels159Test.tonal,Known color channels
+ImageAdjustActivity.adjustSave,image_adjust,control,ImageAdjustActivity,حفظ PNG,SAVE PNG,Editor158Test.adjust,Baseline method rerun
+ImagePreviewActivity.editCopy,image_preview,control,ImagePreviewActivity,محرر الصور,Image Editor,JourneyTest.imageCopy,Editor URI and source preview retained
+ImageProActivity.proPick,image_pro,control,ImageProActivity,اختيار صورة,SELECT IMAGE,Editor158Test.crop,Baseline method rerun
+ImageProActivity.proResize,image_pro,control,ImageProActivity,تغيير المقاس,RESIZE,Pixels159Test.resizeAndText,Invalid sizes and overlay pixel changes
+ImageProActivity.proCropSquare,image_pro,control,ImageProActivity,قص مربع,Square crop,Control157Test.adjustments,Baseline method rerun
+ImageProActivity.proCrop43,image_pro,control,ImageProActivity,قص ٤ إلى ٣,4 to 3 crop,Control157Test.adjustments,Baseline method rerun
+ImageProActivity.proFlipH,image_pro,control,ImageProActivity,قلب أفقي,FLIP H,Control157Test.adjustments,Baseline method rerun
+ImageProActivity.proFlipV,image_pro,control,ImageProActivity,قلب رأسي,FLIP V,Control157Test.adjustments,Baseline method rerun
+ImageProActivity.proBlur,image_pro,control,ImageProActivity,تمويه,BLUR,Pixels159Test.resizeAndText,Center pixel after blur
+ImageProActivity.proSharpen,image_pro,control,ImageProActivity,زيادة الحدة,SHARPEN,Evidence159Test.filterControls,"Two tolerances, sharpened center and border, opacity delta"
+ImageProActivity.proText,image_pro,control,ImageProActivity,إضافة النص,ADD TEXT,Pixels159Test.resizeAndText,Invalid sizes and overlay pixel changes
+ImageProActivity.proSave,image_pro,control,ImageProActivity,حفظ PNG,SAVE PNG,Editor158Test.crop,Baseline method rerun
+ImageToPdfActivity.imagePdfPick,image_to_pdf,control,ImageToPdfActivity,اختيار الصور,SELECT IMAGES,Evidence159Test.pdfPickers,"Cancel, PDF page count, selected search URI and decoded page, both source digests"
+ImageToolsActivity.rotateImage,Shared,control,ImageToolsActivity,معاينة الصورة,Image preview,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+ImageToolsActivity.grayImage,Shared,control,ImageToolsActivity,أبيض وأسود,GRAYSCALE,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+ImageToolsActivity.saveJpeg,Shared,control,ImageToolsActivity,حفظ JPEG مضغوط,SAVE COMPRESSED JPEG,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+ImageToolsActivity.savePng,Shared,control,ImageToolsActivity,حفظ PNG,SAVE PNG,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+ImageToolsActivity.cleanMetadata,Shared,control,ImageToolsActivity,إنشاء نسخة نظيفة من البيانات الوصفية,CREATE METADATA-CLEAN COPY,Evidence159Test.images,"JPEG re-encoding and original digest only, EXIF removal requires separate audit"
+LinkScannerActivity.pasteClipboardButton,link_scanner,control,LinkScannerActivity,لصق,PASTE,Flow159Test.sensitiveClipboard,"Sensitive flag, rejection, migration and clearing"
+LinkScannerActivity.addTrustedButton,link_scanner,control,LinkScannerActivity,وثّق النطاق,TRUST DOMAIN,Evidence159Test.safetyActions,"Intercepted report, domain boundary and clipboard risk score"
+LinkScannerActivity.checkLinkButton,link_scanner,control,LinkScannerActivity,فحص الرابط,CHECK LINK,Journeys158Test.linkAndPayload,Baseline method rerun
+LocalBackupActivity.createBackup,local_backup,control,LocalBackupActivity,إنشاء نسخة محلية,CREATE LOCAL BACKUP,Evidence159Test.backupActions,"Preview only, create and decode, cancellation and confirmed restore in synthetic preferences"
+LocalBackupActivity.restorePrefs,local_backup,control,LocalBackupActivity,معاينة واستعادة,Review and restore,Evidence159Test.backupActions,"Preview only, create and decode, cancellation and confirmed restore in synthetic preferences"
+LocalBackupActivity.legacyPrefs,local_backup,control,LocalBackupActivity,فحص JSON القديم,Inspect old JSON,Evidence159Test.backupActions,"Preview only, create and decode, cancellation and confirmed restore in synthetic preferences"
+LockActivity.lockPrimary,Shared,control,LockActivity,قفل التطبيق,App lock,Recovery159Test.cancelRecovery,Cancel recovery and verify original synthetic PIN unlock
+LockActivity.lockForgot,Shared,control,LockActivity,نسيت الرمز؟ استعادة أوفلاين,Forgot PIN? Offline recovery,Recovery159Test.cancelRecovery,Cancel recovery and verify original synthetic PIN unlock
+MainActivity.scanButton,main,control,MainActivity,ابدأ الفحص,SCAN NOW,Actions159Test.scopeAndSelection,"Cancel permission, granted synthetic tree, select fixture and cancel deletion, verify digest"
+MainActivity.folderScanButton,main,control,MainActivity,فحص مجلد أو بطاقة SD,SCAN FOLDER / SD CARD,Actions159Test.scopeAndSelection,"Cancel permission, granted synthetic tree, select fixture and cancel deletion, verify digest"
+MainActivity.card.dynamic.1,main,dynamic,MainActivity,تصنيف الوسائط,Media category,Dynamic157Test.generatedCards,"Synthetic rows, checked destination"
+MediaVaultActivity.importMediaVault,media_vault,control,MediaVaultActivity,إضافة صور للخزنة,IMPORT IMAGES,Evidence159Test.mediaImport,"Cancel, synthetic image import, decrypted name, byte match, source digest"
+MediaVaultActivity.t.dynamic.1,media_vault,dynamic,MediaVaultActivity,عنصر خزنة الوسائط,Media vault item,Dynamic157Test.vaultRows,Cancel dialog and verify unchanged synthetic ciphertext
+MemeMakerActivity.memePick,meme_maker,control,MemeMakerActivity,اختيار صورة,SELECT IMAGE,Editor158Test.meme,Baseline method rerun
+MemeMakerActivity.memeApply,meme_maker,control,MemeMakerActivity,تطبيق,APPLY,Editor158Test.meme,"Changed bitmap and reopened output, no OCR"
+MemeMakerActivity.memeSave,meme_maker,control,MemeMakerActivity,حفظ JPEG مضغوط,SAVE COMPRESSED JPEG,Editor158Test.meme,Baseline method rerun
+MetadataEditorActivity.pickMetadataImage,metadata_editor,control,MetadataEditorActivity,اختيار JPEG,SELECT JPEG,Actions159Test.mediaSources,"JPEG frame, EXIF selection and camera cancellation with URI cleanup, no physical capture"
+MetadataEditorActivity.saveMetadataCopy,metadata_editor,control,MetadataEditorActivity,حفظ نسخة معدلة,SAVE EDITED COPY,Exif158Test.savedCopy,Baseline method rerun
+PasswordGeneratorActivity.passwordLength,password_generator,control,PasswordGeneratorActivity,طول كلمة المرور,Password length,Journeys158Test.passwordOptions,Baseline method rerun
+PasswordGeneratorActivity.passwordSymbols,password_generator,control,PasswordGeneratorActivity,تضمين الرموز,Include symbols,Journeys158Test.passwordOptions,Baseline method rerun
+PasswordGeneratorActivity.generatePassword,password_generator,control,PasswordGeneratorActivity,توليد,GENERATE,Journeys158Test.passwordOptions,Baseline method rerun
+PasswordGeneratorActivity.copyPassword,password_generator,control,PasswordGeneratorActivity,نسخ,COPY,Flow159Test.sensitiveClipboard,"Sensitive flag, rejection, migration and clearing"
+PdfReaderActivity.pdfPrev,pdf_reader,control,PdfReaderActivity,السابق,PREVIOUS,Outputs157Test.pageLimitsAndPayload,Baseline method rerun
+PdfReaderActivity.pdfNext,pdf_reader,control,PdfReaderActivity,التالي,NEXT,Outputs157Test.pageLimitsAndPayload,Baseline method rerun
+PdfStampActivity.applyStamp,pdf_stamp,control,PdfStampActivity,تطبيق الختم المرئي,APPLY VISUAL STAMP,Actions159Test.pageOutputs,"Reopen one-page output and check stamped file differs from original, no OCR"
+PdfTextSearchActivity.pickPdfSearch,pdf_text_search,control,PdfTextSearchActivity,اختيار PDF,SELECT PDF,Evidence159Test.pdfPickers,"Cancel, PDF page count, selected search URI and decoded page, both source digests"
+PdfTextSearchActivity.runPdfSearch,pdf_text_search,control,PdfTextSearchActivity,بحث,SEARCH,Journeys158Test.pdfFromCard,Baseline method rerun
+PdfToImagesActivity.pdfImagesPick,pdf_to_images,control,PdfToImagesActivity,اختيار PDF,SELECT PDF,Evidence159Test.pdfPickers,"Cancel, PDF page count, selected search URI and decoded page, both source digests"
+PdfToolsActivity.exportPdfPage,pdf_merge,control,PdfToolsActivity,تصدير الصفحة,EXPORT PAGE,Actions159Test.pageOutputs,"Reopen one-page output and check stamped file differs from original, no OCR"
+PdfToolsActivity.mergePdfs,pdf_merge,control,PdfToolsActivity,دمج ملفات PDF,MERGE PDF FILES,Actions159Test.mergePicker,Cancel and merge two synthetic pages using activity result
+PixelateActivity.pixelPick,pixelate,control,PixelateActivity,اختيار صورة,SELECT IMAGE,Editor158Test.mosaic,Baseline method rerun
+PixelateActivity.pixelSize,pixelate,control,PixelateActivity,حجم البكسل,Pixel size,Editor158Test.mosaic,"Block set to 9, changed bitmap, reopened file, source digest"
+PixelateActivity.pixelApply,pixelate,control,PixelateActivity,تطبيق البكسلة,APPLY PIXELATE,Editor158Test.mosaic,"Block set to 9, changed bitmap, reopened file, source digest"
+PixelateActivity.pixelSave,pixelate,control,PixelateActivity,حفظ PNG,SAVE PNG,Editor158Test.mosaic,Baseline method rerun
+QrGeneratorActivity.generateQr,qr_generator,control,QrGeneratorActivity,إنشاء QR,GENERATE QR,Journeys158Test.qrPublishedAndDecoded,Baseline method rerun
+QrGeneratorActivity.saveQr,qr_generator,control,QrGeneratorActivity,حفظ QR,SAVE QR,Journeys158Test.qrPublishedAndDecoded,Baseline method rerun
+QrPayloadAnalyzerActivity.analyzeQrPayload,qr_payload_analyzer,control,QrPayloadAnalyzerActivity,تحليل محتوى QR,ANALYZE QR CONTENT,Journeys158Test.linkAndPayload,Baseline method rerun
+SafeOpenActivity.safeOpenIntegrity,safe_open,control,SafeOpenActivity,سلامة الملف و SHA-256,File Integrity & SHA-256,Evidence159Test.routes,"Routing contract only, target and URI"
+SafeOpenActivity.safeOpenContinue,safe_open,control,SafeOpenActivity,فتح الملف,OPEN FILE,Evidence159Test.routes,"Routing contract only, target and URI"
+SafeSessionActivity.startSafeSession,safe_session,control,SafeSessionActivity,بدء جلسة آمنة,START SAFE SESSION,Flow159Test.session,"State, preference and navigation"
+SafeSessionActivity.endSafeSession,safe_session,control,SafeSessionActivity,إنهاء الجلسة,END SESSION,Flow159Test.session,"State, preference and navigation"
+SafeSessionActivity.safeSessionChecklist,safe_session,control,SafeSessionActivity,قائمة أمان الخدمات البنكية,Banking Safety Checklist,Flow159Test.session,"State, preference and navigation"
+SafetyHubActivity.shareSafetyReport,safety_hub,control,SafetyHubActivity,مشاركة تقرير الأمان,SHARE SAFETY REPORT,Evidence159Test.safetyActions,"Intercepted report, domain boundary and clipboard risk score"
+ScamMessageActivity.analyzeMessageButton,scam_message,control,ScamMessageActivity,تحليل الرسالة,ANALYZE MESSAGE,Flow159Test.messages,"Blank and bilingual input, scores and history"
+ScamMessageActivity.clearScamHistory,scam_message,control,ScamMessageActivity,مسح السجل المحلي,CLEAR LOCAL HISTORY,Flow159Test.messages,"Blank and bilingual input, scores and history"
+ScamShieldActivity.bankProtectionButton,scam_shield,control,ScamShieldActivity,كيف تعمل حماية الخدمات البنكية؟,HOW BANK PROTECTION WORKS,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+ScamShieldActivity.linkScannerButton,scam_shield,control,ScamShieldActivity,درع الروابط,LINK SHIELD,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+ScamShieldActivity.scanScamButton,scam_shield,control,ScamShieldActivity,فحص خطر الاحتيال الآن,SCAN FRAUD RISK NOW,Actions159Test.localReview,"Own APK and visible package UI results only, no real-world detection claim"
+ScamShieldActivity.accessibilitySettings,scam_shield,control,ScamShieldActivity,تسهيلات الاستخدام,ACCESSIBILITY,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+ScamShieldActivity.overlaySettings,scam_shield,control,ScamShieldActivity,الظهور فوق التطبيقات,OVERLAY,External159Test.settings,"Captured settings actions and destinations, accessibility text"
+ScamShieldActivity.t.dynamic.1,scam_shield,dynamic,ScamShieldActivity,معلومات التطبيق,App details,Dynamic157Test.generatedCards,"Synthetic rows, checked destination"
+SecureArchiveActivity.createSecureArchive,secure_archive,control,SecureArchiveActivity,اختيار الملفات وتشفيرها,SELECT FILES & ENCRYPT,Actions159Test.archives,Archive restore and ZIP extraction matching source digest
+SecureArchiveActivity.restoreSecureArchive,secure_archive,control,SecureArchiveActivity,استعادة أرشيف NEXVARY,RESTORE NEXVARY ARCHIVE,Actions159Test.archives,Archive restore and ZIP extraction matching source digest
+SecureShareActivity.shareAfterCheck,secure_share,control,SecureShareActivity,مشاركة بعد الفحص,SHARE AFTER CHECK,Evidence159Test.sharing,"Report, privacy message and read-only share"
+SecurityCenterActivity.scanInstalledAppsButton,security_center,control,SecurityCenterActivity,فحص التطبيقات المثبتة,SCAN INSTALLED APPS,Actions159Test.localReview,"Own APK and visible package UI results only, no real-world detection claim"
+SecurityCenterActivity.importHashButton,security_center,control,SecurityCenterActivity,استيراد البصمات,IMPORT HASHES,Evidence159Test.hashImport,"Captured settings intent, import valid and malformed synthetic entries, deduplicate and clear"
+SecurityCenterActivity.clearHashButton,security_center,control,SecurityCenterActivity,مسح,CLEAR,Evidence159Test.hashImport,"Captured settings intent, import valid and malformed synthetic entries, deduplicate and clear"
+SecurityCenterActivity.usageSettingsButton,security_center,control,SecurityCenterActivity,فتح إعدادات سجل الاستخدام,OPEN USAGE ACCESS SETTINGS,Evidence159Test.hashImport,"Captured settings intent, import valid and malformed synthetic entries, deduplicate and clear"
+SecurityCenterActivity.card.dynamic.1,security_center,dynamic,SecurityCenterActivity,نتيجة فحص تطبيق,Installed app result,Dynamic157Test.generatedCards,"Synthetic rows, checked destination"
+SecuritySnapshotActivity.refreshSnapshot,security_snapshot,control,SecuritySnapshotActivity,تحديث اللقطة,REFRESH SNAPSHOT,Evidence159Test.sharing,"Report, privacy message and read-only share"
+SecuritySnapshotActivity.shareSnapshot,security_snapshot,control,SecuritySnapshotActivity,مشاركة تقرير الأمان,SHARE SAFETY REPORT,Evidence159Test.sharing,"Report, privacy message and read-only share"
+SmartClipboardActivity.captureClipboard,smart_clipboard,control,SmartClipboardActivity,حفظ محتوى الحافظة الحالي,CAPTURE CURRENT CLIPBOARD,Flow159Test.sensitiveClipboard,"Sensitive flag, rejection, migration and clearing"
+SmartClipboardActivity.clearClipboardHistory,smart_clipboard,control,SmartClipboardActivity,مسح السجل المحلي,CLEAR LOCAL HISTORY,Flow159Test.sensitiveClipboard,"Sensitive flag, rejection, migration and clearing"
+SubtitleVideoActivity.pickSubtitle,subtitle_video,control,SubtitleVideoActivity,تحميل SRT,LOAD SRT,Evidence159Test.subtitlePicker,"Cancel and read one Arabic cue, video digest"
+UniversalConverterActivity.pickConvertFile,universal_converter,control,UniversalConverterActivity,اختيار أي ملف,SELECT ANY FILE,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+UniversalConverterActivity.convertJpeg,universal_converter,control,UniversalConverterActivity,صورة ← JPEG,IMAGE → JPEG,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+UniversalConverterActivity.convertPng,universal_converter,control,UniversalConverterActivity,صورة ← PNG,IMAGE → PNG,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+UniversalConverterActivity.convertWebp,universal_converter,control,UniversalConverterActivity,صورة ← WEBP,IMAGE → WEBP,Evidence159Test.images,"Rotation, channels, format, dimensions and input integrity"
+UniversalConverterActivity.convertTextPdf,universal_converter,control,UniversalConverterActivity,نص ← PDF,TEXT → PDF,Actions159Test.pageOutputs,"Reopen one-page output and check stamped file differs from original, no OCR"
+UniversalFileHubActivity.pickAnyFile,universal_file_hub,control,UniversalFileHubActivity,اختيار أي ملف,SELECT ANY FILE,Evidence159Test.hubSelection,"Picker contract and cancellation, injected URI, favorites, safe destination"
+UniversalFileHubActivity.openSafeFile,universal_file_hub,control,UniversalFileHubActivity,فتح آمن,Safe Open,Evidence159Test.hubSelection,"Picker contract and cancellation, injected URI, favorites, safe destination"
+UniversalFileHubActivity.favoriteCurrent,universal_file_hub,control,UniversalFileHubActivity,المفضلة,FAVORITE,Evidence159Test.hubSelection,"Picker contract and cancellation, injected URI, favorites, safe destination"
+UniversalFileHubActivity.t.dynamic.1,universal_file_hub,dynamic,UniversalFileHubActivity,ملف حديث أو مفضل,Recent or favorite,Dynamic157Test.navigationRows,Activity and row URI
+VideoFrameActivity.extractFrame,video_frame,control,VideoFrameActivity,استخراج اللقطة,EXTRACT FRAME,Actions159Test.mediaSources,"JPEG frame, EXIF selection and camera cancellation with URI cleanup, no physical capture"
+VirusScanActivity.virusScanButton,virus_scan,control,VirusScanActivity,ابدأ فحص الأمان,START SECURITY SCAN,Actions159Test.localReview,"Own APK and visible package UI results only, no real-world detection claim"
+WatermarkActivity.watermarkPick,watermark,control,WatermarkActivity,اختيار صورة,SELECT IMAGE,Editor158Test.watermark,Baseline method rerun
+WatermarkActivity.watermarkAlpha,watermark,control,WatermarkActivity,شفافية العلامة,Watermark opacity,Evidence159Test.filterControls,"Two tolerances, sharpened center and border, opacity delta"
+WatermarkActivity.watermarkApply,watermark,control,WatermarkActivity,تطبيق,APPLY,Editor158Test.watermark,Changed bitmap and reopened output
+WatermarkActivity.watermarkSave,watermark,control,WatermarkActivity,حفظ PNG,SAVE PNG,Editor158Test.watermark,Baseline method rerun
+ZipManagerActivity.extractZip,zip_manager,control,ZipManagerActivity,فك الضغط بأمان,EXTRACT SAFELY,Actions159Test.archives,Archive restore and ZIP extraction matching source digest
+router.PdfReader,pdf_reader,context,PdfReaderActivity,قراءة PDF,Read PDF,Evidence159Test.routes,"Routing contract only, target and URI"
+router.EpubReader,Shared,context,EpubReaderActivity,قارئ EPUB,EPUB Reader,Evidence159Test.routes,"Routing contract only, target and URI"
+router.OfficeReader,office_reader,context,OfficeReaderActivity,قراءة أوفيس,Read Office,Evidence159Test.routes,"Routing contract only, target and URI"
+router.TextReader,text_reader,context,TextReaderActivity,قراءة نص,Read text,Evidence159Test.routes,"Routing contract only, target and URI"
+router.ZipManager,zip_manager,context,ZipManagerActivity,استعراض ZIP,Explore ZIP,Evidence159Test.routes,"Routing contract only, target and URI"
+router.VideoPlayer,video_player,context,VideoPlayerActivity,تشغيل فيديو,Play video,Evidence159Test.routes,"Routing contract only, target and URI"
+router.AudioPlayer,audio_player,context,AudioPlayerActivity,تشغيل الصوت,Play audio,Evidence159Test.routes,"Routing contract only, target and URI"
+router.ImagePreview,image_preview,context,ImagePreviewActivity,عرض الصور,View photos,Evidence159Test.routes,"Routing contract only, target and URI"
+file.recent,Shared,context,UniversalFileHub,الحديثة,Recent,Dynamic157Test.navigationRows,Activity and row URI
+file.favorite,Shared,context,UniversalFileHub,المفضلة,Favorite,Dynamic157Test.navigationRows,Activity and row URI
+settings.clear,Shared,context,file_hub,مسح السجل,Clear history,Menu157Test.clearOnlyHistory,Preference toggle and selective clearing
+settings.frequency,Shared,context,file_hub,الأدوات المتكررة,Frequency,Menu157Test.clearOnlyHistory,Preference toggle and selective clearing
+settings.locale,Shared,context,AllInOneHub,اللغة,Language,Actions159Test.localeMenu,English to Arabic via menu and activity recreation
+settings.about,Shared,context,About,حول,About,Dynamic157Test.navigationRows,Activity and row URI
+settings.exit,Shared,context,finishAffinity,قفل وخروج,Lock and exit,GuardTest.exitLocks,Closed activity and locked session
+share.link,Shared,context,LinkScanner,رابط مشترك,Shared link,GuardTest.linkRequiresUnlock,Locked receiver redirects to lock screen
+share.message,Shared,context,ScamMessage,رسالة مشتركة,Shared text,GuardTest.shareRequiresUnlock,Locked receiver redirects to lock screen

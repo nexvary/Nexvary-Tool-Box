@@ -17,7 +17,10 @@ final class ToolRegistry {
             this.en=en; this.ar=ar; this.icon=icon; this.target=target; this.mime=mime;
             keys=normalize(id.replace('_',' ')+" "+en+" "+ar+" "+aliases+" "+section+" "+sectionAr);
         }
-        String label(boolean arabic){return arabic?ar:en;}
+        String label(boolean arabic){
+            if(id.equals("safe_session"))return arabic?"مراجعة مخاطر الاستخدام البنكي":"Banking risk review";
+            return arabic?ar:en;
+        }
         boolean matches(String query){
             return matchesWords(normalize(query).split(" +"));
         }
@@ -103,7 +106,7 @@ final class ToolRegistry {
         new Tool("safety_hub", 4, "Fraud prevention", "مكافحة الاحتيال", "Safety report", "تقرير السلامة", "share مشاركة", R.drawable.ic_docs_gold, SafetyHubActivity.class, ""),
         new Tool("emergency_shield", 4, "Privacy", "الخصوصية", "Emergency Scam Shield", "درع طوارئ الاحتيال", "emergency shield", R.drawable.ic_security_emerald, EmergencyShieldActivity.class, ""),
         new Tool("banking_safety", 4, "Privacy", "الخصوصية", "Banking Safety Checklist", "قائمة أمان الخدمات البنكية", "banking checklist", R.drawable.ic_docs_gold, BankingSafetyActivity.class, ""),
-        new Tool("safe_session", 4, "Privacy", "الخصوصية", "Safe Banking Session", "جلسة بنكية آمنة", "safe session", R.drawable.ic_lock_emerald, SafeSessionActivity.class, ""),
+        new Tool("safe_session", 4, "Privacy", "الخصوصية", "Safe Banking Session", "جلسة بنكية آمنة", "safe session banking risk review مراجعة مخاطر الاستخدام البنكي", R.drawable.ic_lock_emerald, SafeSessionActivity.class, ""),
         new Tool("password_generator", 4, "Privacy", "الخصوصية", "Password Generator", "مولد كلمات المرور", "password generator", R.drawable.ic_lock_emerald, PasswordGeneratorActivity.class, ""),
         new Tool("smart_clipboard", 4, "Privacy", "الخصوصية", "Smart Clipboard", "الحافظة الذكية", "smart clipboard", R.drawable.ic_clipboard, SmartClipboardActivity.class, ""),
         new Tool("clipboard_safety", 4, "Privacy", "الخصوصية", "Clipboard Safety Check", "فحص أمان الحافظة", "clipboard shield", R.drawable.ic_clipboard, ClipboardSafetyActivity.class, "")

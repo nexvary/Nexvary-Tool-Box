@@ -28,7 +28,7 @@
     <string name="no_items">No matching files found.</string>
     <string name="select_all">SELECT ALL</string>
     <string name="delete_selected">DELETE SELECTED</string>
-    <string name="safe_delete">Android will ask you to confirm before personal files are deleted.</string>
+    <string name="safe_delete">Deletion may be permanent. Android may not ask again.</string>
     <string name="similar_images">Similar photos</string><string name="similar_images_desc">Visually similar photos detected on-device</string><string name="virus_scan">SECURITY SCAN</string><string name="apps_analysis">APP ANALYZER</string><string name="apps_desc">Largest launchable apps installed on this device</string><string name="virus_disclaimer">Offline static APK risk analysis. A low-risk result is not a guarantee that a file is malware-free.</string><string name="virus_ready">Scan indexed APK installers for suspicious indicators</string><string name="virus_scanning">Analyzing APK packages…</string><string name="start_security_scan">START SECURITY SCAN</string><string name="virus_summary">APKs scanned %1$d • High risk %2$d • Review %3$d</string>
 <string name="excluded_on">File protected from cleanup</string><string name="excluded_off">Protection removed</string><string name="protect_hint">Long-press a file to protect/unprotect it.</string><string name="grant_usage_access">GRANT USAGE ACCESS</string><string name="last_used">Last used: %1$s</string><string name="usage_not_available">Usage history unavailable</string>
 <string name="security_center">Security Center</string>
@@ -130,12 +130,12 @@ Never share OTP, PIN, CVV or passwords. Do not install APK files or remote-contr
 <string name="qr_desc">Paste the text or URL decoded from a QR code and inspect it before opening.</string>
 <string name="enter_qr_payload">Paste QR content or URL</string>
 <string name="analyze_qr">ANALYZE QR CONTENT</string>
-<string name="safe_session">Safe Banking Session</string>
-<string name="safe_session_desc">A manual reminder mode that keeps a visible local state while you follow the banking safety checklist. It does not access the bank app.</string>
-<string name="start_safe_session">START SAFE SESSION</string>
+<string name="safe_session">Banking risk review</string>
+<string name="safe_session_desc">A local checklist and independent timer. It cannot isolate a bank app, detect every scam or stop transactions. Review the indicators below before you begin.</string>
+<string name="start_safe_session">Start reminder</string>
 <string name="end_safe_session">END SESSION</string>
-<string name="safe_session_on">SAFE SESSION: ON</string>
-<string name="safe_session_off">SAFE SESSION: OFF</string>
+<string name="safe_session_on">Reminder active</string>
+<string name="safe_session_off">Reminder inactive</string>
 <string name="security_snapshot">Security Snapshot</string>
 <string name="snapshot_privacy">Snapshot reads Android security settings only; it does not read banking-app content.</string>
 <string name="refresh_snapshot">REFRESH SNAPSHOT</string>
