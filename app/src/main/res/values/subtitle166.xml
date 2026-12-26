@@ -1,0 +1,8 @@
+<resources>
+    <string name="timing166">Subtitle timing</string>
+    <string name="shift166">Milliseconds from −3600000 to 3600000. Positive values delay subtitles. Saving creates a separate UTF-8 SRT copy.</string>
+    <string name="preview166">Preview</string>
+    <string name="save166">Save copy</string>
+    <string name="range166">Enter a delay of up to one hour.</string>
+    <string name="invalid166">Could not save this copy. Check access, space, SRT syntax and negative timestamps.</string>
+</resources>

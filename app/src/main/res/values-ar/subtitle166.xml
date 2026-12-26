@@ -1,0 +1,8 @@
+<resources>
+    <string name="timing166">توقيت الترجمة</string>
+    <string name="shift166">أدخل فرق التوقيت بالمللي ثانية بين ‎-3600000 و3600000. القيم الموجبة تؤخر النص. ينشئ الحفظ نسخة SRT منفصلة بترميز UTF-8.</string>
+    <string name="preview166">معاينة</string>
+    <string name="save166">حفظ نسخة</string>
+    <string name="range166">أدخل فرق توقيت لا يتجاوز ساعة.</string>
+    <string name="invalid166">تعذّر حفظ النسخة. تحقق من الإذن والمساحة وصيغة SRT وعدم وجود توقيت سالب.</string>
+</resources>
