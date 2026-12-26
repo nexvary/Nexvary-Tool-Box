@@ -26,7 +26,7 @@ final class VaultExport {
         publishFile(ctx,tmp,tree,name,meta[1],md.digest());
     }finally{tmp.delete();}
  }
- static void publishFile(Context ctx,File tmp,Uri tree,String name,String mime,byte[] expected)throws Exception{
+ static Uri publishFile(Context ctx,File tmp,Uri tree,String name,String mime,byte[] expected)throws Exception{
         ContentResolver cr=ctx.getContentResolver();
         String parentId=folderId(tree);
         Uri parent=DocumentsContract.buildDocumentUriUsingTree(tree,parentId);
@@ -73,6 +73,7 @@ final class VaultExport {
                 }
                 throw new IOException("Unverified destination; inspect exported copy",verification);
             }
+            return published;
         }catch(Exception e){
             try{if(stage!=null)DocumentsContract.deleteDocument(cr,stage);}catch(Exception ignored){}
             throw e;

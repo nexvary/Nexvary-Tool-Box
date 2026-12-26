@@ -29,7 +29,7 @@ for row in tools:
 assert {r['id'] for r in inventory if r['kind']=='tool'}=={r['id'] for r in tools}
 android='{http://schemas.android.com/apk/res/android}'
 live=set()
-for p in [*src.glob('*Activity.java'),src/'Dashboard.java']:
+for p in [*src.glob('*Activity.java'),src/'Dashboard.java',src/'BatchPanel.java']:
     code=p.read_text()
     for layout in re.findall(r'setContentView\(R.layout\.(\w+)',code):
         for node in ET.parse(res/'layout'/(layout+'.xml')).iter():
@@ -45,7 +45,8 @@ base={r['id'] for r in inventory if r['kind'] in ('control','dynamic')}
 # Preserve the frozen 157 matrix while requiring each new explicit contact.
 expected_live=base|{'AboutActivity.aboutNetwork','MainActivity.options161','MainActivity.pause161','MainActivity.cancel161',
     'AllInOneHubActivity.dashboard162','AllInOneHubActivity.contrast162','Dashboard.button.dynamic.1',
-    'DualPaneFileManagerActivity.action.dynamic.1','DualPaneFileManagerActivity.t.dynamic.2'}
+    'DualPaneFileManagerActivity.action.dynamic.1','DualPaneFileManagerActivity.t.dynamic.2',
+    'BatchResizeActivity.batchAdvanced164','BatchImageCompressorActivity.batchAdvanced164','BatchPanel.start.dynamic.1'}
 assert live==expected_live,(live-expected_live,expected_live-live)
 assert 'R.id.aboutNetwork,Intent.ACTION_VIEW,"https://nexvary.net/"' in (
     root/'app/src/androidTest/java/com/nexvary/smartcleaner/External159Test.java').read_text()

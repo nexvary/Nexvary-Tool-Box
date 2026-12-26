@@ -46,7 +46,7 @@ jobs:
         run: python3 tools/qualify158.py
 
       - name: Android clean build
-        run: bash tools/ci-build157.sh --stacktrace clean assembleInternalDebug assembleInternalDebugAndroidTest -I tools/sbom163.gradle :app:sbom163
+        run: bash tools/ci-build157.sh --stacktrace clean assembleInternalDebug assembleInternalDebugAndroidTest -I tools/sbom164.gradle :app:sbom164
 
       - name: Verify runner package and signature structure
         run: |
@@ -55,9 +55,9 @@ jobs:
           tools="$ANDROID_HOME/build-tools/35.0.0"
           "$tools/apksigner" verify "$apk"
           "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/identity"
-          grep -F "package: name='com.nexvary.smartcleaner.internal' versionCode='163' versionName='13.0.0-internal'" "$RUNNER_TEMP/identity"
+          grep -F "package: name='com.nexvary.smartcleaner.internal' versionCode='164' versionName='13.0.0-internal'" "$RUNNER_TEMP/identity"
           unzip -tq "$apk"
-          test -s app/build/reports/NEXVARY-Tool-Box-163-SBOM.json
+          test -s app/build/reports/NEXVARY-Tool-Box-164-SBOM.json
 
       - name: Android lint
         run: ./gradlew --no-daemon --stacktrace lintInternalDebug
@@ -96,7 +96,7 @@ jobs:
         if: matrix.api == 30 && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: visual163-api30
+          name: visual164-api30
           path: ${{ runner.temp }}/visual160/contacts160-*.png
           if-no-files-found: error
           retention-days: 3

@@ -1,0 +1,14 @@
+<resources>
+    <string name="batch164">تحويل جماعي مع معاينة</string>
+    <string name="width164">اختر عرضًا من ١ إلى ٥٠٠٠ بكسل.</string>
+    <string name="format164">صيغة الإخراج</string>
+    <string name="preview164">الصور %1$d · حجم المدخلات المعروفة %2$s · أحجام مجهولة %3$d\nالصيغة %4$s · العرض %5$s\nالوجهة %6$s\n\nتُحفظ النتائج بأسماء فريدة مع بقاء الأصول. يعتمد الحجم على المحتوى. اترك مساحة للملفات المؤقتة. يحوّل JPEG الشفافية إلى خلفية بيضاء. قد يتوقف التنفيذ عند إغلاق الشاشة أو تدويرها.</string>
+    <string name="auto164">تلقائي حتى ٨ ميغابكسل</string>
+    <string name="ready164">التحديد جاهز</string>
+    <string name="begin164">بدء</string>
+    <string name="progress164">اكتمل %1$d من %2$d</string>
+    <string name="boundary164">يسري الإيقاف المؤقت بين الملفات.</string>
+    <string name="boundary_hint164">الإيقاف أو الإلغاء بعد الملف الحالي.</string>
+    <string name="retry164">إعادة محاولة العناصر غير المكتملة</string>
+    <string name="retry_hint164">افحص الوجهة بحثًا عن ملفات جزئية أو غير متحقق منها قبل الإعادة. سيتخطى التطبيق العناصر المكتملة.</string>
+</resources>

@@ -13,6 +13,7 @@ public class NexvaryApp extends Application implements Application.ActivityLifec
     new Thread(()->{android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);sweep(cutoff);},"temporary-cleanup").start();
  }
  void sweep(long cutoff){
+    cleanup(new java.io.File(getCacheDir(),"batch164"),cutoff);
     cleanup(getCacheDir(),cutoff);cleanup(new java.io.File(getCacheDir(),"secure_archive"),cutoff);VaultStages.sweep(new java.io.File(getFilesDir(),"vault"),cutoff);VaultStages.sweep(new java.io.File(getFilesDir(),"media_vault"),cutoff);
     // External output directories can also contain imported files. Only the
     // operation that created a stage can prove its ownership there.
@@ -23,7 +24,9 @@ public class NexvaryApp extends Application implements Application.ActivityLifec
     if(files==null)return;
     for(java.io.File f:files){
         long modified=f.lastModified();
-        if(modified>0 && modified<cutoff && PRIVATE_STAGE.matcher(f.getName()).matches()
+        boolean batch="batch164".equals(dir.getName()) &&
+                f.getName().matches("(?:[a-f0-9-]{36}[.](?:jpg|png|webp)|image-[0-9]+[.]part)");
+        if(modified>0 && modified<cutoff && (batch || PRIVATE_STAGE.matcher(f.getName()).matches())
                 && java.nio.file.Files.isRegularFile(f.toPath(),java.nio.file.LinkOption.NOFOLLOW_LINKS)){
             f.delete();
         }

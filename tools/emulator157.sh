@@ -88,6 +88,7 @@ exercise index161 4 "$base.MediaIndex161Test"
 exercise cleanup161 3 "$base.CleanupFlow161Test"
 exercise similar161 2 "$base.SimilarImages161DeviceTest"
 exercise folder163 1 "$base.Folder163Test"
+exercise batch164 1 "$base.Batch164Test"
 adb exec-out run-as "$pkg" cat files/operations.tsv
 if [[ $api =~ ^(29|31|35|36)$ ]];then
   exercise storage159 1 "$base.StorageFault159Test#publishRetry"
