@@ -1,0 +1,12 @@
+<resources>
+    <string name="arrange165">ترتيب الصفحات أو تدويرها</string>
+    <string name="organize165">الصفحات المطلوبة بالترتيب</string>
+    <string name="order165">٣، ١، ٥-٨</string>
+    <string name="keep165">أدخل أرقام الصفحات بالترتيب المطلوب. تبقى الصفحات المستبعدة في الأصل فقط. اترك الحقل فارغًا للاحتفاظ بالكل. قد تفقد النسخة الجديدة الإشارات المرجعية والخصائص التفاعلية.</string>
+    <string name="rotation165">التدوير مع عقارب الساعة</string>
+    <string name="invalid165">تحقق من النطاق وأدخل كل صفحة مرة واحدة.</string>
+    <string name="import165">استيراد صورة</string>
+    <string name="paper165">تحسين المستند</string>
+    <string name="preview165">راجع النص والأرقام قبل حفظ النسخة.</string>
+    <string-array name="paper_modes165"><item>تخفيف الظلال</item><item>أسود وأبيض</item></string-array>
+</resources>

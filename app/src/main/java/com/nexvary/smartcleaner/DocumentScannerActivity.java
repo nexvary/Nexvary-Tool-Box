@@ -1,8 +1,14 @@
 package com.nexvary.smartcleaner;
 import android.app.*;import android.os.*;import android.content.*;import android.net.*;import android.provider.MediaStore;import android.widget.*;
 public class DocumentScannerActivity extends BaseActivity{
+ static final int IMPORT=16511;
  static final int CAPTURE=8701;Uri captureUri;TextView status;
- @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_document_scanner);if(b!=null)captureUri=b.getParcelable("scan");status=findViewById(R.id.scannerStatus);findViewById(R.id.captureDocument).setOnClickListener(v->capture());}
+ @Override protected void onCreate(Bundle b){super.onCreate(b);setContentView(R.layout.activity_document_scanner);if(b!=null)captureUri=b.getParcelable("scan");status=findViewById(R.id.scannerStatus);findViewById(R.id.captureDocument).setOnClickListener(v->capture());
+    findViewById(R.id.import165).setOnClickListener(v->{
+        Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE);
+        try{startActivityForResult(pick,IMPORT);}
+        catch(ActivityNotFoundException absent){status.setText(R.string.open_failed);}
+    });}
  @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putParcelable("scan",captureUri);}
  void capture(){
     try {
@@ -24,6 +30,13 @@ public class DocumentScannerActivity extends BaseActivity{
 
  @Override protected void onActivityResult(int request,int result,Intent data){
     super.onActivityResult(request,result,data);
+    if(request==IMPORT && result==RESULT_OK && data!=null && data.getData()!=null){
+        Uri image=data.getData();
+        if(!"content".equals(image.getScheme())){status.setText(R.string.open_failed);return;}
+        startActivity(new Intent(this,ImageToolsActivity.class).setData(image)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).putExtra("scan",true));
+        return;
+    }
     if(request==CAPTURE) completeCapture(result==RESULT_OK,result!=RESULT_OK);
  }
 

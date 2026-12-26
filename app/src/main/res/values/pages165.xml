@@ -1,0 +1,12 @@
+<resources>
+    <string name="arrange165">Arrange or rotate pages</string>
+    <string name="organize165">Pages to keep, in order</string>
+    <string name="order165">3, 1, 5–8</string>
+    <string name="keep165">Enter page numbers in the desired order. Omitted pages stay in the original only. Leave blank to keep all pages. The new copy may lose bookmarks and interactive features.</string>
+    <string name="rotation165">Clockwise rotation</string>
+    <string name="invalid165">Check the page range. Each page can appear only once.</string>
+    <string name="import165">Import a picture</string>
+    <string name="paper165">Enhance document</string>
+    <string name="preview165">Review text and numbers before saving a copy.</string>
+    <string-array name="paper_modes165"><item>Reduce shadows</item><item>Black and white</item></string-array>
+</resources>

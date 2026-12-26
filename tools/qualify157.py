@@ -46,7 +46,8 @@ base={r['id'] for r in inventory if r['kind'] in ('control','dynamic')}
 expected_live=base|{'AboutActivity.aboutNetwork','MainActivity.options161','MainActivity.pause161','MainActivity.cancel161',
     'AllInOneHubActivity.dashboard162','AllInOneHubActivity.contrast162','Dashboard.button.dynamic.1',
     'DualPaneFileManagerActivity.action.dynamic.1','DualPaneFileManagerActivity.t.dynamic.2',
-    'BatchResizeActivity.batchAdvanced164','BatchImageCompressorActivity.batchAdvanced164','BatchPanel.start.dynamic.1'}
+    'BatchResizeActivity.batchAdvanced164','BatchImageCompressorActivity.batchAdvanced164','BatchPanel.start.dynamic.1',
+    'ImageToolsActivity.paper165','DocumentScannerActivity.import165','PdfToolsActivity.arrange165'}
 assert live==expected_live,(live-expected_live,expected_live-live)
 assert 'R.id.aboutNetwork,Intent.ACTION_VIEW,"https://nexvary.net/"' in (
     root/'app/src/androidTest/java/com/nexvary/smartcleaner/External159Test.java').read_text()
