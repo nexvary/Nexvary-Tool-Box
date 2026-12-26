@@ -28,6 +28,7 @@ final class ScanJob {
     private final List<Uri> sources;
     private final boolean files;
     private boolean failed;
+    private int rules;
 
     ScanJob(Context context,String note,String volume,List<Uri> sources,boolean files,int mode,int threshold) {
         this.context=context.getApplicationContext();
@@ -69,6 +70,8 @@ final class ScanJob {
                 }
             }
             scanner.analyze(result,threshold,mode==QUICK,mode==SMART && sources.isEmpty());
+            rules=ScanRules.enabled(context);
+            if(rules!=0&&!control.cancelled())result.suggestions=ScanRules.count(result,rules);
             watch.protect(result);
         } catch (RuntimeException unavailable) {
             failed=true;
@@ -102,6 +105,7 @@ final class ScanJob {
         ScanStore.completed=!result.coverage.partial() && !result.mediaChanged;
         ScanStore.completedAt=System.currentTimeMillis();
         ScanStore.accessNote=note;
+        ScanRules.remember(context,rules,result.suggestions,!ScanStore.completed);
     }
 
     boolean failed() { return failed; }

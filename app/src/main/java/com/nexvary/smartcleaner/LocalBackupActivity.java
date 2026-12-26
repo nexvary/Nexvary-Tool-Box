@@ -7,10 +7,12 @@ import java.io.*;
 import java.util.*;
 
 public class LocalBackupActivity extends BaseActivity {
+ private final PortableDialog portable=new PortableDialog(this);
  TextView status; SharedPreferences prefs;
  @Override protected void onCreate(Bundle b){
     super.onCreate(b);setContentView(R.layout.activity_local_backup);
     prefs=getSharedPreferences("file_hub",0);status=findViewById(R.id.backupStatus);
+    findViewById(R.id.portable168).setOnClickListener(v->portable.open());
     findViewById(R.id.createBackup).setOnClickListener(v->{
         boolean[] choice={true,false};
         new AlertDialog.Builder(this).setTitle(R.string.create_backup)
@@ -27,6 +29,7 @@ public class LocalBackupActivity extends BaseActivity {
  @Override protected void onActivityResult(int code,int result,Intent data){
     super.onActivityResult(code,result,data);
     if(result!=RESULT_OK||data==null)return;
+    if(portable.handles(code,data.getData()))return;
     work(status,()->{
         if(code<4){
             Map<String,Object> values=new HashMap<>();
@@ -73,10 +76,12 @@ public class LocalBackupActivity extends BaseActivity {
         Map<String,?> old=prefs.getAll();
         for(String k:map.keySet()){
             if(!old.containsKey(k))rollback.remove(k);
-            else if(k.equals("fav"))rollback.putStringSet(k,(Set<String>)old.get(k));
+            else if(k.equals("appearance"))rollback.putInt(k,(Integer)old.get(k));
+            else if(k.equals("fav")||k.equals(PortableSettings.PINS))rollback.putStringSet(k,(Set<String>)old.get(k));
             else if(k.equals("ui_language"))rollback.putString(k,(String)old.get(k));
             else rollback.putBoolean(k,(Boolean)old.get(k));
-            if(k.equals("fav"))edit.putStringSet(k,(Set<String>)map.get(k));
+            if(k.equals("appearance"))edit.putInt(k,(Integer)map.get(k));
+            else if(k.equals("fav")||k.equals(PortableSettings.PINS))edit.putStringSet(k,(Set<String>)map.get(k));
             else if(k.equals("ui_language"))edit.putString(k,(String)map.get(k));
             else edit.putBoolean(k,(Boolean)map.get(k));
         }

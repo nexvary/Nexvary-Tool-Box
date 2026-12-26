@@ -38,6 +38,7 @@
         <item>نوع الفحص</item><item>وحدة الوسائط</item><item>هامش تشابه الصور</item>
         <item>فحص مجلدات محفوظة</item><item>فحص ملفات محددة</item><item>تصفية النتائج السابقة وإعادة فحصها</item><item>مسح فهرس الوسائط الخاص</item>
         <item>@string/search163</item>
+        <item>@string/rule_title168</item>
     </string-array>
     <string name="interrupted161">توقّف فحص الوسائط</string>
     <string name="retry_notice161">لم يكتمل الفحص السابق. هل تريد إعادته بالإعدادات الحالية؟ سيتحقق التطبيق من صلاحيات الوصول مجددًا. يمكن للنمط الذكي إعادة استخدام البصمات التي ما زالت صالحة.</string>

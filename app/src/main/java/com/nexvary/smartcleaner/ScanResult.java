@@ -26,6 +26,7 @@ public class ScanResult {
     final Set<MediaItem> unreadable = new HashSet<>();
     public int similarityCacheHits, digestCacheHits;
     public boolean indexFailed;
+    int[] suggestions;
     public String warning = "";
     // A sole survivor stays protected in other categories until a new scan.
     final Set<MediaItem> survivors = new HashSet<>();

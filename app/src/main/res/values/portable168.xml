@@ -1,0 +1,11 @@
+<resources>
+    <string name="portable168">Portable settings backup</string>
+    <string name="prefs168">Language and appearance</string>
+    <string name="password168">Independent passphrase</string>
+    <string name="again168">Repeat passphrase</string>
+    <string name="portable_hint168">Use 12–256 characters. Keep your passphrase separately. Only appearance, language and pinned tools can be transferred. No vault, account, session or file access is included.</string>
+    <string name="bad_password168">Use 12–256 characters. The two entries must match when exporting.</string>
+    <string name="portable_error168">Unable to verify the settings file. Check access, format and passphrase.</string>
+    <string-array name="portable_actions168"><item>Create a new encrypted copy</item><item>Preview a portable copy</item></string-array>
+    <string-array name="theme168"><item>Follow system</item><item>Light</item><item>Dark</item><item>AMOLED black</item></string-array>
+</resources>

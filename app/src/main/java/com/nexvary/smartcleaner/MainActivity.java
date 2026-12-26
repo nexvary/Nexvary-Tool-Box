@@ -312,6 +312,8 @@ public class MainActivity extends BaseActivity {
         if (result.indexFailed) totals+="\n"+getString(R.string.index_error161);
         if (result.digestCacheHits>0 || result.similarityCacheHits>0)
             totals+="\n"+getString(R.string.reused161,result.digestCacheHits,result.similarityCacheHits);
+        if(result.suggestions!=null && ScanRules.enabled(this)!=0)
+            totals+="\n"+ScanRules.report(this,result.suggestions);
         if (result.mediaChanged) heading+="\n"+getString(R.string.changed161);
         statusText.setText(getString(R.string.scan_report160, heading, coverage, totals));
 

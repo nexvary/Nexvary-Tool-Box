@@ -46,6 +46,7 @@ final class ScanOptions {
                 case 4: chooseFiles(); break;
                 case 5: filter(); break;
                 case 6: clear(); break;
+                case 8: ScanRules.show(page);break;
                 case 7: panel=new SearchPanel(page);panel.show();break;
             }
         }).show();
