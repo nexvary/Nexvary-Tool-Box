@@ -24,7 +24,8 @@
     "162 394 Android executions passed on API 29-34. 163 sample of 122 passed, including nested file copy. Inspected updated Arabic volume card, seal and links.",
     "164 image conversion with output verification, progress, pause, retry and 57 local JVM tests passed",
     "نجح 400 تنفيذ على 29–34 للبناء 163 و93 تنفيذًا ضمن عينة 164. أضاف 165 ترتيب صفحات PDF وتدويرها واستيراد الصور وتحسين المستندات ونجح 63 اختبار وحدة.",
-    "نجح اختبار الصفحات المحمية وترتيب النسخة على API 34 في 165. أضاف 166 إزاحة توقيت الترجمة ومعاينتها وتصدير نسخة منفصلة. نجح 67 اختبار وحدة."
+    "نجح اختبار الصفحات المحمية وترتيب النسخة على API 34 في 165. أضاف 166 إزاحة توقيت الترجمة ومعاينتها وتصدير نسخة منفصلة. نجح 67 اختبار وحدة.",
+    "51975233409 API 35 and 36 passed vault interruption and retry. This run still has earlier crop failures on other APIs."
   ],
   "pending_tasks": [
     "Verify interruption, removable storage, durable scheduling, process recovery, scope adoption and large-scale benchmarks for 161",
@@ -36,7 +37,8 @@
   "failed_tests": [
     "63ad675 run 51961584577 scan160 failed positive unchanged-target assertion on API 30, 32, 33 and 34. Changed provider detection at e4aab20. Retain original run.",
     "3b0e27d run 51962886079 API 35 and 36 StorageFault159Test.afterInterruption staging cleanup. Repair at 2bd45e9, verify against CI.",
-    "2bd45e9 run 51975233409 similar161 crop mismatch observed on API 33/34. Recheck all devices after ee7b02c."
+    "2bd45e9 run 51975233409 similar161 crop mismatch observed on API 33/34. Recheck all devices after ee7b02c.",
+    "51977902493 setup failed before any Android tests. Restored upload-artifact SHA from Build 165."
   ],
   "blocked_items": [
     "Owner signing environment unavailable",
