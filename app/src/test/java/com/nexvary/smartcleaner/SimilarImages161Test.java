@@ -115,4 +115,18 @@ public class SimilarImages161Test {
             assertThrows(IllegalArgumentException.class,()->new PerceptualIndex<Integer>(radius));
         }
     }
+
+    @Test public void borderResamplingDoesNotFlipInteriorGradients() {
+        int[] original=new int[1024], shifted=new int[1024];
+        for(int y=0;y<32;y++) for(int x=0;x<32;x++) {
+            int tile=x/4+8*(y/4);
+            int tone=((tile*29+tile*tile*7)%47)<20?35:190;
+            original[y*32+x]=0xff000000|tone*0x010101;
+            if(x%4==0 || y%4==3) tone+=(x*13+y*7)%31-15;
+            shifted[y*32+x]=0xff000000|tone*0x010101;
+        }
+        Fingerprint a=new Fingerprint(128,128,original), b=new Fingerprint(126,126,shifted);
+        assertArrayEquals(a.difference,b.difference);
+        assertTrue(match(a,b,6));
+    }
 }

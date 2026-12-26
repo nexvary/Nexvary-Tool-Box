@@ -64,12 +64,11 @@ final class PerceptualIndex<T> {
                 for (int i = 0; i < 64; i++) {
                     int x = i % 8, y = i / 8;
                     if (64 * blocks[at(x, y, 8, turn)] >= light) average[turn] |= 1L << i;
-                    int left = 0, right = 0;
-                    for (int row = 4*y; row < 4*y+4; row++) {
-                        left += gray[at(1 + x * 29 / 8, row, SIZE, turn)];
-                        right += gray[at(1 + (x + 1) * 29 / 8, row, SIZE, turn)];
-                    }
-                    if (left > right) difference[turn] |= 1L << i;
+                    // Sample cell interiors. A small border crop shifts edges across
+                    // the old single-column probes, creating spurious gradients.
+                    int left = interior(gray,x,y,turn);
+                    int right = x<7 ? interior(gray,x+1,y,turn) : interior(gray,7,(y+1)%8,turn);
+                    if (left - right > 4 * 3) difference[turn] |= 1L << i;
                     int sign = turn == 1 ? x : turn == 2 ? x + y : turn == 3 ? y : 0;
                     ordered[i] = spectrum[turn % 2 == 0 ? i : 8 * x + y] * ((sign & 1) == 0 ? 1 : -1);
                 }
@@ -77,6 +76,12 @@ final class PerceptualIndex<T> {
                 Arrays.sort(sorted, 1, 64);
                 for (int i = 1; i < 64; i++) if (ordered[i] > sorted[32]) perceptual[turn] |= 1L << i;
             }
+        }
+
+        private static int interior(int[] gray,int x,int y,int turn) {
+            int a=x*4+1,b=y*4+1;
+            return gray[at(a,b,SIZE,turn)]+gray[at(a+1,b,SIZE,turn)]
+                    +gray[at(a,b+1,SIZE,turn)]+gray[at(a+1,b+1,SIZE,turn)];
         }
 
         private static int at(int x, int y, int n, int turn) {
