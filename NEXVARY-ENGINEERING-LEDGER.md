@@ -18,3 +18,10 @@ for gate in validate check_ui_actions qualify157 qualify158 qualify159 guide160;
 ```
 
 The matrices distinguish partial device evidence from full acceptance. ANDROID-RESULTS.csv is a snapshot from e4aab20. The subsequent edit only affects two text resources. A successful card route, JVM case or earlier build cannot independently certify a tool. The provisional release decision remains HOLD. See [resume state](NEXVARY-ENGINEERING-RESUME.json).
+
+## البناء 161
+
+- نجح تشغيل 51962886079 للبناء 160 على API 29–34. احتفظنا بفشل تنظيف ملفات الخزنة الوسيطة بعد انقطاع الكتابة على 35 و36.
+- أضاف 2bd45e9 إدارة ملفات الكتابة النشطة وفحص الوحدات والمجلدات والفهرس الاختياري والمقارنة الكاملة وحماية الحذف. تشغيل المحاكيات 51975233409 يخص هذا المصدر.
+- أضاف c31195f تنبيه إعادة الفحص بعد الانقطاع وتقدير زمن الخطوة ومراقبة تغيّر الوسائط. نجح البناء و50 اختبار وحدة. راجع [تقرير التحقق](docs/qualification/161/OWNER-REPORT-AR.md).
+- يبقى قرار الإنتاج معلّقًا. لم تتغير هوية القناة الأصلية أو مفاتيح التوقيع.
