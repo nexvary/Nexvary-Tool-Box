@@ -69,7 +69,13 @@ public class Card158Test {
             case "video_player":
                 VideoView video=page.findViewById(R.id.videoView);
                 lab.waitFor(id,()->video.isPlaying()&&video.getCurrentPosition()>0
-                    &&video.getVideoWidth()==160&&video.getVideoHeight()==96);
+                    &&video.getDuration()>0&&video.getHolder().getSurface().isValid());
+                android.media.MediaMetadataRetriever info=new android.media.MediaMetadataRetriever();
+                try{
+                    info.setDataSource(lab.c,u);
+                    assertEquals("160",info.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH));
+                    assertEquals("96",info.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT));
+                }finally{info.release();}
                 break;
             case "pdf_reader":
                 PdfReaderActivity reader=(PdfReaderActivity)page;
