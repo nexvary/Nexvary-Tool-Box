@@ -66,8 +66,32 @@ exercise() {
     echo "$key" >> "$RUNNER_TEMP/verified159"
   fi
 }
+if [[ $api == 30 ]];then
+  exercise guide160 2 "$base.Guide160Test"
+  mkdir -p "$RUNNER_TEMP/visual160"
+  for locale in ar en; do
+    for mode in 0 1 2 3; do
+      screens=(top links files)
+      if [[ $mode == 1 || $mode == 2 ]]; then screens+=(dashboard); fi
+      for screen in "${screens[@]}"; do
+        name="contacts160-$locale$mode$screen.png"
+        adb exec-out run-as "$pkg" cat "files/$name" > "$RUNNER_TEMP/visual160/$name"
+        test -s "$RUNNER_TEMP/visual160/$name"
+      done
+    done
+  done
+fi
 exercise outside159 2 "$base.External159Test"
 exercise engines 15 "$base.DeviceTest,$base.Integrity157Test"
+exercise scan160 3 "$base.ScanIdentity160Test"
+exercise index161 4 "$base.MediaIndex161Test"
+exercise cleanup161 3 "$base.CleanupFlow161Test"
+exercise similar161 2 "$base.SimilarImages161DeviceTest"
+exercise folder163 1 "$base.Folder163Test"
+exercise batch164 1 "$base.Batch164Test"
+exercise pages165 2 "$base.Pages165Test"
+exercise reminder168 1 "$base.BankReminder168Test"
+exercise portable168 1 "$base.Portable168Test"
 adb exec-out run-as "$pkg" cat files/operations.tsv
 if [[ $api =~ ^(29|31|35|36)$ ]];then
   exercise storage159 1 "$base.StorageFault159Test#publishRetry"

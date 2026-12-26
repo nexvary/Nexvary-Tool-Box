@@ -1,0 +1,16 @@
+<resources>
+    <string name="volume_removable161">Removable storage</string>
+    <string name="volume_emulated161">Emulated storage</string>
+    <string name="volume_fixed161">Fixed storage</string>
+    <string name="volume_mounted161">Mounted · Android access limits apply</string>
+    <string name="volume_readonly161">Mounted read-only</string>
+    <string name="volume_unavailable161">Volume unavailable</string>
+    <string name="volume_space161">Total %1$s\nUsed or reserved %2$s (%3$d%%)\nAvailable %4$s</string>
+    <string name="volume_no_space161">Capacity unavailable</string>
+    <string name="volume_grants161">Saved folder read grants on this volume · %1$d</string>
+    <string name="volume_grants_unknown161">Saved folder permissions unknown</string>
+    <string name="volume_no_scan161">No matching results in the latest scan</string>
+    <string name="volume_latest161">Latest scan · %1$s</string>
+    <string name="volume_partial161">Latest scan (partial) · %1$s</string>
+    <string name="volume_types161">Files in results\nImages %1$d · Videos %2$d\nAudio %3$d · Other %4$d</string>
+</resources>

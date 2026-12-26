@@ -1,0 +1,11 @@
+<resources>
+    <string name="portable168">نسخة إعدادات قابلة للنقل</string>
+    <string name="prefs168">اللغة والمظهر</string>
+    <string name="password168">عبارة مرور مستقلة</string>
+    <string name="again168">تكرار عبارة المرور</string>
+    <string name="portable_hint168">استخدم من ١٢ إلى ٢٥٦ محرفًا واحفظ عبارة المرور منفصلة. تقتصر النسخة على اللغة والمظهر والأدوات المثبتة. لا تتضمن الخزائن أو الحسابات أو الجلسات أو صلاحيات الملفات.</string>
+    <string name="bad_password168">استخدم من ١٢ إلى ٢٥٦ محرفًا. يجب تطابق العبارتين عند التصدير.</string>
+    <string name="portable_error168">تعذّر التحقق من نسخة الإعدادات. راجع الصلاحيات والصيغة وعبارة المرور.</string>
+    <string-array name="portable_actions168"><item>إنشاء نسخة مشفّرة جديدة</item><item>معاينة نسخة قابلة للنقل</item></string-array>
+    <string-array name="theme168"><item>حسب النظام</item><item>فاتح</item><item>داكن</item><item>أسود AMOLED</item></string-array>
+</resources>

@@ -54,3 +54,4 @@ app/src/main/res/font/amiri_bold.ttf,https://github.com/google/fonts/tree/main/o
 app/src/main/res/font/amiri.ttf,https://github.com/google/fonts/tree/main/ofl/amiri,OFL-1.1,ab391c4147d054c48976e98322ad0eefe1427aa0e0502a12a4c75d80a70cfcd7
 app/src/main/res/drawable-xxxhdpi/nav_go_previous.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/go-previous.png,LGPL-3.0-or-later,e640f5497603a131f0fd5e78652fbc2bb128a6df9cd4b6d56d7d557dce7b7cee
 app/src/main/res/drawable-xxxhdpi/nav_go_next.png,KDE Oxygen 6.1.0+dfsg-2/128x128/actions/go-next.png,LGPL-3.0-or-later,a1d774806e5639f7eeca6e840ff8eacb35e7cf9d4969a2971caecd99994c06fd
+app/src/main/res/drawable-nodpi/nexvary_seal_14.webp,Owner supplied NEXVARY-Seal-14.png display copy,NEXVARY INC. proprietary,be9c657f6dd86c870e5da3f452ee02e47acc43f69f801c3401f7d8aa475fc805

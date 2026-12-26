@@ -1,0 +1,9 @@
+<resources>
+    <string name="scan_partial160">النتائج جزئية. تعذّر فحص بعض المحتوى.</string>
+    <string name="scan_cancelled160">أُلغي الفحص. النتائج غير مكتملة.</string>
+    <string name="scan_review160">مساحة الملفات المرشّحة للمراجعة %1$s</string>
+    <string name="scan_coverage160">فُحص %1$d من %2$d من الملفات المكتشفة (%3$d%%) خلال %4$d مللي ثانية\nرفض الوصول %5$d • الأخطاء %6$d • تم تخطي %7$d • أحجام مجهولة %8$d</string>
+    <string name="scan_totals160">الملفات الفريدة المتبقية %1$d • مجموع الأحجام المعروفة %2$s\nالمساحة المحتملة من إزالة التكرار %3$s\nنسخ محفوظة %4$d • ملفات مستثناة %5$d</string>
+    <string name="scan_report160">%1$s\n%2$s\n%3$s</string>
+    <string name="saved_tree160">مجلد محفوظ · %1$s · %2$s</string>
+</resources>

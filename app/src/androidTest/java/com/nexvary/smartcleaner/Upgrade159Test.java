@@ -42,8 +42,17 @@ public class Upgrade159Test {
         assertTrue(ctx.getPackageName().endsWith(".internal"));
         Assume.assumeTrue("Dedicated emulator upgrade only","yes".equals(InstrumentationRegistry.getArguments().getString("upgrade")));
     }
+    private String syntheticPin(){
+        String pin=InstrumentationRegistry.getArguments().getString("labPin");
+        assertTrue(pin!=null&&pin.matches("[0-9]{8}"));
+        return pin;
+    }
     @Test public void seed()throws Exception{
+        assertTrue(android.os.Build.HARDWARE.startsWith("ranchu")||android.os.Build.MODEL.contains("sdk"));
+        assertFalse(PasscodeStore.configured(ctx));
         assertTrue(root.mkdir());
+        String recovery=PasscodeStore.setup(ctx,syntheticPin());
+        assertTrue(PasscodeStore.verifyRecovery(ctx,recovery));
         VaultFormat format=VaultCrypto.store();
         for(int i=0;i<names.length;i++){
             format.save(new ByteArrayInputStream(fixture(i)),new File(root,"case"+i+".nvy"),names[i],"application/octet-stream");
@@ -53,7 +62,21 @@ public class Upgrade159Test {
         assertTrue(ctx.getSharedPreferences("file_hub",0).edit().putString("ui_language","ar").putBoolean("frequency",true).commit());
         verify();
     }
+    @Test public void afterReboot()throws Exception{
+        verify();
+        File dir=java.nio.file.Files.createTempDirectory(ctx.getCacheDir().toPath(),"postboot").toFile();
+        VaultFormat format=VaultCrypto.store();
+        File copy=new File(dir,"new.nvy");
+        byte[] bytes=fixture(0);
+        format.save(new ByteArrayInputStream(bytes),copy,"new.pdf","application/pdf");
+        ByteArrayOutputStream output=new ByteArrayOutputStream();
+        assertEquals("new.pdf",format.load(copy,output)[0]);
+        assertArrayEquals(bytes,output.toByteArray());
+    }
     @Test public void verify()throws Exception{
+        assertTrue(PasscodeStore.configured(ctx));
+        assertTrue(PasscodeStore.verifyPin(ctx,syntheticPin()));
+        assertEquals(100,root.listFiles(f->f.getName().endsWith(".nvy")).length);
         assertTrue(FileHubStore.fav(ctx).contains("content://example/test|before.pdf"));
         assertTrue(FileHubStore.recent(ctx).contains("before.pdf"));
         assertEquals("ar",ctx.getSharedPreferences("file_hub",0).getString("ui_language",""));

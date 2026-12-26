@@ -1,0 +1,17 @@
+<resources>
+    <string name="dashboard162">Dashboard</string>
+    <string name="dark162">Switch to dark mode</string>
+    <string name="light162">Switch to light mode</string>
+    <string name="full162">Full scan of accessible media</string>
+    <string name="last162">Last scan · %1$s</string>
+    <string name="counts162">Large files %1$d · Exact copies %2$d</string>
+    <string name="space162">Estimated space from extra copies · %1$s</string>
+    <string name="edit162">Choose favorite tools</string>
+    <string name="pins162">Favorite tools</string>
+    <string name="recent162">Favorites and recent files</string>
+    <string name="active162">Scanning · Items found %1$d</string>
+    <string name="follow162">Review current scan</string>
+    <string name="review162">Review only</string>
+    <string name="empty162">No saved scan this session</string>
+    <string name="partial162">Partial results</string>
+</resources>

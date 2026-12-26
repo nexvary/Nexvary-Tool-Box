@@ -28,7 +28,7 @@
     <string name="no_items">لا توجد ملفات مطابقة.</string>
     <string name="select_all">تحديد الكل</string>
     <string name="delete_selected">حذف المحدد</string>
-    <string name="safe_delete">سيطلب Android تأكيدك قبل حذف الملفات الشخصية.</string>
+    <string name="safe_delete">قد يكون الحذف نهائيًا، وقد لا يطلب Android تأكيدًا آخر.</string>
     <string name="similar_images">صور متشابهة</string><string name="similar_images_desc">صور متشابهة بصريًا تم اكتشافها على الجهاز</string><string name="virus_scan">فحص الأمان</string><string name="apps_analysis">تحليل التطبيقات</string><string name="apps_desc">أكبر التطبيقات القابلة للتشغيل المثبتة على الجهاز</string><string name="virus_disclaimer">تحليل ثابت لملفات APK بدون إنترنت. انخفاض درجة المخاطر لا يضمن أن الملف خالٍ تمامًا من البرمجيات الضارة.</string><string name="virus_ready">افحص ملفات APK المفهرسة بحثًا عن مؤشرات مريبة</string><string name="virus_scanning">جارٍ تحليل حزم APK…</string><string name="start_security_scan">ابدأ فحص الأمان</string><string name="virus_summary">تم فحص %1$d APK • مرتفع الخطورة %2$d • يحتاج مراجعة %3$d</string>
 <string name="excluded_on">تم استثناء الملف من التنظيف</string><string name="excluded_off">تم إلغاء الاستثناء</string><string name="protect_hint">اضغط مطولًا على أي ملف لحمايته أو إلغاء حمايته.</string><string name="grant_usage_access">منح الوصول لسجل الاستخدام</string><string name="last_used">آخر استخدام: %1$s</string><string name="usage_not_available">سجل الاستخدام غير متاح</string>
 <string name="security_center">مركز الأمان</string>
@@ -130,12 +130,12 @@
 <string name="qr_desc">الصق النص أو الرابط المستخرج من QR وافحصه قبل فتحه.</string>
 <string name="enter_qr_payload">الصق محتوى QR أو الرابط</string>
 <string name="analyze_qr">تحليل محتوى QR</string>
-<string name="safe_session">جلسة بنكية آمنة</string>
-<string name="safe_session_desc">وضع تذكير يدوي يحتفظ بحالة محلية أثناء اتباع قائمة الأمان. لا يصل إلى تطبيق البنك.</string>
-<string name="start_safe_session">بدء جلسة آمنة</string>
+<string name="safe_session">مراجعة مخاطر الاستخدام البنكي</string>
+<string name="safe_session_desc">قائمة مراجعة محلية ومؤقت مستقل. لا يعزل التطبيق برنامج البنك ولا يكتشف كل محاولات الاحتيال أو يوقف المعاملات. راجع المؤشرات أدناه قبل البدء.</string>
+<string name="start_safe_session">بدء التذكير</string>
 <string name="end_safe_session">إنهاء الجلسة</string>
-<string name="safe_session_on">الجلسة الآمنة: مفعلة</string>
-<string name="safe_session_off">الجلسة الآمنة: غير مفعلة</string>
+<string name="safe_session_on">التذكير نشط</string>
+<string name="safe_session_off">التذكير غير نشط</string>
 <string name="security_snapshot">لقطة حالة الأمان</string>
 <string name="snapshot_privacy">تقرأ اللقطة إعدادات أمان Android فقط ولا تقرأ محتوى تطبيقات البنوك.</string>
 <string name="refresh_snapshot">تحديث اللقطة</string>

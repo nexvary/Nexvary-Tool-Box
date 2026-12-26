@@ -1,0 +1,161 @@
+Local source d465998bd5aa05934bdc3105e8e70847238ad4e0
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preInternalDebugBuild UP-TO-DATE
+> Task :app:javaPreCompileInternalDebug UP-TO-DATE
+> Task :app:checkInternalDebugAarMetadata UP-TO-DATE
+> Task :app:generateInternalDebugResValues UP-TO-DATE
+> Task :app:mapInternalDebugSourceSetPaths
+> Task :app:generateInternalDebugResources
+> Task :app:mergeInternalDebugResources
+> Task :app:packageInternalDebugResources
+> Task :app:createInternalDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksInternalDebug UP-TO-DATE
+> Task :app:processInternalDebugMainManifest UP-TO-DATE
+> Task :app:processInternalDebugManifest UP-TO-DATE
+> Task :app:parseInternalDebugLocalResources
+> Task :app:processInternalDebugManifestForPackage UP-TO-DATE
+> Task :app:preInternalDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileInternalDebugUnitTest UP-TO-DATE
+> Task :app:processInternalDebugJavaRes NO-SOURCE
+> Task :app:processInternalDebugUnitTestJavaRes NO-SOURCE
+> Task :app:mergeInternalDebugNativeDebugMetadata NO-SOURCE
+> Task :app:mergeInternalDebugShaders UP-TO-DATE
+> Task :app:compileInternalDebugShaders NO-SOURCE
+> Task :app:generateInternalDebugAssets UP-TO-DATE
+> Task :app:mergeInternalDebugAssets
+> Task :app:compressInternalDebugAssets
+> Task :app:checkInternalDebugDuplicateClasses UP-TO-DATE
+> Task :app:desugarInternalDebugFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexInternalDebug UP-TO-DATE
+> Task :app:mergeInternalDebugJavaResource UP-TO-DATE
+> Task :app:mergeLibDexInternalDebug UP-TO-DATE
+> Task :app:mergeInternalDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeInternalDebugNativeLibs NO-SOURCE
+> Task :app:stripInternalDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningInternalDebug UP-TO-DATE
+> Task :app:writeInternalDebugAppMetadata UP-TO-DATE
+> Task :app:writeInternalDebugSigningConfigVersions UP-TO-DATE
+> Task :app:preInternalDebugAndroidTestBuild SKIPPED
+> Task :app:javaPreCompileInternalDebugAndroidTest UP-TO-DATE
+> Task :app:checkInternalDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :app:generateInternalDebugAndroidTestResValues UP-TO-DATE
+> Task :app:mapInternalDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:generateInternalDebugAndroidTestResources UP-TO-DATE
+> Task :app:mergeInternalDebugAndroidTestResources UP-TO-DATE
+> Task :app:processInternalDebugAndroidTestManifest UP-TO-DATE
+> Task :app:processInternalDebugAndroidTestResources UP-TO-DATE
+> Task :app:mergeInternalDebugAndroidTestShaders UP-TO-DATE
+> Task :app:compileInternalDebugAndroidTestShaders NO-SOURCE
+> Task :app:generateInternalDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeInternalDebugAndroidTestAssets UP-TO-DATE
+> Task :app:compressInternalDebugAndroidTestAssets UP-TO-DATE
+> Task :app:checkInternalDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :app:desugarInternalDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexInternalDebugAndroidTest UP-TO-DATE
+> Task :app:processInternalDebugAndroidTestJavaRes NO-SOURCE
+> Task :app:mergeInternalDebugAndroidTestJavaResource UP-TO-DATE
+> Task :app:mergeLibDexInternalDebugAndroidTest UP-TO-DATE
+> Task :app:mergeInternalDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :app:mergeInternalDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripInternalDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningInternalDebugAndroidTest UP-TO-DATE
+> Task :app:writeInternalDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:sbom168
+> Task :share:preBuild UP-TO-DATE
+> Task :share:preDebugBuild UP-TO-DATE
+> Task :share:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :share:javaPreCompileDebug UP-TO-DATE
+> Task :share:checkDebugAarMetadata UP-TO-DATE
+> Task :share:generateDebugResValues UP-TO-DATE
+> Task :share:mapDebugSourceSetPaths UP-TO-DATE
+> Task :share:generateDebugResources UP-TO-DATE
+> Task :share:mergeDebugResources UP-TO-DATE
+> Task :share:packageDebugResources UP-TO-DATE
+> Task :share:parseDebugLocalResources UP-TO-DATE
+> Task :share:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :share:extractDeepLinksDebug UP-TO-DATE
+> Task :share:processDebugMainManifest UP-TO-DATE
+> Task :share:processDebugManifest UP-TO-DATE
+> Task :share:processDebugManifestForPackage UP-TO-DATE
+> Task :share:processDebugResources UP-TO-DATE
+> Task :share:compileDebugJavaWithJavac UP-TO-DATE
+> Task :share:mergeDebugShaders UP-TO-DATE
+> Task :share:compileDebugShaders NO-SOURCE
+> Task :share:generateDebugAssets UP-TO-DATE
+> Task :share:mergeDebugAssets UP-TO-DATE
+> Task :share:compressDebugAssets UP-TO-DATE
+> Task :share:desugarDebugFileDependencies UP-TO-DATE
+> Task :share:dexBuilderDebug UP-TO-DATE
+> Task :share:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :share:processDebugJavaRes NO-SOURCE
+> Task :share:mergeDebugJavaResource UP-TO-DATE
+> Task :share:checkDebugDuplicateClasses UP-TO-DATE
+> Task :share:mergeExtDexDebug UP-TO-DATE
+> Task :share:mergeLibDexDebug UP-TO-DATE
+> Task :share:mergeProjectDexDebug UP-TO-DATE
+> Task :share:mergeDebugJniLibFolders UP-TO-DATE
+> Task :share:mergeDebugNativeLibs NO-SOURCE
+> Task :share:stripDebugDebugSymbols NO-SOURCE
+> Task :share:validateSigningDebug UP-TO-DATE
+> Task :share:writeDebugAppMetadata UP-TO-DATE
+> Task :share:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :share:packageDebug UP-TO-DATE
+> Task :share:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :share:assembleDebug UP-TO-DATE
+> Task :share:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :share:preDebugAndroidTestBuild SKIPPED
+> Task :share:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :share:generateDebugAndroidTestLintModel UP-TO-DATE
+> Task :share:extractProguardFiles UP-TO-DATE
+> Task :share:generateDebugLintReportModel UP-TO-DATE
+> Task :share:preDebugUnitTestBuild UP-TO-DATE
+> Task :share:generateDebugUnitTestLintModel UP-TO-DATE
+> Task :share:lintAnalyzeDebug UP-TO-DATE
+> Task :share:lintAnalyzeDebugAndroidTest UP-TO-DATE
+> Task :share:lintAnalyzeDebugUnitTest UP-TO-DATE
+> Task :share:lintReportDebug UP-TO-DATE
+> Task :share:lintDebug
+> Task :app:processInternalDebugResources
+
+> Task :app:compileInternalDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:bundleInternalDebugClassesToCompileJar
+> Task :app:bundleInternalDebugClassesToRuntimeJar
+> Task :app:dexBuilderInternalDebug
+> Task :app:compileInternalDebugUnitTestJavaWithJavac
+
+> Task :app:testInternalDebugUnitTest
+
+> Task :app:mergeInternalDebugGlobalSynthetics UP-TO-DATE
+> Task :app:mergeProjectDexInternalDebug
+
+> Task :app:compileInternalDebugAndroidTestJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderInternalDebugAndroidTest
+> Task :app:mergeInternalDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :app:generateInternalDebugAndroidTestLintModel
+> Task :app:generateInternalDebugLintReportModel
+> Task :app:generateInternalDebugUnitTestLintModel
+> Task :app:packageInternalDebug
+> Task :app:createInternalDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleInternalDebug
+> Task :app:mergeProjectDexInternalDebugAndroidTest
+> Task :app:packageInternalDebugAndroidTest
+> Task :app:createInternalDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleInternalDebugAndroidTest
+> Task :app:lintAnalyzeInternalDebugUnitTest
+> Task :app:lintAnalyzeInternalDebugAndroidTest
+> Task :app:lintAnalyzeInternalDebug
+
+> Task :app:lintReportInternalDebug
+Wrote HTML report to file:///workspace/repo/app/build/reports/lint-results-internalDebug.html
+
+> Task :app:lintInternalDebug
+
+BUILD SUCCESSFUL in 10s
+115 actionable tasks: 30 executed, 85 up-to-date

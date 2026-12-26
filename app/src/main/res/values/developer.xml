@@ -1,0 +1,9 @@
+<resources>
+    <string name="network_address" translatable="false">nexvary.net</string>
+    <string name="facebook_address" translatable="false">facebook.com/share/14p9krEn5ij/</string>
+    <string name="developer_intro">NEXVARY INC. develops tools to manage files, media and documents locally.\n© NEXVARY INC.</string>
+    <string name="developer_version">Version %1$s · Build %2$d</string>
+    <string name="developer_privacy">Privacy policy\nThe app processes your files locally. You choose what to share or delete. Device permissions determine which files the app can access. Opening a link or email launches another app with its own privacy policy.</string>
+    <string name="developer_licenses">Third-party licenses\nAmiri and Noto Kufi Arabic — SIL OFL 1.1\nKDE Oxygen icons — LGPL 3 or later\nAndroidX, ZXing and PDFBox-Android — Apache 2.0\nBouncy Castle — Bouncy Castle license</string>
+    <string name="seal160">NEXVARY INC. corporate seal, Wyoming, 2026</string>
+</resources>

@@ -1,0 +1,80 @@
+/workspace/repo/app/src/main/java/com/nexvary/smartcleaner/PasscodeStore.java:30: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        p.edit().putLong(k+"_until",now+wait).commit();
+                                              ~~~~~~~~
+/workspace/repo/app/src/main/java/com/nexvary/smartcleaner/PasscodeStore.java:35: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        p.edit().clear().commit();
+                         ~~~~~~~~
+/workspace/repo/app/src/main/java/com/nexvary/smartcleaner/PasscodeStore.java:40: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+    p.edit().putInt(k,count).putLong(k+"_until",now+seconds*1000L).commit();
+                                                                   ~~~~~~~~
+
+   Explanation for issues of type "ApplySharedPref":
+   Consider using apply() instead of commit on shared preferences. Whereas
+   commit blocks and writes its data to persistent storage immediately, apply
+   will handle it in the background.
+
+/workspace/repo/app/src/main/res/values/strings.xml:535: Warning: Formatting %d followed by words ("seconds"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="retry_seconds159">Try again in %1$d seconds.</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "PluralsCandidate":
+   This lint check looks for potential errors in internationalization where
+   you have translated a message which involves a quantity and it looks like
+   other parts of the string may need grammatical changes.
+
+   For example, rather than something like this:
+     <string name="try_again">Try again in %d seconds.</string>
+   you should be using a plural:
+      <plurals name="try_again">
+           <item quantity="one">Try again in %d second</item>
+           <item quantity="other">Try again in %d seconds</item>
+       </plurals>
+   This will ensure that in other languages the right set of translations are
+   provided for the different quantity classes.
+
+   (This check depends on some heuristics, so it may not accurately determine
+   whether a string really should be a quantity. You can use tools:ignore to
+   filter out false positives.
+
+   https://developer.android.com/guide/topics/resources/string-resource.html#Plurals
+
+/workspace/repo/app/src/main/res/drawable/bg_button_gold_emerald.xml:1: Warning: The resource R.drawable.bg_button_gold_emerald appears to be unused [UnusedResources]
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+^
+/workspace/repo/app/src/main/res/drawable/bg_chip_emerald.xml:1: Warning: The resource R.drawable.bg_chip_emerald appears to be unused [UnusedResources]
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+^
+/workspace/repo/app/src/main/res/drawable/nexvary_company_logo.xml:1: Warning: The resource R.drawable.nexvary_company_logo appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+/workspace/repo/app/src/main/res/values/strings.xml:451: Warning: The resource R.string.nexvary_company_logo appears to be unused [UnusedResources]
+    <string name="nexvary_company_logo">NEXVARY company logo</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/repo/app/src/main/res/values/strings.xml:462: Warning: The resource R.string.scanning_media appears to be unused [UnusedResources]
+    <string name="scanning_media">Scanning accessible media…</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+/workspace/repo/app/src/main/res/values/strings.xml:469: Warning: The resource R.string.could_not_delete_file appears to be unused [UnusedResources]
+    <string name="could_not_delete_file">Could not delete file</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/repo/app/src/main/res/values/strings.xml:477: Warning: The resource R.string.about_nexvary_desc appears to be unused [UnusedResources]
+    <string name="about_nexvary_desc">Official NEXVARY contact channels and company links.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/repo/app/src/main/res/values/strings.xml:484: Warning: The resource R.string.nexvary_official appears to be unused [UnusedResources]
+    <string name="nexvary_official">NEXVARY Official</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+0 errors, 12 warnings

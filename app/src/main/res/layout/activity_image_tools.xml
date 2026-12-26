@@ -8,7 +8,8 @@
    <Space android:layout_width="8dp" android:layout_height="1dp"/>
    <Button android:id="@+id/grayImage" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/grayscale" android:background="@drawable/bg_chip" android:textColor="@color/white"/>
   </LinearLayout>
-  <Button android:id="@+id/saveJpeg" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/save_jpeg" android:background="@drawable/bg_chip" android:textColor="@color/white" android:layout_marginTop="8dp"/>
+  <Button android:id="@+id/paper165" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/paper165" android:background="@drawable/bg_button" android:layout_marginTop="8dp"/>
+<Button android:id="@+id/saveJpeg" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/save_jpeg" android:background="@drawable/bg_chip" android:textColor="@color/white" android:layout_marginTop="8dp"/>
   <Button android:id="@+id/savePng" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/save_png" android:background="@drawable/bg_chip" android:textColor="@color/white" android:layout_marginTop="8dp"/>
   <Button android:id="@+id/cleanMetadata" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/privacy_clean_copy" android:background="@drawable/bg_button" android:layout_marginTop="8dp"/>
  </LinearLayout>

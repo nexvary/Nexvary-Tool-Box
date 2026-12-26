@@ -35,7 +35,7 @@ final class VaultFormat {
         if(!java.nio.file.Files.notExists(dest.toPath(),java.nio.file.LinkOption.NOFOLLOW_LINKS))
             throw new java.nio.file.FileAlreadyExistsException(dest.getName());
         MessageDigest inputHash=MessageDigest.getInstance("SHA-256");
-        File tmp=File.createTempFile("vault-", ".part",dest.getParentFile());
+        File tmp=VaultStages.create(dest.getAbsoluteFile().getParentFile());
         try{
             try(DataOutputStream out=new DataOutputStream(new BufferedOutputStream(new FileOutputStream(tmp)))){
                 UUID id=UUID.randomUUID();
@@ -66,7 +66,7 @@ final class VaultFormat {
                 throw new IOException("Vault verification failed");
             if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
             java.nio.file.Files.move(tmp.toPath(),dest.toPath());
-        }finally{tmp.delete();}
+        }finally{VaultStages.release(tmp);}
     }
     private void write(DataOutputStream out,UUID id,int i,byte[] data,int len)throws Exception{
         Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.ENCRYPT_MODE,key);

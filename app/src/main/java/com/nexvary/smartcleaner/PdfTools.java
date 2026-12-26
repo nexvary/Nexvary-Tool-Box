@@ -42,6 +42,21 @@ public final class PdfTools {
         return publish(c,doc,target);
     }
  }
+ static File arrange(Context c,Uri uri,String selection,int turns,File output)throws IOException{
+    if(turns<0||turns>3)throw new IllegalArgumentException();
+    try(PDDocument source=read(c,uri);PDDocument result=new PDDocument(memory(c))){
+        int[] order=PageOrder.parse(selection,source.getNumberOfPages());
+        if(source.getDocumentCatalog().getAcroForm()!=null)throw new IOException("Interactive PDF");
+        for(int index:order){
+            if(Thread.currentThread().isInterrupted())throw new InterruptedIOException();
+            PDPage original=source.getPage(index);
+            PDPage imported=result.importPage(original);
+            imported.setResources(original.getResources());
+            imported.setRotation(Math.floorMod(original.getRotation()+90*turns,360));
+        }
+        return publish(c,result,output);
+    }
+ }
  public static File merge(Context c,Uri[] inputs,File target)throws Exception{
     PDFMergerUtility merger=new PDFMergerUtility();
     try(PDDocument doc=new PDDocument(memory(c))){
