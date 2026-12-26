@@ -68,3 +68,5 @@ dcfd658 · نجح 684 تنفيذًا في 161 على 29–36. عاد تشغيل 
 
 ### 168 · Synthetic upgrade gate
 Rebuild pinned 155–159 sources with the ephemeral CI identity and check ten isolated API 29 routes to 168. Compare certificate, first installation, UID, preferences, favorites, PIN and 100 decrypted entries. Check fresh encrypted writes after reboot at 159 and 168. No owner key or owner upgrade. Results must be taken from the upgrade168 job. Retain the incomplete 159 field evidence and historical failures. HOLD.
+
+First upgrade job 160713743812 verified the 159 → 168 route including both reboots, then stopped before the next VM boot because the runner lost /dev/kvm permissions. Reapply the runner ACL before each fresh emulator. A partial run cannot clear this gate.

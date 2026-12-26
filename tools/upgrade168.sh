@@ -72,9 +72,17 @@ route_test() (
   export ANDROID_AVD_HOME="$work/avd-$route"
   mkdir "$ANDROID_AVD_HOME"
   echo no | avdmanager create avd -n upgrade168 -k "$image"
+  # Hosted runners may reset the device ACL after the last VM exits.
+  sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+  test -w /dev/kvm
+  echo "Booting $route"
   emulator -avd upgrade168 -port 5554 -accel on -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >"$route.log" 2>&1 &
   pid=$!
   trap 'adb emu kill || tail -25 "$route.log"; wait "$pid" || true' EXIT
+  for attempt in {1..10}; do
+    sleep 1
+    if ! kill -0 "$pid" 2>/dev/null; then tail -30 "$route.log"; exit 1; fi
+  done
   boot
   adb shell pm list packages > packages
   if grep -q "$pkg" packages; then exit 1; fi
@@ -96,6 +104,12 @@ route_test() (
       check afterReboot
     fi
   done
+  # Reclaim only the disposable AVD generated in this job's unique directory.
+  adb emu kill
+  wait "$pid" || true
+  trap - EXIT
+  [[ "$ANDROID_AVD_HOME" == "$work/avd-$route" && -f "$ANDROID_AVD_HOME/upgrade168.ini" ]]
+  avdmanager delete avd -n upgrade168
 )
 route_test 159 168
 route_test 155 156 157 158 159 168

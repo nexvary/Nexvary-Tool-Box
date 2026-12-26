@@ -45,7 +45,8 @@
     "2bd45e9 run 51975233409 similar161 crop mismatch observed on API 33/34. Recheck all devices after ee7b02c.",
     "51977902493 setup failed before any Android tests. Restored upload-artifact SHA from Build 165.",
     "Windows 51978578234 TLS unexpected EOF. Changed Windows certificate key provider and reran loopback on Linux. Check fresh Windows CI.",
-    "164 API 35 job 160704913464 lost foreground in vaultRows and later UI cases. Preserve the failure and compare later complete runs."
+    "164 API 35 job 160704913464 lost foreground in vaultRows and later UI cases. Preserve the failure and compare later complete runs.",
+    "51979912392 upgrade168 passed the 159 to 168 route then failed KVM access on the next AVD. Reapply ACL before each launch and retest."
   ],
   "blocked_items": [
     "Owner signing environment unavailable",
