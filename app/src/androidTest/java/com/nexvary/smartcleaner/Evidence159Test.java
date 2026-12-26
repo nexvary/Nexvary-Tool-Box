@@ -134,4 +134,179 @@ public class Evidence159Test {
         }finally{j.close(b);}
         assertEquals(sha,FileTypeUtils.sha256(c,u));
     }
+    private File selectedOutput(Activity page,int id,Uri input,String folder,TextView label,String suffix){
+        File dir=new File(c.getExternalFilesDir(null),folder);
+        Set<String> old=new HashSet<>();
+        if(dir.list()!=null)Collections.addAll(old,dir.list());
+        h.select(page,id,null);
+        if(dir.list()!=null)for(String name:dir.list())assertTrue(old.contains(name));
+        h.select(page,id,input);
+        File[] hit={null};
+        j.waitFor(folder,()->{
+            File[] entries=dir.listFiles();
+            if(entries==null)return false;
+            for(File f:entries)if(!old.contains(f.getName())&&f.getName().endsWith(suffix)
+                    &&label.getText().toString().contains(f.getName())){
+                hit[0]=f;return true;
+            }
+            return false;
+        });
+        return hit[0];
+    }
+    @Test public void signedDocument()throws Exception{
+        Uri source=j.sample("source159.png","image/png","test.png");
+        String sha=FileTypeUtils.sha256(c,source);
+        DigitalSignatureActivity a=j.open(DigitalSignatureActivity.class,null);
+        try{
+            h.click(a,R.id.verifySignature);
+            assertEquals(a.getString(R.string.select_file_first),a.out.getText().toString());
+            File sig=selectedOutput(a,R.id.pickSignFile,source,"Signatures",a.out,".sig");
+            try{
+                assertEquals(source,a.file);assertTrue(sig.length()>0);
+                h.select(a,R.id.verifySignature,null);
+                h.select(a,R.id.verifySignature,Uri.fromFile(sig));
+                assertEquals(a.getString(R.string.signature_valid),a.out.getText().toString());
+                assertEquals(sha,FileTypeUtils.sha256(c,source));
+            }finally{assertTrue(sig.delete());}
+        }finally{j.close(a);}
+    }
+    @Test public void batchPickers()throws Exception{
+        Uri u=j.sample("batch159.png","image/png","test.png");
+        String sha=FileTypeUtils.sha256(c,u);
+        BatchImageCompressorActivity a=j.open(BatchImageCompressorActivity.class,null);
+        try{
+            File f=selectedOutput(a,R.id.pickBatchImages,u,"Batch Compressed",a.status,".jpg");
+            inspectJpeg(f,0);
+        }finally{j.close(a);}
+        BatchResizeActivity b=j.open(BatchResizeActivity.class,null);
+        try{
+            h.i.runOnMainSync(()->b.width.setText("32"));
+            File f=selectedOutput(b,R.id.batchResizePick,u,"Batch Resize",b.status,".jpg");
+            inspectJpeg(f,32);
+        }finally{j.close(b);}
+        assertEquals(sha,FileTypeUtils.sha256(c,u));
+    }
+    private void inspectJpeg(File file,int limit){
+        try{
+            BitmapFactory.Options options=new BitmapFactory.Options();
+            Bitmap image=BitmapFactory.decodeFile(file.getPath(),options);
+            assertNotNull(image);assertEquals("image/jpeg",options.outMimeType);
+            if(limit>0)assertEquals(limit,image.getWidth());
+            image.recycle();
+        }finally{assertTrue(file.delete());}
+    }
+    @Test public void pdfPickers()throws Exception{
+        Uri u=j.sample("pages159.png","image/png","test.png");
+        String sha=FileTypeUtils.sha256(c,u);
+        ImageToPdfActivity a=j.open(ImageToPdfActivity.class,null);
+        File pdf;
+        try{pdf=selectedOutput(a,R.id.imagePdfPick,u,"PDF Tools",a.status,".pdf");}
+        finally{j.close(a);}
+        try{
+            Uri input=Uri.fromFile(pdf);
+            assertEquals(1,PdfTools.pageCount(c,input));
+            String hash=FileTypeUtils.sha256(c,input);
+            PdfTextSearchActivity search=j.open(PdfTextSearchActivity.class,null);
+            try{
+                h.select(search,R.id.pickPdfSearch,null);assertNull(search.uri);
+                h.select(search,R.id.pickPdfSearch,input);assertEquals(input,search.uri);
+                assertEquals(search.getString(R.string.ready_pdf158),search.out.getText().toString());
+            }finally{j.close(search);}
+            PdfToImagesActivity b=j.open(PdfToImagesActivity.class,null);
+            try{
+                File dir=selectedOutput(b,R.id.pdfImagesPick,input,"PDF Images",b.status,"");
+                File page=new File(dir,"page_001.png");
+                assertEquals(1,Objects.requireNonNull(dir.list()).length);
+                Bitmap bitmap=BitmapFactory.decodeFile(page.getPath());assertNotNull(bitmap);bitmap.recycle();
+                assertTrue(page.delete());assertTrue(dir.delete());
+            }finally{j.close(b);}
+            assertEquals(hash,FileTypeUtils.sha256(c,input));
+        }finally{assertTrue(pdf.delete());}
+        assertEquals(sha,FileTypeUtils.sha256(c,u));
+    }
+    @Test public void subtitlePicker()throws Exception{
+        Uri video=j.sample("subtitle159.mp4","video/mp4","lab.mp4");
+        String sha=FileTypeUtils.sha256(c,video);
+        File file=File.createTempFile("caption159",".srt",c.getCacheDir());
+        try(PrintWriter w=new PrintWriter(file,"UTF-8")){w.println("1\n00:00:00,000 --> 00:00:01,900\nمرحبا");}
+        SubtitleVideoActivity a=j.open(SubtitleVideoActivity.class,video);
+        try{
+            h.select(a,R.id.pickSubtitle,null);assertTrue(a.cues.isEmpty());
+            h.select(a,R.id.pickSubtitle,Uri.fromFile(file));
+            j.waitFor("subtitle",()->a.cues.size()==1);
+            assertEquals("مرحبا",a.cues.get(0).text);
+        }finally{j.close(a);assertTrue(file.delete());}
+        assertEquals(sha,FileTypeUtils.sha256(c,video));
+    }
+    @Test public void audioPicker()throws Exception{
+        Uri video=j.sample("sound159.mp4","video/mp4","lab.mp4");
+        String sha=FileTypeUtils.sha256(c,video);
+        AudioExtractActivity a=j.open(AudioExtractActivity.class,null);
+        try{
+            File sound=selectedOutput(a,R.id.pickVideoForAudio,video,"Audio Toolbox",a.out,".m4a");
+            android.media.MediaExtractor e=new android.media.MediaExtractor();
+            try{
+                e.setDataSource(sound.getPath());
+                assertEquals(1,e.getTrackCount());e.selectTrack(0);
+                assertTrue(e.getTrackFormat(0).getString(android.media.MediaFormat.KEY_MIME).startsWith("audio/"));
+                assertTrue(e.getSampleSize()>0);
+            }finally{e.release();assertTrue(sound.delete());}
+        }finally{j.close(a);}
+        assertEquals(sha,FileTypeUtils.sha256(c,video));
+    }
+    @Test public void mediaImport()throws Exception{
+        String name=UUID.randomUUID()+".png";
+        Uri u=j.sample(name,"image/png","test.png");
+        String sha=FileTypeUtils.sha256(c,u);
+        MediaVaultActivity a=j.open(MediaVaultActivity.class,null);
+        try{
+            Set<String> before=new HashSet<>(Arrays.asList(Objects.requireNonNull(a.dir().list())));
+            h.select(a,R.id.importMediaVault,null);
+            assertEquals(before,new HashSet<>(Arrays.asList(Objects.requireNonNull(a.dir().list()))));
+            h.select(a,R.id.importMediaVault,u);
+            j.waitFor("decrypted media name",()->{
+                for(int k=0;k<a.list.getChildCount();k++)
+                    if(((TextView)a.list.getChildAt(k)).getText().toString().contains(name))return true;
+                return false;
+            });
+            File[] created=a.dir().listFiles((dir,n)->n.endsWith(".nvy")&&!before.contains(n));
+            assertNotNull(created);assertEquals(1,created.length);
+            ByteArrayOutputStream out=new ByteArrayOutputStream();
+            assertEquals(name,VaultCrypto.reader().load(created[0],out)[0]);
+            try(InputStream in=h.i.getContext().getAssets().open("test.png")){
+                ByteArrayOutputStream expected=new ByteArrayOutputStream();
+                byte[] buf=new byte[4096];int count;
+                while((count=in.read(buf))!=-1)expected.write(buf,0,count);
+                assertArrayEquals(expected.toByteArray(),out.toByteArray());
+            }
+            assertEquals(sha,FileTypeUtils.sha256(c,u));
+            assertTrue(created[0].delete());
+        }finally{j.close(a);}
+    }
+    @Test public void hubSelection()throws Exception{
+        Uri source=j.sample("favorite159.png","image/png","test.png");
+        SharedPreferences state=c.getSharedPreferences("file_hub",0);
+        Set<String> favorites=FileHubStore.fav(c);
+        String history=state.getString("recent",null);
+        boolean hadFavorites=state.contains("fav");
+        UniversalFileHubActivity a=j.open(UniversalFileHubActivity.class,null);
+        try{
+            Intent pick=tap(a,R.id.pickAnyFile);h.i.waitForIdleSync();
+            assertNull(a.current);assertEquals(Intent.ACTION_OPEN_DOCUMENT,pick.getAction());
+            assertEquals("*/*",pick.getType());assertTrue(pick.hasCategory(Intent.CATEGORY_OPENABLE));
+            assertTrue((pick.getFlags()&Intent.FLAG_GRANT_READ_URI_PERMISSION)!=0);
+            Intent first=capture(()->a.onActivityResult(a.PICK,Activity.RESULT_OK,new Intent().setData(source)));
+            assertEquals(source,first.getData());
+            assertTrue(FileHubStore.recent(c).startsWith(source+"|"));
+            Intent next=tap(a,R.id.openSafeFile);
+            assertEquals(SafeOpenActivity.class.getName(),next.getComponent().getClassName());
+            assertEquals(source,next.getData());
+            h.click(a,R.id.favoriteCurrent);
+            assertTrue(FileHubStore.fav(c).contains(source+"|"+FileTypeUtils.displayName(c,source)));
+            h.click(a,R.id.favoriteCurrent);assertEquals(favorites,FileHubStore.fav(c));
+        }finally{
+            state.edit().putString("recent",history).putStringSet("fav",hadFavorites?favorites:null).apply();
+            j.close(a);
+        }
+    }
 }
